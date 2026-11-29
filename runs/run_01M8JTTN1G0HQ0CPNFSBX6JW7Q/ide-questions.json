@@ -59,6 +59,103 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_01KchYVqWxLH1gbpzcCjFkBi"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:09:32Z",
+      "answers": [
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-11-29T05:08:32Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Every minute (proposed default)",
+            "Every 5 minutes",
+            "Every hour"
+          ],
+          "text": "Q-01: How often should the Stale background job run? (No existing job sets a convention; context/architecture.md#open-points.)"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "stale (proposed default)",
+            "marked_stale"
+          ],
+          "text": "Q-02: What event name should the job write to appointment_event for the Scheduled → Stale change?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "Yes, at 24h or later (proposed default)",
+            "Only strictly after 24h"
+          ],
+          "text": "Q-03: At exactly 24h after the start time, is the appointment Stale?"
+        },
+        {
+          "blocking": true,
+          "id": "C20",
+          "options": [
+            "Yes, confirm",
+            "No constraint; text only",
+            "Implement must confirm"
+          ],
+          "text": "C20: I assumed the appointment status column has a CHECK constraint listing the four statuses in db/migrations/20261016T090300__create_appointments.sql, so a new migration must widen it to add STALE. Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01T7XDhz8fkNFZd2HGLhfhg2"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:10:27Z",
+      "answers": [
+        "A-09",
+        "A-10"
+      ],
+      "ask_id": "ASK-03",
+      "asked_at": "2026-11-29T05:09:38Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "C21",
+          "options": [
+            "Yes, confirm",
+            "Put it in api/src/services",
+            "Start it from app.ts"
+          ],
+          "text": "C21: I assumed the job lives in a new file api/src/jobs/staleAppointments.ts and is started and stopped from api/src/server.ts (which has the shutdown handler). Is that right?"
+        },
+        {
+          "blocking": true,
+          "id": "C22",
+          "options": [
+            "Yes, confirm",
+            "Pass a plain string"
+          ],
+          "text": "C22: I assumed the Actor interface in api/src/auth/identity.ts can carry a fixed system actor id (`system`) for the job without changing identify or requirePermission. Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01XpWU1U2Qe4Kedd6u69HM4B"
     }
   ],
   "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",

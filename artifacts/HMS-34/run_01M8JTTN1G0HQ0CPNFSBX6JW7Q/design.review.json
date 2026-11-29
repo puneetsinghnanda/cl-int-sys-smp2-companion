@@ -1,0 +1,441 @@
+{
+  "artifact_sha256": "599e50da50bfdab97a39912d6573b16f019b959162268b132c5e48a83e6c774a",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "COMPLETED, CANCELLED or NO_SHOW; a cancellation reason exists exactly when CANCELLED.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No background jobs exist yet. Reminders or clean-ups would be the first.",
+          "ref": "context/architecture.md#open-points"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Background job (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: 24h after start time (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Staff can still close it",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: New actor `system`",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/types.ts:AppointmentStatus",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentStatus"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/api/types.ts:AppointmentStatus",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/api/types.ts:AppointmentStatus"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/services/appointmentService.ts:AppointmentService",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/services/appointmentService.ts:AppointmentService"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const STATUS_LABEL: Record<AppointmentStatus, string> = {",
+          "ref": "sample-system:web/src/lib/format.ts#L36"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/server.ts:shutdown",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/server.ts:shutdown"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/types.ts:AppointmentEvent",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentEvent"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "New SQL files only, never edits to merged ones.",
+          "ref": "context/conventions.md#database-changes"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "One process serves both the API and the built web app in the",
+          "ref": "context/system-baseline.md#modules"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "exclusion constraints forbid overlapping Scheduled",
+          "ref": "context/architecture.md#double-booking"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "column:appointment_event.actor",
+          "ref": "context/generated/db-schema.json#column:appointment_event.actor"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW')),",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10"
+        },
+        {
+          "quote": "- answer: Yes, confirm",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-08"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Put it in api/src/services",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-09"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "id: string;",
+          "ref": "sample-system:api/src/auth/identity.ts#L18"
+        },
+        {
+          "quote": "- answer: Yes, confirm",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-10"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Every hour",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: stale (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06"
+        }
+      ],
+      "claim_id": "C24",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Yes, at 24h or later (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-07"
+        }
+      ],
+      "claim_id": "C25",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/db.ts:inTransaction",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/db.ts:inTransaction"
+        }
+      ],
+      "claim_id": "C26",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "event            text NOT NULL CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW')),",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35"
+        },
+        {
+          "quote": "drops and re-adds the appointment status check with STALE (C16, C20)",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#components"
+        },
+        {
+          "quote": "which in one transaction moves every SCHEDULED appointment with starts_at <= now - 24h to STALE",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#overview"
+        }
+      ],
+      "claim_ref": "C20",
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Make CO-1 also drop and re-add the appointment_event event CHECK with the new event value, and add the event label to AppointmentDetailPage EVENT_LABEL.",
+      "text": "appointment_event.event has a CHECK limited to BOOKED, RESCHEDULED, CANCELLED, COMPLETED, NO_SHOW. CO-1 only widens the status check, so inserting event 'stale' fails and rolls back the whole markStale transaction: S-1 is not served."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "'UPDATE appointment SET starts_at = $2, ends_at = $3, updated_at = now(), updated_by = $4 WHERE id = $1',",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L157"
+        },
+        {
+          "quote": "rescheduling returns it to SCHEDULED",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#overview"
+        },
+        {
+          "quote": "when staff reschedule it to that slot, then its status is Scheduled and it starts at 11:00 local on 14 March",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-3"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "Add to CO-3 that AppointmentRepo.move sets status = 'SCHEDULED', and to CO-4 that reschedule from STALE relies on it.",
+      "text": "Design says rescheduling a Stale appointment returns it to SCHEDULED, but AppointmentRepo.move only updates times and no component changes it, so a rescheduled Stale row stays STALE: S-3 AC4 is not served."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "history: AppointmentEvent[];",
+          "ref": "sample-system:api/src/types.ts#L131"
+        },
+        {
+          "quote": "the appointment detail response carries history as `events[]`",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#assumed"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "suggested_fix": "Rename EP-2 fields to history[].event and history[].actor, cite sym AppointmentDetail, and mark them known.",
+      "text": "EP-2 names the detail history array events[], but AppointmentDetail exposes it as history (camelCase AppointmentEvent fields). The sym was in the module map, so the field path is wrong rather than merely unconfirmed."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "STATUS_LABEL[status]",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L5"
+        },
+        {
+          "quote": "export const STATUS_LABEL: Record<AppointmentStatus, string> = {",
+          "ref": "sample-system:web/src/lib/format.ts#L36"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Point CO-7 at STATUS_LABEL in web/src/lib/format.ts.",
+      "text": "CO-7 changes StatusBadge, but the label comes from STATUS_LABEL in web/src/lib/format.ts, a Record<AppointmentStatus, string> that must gain STALE (it also feeds the list status filter)."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "const status = f.oneOf('status', APPOINTMENT_STATUSES);",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L35"
+        },
+        {
+          "quote": "export const APPOINTMENT_STATUSES: readonly AppointmentStatus[] = ['SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'];",
+          "ref": "sample-system:api/src/types.ts#L5"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Extend CO-2 to add STALE to APPOINTMENT_STATUSES.",
+      "text": "CO-2 adds STALE to the AppointmentStatus type only; APPOINTMENT_STATUSES, which validates the list status filter, is not mentioned, so GET /api/appointments?status=STALE would be rejected."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "answer: stale (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06"
+        },
+        {
+          "quote": "await repo.event(id, 'RESCHEDULED', actor, { from: current.starts_at, to: startsAt });",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L98"
+        }
+      ],
+      "id": "F-6",
+      "severity": "minor",
+      "text": "The event name 'stale' (A-06) is lowercase while every existing event value is uppercase; the question did not show that convention and the design gives no trade-off line for it."
+    }
+  ],
+  "package_sha256": "319889c6b2b2039d36e0f38d07b72563a13a99cc7981864783311383cca741e0",
+  "questions": [
+    {
+      "ask_role": "engineer",
+      "blocking": false,
+      "finding_ref": "F-6",
+      "id": "Q-1",
+      "text": "Existing appointment_event values are uppercase (BOOKED, RESCHEDULED, NO_SHOW). Keep the answered event name 'stale', or use 'STALE' to match?"
+    }
+  ],
+  "recorded_at": "2026-11-29T05:14:32Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Built on existing service, repo, server.ts and migrations with no new infrastructure; label change targets StatusBadge though the labels live in web/src/lib/format.ts.",
+      "score": 4
+    },
+    {
+      "id": "DS-R2",
+      "reason": "The event CHECK constraint rejects the new history event, so the single-transaction job fails and S-1 is not served; S-3 AC4 (reschedule returns to Scheduled) has no component that sets status.",
+      "score": 2
+    },
+    {
+      "id": "DS-R3",
+      "reason": "Status fields are typed with format and example, but EP-2 names the history array events[] while AppointmentDetail exposes history; event value casing diverges from existing names.",
+      "score": 3
+    },
+    {
+      "id": "DS-R4",
+      "reason": "Choices are cited or decided by IDE answers and EP-2 is Assumed with implement must confirm, but CO-1 is Known while the migration it cites also constrains event values, and the AppointmentDetail sym was not checked.",
+      "score": 3
+    },
+    {
+      "id": "DS-R5",
+      "reason": "Timer vs infrastructure, hourly cadence and single-transaction trade-offs are explained; no reason given for lowercase event name versus existing uppercase events.",
+      "score": 4
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear overview, story mapping and component list; consistent ids.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 3.15,
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}

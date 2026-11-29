@@ -1,0 +1,69 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "event            text NOT NULL CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW')),",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35"
+        },
+        {
+          "quote": "drops and re-adds the appointment status check with STALE (C16, C20)",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#components"
+        },
+        {
+          "quote": "which in one transaction moves every SCHEDULED appointment with starts_at <= now - 24h to STALE",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#overview"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "appointment_event.event has a CHECK limited to BOOKED, RESCHEDULED, CANCELLED, COMPLETED, NO_SHOW. CO-1 only widens the status check, so inserting event 'stale' fails and rolls back the whole markStale transaction: S-1 is not served."
+    },
+    {
+      "cites": [
+        {
+          "quote": "'UPDATE appointment SET starts_at = $2, ends_at = $3, updated_at = now(), updated_by = $4 WHERE id = $1',",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L157"
+        },
+        {
+          "quote": "rescheduling returns it to SCHEDULED",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#overview"
+        },
+        {
+          "quote": "when staff reschedule it to that slot, then its status is Scheduled and it starts at 11:00 local on 14 March",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-3"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "Design says rescheduling a Stale appointment returns it to SCHEDULED, but AppointmentRepo.move only updates times and no component changes it, so a rescheduled Stale row stays STALE: S-3 AC4 is not served."
+    },
+    {
+      "cites": [
+        {
+          "quote": "history: AppointmentEvent[];",
+          "ref": "sample-system:api/src/types.ts#L131"
+        },
+        {
+          "quote": "the appointment detail response carries history as `events[]`",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#assumed"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "text": "EP-2 names the detail history array events[], but AppointmentDetail exposes it as history (camelCase AppointmentEvent fields). The sym was in the module map, so the field path is wrong rather than merely unconfirmed."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "schema": "feedback.v1",
+  "step": "design"
+}
