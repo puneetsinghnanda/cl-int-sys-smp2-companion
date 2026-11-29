@@ -1,0 +1,198 @@
+{
+  "artifact_sha256": "29a1670d61d76729a6b0e6ff412b747cda700a2bab3c9215c4bcb3ba7d4f5080",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "COMPLETED, CANCELLED or NO_SHOW",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "[starts_at, ends_at) in UTC",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No background jobs exist yet. Reminders or clean-ups would be the first.",
+          "ref": "context/architecture.md#open-points"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Only Scheduled appointments can change.",
+          "ref": "context/glossary.md#scheduled"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "In the MVP always `staff`",
+          "ref": "context/glossary.md#actor"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"/api/appointments/:id/reschedule\"",
+          "ref": "context/generated/api-inventory.json#L301"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Completed and No-show are allowed only after the start time.",
+          "ref": "context/intent-baseline.md#closed-appointments"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Closing: a Scheduled appointment is rescheduled, cancelled with a reason, or marked Completed or No-show.",
+          "ref": "context/system-baseline.md#key-flows"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "its status becomes `Scheduled` again at the new time, and the booking rules",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-11"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Split into REQ-11 (a rescheduled Stale appointment is Scheduled again, A-09) and REQ-12 (rescheduling a Stale appointment is validated by the booking rules for the new time).",
+      "text": "REQ-11 is compound. It sets the status after a Stale reschedule (Scheduled again) and also requires the booking rules to be checked against the new time. These are two separately testable behaviours."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Should it be added as \"Moving a Scheduled appointment to a new start time; it stays Scheduled\"?",
+          "ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-08"
+        },
+        {
+          "quote": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-08",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-10"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Remove A-08 from REQ-10's cites and set A-08's requirements to [] (it decides only the glossary, with no REQ).",
+      "text": "REQ-10 cites A-08, and A-08 lists REQ-10, but A-08 only declined adding Reschedule to the glossary. It does not decide that staleness is judged against the new start; A-06 does."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "only appointments still `Scheduled` become Stale",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-5"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Drop the trailing clause from REQ-5; REQ-2 already states the condition.",
+      "text": "REQ-5 adds a clause that repeats REQ-2's rule ('only appointments still Scheduled become Stale'), so one behaviour is stated in two REQs."
+    }
+  ],
+  "package_sha256": "655563cc414f6ba9b5e1110fb74b70dd345bd4b4a56f4229be0e2a5f7ed2bd7f",
+  "questions": [],
+  "recorded_at": "2026-11-29T10:18:44Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All four ticket criteria map to REQ-1..REQ-4, with REQ-5 derived and confirmed; the decided extras (job, history, glossary, reschedule outcome) are covered; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Previous F-1 is fixed (REQ-4 and REQ-10 are now separate). REQ-11 still bundles two checks: the status returns to Scheduled, and the booking rules are validated against the new time.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Each known status cites a ticket line or an IDE answer that says what the REQ states. Nothing is invented. A-03 and A-04 record their mismatches against the glossary.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "The glossary clashes (Scheduled, Actor) were answered and recorded as mismatches. The overlap gap with the booking rules was asked as Q-07 and answered in A-09, so previous F-2 is resolved.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Questions were minimal, offered real options with defaults, and are all answered in ide-answers.md.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain and readable. The Stale glossary wording is the text the user approved in A-07, so previous F-3 is no longer a finding.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}

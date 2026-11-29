@@ -2,7 +2,7 @@
 schema: intent.v1
 run_id: run_01M8KCAXR8PG2J33SQJPH485R2
 step: req
-attempt: 2
+attempt: 3
 skill: requirement-review@1.6.0
 inputs:
   - path: artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/ticket.md
@@ -44,8 +44,8 @@ claims:
   - id: C10
     text: "In the closing flow a Scheduled appointment is `rescheduled`, cancelled with a reason, or marked Completed or No-show."
     cites: ["context/system-baseline.md#key-flows"]
-trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11]
-known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11]
+trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
+known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
 assumed: []
 unknown: []
 requirements:
@@ -113,7 +113,13 @@ requirements:
     title: A rescheduled Stale appointment is Scheduled again
     type: functional
     status: known
-    statement: "When staff reschedule a Stale appointment, its status becomes `Scheduled` again at the new time, and the booking rules (inside availability, in the future, no overlapping Scheduled appointment for the doctor or the patient) apply to the new time."
+    statement: "When staff reschedule a Stale appointment, its status becomes `Scheduled` again at the new time."
+    cites: ["runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-09"]
+  - id: REQ-12
+    title: Rescheduling a Stale appointment follows the booking rules
+    type: constraint
+    status: known
+    statement: "Rescheduling a Stale appointment is accepted only when the new slot meets the booking rules: inside the doctor's availability, in the future, and not overlapping a `Scheduled` appointment of the doctor or the patient."
     cites: ["runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-09", "context/intent-baseline.md#booking-rules"]
 unknowns: []
 questions: []
@@ -168,7 +174,7 @@ answers:
     kind: question
     about: Q-07
     answer: "Scheduled again (proposed default)"
-    requirements: [REQ-11]
+    requirements: [REQ-11, REQ-12]
 glossary:
   - {term: Stale, found: false}
   - {term: Reschedule, found: false}
@@ -202,7 +208,8 @@ The job is also new infrastructure for this system.
 - REQ-8 Marking Stale is recorded with actor system (known): one `appointment_event` per marking.
 - REQ-9 Glossary gains the term Stale (known).
 - REQ-10 After a reschedule, Stale is judged against the new start (known): Stale only if still Scheduled 24h after the new start.
-- REQ-11 A rescheduled Stale appointment is Scheduled again (known): status returns to Scheduled at the new time and the booking rules apply.
+- REQ-11 A rescheduled Stale appointment is Scheduled again (known): status returns to Scheduled at the new time.
+- REQ-12 Rescheduling a Stale appointment follows the booking rules (known): the new slot must be inside availability, in the future and free of overlaps.
 
 ## Known
 - REQ-1: ticket acceptance criterion 1 (L16).
@@ -215,7 +222,8 @@ The job is also new infrastructure for this system.
 - REQ-8: decided in A-04; every change is already recorded in `appointment_event`.
 - REQ-9: decided in A-07.
 - REQ-10: confirmed in A-06; no glossary entry for Reschedule (A-08).
-- REQ-11: decided in A-09; booking rules from the intent baseline.
+- REQ-11: decided in A-09.
+- REQ-12: follows from A-09 (the default the user chose names the booking rules) and the intent baseline booking rules.
 
 ## Assumed
 None. The user confirmed every assumption (A-05, A-06).
@@ -235,7 +243,7 @@ Answered in the IDE (all by eng-dffd):
 - A-06 (REQ-4 assumption, judged against new start): "Yes, confirm". Decides REQ-4, REQ-10.
 - A-07 (Q-05, add Stale to the glossary): "Add as written (proposed default)". Decides REQ-9.
 - A-08 (Q-06, add Reschedule to the glossary): "Not now". Decides REQ-10 (the existing reschedule meaning is used without a glossary entry).
-- A-09 (Q-07, status after rescheduling a Stale appointment): "Scheduled again (proposed default)". Decides REQ-11.
+- A-09 (Q-07, status after rescheduling a Stale appointment): "Scheduled again (proposed default)". Decides REQ-11, REQ-12.
 
 ## Out of scope
 - How often the job runs, and where it runs in the Render deployment: these are design decisions the ticket does not ask for.

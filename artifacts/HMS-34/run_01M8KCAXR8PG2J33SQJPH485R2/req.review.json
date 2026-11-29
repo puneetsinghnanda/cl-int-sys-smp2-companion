@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "29a1670d61d76729a6b0e6ff412b747cda700a2bab3c9215c4bcb3ba7d4f5080",
-  "attempt": 2,
+  "artifact_sha256": "ba3529714b24ebba642d3caed302bebc567a6ed5bd0c819ac0164c0209ba8c4c",
+  "attempt": 3,
   "claims_checked": [
     {
       "cites": [
@@ -105,19 +105,6 @@
   ],
   "findings": [
     {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "its status becomes `Scheduled` again at the new time, and the booking rules",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-11"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Split into REQ-11 (a rescheduled Stale appointment is Scheduled again, A-09) and REQ-12 (rescheduling a Stale appointment is validated by the booking rules for the new time).",
-      "text": "REQ-11 is compound. It sets the status after a Stale reschedule (Scheduled again) and also requires the booking rules to be checked against the new time. These are two separately testable behaviours."
-    },
-    {
       "category": "traceability",
       "cites": [
         {
@@ -129,10 +116,10 @@
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-10"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Remove A-08 from REQ-10's cites and set A-08's requirements to [] (it decides only the glossary, with no REQ).",
-      "text": "REQ-10 cites A-08, and A-08 lists REQ-10, but A-08 only declined adding Reschedule to the glossary. It does not decide that staleness is judged against the new start; A-06 does."
+      "suggested_fix": "Remove A-08 from REQ-10's cites and set A-08's requirements to [], since it decides only the glossary.",
+      "text": "Previous F-2 is not fixed. REQ-10 still cites A-08, and A-08 still lists REQ-10, but A-08 only declined adding Reschedule to the glossary. A-06 is what decides that staleness is judged against the new start."
     },
     {
       "category": "style",
@@ -142,15 +129,15 @@
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-5"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "Drop the trailing clause from REQ-5; REQ-2 already states the condition.",
-      "text": "REQ-5 adds a clause that repeats REQ-2's rule ('only appointments still Scheduled become Stale'), so one behaviour is stated in two REQs."
+      "suggested_fix": "Drop the trailing clause from REQ-5. REQ-2 already states the condition.",
+      "text": "Previous F-3 is not fixed. REQ-5 still ends with a clause that repeats REQ-2's rule, so one behaviour is stated in two REQs."
     }
   ],
-  "package_sha256": "655563cc414f6ba9b5e1110fb74b70dd345bd4b4a56f4229be0e2a5f7ed2bd7f",
+  "package_sha256": "4d0130d5f72c793d1e4b034d4ee740d1d1e054858f5df13b4231fd7df6712650",
   "questions": [],
-  "recorded_at": "2026-11-29T10:18:44Z",
+  "recorded_at": "2026-11-29T10:20:46Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -161,32 +148,32 @@
   "rubric_items": [
     {
       "id": "RR-R1",
-      "reason": "All four ticket criteria map to REQ-1..REQ-4, with REQ-5 derived and confirmed; the decided extras (job, history, glossary, reschedule outcome) are covered; out-of-scope items carry reasons.",
+      "reason": "Ticket criteria 1-4 map to REQ-1..REQ-4. REQ-5 is derived and confirmed in A-05. The decided extras (job, history, glossary, reschedule outcome) are covered, and the out-of-scope items give reasons.",
       "score": 5
     },
     {
       "id": "RR-R2",
-      "reason": "Previous F-1 is fixed (REQ-4 and REQ-10 are now separate). REQ-11 still bundles two checks: the status returns to Scheduled, and the booking rules are validated against the new time.",
+      "reason": "Previous F-1 is fixed: REQ-11 (status) and REQ-12 (booking rules) are now separate. REQ-5 still repeats REQ-2's rule in a trailing clause (previous F-3).",
       "score": 4
     },
     {
       "id": "RR-R3",
-      "reason": "Each known status cites a ticket line or an IDE answer that says what the REQ states. Nothing is invented. A-03 and A-04 record their mismatches against the glossary.",
+      "reason": "Each known status cites a ticket line or an IDE answer that says what the REQ states. Nothing is invented. A-03 and A-04 record their glossary mismatches.",
       "score": 5
     },
     {
       "id": "RR-R4",
-      "reason": "The glossary clashes (Scheduled, Actor) were answered and recorded as mismatches. The overlap gap with the booking rules was asked as Q-07 and answered in A-09, so previous F-2 is resolved.",
+      "reason": "The glossary clashes (Scheduled, Actor) were answered and recorded as mismatches. The booking-rule overlap gap was asked as Q-07 and answered in A-09.",
       "score": 5
     },
     {
       "id": "RR-R5",
-      "reason": "Questions were minimal, offered real options with defaults, and are all answered in ide-answers.md.",
+      "reason": "The questions were minimal, offered real options with defaults, and all of them are answered in ide-answers.md.",
       "score": 5
     },
     {
       "id": "RR-R6",
-      "reason": "Plain and readable. The Stale glossary wording is the text the user approved in A-07, so previous F-3 is no longer a finding.",
+      "reason": "Plain and readable. Glossary terms are used consistently.",
       "score": 5
     }
   ],
