@@ -1,0 +1,93 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "AskUserQuestion"
+  ],
+  "artifact_path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "conventions",
+      "module-map",
+      "api-inventory"
+    ],
+    "inputs": [
+      {
+        "name": "stories",
+        "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md",
+        "schema": "stories.v1",
+        "sha256": "347fa6f694ccaca3ba680897bbc0c4206d5c4e8096627f95d576198a17695ff2"
+      },
+      {
+        "name": "intent",
+        "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md",
+        "schema": "intent.v1",
+        "sha256": "2c238bfe7ff64d1de9d354a862232759a85d2fbd47fd1fc399fee63535ae6f47"
+      },
+      {
+        "name": "intent_baseline",
+        "path": "context/intent-baseline.md",
+        "schema": null,
+        "sha256": "9bfd821aeb2fb9524863e346707e049e4fcfb949a6e55b90223a79194946a215"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a"
+      },
+      {
+        "name": "module_map",
+        "path": "context/generated/module-map.json",
+        "schema": null,
+        "sha256": "4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b"
+      },
+      {
+        "name": "api_inventory",
+        "path": "context/generated/api-inventory.json",
+        "schema": null,
+        "sha256": "ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/open-questions.md#q-05",
+        "id": "Q-05",
+        "question": "Should the glossary gain a Stale entry: a Scheduled appointment left neither completed nor rescheduled 24 hours after its start time, which staff can still close?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/instructions/design.a2.json",
+  "progress": {
+    "index": 3,
+    "total": 7
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/feedback/design.a1.json",
+    "seeded_from": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/history/design/a1/design.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.review-package.json",
+    "write_to": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/review-input/design.review.json"
+  },
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "say": "design: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "design@1.10.0",
+  "step": "design"
+}

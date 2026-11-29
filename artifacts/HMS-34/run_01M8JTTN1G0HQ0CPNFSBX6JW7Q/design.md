@@ -2,7 +2,7 @@
 schema: design.v1
 run_id: run_01M8JTTN1G0HQ0CPNFSBX6JW7Q
 step: design
-attempt: 1
+attempt: 2
 skill: design@1.10.0
 inputs:
   - path: artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md
@@ -19,6 +19,13 @@ inputs:
     sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9
 pack_sha:
   sample-system: 7681f87749883d71abb4011d118366ca1242e1cc
+resolves:
+  - id: F-1
+    how: "CO-1 now also widens the appointment_event event check with STALE."
+  - id: F-2
+    how: "New component CO-9 makes AppointmentRepo.move set status SCHEDULED."
+  - id: F-3
+    how: "EP-2 now names the detail history array history[] as declared in AppointmentDetail."
 claims:
   - id: C1
     text: "Appointment status today is one of `SCHEDULED`, COMPLETED, CANCELLED or NO_SHOW."
@@ -90,35 +97,44 @@ claims:
     text: "The job runs `Every hour`."
     cites: ["runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-05"]
   - id: C24
-    text: "The history event name for the change is `stale`."
-    cites: ["runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06"]
+    text: "The history event value for the change is `STALE`, upper case like the existing event names (replacing the lower-case stale first chosen)."
+    cites: ["runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-11", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06"]
   - id: C25
     text: "An appointment is Stale at `24h or later` after its start time (starts_at <= now - 24h)."
     cites: ["runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-07"]
   - id: C26
     text: "Transactions use the `inTransaction` helper in api/src/db.ts."
     cites: ["context/generated/module-map.json#sym:sample-system:api/src/db.ts:inTransaction"]
+  - id: C27
+    text: "appointment_event.event has a CHECK limited to `BOOKED`, RESCHEDULED, CANCELLED, COMPLETED and NO_SHOW."
+    cites: ["sample-system:db/migrations/20261016T090300__create_appointments.sql#L35"]
+  - id: C28
+    text: "AppointmentRepo's move statement only sets `starts_at`, ends_at, updated_at and updated_by, not status."
+    cites: ["sample-system:api/src/repositories/appointmentRepo.ts#L157"]
+  - id: C29
+    text: "AppointmentDetail exposes the appointment's events as `history`."
+    cites: ["sample-system:api/src/types.ts#L131"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9]
-known: [CO-1, CO-2, CO-3, CO-4, CO-5, CO-6, CO-7, CO-8, EP-1, EP-3, EP-4, EP-5, EP-6]
+known: [CO-1, CO-2, CO-3, CO-4, CO-5, CO-6, CO-7, CO-8, CO-9, EP-1, EP-3, EP-4, EP-5, EP-6]
 assumed: [EP-2]
 unknown: []
 questions: []
 components:
   - id: CO-1
-    name: "Migration <UTC timestamp>__add_stale_status.sql widening the appointment status check to add STALE"
+    name: "Migration <UTC timestamp>__add_stale_status.sql widening the status and event checks"
     module: module:sample-system:db
     change: new
-    cites: ["context/conventions.md#database-changes", "context/generated/db-schema.json#column:appointment.status", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-08"]
+    cites: ["context/conventions.md#database-changes", "context/generated/db-schema.json#column:appointment.status", "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-08", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-11"]
   - id: CO-2
     name: "AppointmentStatus (api/src/types.ts) gains 'STALE'"
     module: module:sample-system:api
     change: changed
     cites: ["context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentStatus"]
   - id: CO-3
-    name: "AppointmentRepo.markStale(now, actor) with stale history events"
+    name: "AppointmentRepo.markStale(now, actor) with STALE history events"
     module: module:sample-system:api
     change: changed
-    cites: ["context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-07", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-10"]
+    cites: ["context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-07", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-10", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-11"]
   - id: CO-4
     name: "AppointmentService.markStale(now); closing actions accept STALE"
     module: module:sample-system:api
@@ -144,6 +160,11 @@ components:
     module: module:sample-system:web
     change: changed
     cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"]
+  - id: CO-9
+    name: "AppointmentRepo.move also sets status = 'SCHEDULED'"
+    module: module:sample-system:api
+    change: changed
+    cites: ["sample-system:api/src/repositories/appointmentRepo.ts#L157", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"]
 endpoints:
   - id: EP-1
     method: GET
@@ -158,9 +179,9 @@ endpoints:
     change: changed
     fields:
       - {name: status, type: string, nullable: false, format: "one of SCHEDULED, COMPLETED, CANCELLED, NO_SHOW, STALE", example: "STALE", status: known}
-      - {name: "events[].event", type: string, nullable: false, format: "event name; 'stale' for the automatic change", example: "stale", status: assumed}
-      - {name: "events[].actor", type: string, nullable: false, format: "actor id; 'system' for the automatic change", example: "system", status: assumed}
-    cites: ["context/generated/api-inventory.json#http:GET:/api/appointments/:id", "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentEvent", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06"]
+      - {name: "history[].event", type: string, nullable: false, format: "one of BOOKED, RESCHEDULED, CANCELLED, COMPLETED, NO_SHOW, STALE", example: "STALE", status: assumed}
+      - {name: "history[].actor", type: string, nullable: false, format: "actor id; 'system' for the automatic change", example: "system", status: assumed}
+    cites: ["context/generated/api-inventory.json#http:GET:/api/appointments/:id", "sample-system:api/src/types.ts#L131", "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentEvent", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-06", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-11"]
   - id: EP-3
     method: POST
     path: /api/appointments/:id/complete
@@ -188,7 +209,7 @@ endpoints:
     change: changed
     fields:
       - {name: status, type: string, nullable: false, format: "SCHEDULED after success at the new starts_at; request now also accepted when the appointment is STALE", example: "SCHEDULED", status: known}
-    cites: ["context/generated/api-inventory.json#http:POST:/api/appointments/:id/reschedule", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"]
+    cites: ["context/generated/api-inventory.json#http:POST:/api/appointments/:id/reschedule", "sample-system:api/src/repositories/appointmentRepo.ts#L157", "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"]
 answers:
   - id: A-05
     kind: question
@@ -199,7 +220,7 @@ answers:
     kind: question
     about: Q-02
     answer: "stale (proposed default)"
-    decides: [CO-3, EP-2, C24]
+    decides: [C24]
   - id: A-07
     kind: question
     about: Q-03
@@ -220,56 +241,70 @@ answers:
     about: C22
     answer: "Yes, confirm"
     decides: [C22, CO-3]
+  - id: A-11
+    kind: question
+    about: Q-04
+    answer: "STALE (proposed default)"
+    decides: [C24, CO-1, CO-3, EP-2]
 ---
 # Design: HMS-34
 
 ## Overview
-A new status STALE is added end to end: a migration widens the status check (CO-1), both status
-types gain the value (CO-2, CO-6), and the web shows it (CO-7). Marking is the system's first
-background job (C3, C4): AppointmentService.markStale (CO-4) calls AppointmentRepo.markStale (CO-3),
-which in one transaction moves every SCHEDULED appointment with starts_at <= now - 24h to STALE and
-writes an appointment_event `stale` with actor `system` (C5, C7, C24, C25). api/src/server.ts runs it
-every hour and stops it on shutdown (CO-5, C23). Staff can still complete, mark No-show, cancel or
-reschedule a Stale appointment (CO-4, CO-8, C6); rescheduling returns it to SCHEDULED, so the
-existing exclusion constraints apply again (C18).
+A new status STALE is added end to end: a migration widens both the appointment status check and
+the appointment_event event check (CO-1, C20, C27), both status types gain the value (CO-2, CO-6),
+and the web shows it (CO-7). Marking is the system's first background job (C3, C4):
+AppointmentService.markStale (CO-4) calls AppointmentRepo.markStale (CO-3), which in one transaction
+moves every SCHEDULED appointment with starts_at <= now - 24h to STALE and writes an appointment_event
+`STALE` with actor `system` (C5, C7, C24, C25). api/src/server.ts runs it every hour and stops it on
+shutdown (CO-5, C23). Staff can still complete, mark No-show, cancel or reschedule a Stale appointment
+(CO-4, CO-8, C6); AppointmentRepo.move today changes only the times (C28), so CO-9 makes it set status
+SCHEDULED too, and the existing exclusion constraints then apply again (C18).
 
 Trade-offs:
 - An in-process timer needs no new infrastructure and fits the single process (C17); a second instance would run the job twice, which the idempotent UPDATE makes harmless.
 - Hourly runs (A-05) are cheap but an appointment can stay Scheduled for up to an hour past its window; tests call markStale with a fixed `now` instead of waiting.
 - Doing the UPDATE and the event INSERT in one transaction (C26) keeps status and history consistent at the cost of a slightly longer lock on the touched rows.
+- Setting status in move (CO-9) is a no-op for an already Scheduled row, so normal reschedules are unchanged.
+
+Resolved from review:
+- F-1: CO-1 now also widens the appointment_event event check with STALE.
+- F-2: New component CO-9 makes AppointmentRepo.move set status SCHEDULED.
+- F-3: EP-2 now names the detail history array history[] as declared in AppointmentDetail.
 
 Story mapping:
 - S-1 (marked Stale automatically): CO-1, CO-2, CO-3, CO-4, CO-5, CO-6, CO-7, EP-1, EP-2.
 - S-2 (completed or rescheduled in time stay as they are): CO-3 (only SCHEDULED rows past the window change), EP-3, EP-6.
-- S-3 (staff close or reschedule a Stale appointment): CO-4, CO-8, EP-3, EP-4, EP-5, EP-6.
+- S-3 (staff close or reschedule a Stale appointment): CO-4, CO-8, CO-9, EP-3, EP-4, EP-5, EP-6.
 
 ## Components
-- CO-1 (new, db): migration `<UTC timestamp>__add_stale_status.sql` drops and re-adds the appointment status check with STALE (C16, C20).
+- CO-1 (new, db): migration `<UTC timestamp>__add_stale_status.sql` drops and re-adds the appointment status check and the appointment_event event check, each with STALE added (C16, C20, C27, A-11).
 - CO-2 (changed, api): `AppointmentStatus` in api/src/types.ts gains 'STALE' (C8).
-- CO-3 (changed, api): `AppointmentRepo.markStale(now, actor)`: one transaction; SCHEDULED rows with starts_at <= now - 24h become STALE with updated_by system; one appointment_event `stale` per row with actor system (C10, C19, C22, C24, C25).
+- CO-3 (changed, api): `AppointmentRepo.markStale(now, actor)`: one transaction; SCHEDULED rows with starts_at <= now - 24h become STALE with updated_by system; one appointment_event `STALE` per row with actor system (C10, C19, C22, C24, C25).
 - CO-4 (changed, api): `AppointmentService.markStale(now)` for the job; complete, no-show, cancel and reschedule accept STALE as well as SCHEDULED (C11, C21, C6).
 - CO-5 (changed, api): api/src/server.ts starts an hourly timer calling markStale and clears it in shutdown (C14, C21, C23).
 - CO-6 (changed, web): `AppointmentStatus` in web/src/api/types.ts gains 'STALE' (C9).
 - CO-7 (changed, web): `StatusBadge` shows "Stale" for STALE (C12).
 - CO-8 (changed, web): `AppointmentDetailPage` offers Complete, No-show, Cancel and Reschedule for STALE (C13).
+- CO-9 (changed, api): the AppointmentRepo move UPDATE also sets status = 'SCHEDULED', so a rescheduled Stale appointment is Scheduled again (C28).
 - EP-1 (changed) GET /api/appointments: `items[].status` string, not null, one of SCHEDULED, COMPLETED, CANCELLED, NO_SHOW, STALE; example "STALE".
-- EP-2 (changed) GET /api/appointments/:id: `status` as EP-1; `events[].event` string, not null, example "stale"; `events[].actor` string, not null, example "system".
+- EP-2 (changed) GET /api/appointments/:id: `status` as EP-1; `history[].event` string, not null, one of BOOKED, RESCHEDULED, CANCELLED, COMPLETED, NO_SHOW, STALE, example "STALE"; `history[].actor` string, not null, example "system" (C29).
 - EP-3 (changed) POST /api/appointments/:id/complete: also accepted for STALE; `status` becomes "COMPLETED".
 - EP-4 (changed) POST /api/appointments/:id/no-show: also accepted for STALE; `status` becomes "NO_SHOW".
 - EP-5 (changed) POST /api/appointments/:id/cancel: also accepted for STALE; `status` becomes "CANCELLED" with the reason stored.
-- EP-6 (changed) POST /api/appointments/:id/reschedule: also accepted for STALE; `status` becomes "SCHEDULED" at the new start.
+- EP-6 (changed) POST /api/appointments/:id/reschedule: also accepted for STALE; `status` becomes "SCHEDULED" at the new start (CO-9).
 
 ## Known
-- CO-1: migration convention (C16) and confirmed status check (C20, A-08).
+- CO-1: migration convention (C16), confirmed status check (C20, A-08) and the event check (C27); value from A-11.
 - CO-2, CO-6: status types located by sym facts (C8, C9).
-- CO-3: repository located (C10); event name, boundary and actor from A-06, A-07, A-04, A-10.
+- CO-3: repository located (C10); event value, boundary and actor from A-11, A-07, A-04, A-10.
 - CO-4: service located (C11); placement from A-09; reopened actions from A-03.
 - CO-5: server.ts located (C14); hourly from A-05; started from server.ts per A-09.
 - CO-7, CO-8: web components located (C12, C13).
+- CO-9: move statement read at the pinned SHA (C28).
 - EP-1, EP-3, EP-4, EP-5, EP-6: existing routes in the api inventory; status values from C1 plus STALE.
 
 ## Assumed
-- EP-2: the appointment detail response carries history as `events[]` with `event` and `actor` fields mirroring the appointment_event columns (C15, C19); implement must confirm the property names in `AppointmentEvent` and `AppointmentDetail`.
+- EP-2: the history array is `history` (C29); the entry fields `event` and `actor` follow the appointment_event columns (C15, C19) and keep those single-word names in the camelCase `AppointmentEvent`; implement must confirm.
 
 ## Unknown
 None. The glossary entry for Stale stays open as runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/open-questions.md#q-05 (non-blocking, tech lead); the design does not depend on it.
@@ -279,8 +314,9 @@ None new.
 
 Answered in the IDE:
 - A-05: Q-01 how often the job runs → "Every hour". Decides CO-5, C23.
-- A-06: Q-02 event name for the change → "stale (proposed default)". Decides CO-3, EP-2, C24.
+- A-06: Q-02 event name for the change → "stale (proposed default)". Decides C24; superseded in case by A-11.
 - A-07: Q-03 is it Stale at exactly 24h → "Yes, at 24h or later (proposed default)". Decides CO-3, C25.
 - A-08: C20 status check constraint in the create_appointments migration → "Yes, confirm". Decides C20, CO-1.
 - A-09: C21 job location → "Put it in api/src/services". Decides C21, CO-4, CO-5.
 - A-10: C22 Actor can carry a system actor id → "Yes, confirm". Decides C22, CO-3.
+- A-11: Q-04 event value given the upper-case event check → "STALE (proposed default)". Decides C24, CO-1, CO-3, EP-2.

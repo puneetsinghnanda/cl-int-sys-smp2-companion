@@ -112,3 +112,14 @@ entries as the user's own answers.
 - question: C22: I assumed the Actor interface in api/src/auth/identity.ts can carry a fixed system actor id (`system`) for the job without changing identify or requirePermission. Is that right?
 - options: Yes, confirm | Pass a plain string
 - answer: Yes, confirm
+
+## A-11
+- step: design
+- attempt: 2
+- asked_at: 2026-11-29T05:15:02Z
+- answered_at: 2026-11-29T05:15:32Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01T5w9ESHDQUwHWLbv51aZpf
+- question: Q-04: Review found appointment_event.event has a CHECK allowing only upper-case names (BOOKED, RESCHEDULED, CANCELLED, COMPLETED, NO_SHOW; sample-system:db/migrations/20261016T090300__create_appointments.sql#L35). Earlier you chose the event name 'stale'. Which value should the migration add?
+- options: STALE (proposed default) | Keep lower-case stale
+- answer: STALE (proposed default)
