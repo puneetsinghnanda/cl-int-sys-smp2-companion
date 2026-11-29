@@ -1,0 +1,62 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "step": "req",
+  "attempt": 1,
+  "artifact_sha256": "2c238bfe7ff64d1de9d354a862232759a85d2fbd47fd1fc399fee63535ae6f47",
+  "package_sha256": "7b54e7afb0f0b1c08c7a7f53e2732692e110be8db46a22349fd2f2a3c9ccfd6f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "RR-R1", "score": 5, "reason": "All four acceptance criteria map to REQ-1..REQ-5; display, job frequency and booking effect are listed under Out of scope with reasons."},
+    {"id": "RR-R2", "score": 4, "reason": "REQs are single behaviours with checkable conditions; REQ-7 bundles three close transitions and REQ-6 is typed non-functional while describing behaviour."},
+    {"id": "RR-R3", "score": 5, "reason": "Every known REQ cites the ticket or an IDE answer (A-01..A-04); nothing invented; all eleven claims verified against their cites."},
+    {"id": "RR-R4", "score": 5, "reason": "Both baseline clashes (only Scheduled changes; actor always staff) were asked as Q-03/Q-04, answered, and recorded as mismatches with glossary cites."},
+    {"id": "RR-R5", "score": 4, "reason": "Q-05 is non-blocking with real options and a default, but it covers only adding Stale, not the now-contradicted Scheduled and Actor entries."},
+    {"id": "RR-R6", "score": 4, "reason": "Plain and readable; glossary terms used consistently, though the glossary itself will disagree with REQ-7..REQ-9 until amended."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "A-03 and A-04 make the glossary Scheduled and Actor entries wrong, yet Q-05 only asks about adding a Stale entry, not amending those two definitions.",
+      "cites": [
+        {"ref": "context/glossary.md#scheduled", "quote": "Only Scheduled appointments can change."},
+        {"ref": "context/glossary.md#actor", "quote": "In the MVP always `staff`"},
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:Q-05", "quote": "Should the glossary gain a Stale entry"}
+      ],
+      "suggested_fix": "Widen Q-05 (or add an option) to cover amending the Scheduled and Actor glossary entries to match A-03 and A-04."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "style",
+      "text": "REQ-6 is typed non-functional but its statement describes functional behaviour (marking appointments Stale and storing the status).",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:REQ-6", "quote": "type: non-functional"}
+      ],
+      "suggested_fix": "Type REQ-6 as functional, or keep only the mechanism constraint (runs as a background job) as the non-functional part."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "Status is SCHEDULED,"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/architecture.md#open-points", "quote": "No background jobs exist yet."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#closed-appointments", "quote": "Completed and No-show are allowed only after the start time."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/glossary.md#scheduled", "quote": "Only Scheduled appointments can change."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/glossary.md#actor", "quote": "In the MVP always `staff`"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/system-baseline.md#key-flows", "quote": "Closing: a Scheduled appointment is rescheduled, cancelled with a reason, or marked Completed or No-show."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:POST:/api/appointments/:id/reschedule", "quote": "\"path\": \"api/src/routes/appointments.ts\""}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#booking-rules", "quote": "A slot is free only inside the doctor's availability, in the future"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ticket.md#L12", "quote": "As front-desk staff"}]}
+  ],
+  "questions": []
+}

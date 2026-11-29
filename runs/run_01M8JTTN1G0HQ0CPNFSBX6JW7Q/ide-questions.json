@@ -1,0 +1,66 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:03:09Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-11-29T05:01:46Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Background job (proposed default)",
+            "Computed on read",
+            "Sweep on each request"
+          ],
+          "text": "Q-01: How should Scheduled appointments become Stale? The system has no background jobs yet (context/architecture.md#open-points says clean-ups would be the first)."
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "24h after start time (proposed default)",
+            "24h after end time",
+            "End of next local day"
+          ],
+          "text": "Q-02: The ticket says 'within one day'. When does that day start and end?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "Closed, never changes (proposed default)",
+            "Staff can still close it"
+          ],
+          "text": "Q-03: Once an appointment is Stale, can staff still change it (complete, mark no-show, reschedule, cancel)?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-04",
+          "options": [
+            "Actor `staff` (proposed default)",
+            "New actor `system`",
+            "No event recorded"
+          ],
+          "text": "Q-04: Every appointment change is recorded in appointment_event with an actor. Which actor should the automatic Stale change record?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_01KchYVqWxLH1gbpzcCjFkBi"
+    }
+  ],
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "schema": "ide-questions.v1"
+}
