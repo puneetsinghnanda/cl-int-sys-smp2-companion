@@ -5,7 +5,7 @@ ticket: HMS-34
 workflow: brownfield-small@1.0.0
 step: impl@1.5.0
 created_at: '2026-11-29T10:38:49Z'
-status: open
+status: answered
 ---
 
 # Open questions — HMS-34 (impl step)
@@ -22,13 +22,13 @@ Answer each question below the line `answer:`. Keep the ids. Then run:
   B. Tech lead writes the migration; implement does the API and web changes only
   C. Do not change the schema; rework the design
 **Proposed default:** Approve one new migration file
-answer:
-answered_by:
-decision:
+answer: A. Approve one new migration file: <UTC timestamp>__appointment_stale_status.sql that only drops and re-adds the two CHECKs with STALE
+answered_by: eng-dffd
+decision: approve
 
 ## Q-02 · blocking · ask: tech lead
 **Question:** Unknown U-1 needs a decision
 **Proposed default:** none
-answer:
-answered_by:
-decision:
+answer: Same as Q-01: approve the one new migration only; keep the system actor in api/src/services/appointmentService.ts and do not change api/src/auth/identity.ts
+answered_by: eng-dffd
+decision: approve
