@@ -1,0 +1,171 @@
+{
+  "artifact_sha256": "0ca76cbb38cb7e5c9a5a2d71800b2e738fe74cece0d645700b2131d10c70c146",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "test:sample-system:api/test/appointments.test.ts",
+          "ref": "context/generated/test-layout.json#L10"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Without either, database tests are skipped.",
+          "ref": "context/test-strategy.md#database-for-tests"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script)",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: 24h after start (proposed default)",
+          "ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Scheduled again (proposed default)",
+          "ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-09"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "const staleTimer = setInterval(() => {",
+          "ref": "sample-system:api/src/server.ts#L17"
+        },
+        {
+          "quote": "calls `markStale` every hour (C9)",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add a fake-timer test for the hourly call and shutdown clear, or state in Unknown that CO-5 is not unit-tested and why.",
+      "text": "The changed server.ts hourly markStale timer, its error logging and its clearInterval on shutdown (CO-5) are untested, and the artifact does not list this gap."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "expect(typeof stale[0].at).toBe('string');",
+          "ref": "sample-system:api/test/appointments-stale.test.ts#L67"
+        },
+        {
+          "quote": "with actor system and the time of the change",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-1"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Assert stale[0].at equals at('2026-11-12', '02:01').",
+      "text": "S-1 AC3 asks for the time of the change; the test only asserts the STALE event's at is a string, not that it equals the job's now."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The new start is 16 Nov 10:00 instead of the AC's 15 Nov",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/ut.md#known"
+        },
+        {
+          "quote": "to 10:00 local on 15 November",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-3"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Feed the date correction back to the stories owner so S-3 ACs name a weekday inside availability.",
+      "text": "S-3 is tested with 16 Nov instead of the AC's 15 Nov (a Sunday, outside availability); the deviation is disclosed, but the story AC itself remains unimplementable as written."
+    }
+  ],
+  "package_sha256": "d3b2c10ecceb5ae11c29eb23b451f31f662d84741dd63b748b5b6f9cbdae560b",
+  "questions": [],
+  "recorded_at": "2026-11-29T10:51:10Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every story AC S-1..S-5 is tested in API and web; the hourly timer and shutdown clear in server.ts (CO-5) have no test and the artifact does not say so.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check status codes, statuses, counts, stored reason and updated_by/updated_at; the STALE event time is only checked to be a string.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Boundaries on both sides of 24h, local midnight vs UTC date, idempotent rerun, closed statuses, 400 and 409 refusals on cancel and reschedule are covered.",
+      "score": 5
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest+Supertest with fresh PostgreSQL and fixed clock for API, Vitest+Testing Library for web, placed next to existing tests, names follow the HMS-n REQ-n pattern.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "Reports no counts or coverage, defers to the verifier; checks.json shows test pass and coverage skip.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.45,
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
