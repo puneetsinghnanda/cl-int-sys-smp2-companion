@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
   "step": "impl",
-  "attempt": 1,
-  "artifact_sha256": "0152c1066884c090587eebef5a201c7bfd3bd4275c03a2d8f28f6b0df4c142f0",
-  "package_sha256": "0205248287e9796d31d5cec07b4a60414423d0299bd5deca0642afe332aadc6f",
+  "attempt": 2,
+  "artifact_sha256": "d4950ff2886f01d504f115f14e00741b95a9d1f19f1939fb9655903c8ef4b0d8",
+  "package_sha256": "db3f32e109f7ae8b9b1bf484ced15114916f8efde30615bdaec4ca34ed35f9df",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,32 +12,55 @@
     "version": "0.1.7",
     "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
   },
-  "rubric_score": 3.8,
+  "rubric_score": 4.9,
   "rubric_items": [
-    {"id": "IM-R1", "score": 3, "reason": "No design component is implemented yet. The stop is justified: CO-1 and CO-7 touch sensitive paths and the run asks first, but the design is still undelivered."},
-    {"id": "IM-R2", "score": 4, "reason": "No code to break conventions. The artifact rightly applies the database-changes rule that a schema change needs a new migration file."},
-    {"id": "IM-R3", "score": 5, "reason": "Empty diff: no product file changed, nothing unrelated touched, well inside the 400-line and 15-file limits."},
-    {"id": "IM-R4", "score": 3, "reason": "No code was written, so error and edge handling cannot be judged yet. Nothing in it is wrong."},
-    {"id": "IM-R5", "score": 5, "reason": "Summary and Changes say no product file changed, which matches code[].files being empty and the checks showing 0 lines added or deleted."}
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 to CO-9 are all in the diff: migration widens both CHECKs, types gain STALE, markStale and move, sweepStale, the status check, the hourly timer, web label and actions. CO-7 moved only as the tech lead approved in Q-02."},
+    {"id": "IM-R2", "score": 5, "reason": "New timestamped migration file, SQL in the repository, rules in the service, logs carry only a count or the error message, and existing 404/409 errors are reused."},
+    {"id": "IM-R3", "score": 5, "reason": "8 files, 79 added and 8 deleted lines, all named by the design. The only sensitive path, the migration, was approved by the tech lead."},
+    {"id": "IM-R4", "score": 5, "reason": "Sweep failures are caught and logged, the timer is cleared at shutdown, markStale is idempotent, and rescheduling a Stale row goes through guard so overlap errors become 409s."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff file by file. It repeats one sentence, and claim C6 names the wrong function for the status check."}
   ],
   "findings": [
     {
       "id": "F-1",
       "severity": "minor",
-      "category": "consistency",
-      "text": "The proposed default for Q-01 moves the system actor out of api/src/auth/identity.ts. That changes approved design component CO-7 at the implement step instead of sending the change back to design.",
+      "category": "style",
+      "text": "The Summary paragraph says twice that the tech lead approved the migration only and that the system actor moved to appointmentService.ts.",
       "cites": [
-        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md#open-questions", "quote": "approve the migration only and keep the system actor value in api/src/services/appointmentService.ts (proposed default)"},
-        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-7", "quote": "System actor value system in api/src/auth/identity.ts"}
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md#summary", "quote": "The tech lead approved the migration only, so the system actor lives in appointmentService.ts and auth is untouched."}
       ],
-      "suggested_fix": "State in Q-01 that choosing the default changes CO-7 from the approved design, or make 'approve both' the default because it matches the design."
+      "suggested_fix": "Drop the last sentence of the Summary paragraph. The earlier sentence already states the change from CO-7."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C6 says every change goes through the guard. The STALE check is in scheduled(). guard() only maps overlap errors, and cancel and close never call it.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md#claim:C6", "quote": "Every change goes through the guard"},
+        {"ref": "sample-system:api/src/services/appointmentService.ts#L148", "quote": "private async scheduled(repo: AppointmentRepo, id: number) {"},
+        {"ref": "sample-system:api/src/services/appointmentService.ts#L168", "quote": "private async guard<T>(work: () => Promise<T>): Promise<T> {"}
+      ],
+      "claim_ref": "C6",
+      "suggested_fix": "Reword C6 to say the scheduled() status check, which every change calls, now lets STALE rows pass as well as SCHEDULED ones."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "tsl.yaml#L37", "quote": "sensitive_paths: [\"**/auth/**\", \"**/migrations/**\", \".github/**\"]"}]},
-    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-1", "quote": "Migration allowing STALE in both CHECKs"}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-7", "quote": "System actor value system in api/src/auth/identity.ts"}]},
-    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/conventions.md#database-changes", "quote": "New SQL files only, never edits to merged ones."}]}
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/open-questions.md#q-02", "quote": "answer: Migration only: add the migration under db/migrations"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10", "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW')),"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35", "quote": "CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'))"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L6", "quote": "export const APPOINTMENT_STATUSES: readonly AppointmentStatus[]"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#claim:C29", "quote": "runs `UPDATE appointment SET starts_at` with ends_at and updated_by only"}]},
+    {"claim_id": "C6", "verdict": "unsupported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L151", "quote": "if (current.status !== 'SCHEDULED' && current.status !== 'STALE') {"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/time.ts#L9", "quote": "export const DAY_MS = 24 * 60 * MINUTE;"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/server.ts#L31", "quote": "function shutdown(): void {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L36", "quote": "export const STATUS_LABEL: Record<AppointmentStatus, string> = {"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L46", "quote": "const scheduled = a.status === 'SCHEDULED' || a.status === 'STALE';"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/conventions.md#database-changes", "quote": "(`YYYYMMDDTHHMMSS__what.sql`)"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-05", "quote": "answer: system (proposed default)"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-07", "quote": "answer: STALE (proposed default)"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-10", "quote": "answer: Every hour, fixed: a constant in code, no setting"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10", "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW')),"}]}
   ],
   "questions": []
 }

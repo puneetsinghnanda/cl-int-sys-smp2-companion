@@ -1,20 +1,30 @@
 {
   "artifact_path": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md",
-  "artifact_sha256": "0152c1066884c090587eebef5a201c7bfd3bd4275c03a2d8f28f6b0df4c142f0",
-  "attempt": 1,
+  "artifact_sha256": "d4950ff2886f01d504f115f14e00741b95a9d1f19f1939fb9655903c8ef4b0d8",
+  "attempt": 2,
   "band": "Low",
   "caps": [],
-  "checks_sha256": "aeedfdf2a96709b0698b98cc3f39fd1beabc31114e3ed9ba6aaa8043407213dd",
+  "checks_sha256": "4861a7b793fffa6f429f3f1d6710c6bb230d5f1a201b37f17959b8bee6e00db0",
   "claims": {
-    "total": 4,
-    "verified": 4
+    "total": 15,
+    "unverified": [
+      {
+        "id": "C6",
+        "reason": "reviewer: unsupported"
+      }
+    ],
+    "verified": 14
   },
-  "decided_at": "2026-11-29T06:05:00Z",
+  "decided_at": "2026-11-29T06:13:36Z",
   "decided_by": "tsl@0.1.7",
   "findings_dropped": [],
   "findings_kept": [
     {
       "id": "F-1",
+      "severity": "minor"
+    },
+    {
+      "id": "F-2",
       "severity": "minor"
     }
   ],
@@ -32,7 +42,7 @@
     }
   ],
   "key_id": "key_01M4Z7PKRR1JEJ36QYKQVMVDPR",
-  "outcome": "NEEDS-INPUT",
+  "outcome": "ESCALATE",
   "pack": {
     "manifest_sha256": "ee4ca4306fab86d572b5327f8dce31f162c4e7d1c62650e72930ea3597e28840",
     "signed_at": "2026-11-12T08:22:30Z",
@@ -40,31 +50,31 @@
       "sample-system": "7681f87749883d71abb4011d118366ca1242e1cc"
     }
   },
-  "prev_attempt_sha256": null,
+  "prev_attempt_sha256": "b425ccf449efbd71d27b6c16b023c442dd56716e293b56eee7e59b66f50d0b27",
   "product_changes": [
     {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diff_sha256": "a0387110e841ab4c46cfe696b82f651ed702cb70c6af0923a95ef10cfe1a7e0c",
       "repo": "sample-system",
-      "tree_sha": "f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"
+      "tree_sha": "5a8d659bfd5e096935bdd380e4c049cead744e4f"
     }
   ],
-  "review_sha256": "e25d3a809f922eaa2ffe03840fd3b9967664b674727add1c2bbdd48dfcee59e8",
+  "review_sha256": "4bf8d2b98985130a762d92777805ed7f114050740ea01f39632687b193b89056",
   "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
   "schema": "verification.v1",
   "signals": {
-    "S1": 1.0,
+    "S1": 0.9412,
     "S2": 1.0,
-    "S3": 3.8,
-    "S4": 1,
+    "S3": 4.9,
+    "S4": 0,
     "S5": "fresh",
     "S6": {
-      "files": 0,
-      "lines": 0,
-      "sensitive": false
+      "files": 8,
+      "lines": 87,
+      "sensitive": true
     }
   },
-  "signature": "bEwsXj83uH6PISPcWYCC2QzjAB1yYHIuUpxiM8TlN82TC4PcQmBjfag5qY2WuUXIvutp9_2nPCHs5bxLAS5MAA",
+  "signature": "-6sn2sU7OSqjulJzKrN4reLzQNhC7UMCAurh6lKKa8LBpE_4LtC_ogfwRxILO0gfrCSDf4qvmYUId6wX35MUCg",
   "skill": "implement@1.5.0",
   "step": "impl",
   "thresholds_sha256": "72bf8f26aa09d089ce8248c2536093c82c82c26d20474148652ad1453902b5f7"

@@ -1,0 +1,107 @@
+{
+  "artifact_sha256": "0152c1066884c090587eebef5a201c7bfd3bd4275c03a2d8f28f6b0df4c142f0",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "sensitive_paths: [\"**/auth/**\", \"**/migrations/**\", \".github/**\"]",
+          "ref": "tsl.yaml#L37"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Migration allowing STALE in both CHECKs",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "System actor value system in api/src/auth/identity.ts",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-7"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "New SQL files only, never edits to merged ones.",
+          "ref": "context/conventions.md#database-changes"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "approve the migration only and keep the system actor value in api/src/services/appointmentService.ts (proposed default)",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md#open-questions"
+        },
+        {
+          "quote": "System actor value system in api/src/auth/identity.ts",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:CO-7"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "State in Q-01 that choosing the default changes CO-7 from the approved design, or make 'approve both' the default because it matches the design.",
+      "text": "The proposed default for Q-01 moves the system actor out of api/src/auth/identity.ts. That changes approved design component CO-7 at the implement step instead of sending the change back to design."
+    }
+  ],
+  "package_sha256": "0205248287e9796d31d5cec07b4a60414423d0299bd5deca0642afe332aadc6f",
+  "questions": [],
+  "recorded_at": "2026-11-29T06:04:59Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "No design component is implemented yet. The stop is justified: CO-1 and CO-7 touch sensitive paths and the run asks first, but the design is still undelivered.",
+      "score": 3
+    },
+    {
+      "id": "IM-R2",
+      "reason": "No code to break conventions. The artifact rightly applies the database-changes rule that a schema change needs a new migration file.",
+      "score": 4
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Empty diff: no product file changed, nothing unrelated touched, well inside the 400-line and 15-file limits.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "No code was written, so error and edge handling cannot be judged yet. Nothing in it is wrong.",
+      "score": 3
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes say no product file changed, which matches code[].files being empty and the checks showing 0 lines added or deleted.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 3.8,
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
