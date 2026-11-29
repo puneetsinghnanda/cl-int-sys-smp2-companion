@@ -167,3 +167,25 @@ entries as the user's own answers.
 - question: C6: I assumed the SQL for the Stale update (set status STALE for SCHEDULED rows with starts_at older than 24h, and insert one appointment_event per row) goes in AppointmentRepo in api/src/repositories/appointmentRepo.ts, following the rule that SQL lives in repositories. Is that right?
 - options: Yes, confirm | SQL in the service
 - answer: Yes, confirm
+
+## A-16
+- step: design
+- attempt: 2
+- asked_at: 2026-11-29T10:32:55Z
+- answered_at: 2026-11-29T10:33:37Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01VUiE5ZsJ8eHX2wsnfJXDh2
+- question: Q-04: The Stale job runs outside any request, but every table takes updated_by from the request actor. When the job marks an appointment Stale, what should appointment.updated_by and updated_at be set to?
+- options: system and now (proposed default) | Leave them unchanged
+- answer: system and now (proposed default)
+
+## A-17
+- step: design
+- attempt: 2
+- asked_at: 2026-11-29T10:32:55Z
+- answered_at: 2026-11-29T10:33:37Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01VUiE5ZsJ8eHX2wsnfJXDh2
+- question: Q-05: S-6/REQ-9 adds the Stale entry to context/glossary.md in the companion repo, which the implement step does not change. How should it be delivered?
+- options: Owner edits it (proposed default) | Product doc in this change | Drop from this ticket
+- answer: Owner edits it (proposed default)

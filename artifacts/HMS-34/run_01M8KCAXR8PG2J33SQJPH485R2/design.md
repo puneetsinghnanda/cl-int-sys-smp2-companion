@@ -2,7 +2,7 @@
 schema: design.v1
 run_id: run_01M8KCAXR8PG2J33SQJPH485R2
 step: design
-attempt: 1
+attempt: 2
 skill: design@1.10.0
 inputs:
   - path: artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md
@@ -92,11 +92,22 @@ claims:
   - id: C24
     text: "Event rows are typed as `AppointmentEvent` in api/src/types.ts."
     cites: ["context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentEvent"]
+  - id: C25
+    text: "When the job marks an appointment Stale it sets updated_by to `system` and updated_at to the job's now."
+    cites: ["runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-16"]
+  - id: C26
+    text: "The Stale glossary entry is added by the context `Owner` as a context update outside this change."
+    cites: ["runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-17"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
 known: [CO-1, CO-2, CO-3, CO-4, CO-5, CO-6, CO-7, CO-8, EP-1, EP-3, EP-4, EP-5, EP-6]
 assumed: [EP-2]
-unknown: [{id: U-1, blocking: false}]
+unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "CO-3 sets appointment.updated_by to system and updated_at to the job's now, per A-16."
+  - id: F-2
+    how: "Per A-17, S-6 is delivered as a context update of context/glossary.md by its owner, outside the product change."
 components:
   - id: CO-1
     name: "Migration __appointment_stale_status.sql (widen status and event CHECKs)"
@@ -112,7 +123,7 @@ components:
     name: "AppointmentRepo.markStale(now) in api/src/repositories/appointmentRepo.ts"
     module: module:sample-system:api
     change: changed
-    cites: ["context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-15", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-11", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-04"]
+    cites: ["context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-15", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-11", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-04", "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-16"]
   - id: CO-4
     name: "AppointmentService: markStale(now) and STALE transitions"
     module: module:sample-system:api
@@ -218,13 +229,27 @@ answers:
     about: C6
     answer: "Yes, confirm"
     decides: [C6, CO-3]
+  - id: A-16
+    kind: question
+    about: Q-04
+    answer: "system and now (proposed default)"
+    decides: [C25, CO-3]
+  - id: A-17
+    kind: question
+    about: Q-05
+    answer: "Owner edits it (proposed default)"
+    decides: [C26]
 ---
 # Design: HMS-34
 
 ## Overview
 Stale becomes a fifth stored status. A new migration (CO-1) widens the `appointment.status` and `appointment_event.event` CHECKs to allow STALE (C5, C17). `AppointmentService.markStale(now)` (CO-4) runs `AppointmentRepo.markStale(now)` (CO-3) in one transaction. That sets STALE on every SCHEDULED row whose `starts_at` is at or before now minus 24h, and writes one `appointment_event` per row with event `STALE` and actor `system` (C21, C22). `api/src/server.ts` (CO-5) calls it from an in-process hourly timer and clears the timer on shutdown (C4).
 
-The service's complete, no-show, cancel and reschedule paths accept STALE as well as SCHEDULED (CO-4). A reschedule from STALE writes status SCHEDULED, so the existing exclusion constraints and booking checks guard the new time (C18). The web app adds STALE to its status type (CO-6), shows a Stale badge (CO-7), and offers the same actions on a Stale appointment as on a Scheduled one (CO-8). The glossary entry goes in `context/glossary.md` in the companion repo (C23). That file is outside the product modules, so it is tracked as U-1.
+The service's complete, no-show, cancel and reschedule paths accept STALE as well as SCHEDULED (CO-4). A reschedule from STALE writes status SCHEDULED, so the existing exclusion constraints and booking checks guard the new time (C18). The web app adds STALE to its status type (CO-6), shows a Stale badge (CO-7), and offers the same actions on a Stale appointment as on a Scheduled one (CO-8). The glossary entry goes in `context/glossary.md` in the companion repo (C23), and its owner adds it as a context update outside the product change (C26).
+
+Resolves F-1: CO-3 sets appointment.updated_by to system and updated_at to the job's now, per A-16.
+
+Resolves F-2: Per A-17, S-6 is delivered as a context update of context/glossary.md by its owner, outside the product change.
 
 Trade-offs:
 - **An in-process hourly timer** (A-10) adds no infrastructure: one Render service runs the API (C20). The cost is that an appointment can turn Stale up to an hour after the 24h mark, and the job runs in every API instance. The UPDATE only touches rows still SCHEDULED, so a second run finds nothing to change.
@@ -235,7 +260,7 @@ Trade-offs:
 ## Components
 - CO-1 (new, db): migration `<UTC timestamp>__appointment_stale_status.sql`. It widens the appointment.status CHECK (line 10) and the appointment_event.event CHECK (line 35) to allow STALE. Implement must confirm the constraint names.
 - CO-2 (changed, api): `AppointmentStatus` in api/src/types.ts gains STALE (C1).
-- CO-3 (changed, api): new `AppointmentRepo.markStale(now)` (C6). It runs the UPDATE … RETURNING on SCHEDULED rows with `starts_at` at or before now minus 24h, plus one event insert per row (event STALE, actor system).
+- CO-3 (changed, api): new `AppointmentRepo.markStale(now)` (C6). It runs the UPDATE … RETURNING on SCHEDULED rows with `starts_at` at or before now minus 24h, plus one event insert per row (event STALE, actor system). The UPDATE also sets updated_by to system and updated_at to the job's now (C25).
 - CO-4 (changed, api): `AppointmentService` (C3).
   - New `markStale(now)` runs CO-3 in one transaction.
   - The status guard for complete, no-show, cancel and reschedule allows SCHEDULED or STALE.
@@ -264,7 +289,7 @@ Stories served:
 - S-3: CO-3. Reschedule moves `starts_at`, so the cut-off uses the new start.
 - S-4: CO-4, CO-8, EP-3, EP-4, EP-5.
 - S-5: CO-4, CO-8, EP-6.
-- S-6: not served by a product component; see U-1.
+- S-6: no product component. The owner of context/glossary.md adds the entry as a context update (A-17, C26).
 
 ## Known
 - CO-1: A-14 confirmed the CHECKs and their lines. Conventions require a new SQL file (C17).
@@ -283,7 +308,7 @@ Stories served:
 - EP-2: the detail response carries its history as `events[]` with `event`, `actor` and `at`. Basis: `AppointmentEvent` is declared in api/src/types.ts (C24), and appointment_event has event, actor and at columns (C15). Implement must confirm the exact field names in `AppointmentEvent` and `AppointmentDetail`.
 
 ## Unknown
-- U-1 (non-blocking): S-6 and REQ-9 add the Stale entry to `context/glossary.md` (A-12). That file is in the companion repo, not in a product module, so the implement step does not change it. Who adds the approved entry? The context owner, eng-db6b, is the default.
+None. A-17 answered how S-6 is delivered.
 
 ## Open questions
 None open.
@@ -291,7 +316,9 @@ None open.
 Answered in the IDE:
 - A-10 (Q-01, how and how often the job runs): "In-process, hourly". Decides CO-5 and C4.
 - A-11 (Q-02, appointment_event.event value): "STALE (proposed default)". Decides CO-3 and C22.
-- A-12 (Q-03, where the glossary entry goes): "context/glossary.md (proposed default)". Decides C23 (see U-1).
+- A-12 (Q-03, where the glossary entry goes): "context/glossary.md (proposed default)". Decides C23.
 - A-13 (C4, where the job lives): "Put the job logic in api/src/services/appointmentService.ts (a markStale function); server.ts starts it hourly and stops it on shutdown; no new file". Decides C4, CO-4 and CO-5. This corrected my assumption of a new api/src/jobs/staleJob.ts.
 - A-14 (C5, status CHECK): "Yes: the status CHECK is at line 10 (line 17 is the cancellation rule). The new migration must also widen the appointment_event.event CHECK (line 35) to allow STALE." Decides C5 and CO-1. Mismatch: the data model cites line 17 for the status values.
 - A-15 (C6, SQL in AppointmentRepo): "Yes, confirm". Decides C6 and CO-3.
+- A-16 (Q-04, updated_by and updated_at for the job): "system and now (proposed default)". Decides C25 and CO-3.
+- A-17 (Q-05, how the glossary entry is delivered): "Owner edits it (proposed default)". Decides C26.
