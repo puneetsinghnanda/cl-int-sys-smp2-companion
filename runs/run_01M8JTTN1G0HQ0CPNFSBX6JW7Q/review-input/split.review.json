@@ -1,0 +1,68 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "step": "split",
+  "attempt": 1,
+  "artifact_sha256": "347fa6f694ccaca3ba680897bbc0c4206d5c4e8096627f95d576198a17695ff2",
+  "package_sha256": "17be1269a0af6785db65277ddd0106a78082b5e0fff56b13f6a2b45d318d216f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
+  },
+  "rubric_score": 4.7,
+  "rubric_items": [
+    {"id": "SS-R1", "score": 5, "reason": "All nine known REQs (REQ-1..REQ-9) are traced by S-1, S-2 or S-3; there are no assumed REQs."},
+    {"id": "SS-R2", "score": 4, "reason": "S-2 and S-3 each have one outcome. S-1 bundles the automatic marking with the history and actor outcome (REQ-9), which could be its own story."},
+    {"id": "SS-R3", "score": 5, "reason": "The ACs are Given/When/Then and use concrete instants. 10:01 and 09:59 bracket the 24h limit. AC3 is a time-zone case whose local and UTC dates differ, AC4 covers the excluded statuses, and AC5 fails if the actor is staff."},
+    {"id": "SS-R4", "score": 5, "reason": "24h comes from A-02 and Asia/Kolkata from the baseline. UTC+05:30 and the UTC instants are worked out inline. The dates are only examples."},
+    {"id": "SS-R5", "score": 4, "reason": "Readable, with consistent status names. The front-matter and body wording of the ACs differ, and the S-1 AC3 front matter has an unclear phrase."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "style",
+      "text": "The S-1 AC3 front matter adds the phrase 'before local midnight on the UTC side'. It is unclear and does not appear in the body version of the same AC, so the two copies of the AC differ.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-1", "quote": "before local midnight on the UTC side"}
+      ],
+      "suggested_fix": "Drop the phrase, or say directly that the local date (10 March) differs from the UTC date (9 March). Keep the front-matter and body wording identical."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "other",
+      "text": "S-1 traces five REQs and puts the history and actor outcome (REQ-9, AC5) in the same story as the marking. The actor recording could be its own small story.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-1", "quote": "trace: [REQ-1, REQ-2, REQ-3, REQ-6, REQ-9]"}
+      ],
+      "suggested_fix": "Optionally move AC5 (REQ-9) into its own story, 'Automatic Stale change shows actor system in history'."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "S-3 AC4 requires a free slot 'of the same doctor'. REQ-8 and the reschedule flow say only that a Stale appointment can be rescheduled, with no same-doctor rule.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-3", "quote": "a free slot of the same doctor at 11:00 local on 14 March"},
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:REQ-8", "quote": "a Stale appointment can be rescheduled."}
+      ],
+      "suggested_fix": "Word the precondition as 'a free slot at 11:00 local on 14 March', or cite where rescheduling is limited to the same doctor."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:REQ-1", "quote": "Appointments have a new status `Stale` alongside the existing statuses."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-02", "quote": "answer: 24h after start time (proposed default)"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-01", "quote": "answer: Background job (proposed default)"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "quote": "answer: New actor `system`"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03", "quote": "answer: Staff can still close it"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "a cancellation reason exists exactly when CANCELLED."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata, currency INR."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#booking-rules", "quote": "A slot is free only inside the doctor's availability, in the future"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]}
+  ],
+  "questions": []
+}

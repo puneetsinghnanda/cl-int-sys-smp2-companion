@@ -1,0 +1,61 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "glossary"
+    ],
+    "inputs": [
+      {
+        "name": "intent",
+        "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md",
+        "schema": "intent.v1",
+        "sha256": "2c238bfe7ff64d1de9d354a862232759a85d2fbd47fd1fc399fee63535ae6f47"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "430a90e14c50f969f7f757089c61cf254eb21596ed6e60abb8bf59286822b9ff"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/open-questions.md#q-05",
+        "id": "Q-05",
+        "question": "Should the glossary gain a Stale entry: a Scheduled appointment left neither completed nor rescheduled 24 hours after its start time, which staff can still close?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/instructions/split.a1.json",
+  "progress": {
+    "index": 2,
+    "total": 7
+  },
+  "retry": null,
+  "review": {
+    "package_path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.review-package.json",
+    "write_to": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/review-input/split.review.json"
+  },
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "say": "split: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "story-split@1.6.0",
+  "step": "split"
+}

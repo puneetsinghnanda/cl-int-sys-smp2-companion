@@ -1,0 +1,183 @@
+{
+  "artifact_sha256": "347fa6f694ccaca3ba680897bbc0c4206d5c4e8096627f95d576198a17695ff2",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Appointments have a new status `Stale` alongside the existing statuses.",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:REQ-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: 24h after start time (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Background job (proposed default)",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: New actor `system`",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Staff can still close it",
+          "ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-03"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "a cancellation reason exists exactly when CANCELLED.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A slot is free only inside the doctor's availability, in the future",
+          "ref": "context/intent-baseline.md#booking-rules"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "before local midnight on the UTC side",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-1"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Drop the phrase, or say directly that the local date (10 March) differs from the UTC date (9 March). Keep the front-matter and body wording identical.",
+      "text": "The S-1 AC3 front matter adds the phrase 'before local midnight on the UTC side'. It is unclear and does not appear in the body version of the same AC, so the two copies of the AC differ."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "trace: [REQ-1, REQ-2, REQ-3, REQ-6, REQ-9]",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-1"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Optionally move AC5 (REQ-9) into its own story, 'Automatic Stale change shows actor system in history'.",
+      "text": "S-1 traces five REQs and puts the history and actor outcome (REQ-9, AC5) in the same story as the marking. The actor recording could be its own small story."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "a free slot of the same doctor at 11:00 local on 14 March",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md#item:S-3"
+        },
+        {
+          "quote": "a Stale appointment can be rescheduled.",
+          "ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/req.md#item:REQ-8"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Word the precondition as 'a free slot at 11:00 local on 14 March', or cite where rescheduling is limited to the same doctor.",
+      "text": "S-3 AC4 requires a free slot 'of the same doctor'. REQ-8 and the reschedule flow say only that a Stale appointment can be rescheduled, with no same-doctor rule."
+    }
+  ],
+  "package_sha256": "17be1269a0af6785db65277ddd0106a78082b5e0fff56b13f6a2b45d318d216f",
+  "questions": [],
+  "recorded_at": "2026-11-29T05:07:40Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All nine known REQs (REQ-1..REQ-9) are traced by S-1, S-2 or S-3; there are no assumed REQs.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "S-2 and S-3 each have one outcome. S-1 bundles the automatic marking with the history and actor outcome (REQ-9), which could be its own story.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "The ACs are Given/When/Then and use concrete instants. 10:01 and 09:59 bracket the 24h limit. AC3 is a time-zone case whose local and UTC dates differ, AC4 covers the excluded statuses, and AC5 fails if the actor is staff.",
+      "score": 5
+    },
+    {
+      "id": "SS-R4",
+      "reason": "24h comes from A-02 and Asia/Kolkata from the baseline. UTC+05:30 and the UTC instants are worked out inline. The dates are only examples.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Readable, with consistent status names. The front-matter and body wording of the ACs differ, and the S-1 AC3 front matter has an unclear phrase.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.7,
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}
