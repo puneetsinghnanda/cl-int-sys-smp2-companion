@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "ALTER TABLE appointment_event ADD CONSTRAINT appointment_event_event_check",
+          "ref": "sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L8"
+        },
+        {
+          "quote": "the migration re-adds the status CHECK on the whole table under an exclusive lock",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/secrev.md#findings"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "SF-1 names only the appointment status CHECK. The migration also drops and re-adds the appointment_event CHECK, which scans and locks the event table too. That table is likely larger, with several events per appointment."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "feedback.v1",
+  "step": "secrev"
+}

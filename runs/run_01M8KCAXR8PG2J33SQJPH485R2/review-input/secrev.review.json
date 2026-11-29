@@ -1,0 +1,55 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "adced859a9c087bd32a1a5a9bb19806912a1de409eca2484dca1ee0673f25d53",
+  "package_sha256": "de39562f7a2ac4a157e4f06625acedbad598da6bb8af027d3b994f29b28148e5",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 4, "reason": "No route, input or dependency added; SQL parameterised, log is message-only, guard and constraints checked. SF-1 covers only the appointment CHECK and misses the same lock and scan on appointment_event (migration line 8)."},
+    {"id": "SC-R2", "score": 5, "reason": "Each finding points at the exact line: migration L4, SYSTEM_ACTOR at L16, markStale at L165."},
+    {"id": "SC-R3", "score": 5, "reason": "All three are operational or hardening notes with no exploitable path at this point, so minor fits. No blocker or major trigger applies."},
+    {"id": "SC-R4", "score": 5, "reason": "Each finding gives a concrete direction: NOT VALID plus VALIDATE CONSTRAINT, reserve or prefix the system actor, batch the update."},
+    {"id": "SC-R5", "score": 5, "reason": "Each finding matches the code at head. No false positives."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "SF-1 names only the appointment status CHECK. The migration also drops and re-adds the appointment_event CHECK, which scans and locks the event table too. That table is likely larger, with several events per appointment.",
+      "cites": [
+        {"ref": "sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L8", "quote": "ALTER TABLE appointment_event ADD CONSTRAINT appointment_event_event_check"},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/secrev.md#findings", "quote": "the migration re-adds the status CHECK on the whole table under an exclusive lock"}
+      ],
+      "suggested_fix": "Extend SF-1 to cover appointment_event_event_check (line 8) and apply the same NOT VALID then VALIDATE CONSTRAINT advice to it."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The summary says the scans are attached 'unchanged' but does not say unchanged from what, or where the reports are. The front matter gives only report hashes, so a reader cannot open the reports.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/secrev.md#summary", "quote": "The SAST and secrets scans are attached by hash, unchanged."}
+      ],
+      "suggested_fix": "Name the report paths, or the baseline the scans are compared with, and state the result, for example no new SAST or secret hits."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L168", "quote": "WHERE status = 'SCHEDULED' AND starts_at <= $1 RETURNING id"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/server.ts#L19", "quote": "err instanceof Error ? err.message : String(err)"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}, {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#changes", "quote": "`api/src/server.ts`: CO-5 (hourly timer, cleared on shutdown)."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L16", "quote": "const SYSTEM_ACTOR = 'system';"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#double-booking", "quote": "exclusion constraints forbid overlapping Scheduled"}, {"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L158", "quote": "status = 'SCHEDULED', updated_at = now()"}]}
+  ],
+  "questions": []
+}
