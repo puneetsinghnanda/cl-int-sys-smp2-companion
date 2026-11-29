@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8JWN358QM3JHV77QADNAFPA
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
   - path: artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md
@@ -40,15 +40,18 @@ unknown:
   - {id: U-1, blocking: false}
   - {id: U-2, blocking: false}
 questions: []
+resolves:
+  - id: F-1
+    how: "S-1 AC1 and AC2 give the end time and check one minute either side of 24h after start, before 24h after end."
 stories:
   - id: S-1
     title: Past Scheduled appointments become Stale 24h after start
     trace: [REQ-1, REQ-2, REQ-5]
     acceptance_criteria:
       - id: AC1
-        text: "Given a Scheduled appointment starting 01:00 local on 10 March (Asia/Kolkata = UTC+05:30, so 19:30 UTC on 9 March) that was never marked Completed or rescheduled, when the time reaches 01:30 local on 11 March (20:00 UTC on 10 March, past 24h after start), then its status is Stale."
+        text: "Given a Scheduled appointment from 01:00 to 02:00 local on 10 March (Asia/Kolkata = UTC+05:30, so 19:30 to 20:30 UTC on 9 March) that was never marked Completed or rescheduled, when the time reaches 01:01 local on 11 March (19:31 UTC on 10 March, just past 24h after start and still before 02:00 local on 11 March, which is 24h after its end), then its status is Stale."
       - id: AC2
-        text: "Given the same Scheduled appointment starting 01:00 local on 10 March, when the time is 00:30 local on 11 March (19:00 UTC on 10 March, before 24h after start, on the local side of midnight), then its status is still Scheduled."
+        text: "Given the same Scheduled appointment from 01:00 to 02:00 local on 10 March, when the time is 00:59 local on 11 March (19:29 UTC on 10 March, just before 24h after start, on the local side of midnight), then its status is still Scheduled."
       - id: AC3
         text: "Given a Cancelled appointment that started 10:00 local on 10 March, when the time reaches 11:00 local on 11 March, then its status is still Cancelled, not Stale."
       - id: AC4
@@ -88,8 +91,9 @@ stories:
 
 ### S-1 Past Scheduled appointments become Stale 24h after start
 Traces REQ-1, REQ-2, REQ-5 (C1, C2, C3).
-- AC1: Given a Scheduled appointment starting 01:00 local on 10 March (Asia/Kolkata = UTC+05:30, so 19:30 UTC on 9 March) that was never marked Completed or rescheduled, when the time reaches 01:30 local on 11 March (20:00 UTC on 10 March, past 24h after start), then its status is Stale.
-- AC2: Given the same appointment, when the time is 00:30 local on 11 March (19:00 UTC on 10 March, before 24h after start, on the local side of midnight), then its status is still Scheduled.
+- AC1: Given a Scheduled appointment from 01:00 to 02:00 local on 10 March (Asia/Kolkata = UTC+05:30, so 19:30 to 20:30 UTC on 9 March) that was never marked Completed or rescheduled, when the time reaches 01:01 local on 11 March (19:31 UTC on 10 March, just past 24h after start and still before 02:00 local on 11 March, which is 24h after its end), then its status is Stale.
+- AC2: Given the same appointment, when the time is 00:59 local on 11 March (19:29 UTC on 10 March, just before 24h after start, on the local side of midnight), then its status is still Scheduled.
+- Resolves F-1: S-1 AC1 and AC2 give the end time and check one minute either side of 24h after start, before 24h after end.
 - AC3: Given a Cancelled appointment that started 10:00 local on 10 March, when the time reaches 11:00 local on 11 March, then it is still Cancelled, not Stale.
 - AC4: Given a No-show appointment that started 10:00 local on 10 March, when the time reaches 11:00 local on 11 March, then it is still No-show, not Stale.
 - The Completed partition is covered by S-2 AC1.

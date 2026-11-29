@@ -1,0 +1,158 @@
+{
+  "artifact_sha256": "6f77c442aa5a493813b95f3285cd602ce1c6d387e0891ae42a1ac9840ad27e25",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "not marked Completed and not rescheduled within 24h after start (starts_at) is marked Stale",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md#item:REQ-2"
+        },
+        {
+          "quote": "answer: 24h after start (proposed default)",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "COMPLETED, CANCELLED or NO_SHOW",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Instants are stored in UTC. Availability, slots and \"today\" use the hospital time zone",
+          "ref": "context/architecture.md#time-and-slots"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Fully changeable",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: system (proposed default)",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Who made a change. In the MVP always `staff`",
+          "ref": "context/glossary.md#actor"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "when the time reaches 01:30 local on 11 March (20:00 UTC on 10 March, past 24h after start), then its status is Stale.",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#item:S-1"
+        },
+        {
+          "quote": "options: 24h after start (proposed default) | End of next local day | 24h after end",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-01"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "State the appointment's end (e.g. 01:30 local, 30-min slot) and check at a time after 24h after start but before 24h after end (e.g. 01:15 local on 11 March) for Stale; add an AC at exactly 24h after start.",
+      "text": "S-1 AC1 checks Stale 30 min after the 24h-after-start deadline and gives no ends_at; an implementation using 24h after end (a rejected A-01 option) with a 30-min slot also yields Stale at 01:30. No AC pins the exact 24h boundary either."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "Given the same Scheduled appointment starting 01:00 local on 10 March, when the time is 00:30 local on 11 March",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#item:S-1"
+        },
+        {
+          "quote": "AC2: Given the same appointment, when the time is 00:30 local on 11 March",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#s-1-past-scheduled-appointments-become-stale-24h-after-start"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Make the body AC text identical to the front-matter AC text.",
+      "text": "Body ACs drift from the front-matter ACs: S-1 AC2 drops 'Scheduled ... starting 01:00 local on 10 March' and S-2 AC1 drops '(before 24h after start)'."
+    }
+  ],
+  "package_sha256": "277cb4fc3c0fbe6df7ad9be0a0d5dcb44bc6f3eb1780529fa0e0639ef81d7a1a",
+  "questions": [],
+  "recorded_at": "2026-11-29T05:41:21Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All eight known REQs (REQ-1..REQ-8) are traced by S-1..S-4; no assumed REQs exist; U-1 and U-2 are carried as non-blocking unknowns.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "Stories are small and independent; S-1 bundles the new status, the 24h rule and the Scheduled-only exclusion, which is acceptable but slightly broad.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "ACs are Given/When/Then and mostly discriminating (local midnight in S-1 AC2, original vs new start in S-2 AC2), but S-1 AC1/AC2 do not separate 24h-after-start from the rejected 24h-after-end option.",
+      "score": 3
+    },
+    {
+      "id": "SS-R4",
+      "reason": "24h after start, Asia/Kolkata UTC+05:30, system/staff actors all come from the intent or A-01/A-05; UTC conversions are derived inline.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Clear and consistent terms; small wording drift between front-matter ACs and body ACs (e.g. S-1 AC2, S-2 AC1).",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.2,
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}
