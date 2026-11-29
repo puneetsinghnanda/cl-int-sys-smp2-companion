@@ -9,7 +9,7 @@
   "cursor": null,
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-29T18:07:19Z",
+  "heartbeat_at": "2026-11-29T18:14:17Z",
   "owner": "key_01M77FBDN0DQ96SZ33BBPACWN4",
   "owner_pseudonym": "eng-1df5",
   "pack": {
@@ -47,7 +47,7 @@
     "open_non_blocking": 1,
     "round": 1
   },
-  "rev": 20,
+  "rev": 23,
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "schema": "run-state.v1",
   "status": "RUNNING",
@@ -179,7 +179,35 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md",
+          "artifact_sha256": "3f3f33d9945735e793d04c7b1d79ba686700ce56dcdee71f6f8566e08928873c",
+          "band": "High",
+          "cause": "first",
+          "decided_at": "2026-11-29T18:14:17Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "stories",
+              "sha256": "490a4a4869b22b24cf30048778ff26f321b7805bf549411ebec627234bc4ebe2",
+              "step": "split"
+            },
+            {
+              "name": "intent",
+              "sha256": "4ee87faf04c058dab019f4cd16988907b94fab9231c5fa12de8545fc93349dba",
+              "step": "req"
+            }
+          ],
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.verification.json",
+          "skill": "design@1.10.0",
+          "skill_started_at": "2026-11-29T18:08:41Z",
+          "started_at": "2026-11-29T18:07:35Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -188,7 +216,7 @@
       },
       "id": "design",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -235,7 +263,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-29",
-  "updated_at": "2026-11-29T18:07:19Z",
+  "updated_at": "2026-11-29T18:14:17Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "6ccd13fd6839200ae602cc359d1e2b11f20413fb015347f14790e6186f1cd912"
 }

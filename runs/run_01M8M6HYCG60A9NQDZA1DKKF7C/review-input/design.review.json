@@ -1,0 +1,80 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "3f3f33d9945735e793d04c7b1d79ba686700ce56dcdee71f6f8566e08928873c",
+  "package_sha256": "d1492b6122f9317c7379b6cc3f44f21c99c31ea341fdf3fb0f7b2390b43ff906",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "Web-only change in the existing RefList, reusing the doctor list's own URL parameters, the query helper, Link and RefEntry.doctorCount; goes through client.ts as the architecture requires; no new parts beyond two local helpers."},
+    {"id": "DS-R2", "score": 5, "reason": "Story map covers S-1..S-6; doctorCount > 0 with no status check serves Active/Inactive (S-1/S-2 AC4, S-3), plain-text 0 (S-3), singular label (S-4 AC2), untouched cells (S-5), unchanged DoctorsPage and paging (S-6)."},
+    {"id": "DS-R3", "score": 4, "reason": "Helper signature, label strings with examples, parameter names and link shape are exact; no API field changes. Small gaps: DOCTOR_FILTER has no declared type and no concrete example URL with an id value is given."},
+    {"id": "DS-R4", "score": 4, "reason": "Every component and endpoint is cited and all 18 claims check out; Q-01 is referenced not re-asked. The statement that the list total matches the Settings count is asserted without citing the count query or the list filter."},
+    {"id": "DS-R5", "score": 5, "reason": "Trade-offs cover id vs name in the URL, two separate queries for count and total, file-local helpers, and same-tab navigation, each with its cost."},
+    {"id": "DS-R6", "score": 5, "reason": "Short, consistent, claims referenced inline, story map easy to follow."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "Design says open Q-01 (which base) is unchanged by it, but Q-01 records that the checkout already has SettingsPage code labelled HMS-29; on that base CO-1..CO-3 would already exist, so their changed/new status depends on Q-01.",
+      "cites": [
+        {"ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/open-questions.md#q-01", "quote": "already has SettingsPage code labelled HMS-29"},
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#overview", "quote": "(which base implement starts from) is unchanged by it"}
+      ],
+      "suggested_fix": "State that on the current checkout CO-1, CO-2 and CO-3 may already be present, and that implement must confirm against Q-01's answer before treating them as new or changed."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The overview asserts the linked list's total matches the Settings count, but cites only the status filter default; neither the doctorCount query nor the doctor list's department/specialization filter is cited as proof.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#overview", "quote": "and the list's total matches the Settings count"},
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#overview", "quote": "the Settings count and the list total are computed by two different queries"}
+      ],
+      "suggested_fix": "Cite the reference repository's doctor_count subquery (counts doctors of any status) and the doctor repository's department_id/specialization_id filters, or mark the equality Assumed with implement must confirm."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "CO-3 DOCTOR_FILTER is given only as a literal with no declared type, though SettingsPage.tsx already has a Kind type it could be keyed by; no concrete example link URL with an id value is given for ACs to match.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#components", "quote": "{ departments: 'departmentId', specializations: 'specializationId' }"},
+        {"ref": "context/generated/module-map.json#L2748", "quote": "\"id\": \"sym:sample-system:web/src/pages/SettingsPage.tsx:Kind\""}
+      ],
+      "suggested_fix": "Declare DOCTOR_FILTER as Record<Kind, 'departmentId' | 'specializationId'> and add an example such as /doctors?departmentId=3 for a department with id 3."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L524", "quote": "\"id\": \"ui:/settings\""}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L425", "quote": "\"id\": \"ui:/doctors\""}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L2759", "quote": "\"id\": \"sym:sample-system:web/src/pages/SettingsPage.tsx:RefList\""}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L2770", "quote": "\"id\": \"sym:sample-system:web/src/pages/SettingsPage.tsx:SettingsPage\""}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L2625", "quote": "\"id\": \"sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage\""}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L1825", "quote": "\"id\": \"sym:sample-system:web/src/api/client.ts:query\""}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L94", "quote": "\"id\": \"http:GET:/api/departments\""}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L190", "quote": "\"id\": \"http:GET:/api/specializations\""}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L106", "quote": "\"id\": \"http:GET:/api/doctors\""}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L2052", "quote": "\"id\": \"sym:sample-system:web/src/api/types.ts:RefEntry\""}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L21", "quote": "departmentId: params.get('departmentId') ?? '',"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22", "quote": "specializationId: params.get('specializationId') ?? '',"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L56", "quote": "<option value=\"\">Any status</option>"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L22", "quote": "doctorCount: number;"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L1", "quote": "import { Link, useSearchParams } from 'react-router-dom';"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L51", "quote": "references: (kind: 'departments' | 'specializations') => send<{ items: RefEntry[] }>"}]}
+  ],
+  "questions": []
+}
