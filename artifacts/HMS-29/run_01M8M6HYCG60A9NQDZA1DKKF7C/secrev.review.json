@@ -1,0 +1,209 @@
+{
+  "artifact_sha256": "8ada7649d56f2da0c1799794648351e6b0a21529e6e60a9e7d235cf1b2ed6a6f",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/pages/SettingsPage.tsx]",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md#code"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-label={doctorsLinkLabel(e.doctorCount, e.name)}",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link to={`/doctors${query({ [DOCTOR_FILTER[kind]]: e.id })}`}",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const q = new URLSearchParams();",
+          "ref": "sample-system:web/src/api/client.ts#L41"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "where.push(`d.department_id = ${p(f.departmentId)}`);",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L88"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.specialization_id = ${p(f.specializationId)}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L89"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "routes call `requirePermission`",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "- uses: actions/checkout@v4",
+          "ref": "sample-system:.github/workflows/ci.yml#L27"
+        },
+        {
+          "quote": "- uses: actions/setup-node@v4",
+          "ref": "sample-system:.github/workflows/ci.yml#L28"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const m = new RegExp(`^${prefix}-?(",
+          "ref": "sample-system:api/src/lib/codes.ts#L13"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "console.error(`[api] ${req.method}",
+          "ref": "sample-system:api/src/middleware/errorHandler.ts#L20"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The only changed product file is the Settings page",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/secrev.md#claim:C1"
+        },
+        {
+          "quote": "`DOCTOR_FILTER` maps departments to departmentId and specializations to specializationId.",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md#claim:C1"
+        }
+      ],
+      "claim_ref": "C1",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md#code (files: [web/src/pages/SettingsPage.tsx]) for the single-file scope.",
+      "text": "C1 claims the Settings page is the only changed product file, but its cite (impl.md#claim:C1) only says what DOCTOR_FILTER maps. The single-file scope is in the impl.md code.files list, which C1 does not cite."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "are noted under Known and are left to their owners",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/secrev.md#findings"
+        },
+        {
+          "quote": "CO-3: DOCTOR_FILTER. It is a constant map of two parameter names",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/secrev.md#known"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Either move the C10-C12 SAST notes into Known, or change the sentence to say they are listed here and are out of scope.",
+      "text": "The Findings section says the out-of-scope SAST hits are noted under Known. The Known section lists only CO-1 to CO-3, and the hits are listed in the Findings section itself."
+    }
+  ],
+  "package_sha256": "d767bec6a5c9185d9541cd570bbfeab6a2e3efa8cd02a65259b83c89c5a8570c",
+  "questions": [],
+  "recorded_at": "2026-11-29T19:07:32Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The one-file change (link, escaped aria-label, URLSearchParams query, parameterised filters) has no real weakness. No route, logging or dependency was added. The review covers every surface and matches the 4 SAST and 0 secrets results.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Product claims sit on the exact lines (SettingsPage L72, client L40-45, doctorRepo L88-89, ci.yml L27-28, codes L13, errorHandler L20). C1 cites an impl claim that does not show the single-file scope.",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "No findings are raised. The SAST hits outside the change are correctly kept out of scope, and the low overall risk fits the change.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No in-scope findings need a fix. The out-of-scope SAST hits are only \"left to their owners\", with no owner or follow-up given.",
+      "score": 4
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives. Raising the untouched-file SAST hits as findings would have been one, and the review avoids that.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.65,
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
