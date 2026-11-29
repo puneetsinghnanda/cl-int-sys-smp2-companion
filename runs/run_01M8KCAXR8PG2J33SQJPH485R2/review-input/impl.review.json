@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
   "step": "impl",
-  "attempt": 1,
-  "artifact_sha256": "8379f7b945569d81198283c78915df9e6df437109cdcf12a31f4d60f213f5231",
-  "package_sha256": "96041f4e115dd09f4e159271d7ed1f30955c5c8a1fa434dbec431bcb9a4acb68",
+  "attempt": 2,
+  "artifact_sha256": "2b0ee882b49c5eca1c3b41f8e95a36c45eb4aa42d65f5b1de983717278bf534f",
+  "package_sha256": "2671117669faf93c33dcc02e3fe3d6d4a031d139c2537b6a9f9cb13b9494b4e4",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,32 +12,49 @@
     "version": "0.1.7",
     "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
   },
-  "rubric_score": 3.9,
+  "rubric_score": 4.9,
   "rubric_items": [
-    {"id": "IM-R1", "score": 3, "reason": "No component built yet, but stopping is correct: CO-1 needs a sensitive path. The planned file list maps CO-1 to CO-8 exactly to the design's components."},
-    {"id": "IM-R2", "score": 5, "reason": "Plans a new timestamped SQL file rather than editing the merged migration, per conventions database-changes; SQL in repositories, rules in services as designed."},
-    {"id": "IM-R3", "score": 5, "reason": "No edits made; the plan touches 8 files, inside the 15-file limit, with no unrelated files."},
-    {"id": "IM-R4", "score": 3, "reason": "No code yet, so error handling cannot be assessed; the artifact correctly avoids a partial change that would write a status the DB rejects."},
-    {"id": "IM-R5", "score": 4, "reason": "Summary matches the empty diff (empty-string diff sha, files: []), but head_sha differs from base_sha without explanation."}
+    {"id": "IM-R1", "score": 5, "reason": "CO-1..CO-8 all present in the product code: migration widens both CHECKs, repo/service markStale with system actor and updated_by/updated_at, hourly timer cleared in shutdown, guard accepts STALE, move sets SCHEDULED, web type/label/actions."},
+    {"id": "IM-R2", "score": 5, "reason": "New timestamped SQL file only; SQL in repositories, rules in services; job failure log carries only the error message per logging conventions; conflicts stay 409 via existing guard."},
+    {"id": "IM-R3", "score": 5, "reason": "8 files, all mapped to design components; inside the 15-file limit; the sensitive migration path was approved in Q-01."},
+    {"id": "IM-R4", "score": 5, "reason": "markStale runs in one transaction; UPDATE only touches SCHEDULED rows so reruns are idempotent; timer errors are caught and logged; reschedule from STALE still checks future slot and overlap 409s."},
+    {"id": "IM-R5", "score": 4, "reason": "Summary matches the diff file by file, but the test note says the design names no test, while the design states tests call markStale(now) with a fixed now."}
   ],
   "findings": [
     {
       "id": "F-1",
       "severity": "minor",
       "category": "consistency",
-      "text": "The code record lists no files and an empty-string diff hash, yet head_sha differs from base_sha. The summary says no product files were edited, so the differing head is unexplained.",
+      "text": "The artifact says the design names no regression test, but the design's trade-offs state tests call markStale(now) with a fixed now. The deferral to the unit-test step is fine, the stated reason is inaccurate.",
       "cites": [
-        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#L21", "quote": "head_sha: f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"},
-        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#summary", "quote": "No product files were edited in this attempt."}
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#changes", "quote": "Tests: none added. The design names no regression test"},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#overview", "quote": "**Tests call `markStale(now)` with a fixed now** rather than waiting for the timer."}
       ],
-      "suggested_fix": "Set head_sha equal to base_sha when nothing changed, or state what commit f2b2e60 contains."
+      "suggested_fix": "Say the design's fixed-now markStale tests are left to the unit-test step instead of saying the design names no test."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "StatusBadge renders class badge-stale, but styles.css defines no .badge-stale rule, so the Stale badge has no status colour unlike the other four statuses.",
+      "cites": [
+        {"ref": "sample-system:web/src/components/StatusBadge.tsx#L6", "quote": "className={`badge badge-${status.toLowerCase()}`}"},
+        {"ref": "sample-system:web/src/styles.css#L79", "quote": ".badge-no_show { background: #f1e8fd; color: #5b2b9b; }"}
+      ],
+      "suggested_fix": "Add a .badge-stale rule in web/src/styles.css, or note in the artifact that the default badge style is intended."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#item:CO-1", "quote": "Migration __appointment_stale_status.sql (widen status and event CHECKs)"}]},
-    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/conventions.md#database-changes", "quote": "New SQL files only, never edits to merged ones."}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-14", "quote": "The new migration must also widen the appointment_event.event CHECK (line 35) to allow STALE."}]},
-    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "tsl.yaml#L37", "quote": "sensitive_paths: [\"**/auth/**\", \"**/migrations/**\", \".github/**\"]"}]}
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10", "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW')),"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35", "quote": "event            text NOT NULL CHECK (event IN"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/open-questions.md#q-01", "quote": "answer: A. Approve one new migration file"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/open-questions.md#q-02", "quote": "keep the system actor in api/src/services/appointmentService.ts and do not change api/src/auth/identity.ts"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L154", "quote": "if (current.status !== 'SCHEDULED' && current.status !== 'STALE') {"}]},
+    {"claim_id": "C6", "verdict": "not-checked", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L158", "quote": "status = 'SCHEDULED', updated_at = now(), updated_by = $4"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/StatusBadge.tsx#L5", "quote": "status === 'INACTIVE' ? 'Inactive' : STATUS_LABEL[status];"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L6", "quote": "import { DAY_MS, dayBounds, MINUTE } from '../lib/time';"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-10", "quote": "answer: In-process, hourly"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-16", "quote": "answer: system and now (proposed default)"}]}
   ],
   "questions": []
 }

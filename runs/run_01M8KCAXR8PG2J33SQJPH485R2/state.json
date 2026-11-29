@@ -12,12 +12,36 @@
     }
   },
   "created_at": "2026-11-29T10:06:45Z",
-  "current_action": null,
+  "current_action": {
+    "action": "run_reviewer",
+    "agent_id": null,
+    "attempt": 2,
+    "driver": "skill",
+    "session_id": "89a3bcdb-15ca-4161-b37b-3c020ce60ac6",
+    "started_at": "2026-11-29T10:43:28Z",
+    "step": "impl"
+  },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
-  "gates": [],
-  "heartbeat_at": "2026-11-29T10:40:02Z",
+  "gates": [
+    {
+      "approver_key": null,
+      "artifacts": [
+        {
+          "sha256": "2b0ee882b49c5eca1c3b41f8e95a36c45eb4aa42d65f5b1de983717278bf534f",
+          "step": "impl"
+        }
+      ],
+      "decided_at": null,
+      "decision": null,
+      "id": "G-escalate-impl-a2",
+      "kind": "escalate",
+      "status": "WAITING_APPROVAL",
+      "step": "impl"
+    }
+  ],
+  "heartbeat_at": "2026-11-29T10:45:10Z",
   "owner": "key_01M4Z7PKRR1JEJ36QYKQVMVDPR",
   "owner_pseudonym": "eng-dffd",
   "pack": {
@@ -58,11 +82,11 @@
     "open_non_blocking": 0,
     "round": 1
   },
-  "rev": 73,
+  "rev": 80,
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "PAUSED_APPROVAL",
   "steps": [
     {
       "attempts": [
@@ -369,7 +393,7 @@
       "attempts": [
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md",
+          "artifact": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/history/impl/a1/impl.md",
           "artifact_sha256": "8379f7b945569d81198283c78915df9e6df437109cdcf12a31f4d60f213f5231",
           "band": "Low",
           "cause": "first",
@@ -405,11 +429,55 @@
           },
           "n": 1,
           "outcome": "NEEDS-INPUT",
-          "record": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.verification.json",
+          "record": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/history/impl/a1/impl.verification.json",
           "skill": "implement@1.5.0",
           "skill_started_at": "2026-11-29T10:36:07Z",
           "started_at": "2026-11-29T10:35:57Z",
           "write_rejects": 5
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md",
+          "artifact_sha256": "2b0ee882b49c5eca1c3b41f8e95a36c45eb4aa42d65f5b1de983717278bf534f",
+          "band": "Low",
+          "cause": "input_answered",
+          "decided_at": "2026-11-29T10:45:10Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "design",
+              "sha256": "b8ca8ef40d0db824b1e3de1915b234e474b870a0e148732d722cefd8a39de13b",
+              "step": "design"
+            },
+            {
+              "name": "stories",
+              "sha256": "887c542df0a1bd3b9a134adcf43488a606d20d6ad25c00b5c25b9e7de35a5422",
+              "step": "split"
+            }
+          ],
+          "metrics": {
+            "active_ms": 295000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 6375376,
+              "cache_write": 106152,
+              "calls": 29,
+              "input": 62,
+              "output": 21142,
+              "subagent_calls": 14
+            },
+            "wait_s": 0
+          },
+          "n": 2,
+          "outcome": "ESCALATE",
+          "record": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.verification.json",
+          "skill": "implement@1.5.0",
+          "skill_started_at": "2026-11-29T10:41:50Z",
+          "started_at": "2026-11-29T10:40:15Z",
+          "write_rejects": 1
         }
       ],
       "budget_used": {
@@ -420,7 +488,7 @@
       },
       "id": "impl",
       "kind": "skill",
-      "status": "READY"
+      "status": "WAITING_APPROVAL"
     },
     {
       "attempts": [],
@@ -455,7 +523,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-34",
-  "updated_at": "2026-11-29T10:40:02Z",
+  "updated_at": "2026-11-29T10:45:10Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }

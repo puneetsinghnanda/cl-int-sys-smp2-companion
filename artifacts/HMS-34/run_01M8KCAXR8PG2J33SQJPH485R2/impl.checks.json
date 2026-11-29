@@ -1,7 +1,7 @@
 {
-  "artifact_sha256": "8379f7b945569d81198283c78915df9e6df437109cdcf12a31f4d60f213f5231",
-  "attempt": 1,
-  "finished_at": "2026-11-29T10:38:02Z",
+  "artifact_sha256": "2b0ee882b49c5eca1c3b41f8e95a36c45eb4aa42d65f5b1de983717278bf534f",
+  "attempt": 2,
+  "finished_at": "2026-11-29T10:43:28Z",
   "gates": [
     {
       "codes": [],
@@ -68,12 +68,21 @@
   "product_changes": [
     {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "files": [],
-      "lines_added": 0,
-      "lines_deleted": 0,
+      "diff_sha256": "33f10f514df7b3c9c549e0f7f17f09f799405ce61372dadf482c1e4d13b9a11d",
+      "files": [
+        "api/src/repositories/appointmentRepo.ts",
+        "api/src/server.ts",
+        "api/src/services/appointmentService.ts",
+        "api/src/types.ts",
+        "db/migrations/20261129T104000__appointment_stale_status.sql",
+        "web/src/api/types.ts",
+        "web/src/lib/format.ts",
+        "web/src/pages/AppointmentDetailPage.tsx"
+      ],
+      "lines_added": 61,
+      "lines_deleted": 8,
       "repo": "sample-system",
-      "tree_sha": "f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"
+      "tree_sha": "99b3047852ffc303c6fe70e45596d2efaf9d141e"
     }
   ],
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
@@ -84,52 +93,48 @@
       "pass": true
     },
     {
-      "id": "GEN-UNK-01",
-      "pass": true
-    },
-    {
       "id": "SC-INJ-01",
       "pass": true
     }
   ],
-  "started_at": "2026-11-29T10:37:20Z",
+  "started_at": "2026-11-29T10:42:47Z",
   "step": "impl",
-  "tool_log_sha256": "ad3968cf5c61f80dc63d3ed4706cf64f1a2cdf4f097e4d7e5e965b13fb101681",
+  "tool_log_sha256": "0202afcbbb4c278617ab3be5caba3775832790903e5b76358d418dd30f7275d3",
   "tsl_version": "0.1.7",
   "verifier": {
     "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
     "profile": "node-22@1",
     "steps": [
       {
-        "duration_ms": 5433,
+        "duration_ms": 5328,
         "exit_code": 0,
         "name": "build",
         "report_sha256": null,
         "status": "pass"
       },
       {
-        "duration_ms": 12330,
+        "duration_ms": 12557,
         "exit_code": 0,
         "name": "test",
         "report_sha256": null,
         "status": "pass"
       },
       {
-        "duration_ms": 2895,
+        "duration_ms": 2818,
         "exit_code": 0,
         "name": "lint",
         "report_sha256": "9300676fcee7fc85b159e9b355308d04d191436e7e96d8a93deec97410a6f27e",
         "status": "pass"
       },
       {
-        "duration_ms": 15603,
+        "duration_ms": 15369,
         "exit_code": 0,
         "name": "sast",
-        "report_sha256": "b9557e65fe9db3193fabd89616a4278df6382c507ee5ba16c222bf8e94f4402e",
+        "report_sha256": "87b5638cac37cd59c76dc7b71d9857db6c88e9ab26ceb5821fe172378b0d4539",
         "status": "pass"
       },
       {
-        "duration_ms": 209,
+        "duration_ms": 214,
         "exit_code": 0,
         "name": "secrets",
         "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
