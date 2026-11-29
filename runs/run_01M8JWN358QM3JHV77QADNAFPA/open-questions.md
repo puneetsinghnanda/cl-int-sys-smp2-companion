@@ -3,9 +3,9 @@ schema: open-questions.v1
 run_id: run_01M8JWN358QM3JHV77QADNAFPA
 ticket: HMS-34
 workflow: brownfield-small@1.0.0
-step: design@1.10.0
+step: impl@1.5.0
 created_at: '2026-11-29T05:39:19Z'
-status: answered
+status: open
 ---
 
 # Open questions — HMS-34 (req step)
@@ -43,3 +43,10 @@ decision: approve
 answer: Allow up to an hour late: keep the hourly sweep only, no read-time check
 answered_by: eng-dffd
 decision: approve
+
+## Q-02 · blocking · ask: tech lead · round 3
+**Question:** Unknown U-1 needs a decision
+**Proposed default:** none
+answer:
+answered_by:
+decision:
