@@ -7,7 +7,7 @@
   "branch": {
     "sample-system": {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "head_sha": null,
+      "head_sha": "f3c3ad0c80684c36ad44f19c2f563b3c7ab82d6b",
       "name": "tsl/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C"
     }
   },
@@ -15,7 +15,7 @@
   "cursor": null,
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-29T18:49:12Z",
+  "heartbeat_at": "2026-11-29T18:53:28Z",
   "owner": "key_01M77FBDN0DQ96SZ33BBPACWN4",
   "owner_pseudonym": "eng-1df5",
   "pack": {
@@ -56,7 +56,7 @@
     "open_non_blocking": 0,
     "round": 2
   },
-  "rev": 41,
+  "rev": 44,
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "schema": "run-state.v1",
   "status": "RUNNING",
@@ -286,7 +286,7 @@
         },
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md",
+          "artifact": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/history/impl/a3/impl.md",
           "artifact_sha256": "024d353d745d8628771d025227fe343f645429709018241551e9bb17715c695b",
           "band": "Low",
           "cause": "retry_verifier",
@@ -306,10 +306,37 @@
           ],
           "n": 3,
           "outcome": "NEEDS-INPUT",
-          "record": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.verification.json",
+          "record": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/history/impl/a3/impl.verification.json",
           "skill": "implement@1.4.0",
           "skill_started_at": "2026-11-29T18:41:37Z",
           "started_at": "2026-11-29T18:33:17Z"
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md",
+          "artifact_sha256": "db96251149f08f26eb46e84db811c01ed097f1b02174dd971b116cb13c4042ad",
+          "band": "High",
+          "cause": "input_answered",
+          "decided_at": "2026-11-29T18:53:28Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "design",
+              "sha256": "3f3f33d9945735e793d04c7b1d79ba686700ce56dcdee71f6f8566e08928873c",
+              "step": "design"
+            },
+            {
+              "name": "stories",
+              "sha256": "490a4a4869b22b24cf30048778ff26f321b7805bf549411ebec627234bc4ebe2",
+              "step": "split"
+            }
+          ],
+          "n": 4,
+          "outcome": "PASS",
+          "record": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.verification.json",
+          "skill": "implement@1.4.0",
+          "skill_started_at": "2026-11-29T18:49:37Z",
+          "started_at": "2026-11-29T18:49:28Z"
         }
       ],
       "budget_used": {
@@ -320,7 +347,7 @@
       },
       "id": "impl",
       "kind": "skill",
-      "status": "READY"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -355,7 +382,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-29",
-  "updated_at": "2026-11-29T18:49:12Z",
+  "updated_at": "2026-11-29T18:53:28Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "6ccd13fd6839200ae602cc359d1e2b11f20413fb015347f14790e6186f1cd912"
 }
