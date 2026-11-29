@@ -5,7 +5,7 @@ ticket: HMS-34
 workflow: brownfield-small@1.0.0
 step: impl@1.5.0
 created_at: '2026-11-29T05:39:19Z'
-status: open
+status: answered
 ---
 
 # Open questions — HMS-34 (req step)
@@ -47,6 +47,6 @@ decision: approve
 ## Q-02 · blocking · ask: tech lead · round 3
 **Question:** Unknown U-1 needs a decision
 **Proposed default:** none
-answer:
-answered_by:
-decision:
+answer: Migration only: add the migration under db/migrations; keep the system actor value in api/src/services/appointmentService.ts and do not change api/src/auth/identity.ts
+answered_by: eng-dffd
+decision: approve
