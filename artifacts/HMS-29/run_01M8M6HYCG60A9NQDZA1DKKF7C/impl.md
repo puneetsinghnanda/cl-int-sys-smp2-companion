@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M8M6HYCG60A9NQDZA1DKKF7C
 step: impl
-attempt: 2
+attempt: 3
 skill: implement@1.4.0
 inputs:
   - path: artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md
@@ -18,72 +18,68 @@ pack_sha:
 code:
   - repo: sample-system
     base_sha: 7681f87749883d71abb4011d118366ca1242e1cc
-    head_sha: f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc
-    diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    files: []
+    head_sha: 8cef2a28b6b1d21c2eba943b7db48c48fb39b5ba
+    diff_sha256: 5b75a00f27fa44bc5c6d9474a73ed8b82a8f65f0957198f934d2c7b70b78b688
+    files: [web/src/pages/SettingsPage.tsx]
 claims:
   - id: C1
-    text: "The design changes the Doctors cell rendered by `RefList`."
-    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#item:CO-1"]
+    text: "`DOCTOR_FILTER` maps departments to departmentId and specializations to specializationId."
+    cites: ["sample-system:web/src/pages/SettingsPage.tsx#L12"]
   - id: C2
-    text: "The design adds a `doctorsLinkLabel` helper."
-    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#item:CO-2"]
+    text: "`doctorsLinkLabel` returns \"<count> doctors in <name>\", with \"doctor\" when the count is 1."
+    cites: ["sample-system:web/src/pages/SettingsPage.tsx#L15-L17"]
   - id: C3
-    text: "The design adds a `DOCTOR_FILTER` map."
-    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#item:CO-3"]
+    text: "A count above 0 renders a `Link` to /doctors with the entry's filter parameter and the label as its accessible name."
+    cites: ["sample-system:web/src/pages/SettingsPage.tsx#L71-L74"]
   - id: C4
-    text: "At the pinned SHA, `RefList` starts at a line that leaves no room for the HMS-29 additions, so the pinned file does not yet contain them."
-    cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/SettingsPage.tsx:RefList"]
+    text: "A count of 0 renders `e.doctorCount` as plain text."
+    cites: ["sample-system:web/src/pages/SettingsPage.tsx#L75-L77"]
   - id: C5
-    text: "Change limits allow at most `400` lines and 15 files."
-    cites: ["tsl.yaml#L35"]
+    text: "The page imports the existing `query` helper from the API client."
+    cites: ["sample-system:web/src/pages/SettingsPage.tsx#L3"]
+  - id: C6
+    text: "The doctor list reads its department filter from the URL parameter `departmentId`."
+    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#claim:C12"]
+  - id: C7
+    text: "With no status parameter, the doctor list's status filter shows `Any status`."
+    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#claim:C14"]
+  - id: C8
+    text: "The design changes only the `RefList` Doctors cell on the Settings page."
+    cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#item:CO-1"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9]
 known: [CO-1, CO-2, CO-3]
 assumed: []
-unknown:
-  - {id: U-1, blocking: true}
-questions:
-  - id: Q-02
-    blocking: true
-    ask: tech lead
-    text: "The run branch tsl/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C measures an empty diff against base 7681f87. But the product checkout on disk already has web/src/pages/SettingsPage.tsx with DOCTOR_FILTER, doctorsLinkLabel and the Doctors count Link labelled HMS-29, which is CO-1 to CO-3 of the design, and the pinned module map does not have it. Which checkout should implement edit?"
-    why: "If the checkout on disk is not the run branch, or holds another branch's work, editing it either never reaches this run's diff (H5 and the PR stay empty) or overwrites that work. Implement cannot run git to tell which."
-    evidence:
-      - "context/generated/module-map.json#sym:sample-system:web/src/pages/SettingsPage.tsx:RefList"
-      - "context/generated/module-map.json#sym:sample-system:web/src/pages/SettingsPage.tsx:SettingsPage"
-      - "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md#item:CO-3"
-      - "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/open-questions.md#q-01"
-    options:
-      - "Check out the run branch clean (at base 7681f87), then rerun implement; it builds CO-1 to CO-3 from scratch"
-      - "The checkout on disk is the run branch: implement keeps the existing HMS-29 code as the change, reviews it against the design, and fixes only gaps"
-      - "Stop this run; the existing HMS-29 code belongs to another run and should be finished there"
-    default: null
-summary: "No product edits made. The run branch has an empty diff, but the product checkout already holds HMS-29 code matching CO-1 to CO-3; blocked on Q-02 until the tech lead says which checkout implement may edit."
+unknown: []
+questions: []
+summary: "Settings page Doctors counts above 0 now link to the doctor list filtered by departmentId or specializationId, with no status filter and an accessible name such as \"3 doctors in Cardiology\"; a count of 0 stays plain text. One file changed: web/src/pages/SettingsPage.tsx (CO-1 to CO-3)."
 ---
 # Change: HMS-29
 
 ## Summary
-No product files were changed in this attempt. The design asks for three edits in web/src/pages/SettingsPage.tsx: the `RefList` Doctors cell (CO-1, C1), the `doctorsLinkLabel` helper (CO-2, C2) and the `DOCTOR_FILTER` map (CO-3, C3). The run branch currently measures an empty diff against base 7681f87. But the product checkout on disk already contains code labelled HMS-29 that matches CO-1 to CO-3, while the pinned module map shows the base file without it (C4). Implement cannot tell from its tools whether that checkout is this run's branch, so it stopped instead of editing. The change itself is small, well inside the `400`-line limit (C5).
+The change is built from scratch on the run branch at base 7681f87. The tech lead confirmed that the checkout is clean and identical to the base, so the earlier blocking question about the checkout no longer applies. Everything is in web/src/pages/SettingsPage.tsx:
+- CO-3: a new `DOCTOR_FILTER` map from list kind to the doctor list's URL parameter (C1). These are the parameters the doctor list already reads (C6).
+- CO-2: a new `doctorsLinkLabel` helper that builds the accessible name, "3 doctors in Cardiology" or "1 doctor in Cardiology" (C2).
+- CO-1: in `RefList` (C8), the Doctors cell renders a react-router `Link` to `/doctors` plus `query({ [DOCTOR_FILTER[kind]]: e.id })` when the count is above 0 (C3, C5). Otherwise it renders the number as plain text (C4).
+
+No `status` parameter is set, so the doctor list opens at "Any status" (C7). No API, type, test or other file changed. The name, status and actions cells are untouched, and so is the doctor list (REQ-8, REQ-9).
+
+The previous attempt's H3 failure was a SAST scan timeout on an unchanged codebase. The tech lead says to treat it as a fluke, so no code change was made for it.
 
 ## Changes
-None. No file was edited. REQ-1 to REQ-9 are traced but not yet implemented.
+- web/src/pages/SettingsPage.tsx: imports `Link` and `query`; adds `DOCTOR_FILTER` (CO-3) and `doctorsLinkLabel` (CO-2); renders the Doctors count as a link (CO-1).
+
+No tests were added. The design asks for no regression tests, and broad unit tests belong to the unit-test step. The run branch has no existing SettingsPage test to update.
 
 ## Known
-- CO-1: the design changes the `RefList` Doctors cell (C1); not yet built.
-- CO-2: the design adds `doctorsLinkLabel` (C2); not yet built.
-- CO-3: the design adds `DOCTOR_FILTER` (C3); not yet built.
+- CO-1: the `RefList` Doctors cell now links counts above 0 and keeps 0 as plain text (C3, C4).
+- CO-2: `doctorsLinkLabel` gives the confirmed wording (C2).
+- CO-3: `DOCTOR_FILTER` uses the doctor list's own parameters (C1, C6).
 
 ## Assumed
 None.
 
 ## Unknown
-- U-1 (blocking): which product checkout implement may edit; see Q-02.
+None.
 
 ## Open questions
-- U-1 (blocking) is raised as Q-02.
-- Q-02 (blocking, tech lead): The run branch tsl/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C shows an empty diff, but the checkout on disk already has the HMS-29 SettingsPage code (CO-1 to CO-3). Options:
-  - check out the run branch clean at 7681f87 and rerun implement;
-  - confirm the checkout on disk is the run branch and keep that code as the change;
-  - stop the run because the code belongs to another run.
-
-  This is the blocking form of the run's runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/open-questions.md#q-01.
+None new. The base question runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/open-questions.md#q-01 has been settled by the tech lead: build on the run branch at 7681f87.

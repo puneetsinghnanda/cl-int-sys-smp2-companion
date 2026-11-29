@@ -1,7 +1,7 @@
 {
-  "artifact_sha256": "d137c538d4ba4d476921b0194b4d3f3d52175272a72930247288069dfc13be67",
-  "attempt": 2,
-  "finished_at": "2026-11-29T18:32:40Z",
+  "artifact_sha256": "024d353d745d8628771d025227fe343f645429709018241551e9bb17715c695b",
+  "attempt": 3,
+  "finished_at": "2026-11-29T18:44:00Z",
   "gates": [
     {
       "codes": [],
@@ -18,13 +18,11 @@
       "status": "pass"
     },
     {
-      "codes": [
-        "E-H3-06"
-      ],
-      "detail": "sast timed out; log runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/verifier/impl/a2/sast.log: html              1       1 | ┌──────────────┐ | │ Scan Summary │ | └──────────────┘ | Some files were skipped or only partially analyzed. | Scan skipped: 16 files matching .semgrepignore patterns | For a full list of skipped files, run semgrep with the --verbose flag. | Ran 261 rules on 110 files: 4 findings.",
+      "codes": [],
+      "detail": "",
       "id": "H3",
-      "pass": false,
-      "status": "fail"
+      "pass": true,
+      "status": "pass"
     },
     {
       "codes": [],
@@ -70,12 +68,14 @@
   "product_changes": [
     {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "files": [],
-      "lines_added": 0,
-      "lines_deleted": 0,
+      "diff_sha256": "5b75a00f27fa44bc5c6d9474a73ed8b82a8f65f0957198f934d2c7b70b78b688",
+      "files": [
+        "web/src/pages/SettingsPage.tsx"
+      ],
+      "lines_added": 19,
+      "lines_deleted": 2,
       "repo": "sample-system",
-      "tree_sha": "f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"
+      "tree_sha": "8cef2a28b6b1d21c2eba943b7db48c48fb39b5ba"
     }
   ],
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
@@ -86,52 +86,48 @@
       "pass": true
     },
     {
-      "id": "GEN-UNK-01",
-      "pass": true
-    },
-    {
       "id": "SC-INJ-01",
       "pass": true
     }
   ],
-  "started_at": "2026-11-29T18:19:52Z",
+  "started_at": "2026-11-29T18:42:26Z",
   "step": "impl",
-  "tool_log_sha256": "ae35c7fe3c655c941cbbca2c1e4e5c20c4933ade7237e8e14dc43d15dfdc5e15",
+  "tool_log_sha256": "e3199b61481f583e09802c98ebe4512c8d9e31e97a770ab6b9b38ba3188bdca2",
   "tsl_version": "0.1.7",
   "verifier": {
     "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
     "profile": "node-22@1",
     "steps": [
       {
-        "duration_ms": 8562,
+        "duration_ms": 8547,
         "exit_code": 0,
         "name": "build",
         "report_sha256": null,
         "status": "pass"
       },
       {
-        "duration_ms": 17937,
+        "duration_ms": 17359,
         "exit_code": 0,
         "name": "test",
         "report_sha256": null,
         "status": "pass"
       },
       {
-        "duration_ms": 3984,
+        "duration_ms": 4000,
         "exit_code": 0,
         "name": "lint",
         "report_sha256": "9300676fcee7fc85b159e9b355308d04d191436e7e96d8a93deec97410a6f27e",
         "status": "pass"
       },
       {
-        "duration_ms": 723717,
-        "exit_code": null,
+        "duration_ms": 49515,
+        "exit_code": 0,
         "name": "sast",
-        "report_sha256": "d76b524eebbf7d7339b05abda0ce9d9f86131ac7fe1c50cd954223a8f02515e0",
-        "status": "fail"
+        "report_sha256": "1a452bf5163024cb13c020c08c2d8064d6196c5a99d5f3ad647e1a432fc38d89",
+        "status": "pass"
       },
       {
-        "duration_ms": 1437,
+        "duration_ms": 1359,
         "exit_code": 0,
         "name": "secrets",
         "report_sha256": "5a1cea4400bf5f18180b6d2eff35db1be83f6e03aa19603fd628c0484b8d90a3",

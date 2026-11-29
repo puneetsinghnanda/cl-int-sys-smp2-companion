@@ -1,23 +1,28 @@
 {
   "artifact_path": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/impl.md",
-  "artifact_sha256": "d137c538d4ba4d476921b0194b4d3f3d52175272a72930247288069dfc13be67",
-  "attempt": 2,
-  "band": null,
-  "caps": [
-    "reviewer-missing"
-  ],
-  "checks_sha256": "99ca26430262a54aff0a8026122392d1f4e8236fc3fc8426d6ee5228e53f4ac1",
+  "artifact_sha256": "024d353d745d8628771d025227fe343f645429709018241551e9bb17715c695b",
+  "attempt": 3,
+  "band": "Low",
+  "caps": [],
+  "checks_sha256": "2f01fcddffe66ff2cf48da9fb0000dd86e67921d290d130f66814b41f133af54",
   "claims": {
-    "total": 5,
-    "verified": 5
+    "total": 8,
+    "verified": 8
   },
-  "decided_at": "2026-11-29T18:32:56Z",
+  "decided_at": "2026-11-29T18:46:34Z",
   "decided_by": "tsl@0.1.7",
   "findings_dropped": [],
-  "findings_kept": [],
-  "gate_failures": [
-    "H3"
+  "findings_kept": [
+    {
+      "id": "F-1",
+      "severity": "blocker"
+    },
+    {
+      "id": "F-2",
+      "severity": "minor"
+    }
   ],
+  "gate_failures": [],
   "inputs": [
     {
       "path": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md",
@@ -31,7 +36,7 @@
     }
   ],
   "key_id": "key_01M77FBDN0DQ96SZ33BBPACWN4",
-  "outcome": "RETRY",
+  "outcome": "NEEDS-INPUT",
   "pack": {
     "manifest_sha256": "ee4ca4306fab86d572b5327f8dce31f162c4e7d1c62650e72930ea3597e28840",
     "signed_at": "2026-11-12T08:22:30Z",
@@ -39,31 +44,31 @@
       "sample-system": "7681f87749883d71abb4011d118366ca1242e1cc"
     }
   },
-  "prev_attempt_sha256": "8d42c6455b978923f7d8c5bcb5c944d8aff5b7c7ec0c358a0a8a0ca4bafc1bb6",
+  "prev_attempt_sha256": "8cb6a421f52a2c7b9465b8711fff9a4e5c64851efab36f1b17cc60f5dfa3c666",
   "product_changes": [
     {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diff_sha256": "5b75a00f27fa44bc5c6d9474a73ed8b82a8f65f0957198f934d2c7b70b78b688",
       "repo": "sample-system",
-      "tree_sha": "f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"
+      "tree_sha": "8cef2a28b6b1d21c2eba943b7db48c48fb39b5ba"
     }
   ],
-  "review_sha256": "48e66f1b3106d5884afee7b1aad61cdf1e245cb12b2da4ef228734e8bba54520",
+  "review_sha256": "32659f38f62333d5a7bec2ae4dc0debdd8da8f47683305f0b4fc823972670143",
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "schema": "verification.v1",
   "signals": {
     "S1": 1.0,
     "S2": 1.0,
-    "S3": null,
-    "S4": 2,
+    "S3": 4.7,
+    "S4": 1,
     "S5": "fresh",
     "S6": {
-      "files": 0,
-      "lines": 0,
+      "files": 1,
+      "lines": 21,
       "sensitive": false
     }
   },
-  "signature": "EATXY9y30eHQPoAB9KqYBttR1sO7X8HwZwSrkqgdDHIjF65mnX4B8IY2wRkWFB5GZxA2XFPxG6JD0NyI5ryJCw",
+  "signature": "odbiqaHu9uaD0C6SYsY2fslpUgbftLETK5fbwbDr0Ya6EQEg5oMzLSUnAh8OMpWXihk8IwuCkuORsl5mJWgGCA",
   "skill": "implement@1.4.0",
   "step": "impl",
   "thresholds_sha256": "72bf8f26aa09d089ce8248c2536093c82c82c26d20474148652ad1453902b5f7"
