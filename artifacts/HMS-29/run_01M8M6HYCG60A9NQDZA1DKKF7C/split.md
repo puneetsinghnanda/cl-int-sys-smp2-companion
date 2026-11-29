@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8M6HYCG60A9NQDZA1DKKF7C
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.5.0
 inputs:
   - path: artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md
@@ -53,6 +53,9 @@ known: [S-1, S-2, S-3, S-4, S-5]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-5 AC5 checks specialization rows with and without doctors against the Settings page before HMS-29."
 stories:
   - id: S-1
     title: Open a department's doctors from its Doctors count
@@ -110,6 +113,8 @@ stories:
         text: "Given staff open the doctor list directly, not from a Settings count, when it loads, then its filters, columns and paging are as before HMS-29."
       - id: AC4
         text: "Given staff opened the doctor list from a department's Doctors count, when they change the department filter to another department, then the list updates the same way a filter change did before HMS-29."
+      - id: AC5
+        text: "Given a specialization used by 3 doctors and another specialization used by 0 doctors, when staff view the Settings page, then the name, status and actions of both specialization rows show as before HMS-29, and only the Doctors number 3 has become a link."
 ---
 # Stories: HMS-29
 
@@ -142,6 +147,9 @@ stories:
 - AC2: A department row with 0 doctors is exactly as before, including its actions.
 - AC3: The doctor list opened directly shows its filters, columns and paging as before (C11).
 - AC4: After arriving from a count link, changing the department filter behaves as before.
+- AC5: Specialization rows with 3 doctors and with 0 doctors keep their name, status and actions as before; only the number 3 became a link (C10).
+
+Resolves F-1: S-5 AC5 checks specialization rows with and without doctors against the Settings page before HMS-29.
 
 ## Known
 - S-1: built from known REQ-1, REQ-3, REQ-4 and REQ-6.

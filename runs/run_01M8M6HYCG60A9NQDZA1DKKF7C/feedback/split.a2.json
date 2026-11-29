@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Given staff opened the doctor list from a department's Doctors count, when they change the department filter to another department",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-5"
+        },
+        {
+          "quote": "the link uses its existing filters",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-9 (doctor list unchanged) has a department-link and a specialization-link partition; S-5 AC4 only checks a filter change after arriving from a department count, so a regression after arriving from a specialization count would pass."
+    }
+  ],
+  "from_attempt": 2,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "schema": "feedback.v1",
+  "step": "split"
+}

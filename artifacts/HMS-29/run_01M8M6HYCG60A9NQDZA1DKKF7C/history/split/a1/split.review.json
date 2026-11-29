@@ -1,0 +1,248 @@
+{
+  "artifact_sha256": "fe0fd35eae0be6cc638322162e93e1a81ba16c716a6d750d08415ef215ef8090",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "The Settings page is the web route",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#claim:C1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The doctor list is the web route",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#claim:C2"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "is a link to the doctor list filtered to that department",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-1"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "is a link to the doctor list filtered to that specialization",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-2"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The link sets no status filter",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-3"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "as its total across all pages",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-4"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A Doctors count of 0 is shown as",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-5"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The count link behaves the same for Active and",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-6"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "3 doctors in Cardiology",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-7"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Apart from the Doctors count link, the Settings page is",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-8"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "the link uses its existing filters",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "kept for history but not offered for new use",
+          "ref": "context/glossary.md#inactive"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a department used by 3 doctors, when staff view the Settings page, then its name, status and actions show as before HMS-29",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-5"
+        },
+        {
+          "quote": "Apart from the Doctors count link, the Settings page is",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-8"
+        }
+      ],
+      "claim_ref": "C10",
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add an S-5 AC: a specialization row with 3 doctors shows name, status and actions as before HMS-29, only the number becoming a link.",
+      "text": "REQ-8 (Settings page unchanged) has a department-row partition and a specialization-row partition; S-5 only checks department rows, so a regression in specialization rows would pass."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given an Inactive department used by 0 doctors",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-3"
+        },
+        {
+          "quote": "The count link behaves the same for Active and",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-6"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add S-3 AC4: an Inactive specialization used by 0 doctors shows 0 as plain text, not a link.",
+      "text": "REQ-6 applies to departments and specializations alike, but S-3 checks the 0-count plain-text rule for an Inactive department only, not an Inactive specialization."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Given a department is used by more doctors than one page of the doctor list shows",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-1"
+        },
+        {
+          "quote": "since the doctor list shows 20 per page (DOC-2)",
+          "ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-01"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Use 21 doctors, derived inline from the 20-per-page value cited in A-01, in S-1 AC3 and S-2 AC3.",
+      "text": "The paging ACs say only 'more doctors than one page shows'; A-01 gives 20 per page, so the sharpest boundary (21 doctors: count 21, total 21, one doctor on page 2) could be stated and derived inline."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "The rest of the Settings page and the doctor list stay as they are",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-5"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Split S-5 into one story for REQ-8 and one for REQ-9.",
+      "text": "S-5 bundles two outcomes from separate constraints (Settings page unchanged, doctor list unchanged); they would be independent if split."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "AC2: Any status, Inactive doctor listed (C5).",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#stories"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Write body ACs as short but complete sentences naming the entry and the expected result.",
+      "text": "Body summaries of some ACs are fragments that lose the Given/When/Then of the front matter, for example S-2 AC2."
+    }
+  ],
+  "package_sha256": "1286f7e9ca78a127a0a5881953ff102bdf94893a67eab7b46a9479e66094fe31",
+  "questions": [],
+  "recorded_at": "2026-11-29T18:00:43Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All nine known REQs (REQ-1..REQ-9) are traced by at least one story; the intent has no assumed REQs.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "S-1..S-4 each carry one outcome; S-5 bundles two separate constraints (Settings page unchanged and doctor list unchanged).",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "ACs are Given/When/Then and discriminate well (cross-filter distractors, Inactive doctor, singular name), but the REQ-8 specialization-row partition is missing and the Inactive specialization 0-count case is absent.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "Values 3, 1, 0 and Cardiology come from REQ-5 and REQ-7 examples; the paging case is phrased relative to the existing page size rather than inventing a number.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Readable and consistent terms; some body summaries are terse fragments that drop the Given/When/Then of the front-matter ACs.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.45,
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}
