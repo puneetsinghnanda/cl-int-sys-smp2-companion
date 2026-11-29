@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "when staff cancel it with a reason, then its status is Cancelled and the reason is stored.",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-4"
+        },
+        {
+          "quote": "as for a `Scheduled` appointment",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-7"
+        },
+        {
+          "quote": "called off before it took place, with a reason",
+          "ref": "context/glossary.md#cancelled"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-7 makes Stale changeable 'as for a Scheduled appointment', so the cancel-needs-a-reason rule applies, but S-4 only tests cancel with a reason; no AC shows a Stale cancel without a reason is refused."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "feedback.v1",
+  "step": "split"
+}

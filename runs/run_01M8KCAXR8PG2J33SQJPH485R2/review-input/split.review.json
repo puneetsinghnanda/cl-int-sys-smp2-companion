@@ -1,0 +1,77 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "step": "split",
+  "attempt": 1,
+  "artifact_sha256": "29eabe85c1616298d47098a1fceace718b2acd6b2e32344df2010fe429f7b6a4",
+  "package_sha256": "69782bb92d72d70eae4301a289c176d224a34f8e427f3303489bb124e12bd226",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "SS-R1", "score": 5, "reason": "All twelve known REQs of the intent (REQ-1..REQ-12) are traced by at least one story; no assumed REQs exist."},
+    {"id": "SS-R2", "score": 4, "reason": "Stories are small with one outcome each; S-1 bundles status, job and event (REQ-1/2/6/8) but still yields one observable outcome."},
+    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then with a real time-zone boundary (02:00 local = 20:30 UTC prior day) and 24h +/-1 min cases; missing the cancel-without-reason partition for Stale and a repeat-job-run case."},
+    {"id": "SS-R4", "score": 5, "reason": "24h comes from A-01, actor system from A-04, Asia/Kolkata from the baseline, glossary text from A-07; times are test fixtures with the UTC offset derived inline."},
+    {"id": "SS-R5", "score": 4, "reason": "Readable and consistent terms; body ACs abbreviate the front-matter ACs, and S-5 AC4 joins two partitions with 'or'."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "REQ-7 makes Stale changeable 'as for a Scheduled appointment', so the cancel-needs-a-reason rule applies, but S-4 only tests cancel with a reason; no AC shows a Stale cancel without a reason is refused.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-4", "quote": "when staff cancel it with a reason, then its status is Cancelled and the reason is stored."},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-7", "quote": "as for a `Scheduled` appointment"},
+        {"ref": "context/glossary.md#cancelled", "quote": "called off before it took place, with a reason"}
+      ],
+      "suggested_fix": "Add an S-4 AC: Given a Stale appointment, when staff cancel it without a reason, then the cancel is refused and it stays Stale."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "No AC runs the job a second time over an already Stale appointment; an implementation that re-marks Stale rows each run and writes duplicate appointment_event rows would pass S-1.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-1", "quote": "it shows one new appointment_event for the change to Stale with actor system"},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-8", "quote": "Each time an appointment is marked Stale an `appointment_event` row is written with actor `system`."}
+      ],
+      "suggested_fix": "Add an AC: Given the appointment of AC1 already Stale, when the job runs again, then no further appointment_event is written."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "S-2 AC3 cancels at 06:00, after the 02:00 start, while the glossary defines Cancelled as called off before it took place; the fixture may hit an existing rule. REQ-5 allows it, so the conflict should be noted for design.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-2", "quote": "that staff cancel with a reason at 06:00 local on 11 November"},
+        {"ref": "context/glossary.md#cancelled", "quote": "An appointment called off before it took place"}
+      ],
+      "suggested_fix": "Note the glossary mismatch in S-2, or pick a cancel time the current rules accept and state why."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "S-5 AC4 joins two booking-rule partitions (past slot, outside availability) with 'or', so a test of only one passes it; two ACs would make each rule checkable on its own.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-5", "quote": "reschedule it to a slot in the past or outside the doctor's availability"}
+      ],
+      "suggested_fix": "Split AC4 into one AC for a past slot and one for a slot outside availability."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "COMPLETED, CANCELLED or NO_SHOW"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#booking-rules", "quote": "A slot is free only inside the doctor's availability, in the future and not overlapping a Scheduled"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/glossary.md#cancelled", "quote": "called off before it took place, with a reason"}]}
+  ],
+  "questions": []
+}
