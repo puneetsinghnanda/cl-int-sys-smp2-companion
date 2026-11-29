@@ -1,0 +1,91 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "step": "req",
+  "attempt": 2,
+  "artifact_sha256": "4ee87faf04c058dab019f4cd16988907b94fab9231c5fa12de8545fc93349dba",
+  "package_sha256": "a982ea67d57be52ff61f3988be7eed7a3c0e6b19eebfb2d7888d7b2bf7dd5f04",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "RR-R1", "score": 5, "reason": "All six acceptance criteria map to REQ-1..REQ-9; AC1 and AC6 are split per entry kind/page; non-asks (delete rule, renaming, glossary entries) are out of scope with reasons."},
+    {"id": "RR-R2", "score": 4, "reason": "REQs are atomic and checkable; REQ-4 also carries a paging clause that overlaps REQ-9's unchanged-doctor-list constraint."},
+    {"id": "RR-R3", "score": 4, "reason": "Every known REQ cites the ticket or an IDE answer, and all ten claims hold. The Summary adds a same-tab default that C10 does not back, and A-03 is credited with a tech-lead follow-up the answer never gave."},
+    {"id": "RR-R4", "score": 5, "reason": "The ticket does not clash with the baseline goals or constraints, and the glossary gap was asked and answered (A-03)."},
+    {"id": "RR-R5", "score": 4, "reason": "The IDE questions were well routed and had real options. The open choice of code base (pinned SHA vs the newer checkout) sits in Out of scope and is not raised as a question."},
+    {"id": "RR-R6", "score": 5, "reason": "Plain wording; Inactive and Front-desk staff follow the glossary; missing glossary terms are listed openly."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The Summary sets a behaviour that is not a requirement: the link opens in the same tab. Its basis, C10, only says a tile opens its list, not in which tab. This is an untracked assumption.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#summary", "quote": "Default: the link opens in the same tab, as a dashboard tile does (C10)"},
+        {"ref": "context/glossary.md#tile", "quote": "selecting it opens the list behind the count"}
+      ],
+      "claim_ref": "C10",
+      "suggested_fix": "Either drop the same-tab default from the Summary, or record it as an assumed REQ with its basis stated as an inference, not as a fact from C10."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "A-03 is credited with deferring glossary entries to the tech lead. The user chose 'Use data model', not 'Ask the tech lead', and said nothing about adding entries later.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#out-of-scope", "quote": "This is left to the tech lead (A-03)."},
+        {"ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-03", "quote": "answer: Use data model"}
+      ],
+      "suggested_fix": "Keep glossary entries out of scope with the reason 'not asked by the ticket', and do not attribute the tech-lead follow-up to A-03."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "Which code base downstream steps should use (the pinned SHA or the checkout that already has HMS-29 code) is a human decision. The artifact puts it under Out of scope instead of raising it as a question.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#out-of-scope", "quote": "Design and implement should start from the pinned SHA, or confirm which base is intended."}
+      ],
+      "suggested_fix": "Move this to Open questions as a non-blocking question for the tech lead, with the options 'pinned SHA' and 'current checkout'."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "REQ-4 also states that the doctor list keeps its paging, which REQ-9 (doctor list unchanged) already covers. This blurs the single behaviour REQ-4 tests.",
+      "cites": [
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-4", "quote": "the list keeps its existing paging"},
+        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9", "quote": "the link uses its existing filters"}
+      ],
+      "suggested_fix": "Limit REQ-4 to 'total across all pages equals the Settings count' and leave paging to REQ-9."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#ui:/settings", "quote": "\"id\": \"ui:/settings\""}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#ui:/doctors", "quote": "\"id\": \"ui:/doctors\","}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ticket.md#L18-L19", "quote": "An entry used by any doctor cannot be"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ticket.md#L19-L20", "quote": "to go to the doctor list and set the filter by hand (DOC-2)"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/generated/db-schema.json#column:doctor.department_id", "quote": "\"name\": \"department_id\""}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/generated/db-schema.json#column:doctor.specialization_id", "quote": "\"name\": \"specialization_id\""}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/SettingsPage.tsx:RefList", "quote": "\"name\": \"RefList\""}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/glossary.md#inactive", "quote": "kept for history but not offered for new use"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/glossary.md#front-desk-staff", "quote": "user acts as `staff`"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/glossary.md#tile", "quote": "selecting it opens the list behind the count"}]}
+  ],
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "The product repo checkout is ahead of the pinned SHA 7681f87 and already has SettingsPage code labelled HMS-29. Should design and implement start from the pinned SHA or from the current checkout?",
+      "ask_role": "tech_lead",
+      "blocking": false,
+      "finding_ref": "F-3"
+    }
+  ]
+}

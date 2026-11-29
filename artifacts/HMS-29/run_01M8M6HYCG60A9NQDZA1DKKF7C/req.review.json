@@ -1,11 +1,186 @@
 {
-  "artifact_sha256": "5aa452903f8fef3f9d6f0fa2cb3f51ad87ccafb807f5ee81a6760b6362acefd3",
-  "attempt": 1,
-  "claims_checked": [],
-  "findings": [],
-  "package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "questions": [],
-  "recorded_at": "2026-11-29T17:52:50Z",
+  "artifact_sha256": "4ee87faf04c058dab019f4cd16988907b94fab9231c5fa12de8545fc93349dba",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"ui:/settings\"",
+          "ref": "context/generated/api-inventory.json#ui:/settings"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"ui:/doctors\",",
+          "ref": "context/generated/api-inventory.json#ui:/doctors"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "An entry used by any doctor cannot be",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ticket.md#L18-L19"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "to go to the doctor list and set the filter by hand (DOC-2)",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ticket.md#L19-L20"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"department_id\"",
+          "ref": "context/generated/db-schema.json#column:doctor.department_id"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"specialization_id\"",
+          "ref": "context/generated/db-schema.json#column:doctor.specialization_id"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"RefList\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/SettingsPage.tsx:RefList"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "kept for history but not offered for new use",
+          "ref": "context/glossary.md#inactive"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "user acts as `staff`",
+          "ref": "context/glossary.md#front-desk-staff"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "selecting it opens the list behind the count",
+          "ref": "context/glossary.md#tile"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Default: the link opens in the same tab, as a dashboard tile does (C10)",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#summary"
+        },
+        {
+          "quote": "selecting it opens the list behind the count",
+          "ref": "context/glossary.md#tile"
+        }
+      ],
+      "claim_ref": "C10",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Either drop the same-tab default from the Summary, or record it as an assumed REQ with its basis stated as an inference, not as a fact from C10.",
+      "text": "The Summary sets a behaviour that is not a requirement: the link opens in the same tab. Its basis, C10, only says a tile opens its list, not in which tab. This is an untracked assumption."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "This is left to the tech lead (A-03).",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#out-of-scope"
+        },
+        {
+          "quote": "answer: Use data model",
+          "ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-03"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Keep glossary entries out of scope with the reason 'not asked by the ticket', and do not attribute the tech-lead follow-up to A-03.",
+      "text": "A-03 is credited with deferring glossary entries to the tech lead. The user chose 'Use data model', not 'Ask the tech lead', and said nothing about adding entries later."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Design and implement should start from the pinned SHA, or confirm which base is intended.",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#out-of-scope"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Move this to Open questions as a non-blocking question for the tech lead, with the options 'pinned SHA' and 'current checkout'.",
+      "text": "Which code base downstream steps should use (the pinned SHA or the checkout that already has HMS-29 code) is a human decision. The artifact puts it under Out of scope instead of raising it as a question."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "the list keeps its existing paging",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-4"
+        },
+        {
+          "quote": "the link uses its existing filters",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Limit REQ-4 to 'total across all pages equals the Settings count' and leave paging to REQ-9.",
+      "text": "REQ-4 also states that the doctor list keeps its paging, which REQ-9 (doctor list unchanged) already covers. This blurs the single behaviour REQ-4 tests."
+    }
+  ],
+  "package_sha256": "a982ea67d57be52ff61f3988be7eed7a3c0e6b19eebfb2d7888d7b2bf7dd5f04",
+  "questions": [
+    {
+      "ask_role": "tech_lead",
+      "blocking": false,
+      "finding_ref": "F-3",
+      "id": "Q-1",
+      "text": "The product repo checkout is ahead of the pinned SHA 7681f87 and already has SettingsPage code labelled HMS-29. Should design and implement start from the pinned SHA or from the current checkout?"
+    }
+  ],
+  "recorded_at": "2026-11-29T17:57:21Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -13,11 +188,41 @@
     "skill": "review",
     "version": "0.1.7"
   },
-  "rubric_items": [],
-  "rubric_score": null,
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All six acceptance criteria map to REQ-1..REQ-9; AC1 and AC6 are split per entry kind/page; non-asks (delete rule, renaming, glossary entries) are out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "REQs are atomic and checkable; REQ-4 also carries a paging clause that overlaps REQ-9's unchanged-doctor-list constraint.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every known REQ cites the ticket or an IDE answer, and all ten claims hold. The Summary adds a same-tab default that C10 does not back, and A-03 is credited with a tech-lead follow-up the answer never gave.",
+      "score": 4
+    },
+    {
+      "id": "RR-R4",
+      "reason": "The ticket does not clash with the baseline goals or constraints, and the glossary gap was asked and answered (A-03).",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "The IDE questions were well routed and had real options. The open choice of code base (pinned SHA vs the newer checkout) sits in Out of scope and is not raised as a question.",
+      "score": 4
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain wording; Inactive and Front-desk staff follow the glossary; missing glossary terms are listed openly.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.45,
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "schema": "review.v1",
-  "status": "could_not_review",
-  "status_reason": "not reviewed: gate H5 failed",
+  "status": "ok",
   "step": "req"
 }
