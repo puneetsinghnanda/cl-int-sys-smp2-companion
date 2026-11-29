@@ -7,7 +7,7 @@
   "branch": {
     "sample-system": {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "head_sha": "f3c3ad0c80684c36ad44f19c2f563b3c7ab82d6b",
+      "head_sha": "04b30616e3dfe291320eab6d2ca0db78ee0aff17",
       "name": "tsl/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C"
     }
   },
@@ -15,7 +15,7 @@
   "cursor": null,
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-29T18:53:28Z",
+  "heartbeat_at": "2026-11-29T19:02:50Z",
   "owner": "key_01M77FBDN0DQ96SZ33BBPACWN4",
   "owner_pseudonym": "eng-1df5",
   "pack": {
@@ -56,7 +56,7 @@
     "open_non_blocking": 0,
     "round": 2
   },
-  "rev": 44,
+  "rev": 50,
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "schema": "run-state.v1",
   "status": "RUNNING",
@@ -350,7 +350,40 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ut.md",
+          "artifact_sha256": "2a8dba3902ed20a53c4bbc22f96b4f8dfda96200f751b6094b25cfe2a6791f6c",
+          "band": "High",
+          "cause": "first",
+          "decided_at": "2026-11-29T19:02:50Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "db96251149f08f26eb46e84db811c01ed097f1b02174dd971b116cb13c4042ad",
+              "step": "impl"
+            },
+            {
+              "name": "stories",
+              "sha256": "490a4a4869b22b24cf30048778ff26f321b7805bf549411ebec627234bc4ebe2",
+              "step": "split"
+            }
+          ],
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ut.verification.json",
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "unit-test@1.4.0",
+          "skill_started_at": "2026-11-29T18:56:49Z",
+          "started_at": "2026-11-29T18:53:47Z",
+          "write_rejects": 1
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -359,7 +392,7 @@
       },
       "id": "ut",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -382,7 +415,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-29",
-  "updated_at": "2026-11-29T18:53:28Z",
+  "updated_at": "2026-11-29T19:02:50Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "6ccd13fd6839200ae602cc359d1e2b11f20413fb015347f14790e6186f1cd912"
 }

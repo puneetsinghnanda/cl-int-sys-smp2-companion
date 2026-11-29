@@ -1,0 +1,285 @@
+{
+  "artifact_sha256": "2a8dba3902ed20a53c4bbc22f96b4f8dfda96200f751b6094b25cfe2a6791f6c",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DoctorsPage.test.tsx"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "other pages have no web tests",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "departments: 'departmentId', specializations: 'specializationId'",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L12"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "count === 1 ? 'doctor' : 'doctors'",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "query({ [DOCTOR_FILTER[kind]]: e.id })",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{e.doctorCount > 0 ? (",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L71"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "departmentId: params.get('departmentId')",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L21"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "specializationId: params.get('specializationId')",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<option value=\"\">Any status</option>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L56"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Pagination page={list.data.page}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "vi.unstubAllGlobals();",
+          "ref": "sample-system:web/src/__tests__/setup.ts#L6"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "DOC-2: lists 20 per page by name, with search and filters",
+          "ref": "context/generated/test-layout.json#test:sample-system:api/test/doctors.test.ts"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "with \"doctor\" (singular) when the count is 1",
+          "ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "the list's total across all pages equals the count",
+          "ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{error && <ErrorBanner message={error} />}",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L56"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a specialization is used by more doctors than one page of the doctor list shows",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-2"
+        },
+        {
+          "quote": "name: '25 doctors in Test Department 006'",
+          "ref": "sample-system:web/src/__tests__/SettingsPage.test.tsx#L252"
+        },
+        {
+          "quote": "S-2: specialization links, their filter, Any status and Inactive specializations are tested",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ut.md#known"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add a specialization variant of the REQ-4 paging test and a drill-through for the Inactive specialization. Otherwise, note the partial cover of S-2 AC3/AC4 in Known or Unknown.",
+      "text": "S-2 AC3 (specialization count over one page, reached via paging) has no test: only a department count of 25 is paged. The Inactive specialization is checked only at href level, with no drill-through. Known S-2 does not mention either gap."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "S-5: the name, status and actions cells and the table headers stay as they were (C9).",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ut.md#known"
+        },
+        {
+          "quote": "A count of 0 renders `e.doctorCount` as plain text.",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/ut.md#claim:C9"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Cite the REQ-8 test or a claim about the unchanged cells and actions instead of C9.",
+      "text": "Known S-5 (name, status, actions and headers unchanged) cites C9, but C9 only says a count of 0 renders as plain text. C9 does not support the S-5 statement."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "HMS-29 REQ-5 error: a failed list request renders no count link for that list",
+          "ref": "sample-system:web/src/__tests__/SettingsPage.test.tsx#L199"
+        },
+        {
+          "quote": "title: A Doctors count of 0 stays plain text",
+          "ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-3"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Rename the test to HMS-29 REQ-1, REQ-2 error, or HMS-29 error, so that it names the link behaviour it guards.",
+      "text": "The failed-list-load test is named REQ-5 error, but REQ-5 (S-3) is about a 0 count staying plain text. A failed load maps to no HMS-29 requirement, so the test name misleads."
+    }
+  ],
+  "package_sha256": "aa07da23b0adb9cb11c6a545b33f18fcec2f07191130295a2c9bbdda53162df5",
+  "questions": [],
+  "recorded_at": "2026-11-29T19:02:41Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "DOCTOR_FILTER, doctorsLinkLabel, the >0 link and the 0 plain-text branch are all tested, and so is the drill-through. Specialization paging (S-2 AC3) and the Inactive specialization drill-through (S-2 AC4) are only partly covered.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "The assertions check observable results: exact hrefs, accessible names, select values, the Any status option text, fetch query params, page text and row counts.",
+      "score": 5
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Edges covered: count 0 (Active and Inactive), count 1 singular, >20 paging, direct open and a failed departments load. The error path is tested for departments only.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest + jsdom + Testing Library in web/src/__tests__, test names start with HMS-29 REQ-n like the HMS-6 tests, and the shared setup unstubs fetch.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No test counts or coverage are stated. Coverage is said to be skipped, and checks.json confirms coverage status skip. The test step passed in the verifier.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.5,
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
