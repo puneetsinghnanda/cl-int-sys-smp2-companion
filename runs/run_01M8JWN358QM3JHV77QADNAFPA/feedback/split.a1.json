@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "when the time reaches 01:30 local on 11 March (20:00 UTC on 10 March, past 24h after start), then its status is Stale.",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#item:S-1"
+        },
+        {
+          "quote": "options: 24h after start (proposed default) | End of next local day | 24h after end",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-01"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "S-1 AC1 checks Stale 30 min after the 24h-after-start deadline and gives no ends_at; an implementation using 24h after end (a rejected A-01 option) with a 30-min slot also yields Stale at 01:30. No AC pins the exact 24h boundary either."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "feedback.v1",
+  "step": "split"
+}
