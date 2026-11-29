@@ -1,0 +1,107 @@
+{
+  "artifact_sha256": "8379f7b945569d81198283c78915df9e6df437109cdcf12a31f4d60f213f5231",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Migration __appointment_stale_status.sql (widen status and event CHECKs)",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "New SQL files only, never edits to merged ones.",
+          "ref": "context/conventions.md#database-changes"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The new migration must also widen the appointment_event.event CHECK (line 35) to allow STALE.",
+          "ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-14"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sensitive_paths: [\"**/auth/**\", \"**/migrations/**\", \".github/**\"]",
+          "ref": "tsl.yaml#L37"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "head_sha: f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#L21"
+        },
+        {
+          "quote": "No product files were edited in this attempt.",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Set head_sha equal to base_sha when nothing changed, or state what commit f2b2e60 contains.",
+      "text": "The code record lists no files and an empty-string diff hash, yet head_sha differs from base_sha. The summary says no product files were edited, so the differing head is unexplained."
+    }
+  ],
+  "package_sha256": "96041f4e115dd09f4e159271d7ed1f30955c5c8a1fa434dbec431bcb9a4acb68",
+  "questions": [],
+  "recorded_at": "2026-11-29T10:38:48Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "No component built yet, but stopping is correct: CO-1 needs a sensitive path. The planned file list maps CO-1 to CO-8 exactly to the design's components.",
+      "score": 3
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Plans a new timestamped SQL file rather than editing the merged migration, per conventions database-changes; SQL in repositories, rules in services as designed.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "No edits made; the plan touches 8 files, inside the 15-file limit, with no unrelated files.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "No code yet, so error handling cannot be assessed; the artifact correctly avoids a partial change that would write a status the DB rejects.",
+      "score": 3
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary matches the empty diff (empty-string diff sha, files: []), but head_sha differs from base_sha without explanation.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 3.9,
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
