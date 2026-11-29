@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "3bb4abe61847c5070113e5be9dff4245cb8f75f5a2a292da8ec660392078c1f4",
-  "attempt": 1,
+  "artifact_sha256": "252f89c52096793dc2f0024960ee8e368199d4caf2f6ec08be72bfca9f0f81e6",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -25,8 +25,8 @@
     {
       "cites": [
         {
-          "quote": "\"name\": \"AppointmentStatus\"",
-          "ref": "context/generated/module-map.json#sym:sample-system:web/src/api/types.ts:AppointmentStatus"
+          "quote": "export type AppointmentStatus = 'SCHEDULED' | 'COMPLETED' | 'CANCELLED' | 'NO_SHOW';",
+          "ref": "sample-system:web/src/api/types.ts#L3"
         }
       ],
       "claim_id": "C3",
@@ -87,6 +87,10 @@
         {
           "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'))",
           "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10"
+        },
+        {
+          "quote": "answer: Yes, confirm",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-09"
         }
       ],
       "claim_id": "C9",
@@ -115,8 +119,8 @@
     {
       "cites": [
         {
-          "quote": "\"path\": \"web/src/components/StatusBadge.tsx\"",
-          "ref": "context/generated/module-map.json#sym:sample-system:web/src/components/StatusBadge.tsx:StatusBadge"
+          "quote": "import { STATUS_LABEL } from '../lib/format';",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L2"
         }
       ],
       "claim_id": "C12",
@@ -125,8 +129,8 @@
     {
       "cites": [
         {
-          "quote": "\"name\": \"AppointmentDetailPage\"",
-          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage"
+          "quote": "export function AppointmentDetailPage() {",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L22"
         }
       ],
       "claim_id": "C13",
@@ -225,7 +229,7 @@
     {
       "cites": [
         {
-          "quote": "**Proposed default:** Becomes Scheduled at the new time, under the normal booking rules",
+          "quote": "answer: A. Becomes Scheduled at the new time, under the normal booking rules",
           "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/open-questions.md#q-05"
         }
       ],
@@ -251,132 +255,129 @@
       ],
       "claim_id": "C25",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "correctness",
       "cites": [
         {
           "quote": "CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'))",
           "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35"
-        },
-        {
-          "quote": "replaces the appointment status CHECK so it also allows STALE",
-          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#components"
         }
       ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Extend CO-1 so the migration also replaces the appointment_event.event CHECK to allow STALE, and cite the migration line.",
-      "text": "appointment_event.event has a CHECK constraint that lists only BOOKED, RESCHEDULED, CANCELLED, COMPLETED and NO_SHOW. CO-1 only replaces the status CHECK, so inserting the STALE event fails and the sweep transaction rolls back."
+      "claim_id": "C26",
+      "verdict": "supported"
     },
     {
-      "category": "correctness",
       "cites": [
         {
           "quote": "history: AppointmentEvent[];",
           "ref": "sample-system:api/src/types.ts#L131"
-        },
-        {
-          "quote": "Field `events[].event` (string, not null): \"STALE\" for the Stale change.",
-          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#components"
         }
       ],
-      "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "Rename the EP-2 fields to history[].event, history[].actor and history[].at, and cite api/src/types.ts AppointmentDetail.",
-      "text": "EP-2 names the detail fields events[].event, events[].actor and events[].at, but GET /api/appointments/:id returns them under history (AppointmentDetail.history). Tests built from this design would test the wrong path."
+      "claim_id": "C27",
+      "verdict": "supported"
     },
     {
-      "category": "consistency",
       "cites": [
         {
-          "quote": "{name: \"events[].actor\", type: string, nullable: false, format: \"system for the Stale change, staff otherwise\", example: \"system\", status: known}",
-          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:EP-2"
+          "quote": "answer: Allow up to an hour late: keep the hourly sweep only, no read-time check",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/open-questions.md#q-01"
         }
       ],
-      "id": "F-3",
-      "severity": "minor",
-      "suggested_fix": "Cite types.ts/appointmentRepo.ts detail() to prove the fields, or mark them assumed.",
-      "text": "EP-2 is listed under assumed, and C24 says the field names must be confirmed, yet events[].event and events[].actor carry status: known."
+      "claim_id": "C28",
+      "verdict": "supported"
     },
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "when the time reaches 01:01 local on 11 March",
-          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#item:S-1"
-        },
-        {
-          "quote": "answer: Every hour, fixed: a constant in code, no setting",
-          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-10"
-        }
-      ],
-      "id": "F-4",
-      "severity": "major",
-      "suggested_fix": "Either get S-1 AC1 changed to allow up to an hour of sweep latency, or also derive Stale on read so AC1 holds at that instant.",
-      "text": "S-1 AC1 expects Stale at 01:01 local, one minute past the deadline. With the hourly sweep from A-10 the stored status can stay Scheduled for up to an hour. The design only redefines the test as a direct sweepStale(now) call, so AC1 as written is not served."
-    },
-    {
-      "category": "completeness",
       "cites": [
         {
           "quote": "UPDATE appointment SET starts_at = $2, ends_at = $3, updated_at = now(), updated_by = $4 WHERE id = $1",
           "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L157"
         }
       ],
-      "id": "F-5",
-      "severity": "minor",
-      "suggested_fix": "Add to CO-3 that move sets status = 'SCHEDULED' (or a new repo method that does).",
-      "text": "CO-5/EP-6 say reschedule sets a Stale appointment back to SCHEDULED, but AppointmentRepo.move only updates starts_at/ends_at. No component lists the change to move."
+      "claim_id": "C29",
+      "verdict": "supported"
     },
     {
-      "category": "completeness",
       "cites": [
-        {
-          "quote": "export const APPOINTMENT_STATUSES: readonly AppointmentStatus[] = ['SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'];",
-          "ref": "sample-system:api/src/types.ts#L5"
-        },
         {
           "quote": "const status = f.oneOf('status', APPOINTMENT_STATUSES);",
           "ref": "sample-system:api/src/services/appointmentService.ts#L35"
         }
       ],
-      "id": "F-6",
-      "severity": "minor",
-      "suggested_fix": "Name APPOINTMENT_STATUSES in CO-2 (and its web counterpart in CO-8, if one exists).",
-      "text": "CO-2 changes only the AppointmentStatus type. The list filter validates against the APPOINTMENT_STATUSES array, so a status=STALE filter on GET /api/appointments is rejected unless that array also gains STALE."
+      "claim_id": "C30",
+      "verdict": "supported"
     },
     {
-      "category": "other",
       "cites": [
         {
           "quote": "plan: free",
           "ref": "sample-system:render.yaml#L9"
-        },
-        {
-          "quote": "so one timer runs per deploy",
-          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#claim:C17"
         }
       ],
-      "id": "F-7",
-      "severity": "minor",
-      "suggested_fix": "Add a trade-off line about the idle delay; the run-at-start sweep partly covers it.",
-      "text": "Missing trade-off line: the API runs on Render's free plan, where an idle service sleeps, so the in-process timer does not run until the next request wakes it. The design argues one timer per deploy but does not mention this delay."
+      "claim_id": "C31",
+      "verdict": "supported"
     }
   ],
-  "package_sha256": "16c351bcf09a0d59b2815f4598a92f341c023fe62eb57d22a317d5587dcb1e05",
-  "questions": [
+  "findings": [
     {
-      "ask_role": "product_owner",
-      "blocking": true,
-      "finding_ref": "F-4",
-      "id": "Q-1",
-      "text": "With the hourly sweep you chose, an appointment can show Scheduled for up to an hour past 24h after start. Should S-1 AC1 allow that hour of latency, or must Stale show at the exact deadline (needs a read-time check)?"
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "export const STATUS_LABEL: Record<AppointmentStatus, string> = {",
+          "ref": "sample-system:web/src/lib/format.ts#L36"
+        },
+        {
+          "quote": "STATUS_LABEL[status]",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L5"
+        },
+        {
+          "quote": "{Object.entries(STATUS_LABEL).map(([v, l])",
+          "ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L34"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Name web/src/lib/format.ts STATUS_LABEL in CO-8 with the label STALE: 'Stale', and note that it also feeds the list filter.",
+      "text": "CO-8 says StatusBadge shows Stale, but the labels come from STATUS_LABEL in web/src/lib/format.ts. It is a Record<AppointmentStatus, string>, so it must gain STALE, and it also drives the AppointmentsPage status filter. No component names that file."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "NO_SHOW: 'Marked no-show',",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L13-L19"
+        },
+        {
+          "quote": "{EVENT_LABEL[e.event] ?? e.event}",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L92"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add a STALE label (for example 'Marked stale') to EVENT_LABEL in CO-9.",
+      "text": "The history list labels events through EVENT_LABEL, which has no STALE entry, so the Stale event shows the raw value STALE. CO-9 changes only the actions on AppointmentDetailPage."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "export interface AppointmentEvent {",
+          "ref": "sample-system:api/src/types.ts#L119-L126"
+        },
+        {
+          "quote": "at: e.at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L107"
+        }
+      ],
+      "claim_ref": "C24",
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Cite api/src/types.ts#L119-L126 and appointmentRepo.ts#L101-L108, and mark the EP-2 history fields known.",
+      "text": "EP-2 history fields and C24 are marked assumed, but product code proves them. AppointmentEvent declares event, actor and at as strings, and AppointmentRepo.detail maps at with toISOString. They could be known, with a cite."
     }
   ],
-  "recorded_at": "2026-11-29T05:53:24Z",
+  "package_sha256": "656e570c85cc2c8b4531d0ca3b1b1949628e82e16ae1b9db0106826d896ebc7e",
+  "questions": [],
+  "recorded_at": "2026-11-29T06:01:33Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -387,36 +388,36 @@
   "rubric_items": [
     {
       "id": "DS-R1",
-      "reason": "Built on the existing route/service/repo layers, server.ts and the migration convention; the timer is the user's choice in A-06. The migration misses the appointment_event CHECK, and the repo move() path is not covered.",
-      "score": 4
+      "reason": "Built on the existing route/service/repo layers, server.ts shutdown, the migration convention and the exclusion constraints. The timer is the user's choice (A-06) and runs in the one existing process. The migration now covers both CHECKs.",
+      "score": 5
     },
     {
       "id": "DS-R2",
-      "reason": "Every story is mapped, but in production S-1 AC1 fails with the hourly sweep. The STALE event insert would also break the appointment_event CHECK, so S-1 and S-4 fail unless the migration is extended.",
-      "score": 3
+      "reason": "All four stories are mapped. S-1 AC1 latency is accepted by the product owner (q-01). The event CHECK, move setting SCHEDULED and the status filter are now covered, so S-1 to S-4 hold.",
+      "score": 5
     },
     {
       "id": "DS-R3",
-      "reason": "EP-2 names the detail fields events[].*, but the API returns history[] (AppointmentDetail.history). Two of those fields are marked known. Other fields have type, nullability, format and example.",
-      "score": 2
+      "reason": "EP fields now use history[] with type, nullability, format and example. Web label maps (STATUS_LABEL, EVENT_LABEL) are not named, so the exact UI text for Stale is left to implement.",
+      "score": 4
     },
     {
       "id": "DS-R4",
-      "reason": "Most choices are cited or decided by IDE answers, and the Assumed list says implement must confirm. EP-2 field names are stated as known without proof, and the event CHECK is missed even though the cited migration file has it.",
-      "score": 3
+      "reason": "Choices are cited or decided by IDE answers and q-01/q-05. CO-8 hedges on web status lists. EP-2 history fields are marked assumed although product code proves them.",
+      "score": 4
     },
     {
       "id": "DS-R5",
-      "reason": "Trade-offs are given for hourly latency and idempotency. There is no trade-off line for the free Render plan sleeping while idle, which delays the in-process timer.",
-      "score": 4
+      "reason": "Trade-offs are given for hourly latency, the free-plan idle sleep with the start-up sweep, and idempotency.",
+      "score": 5
     },
     {
       "id": "DS-R6",
-      "reason": "Clear, consistent ids and cross-references between the front matter and the body.",
+      "reason": "Clear, with consistent ids. The overview says markStale does it all in one statement, while CO-4 says one transaction.",
       "score": 4
     }
   ],
-  "rubric_score": 3.2,
+  "rubric_score": 4.6,
   "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
   "schema": "review.v1",
   "status": "ok",
