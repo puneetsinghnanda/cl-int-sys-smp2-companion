@@ -1,0 +1,158 @@
+{
+  "artifact_sha256": "3a93f70a5d43a3ec63c0454f824deadf6caabbb66fe07eef414d2063416ffbfd",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "[cutoff, actor],",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L181"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "WHERE status = 'SCHEDULED' AND starts_at <= $1",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L173"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "console.error(`[api] stale sweep failed: ${err instanceof Error ? err.message : String(err)}`)",
+          "ref": "sample-system:api/src/server.ts#L24"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every API request passes through `identify`, which sets the actor; routes call `requirePermission`.",
+          "ref": "context/architecture.md#identity"
+        },
+        {
+          "quote": "api/src/repositories/appointmentRepo.ts: CO-3 (markStale, move).",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/impl.md#changes"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const SYSTEM_ACTOR = 'system';",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L17"
+        },
+        {
+          "quote": "res.locals.actor = MVP_ACTOR;",
+          "ref": "sample-system:api/src/auth/identity.ts#L26"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ALTER TABLE appointment DROP CONSTRAINT appointment_status_check;",
+          "ref": "sample-system:db/migrations/20261129T060000__appointment_stale_status.sql#L3"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "limit the rows each run changes and loop until none are left",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/secrev.md#findings"
+        },
+        {
+          "quote": "return inTransaction(this.db, (tx) => new AppointmentRepo(tx).markStale(cutoff, SYSTEM_ACTOR));",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L141"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "State that each batch (UPDATE ... WHERE id IN (SELECT ... LIMIT n FOR UPDATE SKIP LOCKED)) runs and commits in its own transaction.",
+      "text": "SF-1's fix (limit rows, loop until none left) does not reduce lock hold time if the loop stays inside the single inTransaction that sweepStale opens. Each batch needs its own transaction."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "The attached SAST and secrets reports are included by hash only",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/secrev.md#summary"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add one line per scan with its result (for example: no findings), keeping the hash.",
+      "text": "The summary lists the SAST and secrets reports only by hash and does not say what they found, so a reader cannot tell from the review whether the scans were clean."
+    }
+  ],
+  "package_sha256": "44aa1527b780074bc819a6377cd9bbf9fe88fc449e3d7a1936c933b5f366e74d",
+  "questions": [],
+  "recorded_at": "2026-11-29T06:24:51Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "Checked the changed repo, service, server, migration and web page: no route added, SQL parameterised, actor fixed, logs carry only count or message. The unbounded sweep is the only real weakness, and it is reported.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "SF-1 and each claim point at the exact product line (appointmentRepo.ts#L173, #L181, server.ts#L24, appointmentService.ts#L17, migration #L3).",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Minor fits an availability risk limited to past-due Scheduled rows. No security-relevant issue is under-rated.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "The fix direction (row limit, loop) is clear. It leaves out that each batch must commit on its own, because sweepStale wraps markStale in one transaction.",
+      "score": 4
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives. SF-1 is real and stated with the correct scope.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.85,
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
