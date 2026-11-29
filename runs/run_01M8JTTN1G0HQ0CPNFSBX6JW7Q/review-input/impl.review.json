@@ -1,0 +1,62 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "step": "impl",
+  "attempt": 2,
+  "artifact_sha256": "04c61565507d4db3c571388e38dff5371348c49a0acc74f9cbae04587d9d6389",
+  "package_sha256": "9dccc826dde3bfba396e19685e218ff24654976354d53aff28b544d216240cb5",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.5,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 4, "reason": "All CO-1..CO-9 are built. Small gaps: markStale signatures differ from the design (cutoff / clock in place of now), and the Stale badge has no style rule."},
+    {"id": "IM-R2", "score": 5, "reason": "Migration is a new timestamped file, SQL is in the repository, rules are in the service, and the job log carries only the error message, as the conventions require."},
+    {"id": "IM-R3", "score": 5, "reason": "338 changed lines in 12 files, inside the 400/15 limits. Every file maps to a design component or to an HMS-34 test. The sensitive migration path is raised as Q-01."},
+    {"id": "IM-R4", "score": 4, "reason": "Job errors are caught and logged, reschedule overlaps go through guard() to a 409, and the open-status guard and the row lock handle races with the job. The only gap is the cosmetic badge style."},
+    {"id": "IM-R5", "score": 5, "reason": "Summary bullets match the code: a single CTE statement, the hourly job plus a run at start, the actions kept, move setting SCHEDULED. Test files are listed and explained."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "StatusBadge emits the class badge-stale, but styles.css has no .badge-stale rule. A Stale badge renders without a colour while every other status has one.",
+      "cites": [
+        {"ref": "sample-system:web/src/components/StatusBadge.tsx#L6", "quote": "badge badge-${status.toLowerCase()}"},
+        {"ref": "sample-system:web/src/styles.css#L79", "quote": ".badge-no_show { background: #f1e8fd; color: #5b2b9b; }"}
+      ],
+      "suggested_fix": "Add a .badge-stale rule to web/src/styles.css next to the other status badge rules."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "The design names AppointmentRepo.markStale(now, actor) and AppointmentService.markStale(now). The code takes a cutoff in the repo and reads the service clock instead. Behaviour is the same, but the names drift from the design.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#item:CO-3", "quote": "AppointmentRepo.markStale(now, actor) with STALE history events"},
+        {"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L165", "quote": "async markStale(cutoff: Date, actor: string): Promise<number> {"}
+      ]
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "tsl.yaml#L37", "quote": "sensitive_paths: [\"**/auth/**\", \"**/migrations/**\", \".github/**\"]"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md#item:CO-1", "quote": "Migration <UTC timestamp>__add_stale_status.sql widening the status and event checks"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/conventions.md#database-changes", "quote": "(`YYYYMMDDTHHMMSS__what.sql`)"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35", "quote": "CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'))"}]},
+    {"claim_id": "C5", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10", "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'))"}]},
+    {"claim_id": "C7", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L36", "quote": "export const STATUS_LABEL: Record<AppointmentStatus, string> = {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-04", "quote": "answer: New actor `system`"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-05", "quote": "answer: Every hour"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-07", "quote": "answer: Yes, at 24h or later (proposed default)"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-09", "quote": "answer: Put it in api/src/services"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/ide-answers.md#a-11", "quote": "answer: STALE (proposed default)"}]}
+  ],
+  "questions": []
+}

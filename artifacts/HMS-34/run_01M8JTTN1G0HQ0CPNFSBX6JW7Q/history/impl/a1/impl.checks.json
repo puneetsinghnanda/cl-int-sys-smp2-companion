@@ -1,0 +1,148 @@
+{
+  "artifact_sha256": "89722ee02a261e6120a915476939bf5e7c5864ff686db10dbe9bf61649d98b14",
+  "attempt": 1,
+  "finished_at": "2026-11-29T05:21:47Z",
+  "gates": [
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H1",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H2",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [
+        "E-H3-01",
+        "E-H3-02"
+      ],
+      "detail": "build exit 2; log runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/verifier/impl/a1/build.log: src/__tests__/format.test.ts(20,25): error TS2339: Property 'STALE' does not exist on type 'Record<AppointmentStatus, string>'. | npm error Lifecycle script `build` failed with error: | npm error code 2 | npm error path /cache/w/web | npm error workspace @hms/web@0.1.0 | npm error location /cache/w/web | npm error command failed | npm error command sh -c tsc -p tsconfig.json && vite build; test exit 1; log runs/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/verifier/impl/a1/test.log: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯ | npm error Lifecycle script `test` failed with error: | npm error code 1 | npm error path /cache/w/web | npm error workspace @hms/web@0.1.0 | npm error location /cache/w/web | npm error command failed | npm error command sh -c vitest run",
+      "id": "H3",
+      "pass": false,
+      "status": "fail"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H4",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H5",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H6",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H7",
+      "pass": true,
+      "status": "pass"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md",
+      "sha256": "526c713c41ecd150c8d547a332db24667ec08432e662e66d0f897d9448772520",
+      "verification_sha256": "e4e93737e1910c5094e8c226cd206ba5ef17b2f05af2706c9bdb2582031bf0c1"
+    },
+    {
+      "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/split.md",
+      "sha256": "347fa6f694ccaca3ba680897bbc0c4206d5c4e8096627f95d576198a17695ff2",
+      "verification_sha256": "484b57d21c5f450f1b71d87d866b6dbf3f2f26b32463e50749c0f16136990646"
+    }
+  ],
+  "product_changes": [
+    {
+      "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
+      "diff_sha256": "aa3b95157cf61234f13eb7ac9b8ffb4773a4b86b3707f2512e63c31164e43d01",
+      "files": [
+        "api/test/appointments-stale.test.ts",
+        "web/src/__tests__/AppointmentDetailPage.test.tsx",
+        "web/src/__tests__/AppointmentsPage.test.tsx",
+        "web/src/__tests__/format.test.ts"
+      ],
+      "lines_added": 265,
+      "lines_deleted": 1,
+      "repo": "sample-system",
+      "tree_sha": "341c9bddd317615ba0a3573baa3b9a5e7a3763cb"
+    }
+  ],
+  "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
+  "schema": "checks.v1",
+  "soft": [
+    {
+      "id": "GEN-SIZE-01",
+      "pass": true
+    },
+    {
+      "id": "GEN-UNK-01",
+      "pass": true
+    },
+    {
+      "id": "SC-INJ-01",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-11-29T05:20:39Z",
+  "step": "impl",
+  "tool_log_sha256": "24aba86982f5012c0f72b17fc63509a59e7ad55a24407fdd7ba95e3a6ba4e3a5",
+  "tsl_version": "0.1.7",
+  "verifier": {
+    "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 8711,
+        "exit_code": 2,
+        "name": "build",
+        "report_sha256": null,
+        "status": "fail"
+      },
+      {
+        "duration_ms": 26926,
+        "exit_code": 1,
+        "name": "test",
+        "report_sha256": null,
+        "status": "fail"
+      },
+      {
+        "duration_ms": 4585,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "49a41e500546128494823af614c46fadee9dfd3763c55f3f6925100afef7cad3",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 20539,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "87b5638cac37cd59c76dc7b71d9857db6c88e9ab26ceb5821fe172378b0d4539",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 492,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      }
+    ]
+  }
+}

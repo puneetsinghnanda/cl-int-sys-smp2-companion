@@ -1,23 +1,28 @@
 {
   "artifact_path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/impl.md",
-  "artifact_sha256": "89722ee02a261e6120a915476939bf5e7c5864ff686db10dbe9bf61649d98b14",
-  "attempt": 1,
-  "band": null,
-  "caps": [
-    "reviewer-missing"
-  ],
-  "checks_sha256": "97becb3804f90e38f64b0a5843aae21b74bc9760a8806476aa928c261bd4e329",
+  "artifact_sha256": "04c61565507d4db3c571388e38dff5371348c49a0acc74f9cbae04587d9d6389",
+  "attempt": 2,
+  "band": "Low",
+  "caps": [],
+  "checks_sha256": "224e2ab28875c0cc579957e8d578491ec88e6945ff5161ae0eb9c3d24987da6c",
   "claims": {
-    "total": 5,
-    "verified": 5
+    "total": 13,
+    "verified": 13
   },
-  "decided_at": "2026-11-29T05:21:47Z",
+  "decided_at": "2026-11-29T05:27:08Z",
   "decided_by": "tsl@0.1.7",
   "findings_dropped": [],
-  "findings_kept": [],
-  "gate_failures": [
-    "H3"
+  "findings_kept": [
+    {
+      "id": "F-1",
+      "severity": "minor"
+    },
+    {
+      "id": "F-2",
+      "severity": "minor"
+    }
   ],
+  "gate_failures": [],
   "inputs": [
     {
       "path": "artifacts/HMS-34/run_01M8JTTN1G0HQ0CPNFSBX6JW7Q/design.md",
@@ -31,7 +36,7 @@
     }
   ],
   "key_id": "key_01M4Z7PKRR1JEJ36QYKQVMVDPR",
-  "outcome": "RETRY",
+  "outcome": "ESCALATE",
   "pack": {
     "manifest_sha256": "ee4ca4306fab86d572b5327f8dce31f162c4e7d1c62650e72930ea3597e28840",
     "signed_at": "2026-11-12T08:22:30Z",
@@ -39,31 +44,31 @@
       "sample-system": "7681f87749883d71abb4011d118366ca1242e1cc"
     }
   },
-  "prev_attempt_sha256": null,
+  "prev_attempt_sha256": "2ce29eac842eeee5094e97d59271e99dd78eeb2efb01e639ead7a721f83b014d",
   "product_changes": [
     {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "diff_sha256": "aa3b95157cf61234f13eb7ac9b8ffb4773a4b86b3707f2512e63c31164e43d01",
+      "diff_sha256": "88cd2faae8074837e6ce35e827c171a93dd213be6763b9bbdf9d8480c6ba8999",
       "repo": "sample-system",
-      "tree_sha": "341c9bddd317615ba0a3573baa3b9a5e7a3763cb"
+      "tree_sha": "391dd2c224f3f059b8679e5ea4afe6a2120bda43"
     }
   ],
-  "review_sha256": "f6179bc19fc02cb92f8f05bb8120d2cbc1b08ab6bc34bcee36f1799ca5368fb0",
+  "review_sha256": "3421f10b918abd9a52bc5bb07b9a79ed559f6354817d12811b66b4bce39a125c",
   "run_id": "run_01M8JTTN1G0HQ0CPNFSBX6JW7Q",
   "schema": "verification.v1",
   "signals": {
     "S1": 1.0,
     "S2": 1.0,
-    "S3": null,
-    "S4": 2,
+    "S3": 4.5,
+    "S4": 0,
     "S5": "fresh",
     "S6": {
-      "files": 4,
-      "lines": 266,
-      "sensitive": false
+      "files": 12,
+      "lines": 338,
+      "sensitive": true
     }
   },
-  "signature": "VTe3MTN6pPzaMx3qQXuOylDk4z4aO01oCiaianqhpX7umtMe5X6kqbrjvlAJDe0gdnkq3XaJwU9G8vpkSFCUCg",
+  "signature": "EXw4xZONm2qufLGuwhCRLfWcKkZ_k7C3dY5XD4GeOefigIpXpaeyl-2cD7HXVnYRPn9q5ZT9xMkAh6U1JmueAw",
   "skill": "implement@1.5.0",
   "step": "impl",
   "thresholds_sha256": "72bf8f26aa09d089ce8248c2536093c82c82c26d20474148652ad1453902b5f7"
