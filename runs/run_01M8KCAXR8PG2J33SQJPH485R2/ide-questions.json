@@ -160,6 +160,103 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_01MJYtPDzHphNRZJ2NVEZLMs"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T10:27:07Z",
+      "answers": [
+        "A-10",
+        "A-11",
+        "A-12",
+        "A-13"
+      ],
+      "ask_id": "ASK-05",
+      "asked_at": "2026-11-29T10:25:31Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "In-process, every 15 min (proposed default)",
+            "In-process, every 5 min",
+            "In-process, hourly",
+            "Separate Render cron"
+          ],
+          "text": "Q-01: A-02 chose a scheduled job, but the system has no job runner and one process serves the API (architecture). How should the Stale job be scheduled, and how often?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "STALE (proposed default)",
+            "marked_stale"
+          ],
+          "text": "Q-02: Which value should the appointment_event.event column hold when the job marks an appointment Stale?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "context/glossary.md (proposed default)",
+            "docs/PRD.md in the product",
+            "Both"
+          ],
+          "text": "Q-03: Where should the Stale glossary entry (REQ-9) be added?"
+        },
+        {
+          "blocking": true,
+          "id": "C4",
+          "options": [
+            "Yes, confirm",
+            "Put it in services"
+          ],
+          "text": "C4: I assumed the new job lives in a new file api/src/jobs/staleJob.ts and is started next to the server in api/src/server.ts (where `shutdown` is declared). Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01X39ZFUtQ9if44izpjcoHVz"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T10:27:55Z",
+      "answers": [
+        "A-14",
+        "A-15"
+      ],
+      "ask_id": "ASK-06",
+      "asked_at": "2026-11-29T10:27:15Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "C5",
+          "options": [
+            "Yes, confirm",
+            "No constraint exists"
+          ],
+          "text": "C5: I assumed the allowed status values are enforced by a CHECK constraint in db/migrations/20261016T090300__create_appointments.sql (line 17 per the data model), so a new migration must widen it to include STALE (merged migrations are never edited). Is that right?"
+        },
+        {
+          "blocking": true,
+          "id": "C6",
+          "options": [
+            "Yes, confirm",
+            "SQL in the service"
+          ],
+          "text": "C6: I assumed the SQL for the Stale update (set status STALE for SCHEDULED rows with starts_at older than 24h, and insert one appointment_event per row) goes in AppointmentRepo in api/src/repositories/appointmentRepo.ts, following the rule that SQL lives in repositories. Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01QhH7WQQLuByrL6xESyABXo"
     }
   ],
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",

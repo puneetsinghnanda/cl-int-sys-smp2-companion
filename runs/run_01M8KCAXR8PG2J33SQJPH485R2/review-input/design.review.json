@@ -1,0 +1,108 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "57d0a3069d7ab1a6e988f7d6e52c044a239e497edf965ab8187b1cce44f7370d",
+  "package_sha256": "b463fab82ab7feb1bfc97f9c82132c2f2d0be652b2acd14649d2041e131938aa",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.1,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "Every component sits on an existing module and symbol (types, repo, service, server.ts, web badge/page). SQL stays in the repo and rules in the service. The in-process timer was asked (A-10) and needs no new infrastructure."},
+    {"id": "DS-R2", "score": 3, "reason": "S-1 to S-5 map to components and endpoints. S-6 (the glossary entry) is not served by any component, and U-1 leaves its owner open without asking."},
+    {"id": "DS-R3", "score": 4, "reason": "The enum fields have a type, nullability, format and example. The job's UPDATE does not say what updated_by and updated_at become outside a request. POST response shapes are marked known but cite only the route."},
+    {"id": "DS-R4", "score": 4, "reason": "Choices cite sym facts or IDE answers (A-10 to A-15). The event field names are Assumed with 'Implement must confirm'. The POST response status fields are marked known without a cited response type."},
+    {"id": "DS-R5", "score": 5, "reason": "The design explains the timer lag, idempotent reruns, UTC-instant cut-off vs local day, stored vs computed status and a fixed-now test seam."},
+    {"id": "DS-R6", "score": 4, "reason": "Clear and consistent. The CO-1 front-matter name drops the timestamp prefix the body gives."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "The job's UPDATE runs outside any request. CO-3 and CO-4 do not say what appointment.updated_by and updated_at are set to, but the data rules take updated_by from the request actor. The value (for example 'system', per A-04) is undefined.",
+      "cites": [
+        {"ref": "context/data-model.md#data-rules", "quote": "Every table carries created_by and updated_by from the request actor."},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#components", "quote": "It runs the UPDATE … RETURNING on SCHEDULED rows with `starts_at` at or before now minus 24h, plus one event insert per row (event STALE, actor system)."}
+      ],
+      "suggested_fix": "In CO-3, state that the UPDATE sets updated_by = 'system' and updated_at = now. Cite A-04 and the data rules."
+    },
+    {
+      "id": "F-2",
+      "severity": "major",
+      "category": "completeness",
+      "text": "Story S-6 (the glossary defines Stale) is served by no component. U-1 names a gap ('Who adds the approved entry?') but questions is empty, so neither a plan nor an asked question covers REQ-9.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#stories-served", "quote": "S-6: not served by a product component; see U-1."},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#unknown", "quote": "Who adds the approved entry? The context owner, eng-db6b, is the default."},
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-6", "quote": "title: The glossary defines Stale"}
+      ],
+      "suggested_fix": "Add a component for the context/glossary.md entry with its owner, or raise U-1 as a proper question in questions."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The intent left it to design whether Stale appointments count in the dashboard tiles or get a list filter. The design says nothing about GET /api/dashboard or a status filter on the list.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#out-of-scope", "quote": "Whether Stale appointments count in dashboard tiles or get their own list filter: the ticket does not ask. Left to design and to a follow-up ticket."}
+      ],
+      "suggested_fix": "Add one line on the dashboard and list-filter treatment of STALE, or state it is deferred to a follow-up ticket."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The POST response 'status' fields (EP-3 to EP-6) are marked known, but they cite only the route and an IDE answer. No response type proves the endpoints return a status field.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#item:EP-3", "quote": "COMPLETED, now also from STALE"}
+      ],
+      "suggested_fix": "Cite the response type (for example AppointmentDetail), or mark the response field assumed with 'implement must confirm'."
+    },
+    {
+      "id": "F-5",
+      "severity": "minor",
+      "category": "style",
+      "text": "The CO-1 front-matter name drops the UTC timestamp prefix that the body and the conventions require.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/design.md#item:CO-1", "quote": "Migration __appointment_stale_status.sql"}
+      ],
+      "suggested_fix": "Name it `<UTC timestamp>__appointment_stale_status.sql` as in the Components section."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentStatus", "quote": "sym:sample-system:api/src/types.ts:AppointmentStatus"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/api/types.ts:AppointmentStatus", "quote": "sym:sample-system:web/src/api/types.ts:AppointmentStatus"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:api/src/services/appointmentService.ts:AppointmentService", "quote": "sym:sample-system:api/src/services/appointmentService.ts:AppointmentService"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-13", "quote": "Put the job logic in api/src/services/appointmentService.ts (a markStale function)"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-14", "quote": "The new migration must also widen the appointment_event.event CHECK (line 35) to allow STALE."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo", "quote": "sym:sample-system:api/src/repositories/appointmentRepo.ts:AppointmentRepo"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/components/StatusBadge.tsx:StatusBadge", "quote": "sym:sample-system:web/src/components/StatusBadge.tsx:StatusBadge"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage", "quote": "sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:POST:/api/appointments/:id/complete", "quote": "http:POST:/api/appointments/:id/complete"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:POST:/api/appointments/:id/no-show", "quote": "http:POST:/api/appointments/:id/no-show"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:POST:/api/appointments/:id/cancel", "quote": "http:POST:/api/appointments/:id/cancel"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:POST:/api/appointments/:id/reschedule", "quote": "http:POST:/api/appointments/:id/reschedule"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/appointments", "quote": "\"id\": \"http:GET:/api/appointments\""}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/appointments/:id", "quote": "http:GET:/api/appointments/:id"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "context/generated/db-schema.json#column:appointment_event.actor", "quote": "column:appointment_event.actor"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "context/conventions.md#code-layout", "quote": "rules in `api/src/services`; SQL in `api/src/repositories`"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "context/conventions.md#database-changes", "quote": "New SQL files only, never edits to merged ones. Names start with a UTC timestamp"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "context/architecture.md#double-booking", "quote": "exclusion constraints forbid overlapping Scheduled"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "context/architecture.md#time-and-slots", "quote": "Instants are stored in UTC."}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "context/architecture.md#deployment-shape", "quote": "then runs migrate, seed-if-empty and the API"}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-04", "quote": "answer: Event, actor system"}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-11", "quote": "answer: STALE (proposed default)"}]},
+    {"claim_id": "C23", "verdict": "supported", "cites": [{"ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-12", "quote": "answer: context/glossary.md (proposed default)"}]},
+    {"claim_id": "C24", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:api/src/types.ts:AppointmentEvent", "quote": "sym:sample-system:api/src/types.ts:AppointmentEvent"}]}
+  ],
+  "questions": [
+    {"id": "Q-1", "text": "Who adds the approved Stale entry to context/glossary.md (REQ-9, S-6), and when? The implement step does not change the companion repo.", "ask_role": "tech_lead", "blocking": false, "finding_ref": "F-2"}
+  ]
+}

@@ -101,3 +101,69 @@ entries as the user's own answers.
 - question: Q-07: When staff reschedule a Stale appointment (allowed per A-03), what is its status afterwards? Booking rules only check overlaps against Scheduled appointments.
 - options: Scheduled again (proposed default) | Stays Stale
 - answer: Scheduled again (proposed default)
+
+## A-10
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:25:31Z
+- answered_at: 2026-11-29T10:27:07Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01X39ZFUtQ9if44izpjcoHVz
+- question: Q-01: A-02 chose a scheduled job, but the system has no job runner and one process serves the API (architecture). How should the Stale job be scheduled, and how often?
+- options: In-process, every 15 min (proposed default) | In-process, every 5 min | In-process, hourly | Separate Render cron
+- answer: In-process, hourly
+
+## A-11
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:25:31Z
+- answered_at: 2026-11-29T10:27:07Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01X39ZFUtQ9if44izpjcoHVz
+- question: Q-02: Which value should the appointment_event.event column hold when the job marks an appointment Stale?
+- options: STALE (proposed default) | marked_stale
+- answer: STALE (proposed default)
+
+## A-12
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:25:31Z
+- answered_at: 2026-11-29T10:27:07Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01X39ZFUtQ9if44izpjcoHVz
+- question: Q-03: Where should the Stale glossary entry (REQ-9) be added?
+- options: context/glossary.md (proposed default) | docs/PRD.md in the product | Both
+- answer: context/glossary.md (proposed default)
+
+## A-13
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:25:31Z
+- answered_at: 2026-11-29T10:27:07Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01X39ZFUtQ9if44izpjcoHVz
+- question: C4: I assumed the new job lives in a new file api/src/jobs/staleJob.ts and is started next to the server in api/src/server.ts (where `shutdown` is declared). Is that right?
+- options: Yes, confirm | Put it in services
+- answer: Put the job logic in api/src/services/appointmentService.ts (a markStale function); server.ts starts it hourly and stops it on shutdown; no new file
+
+## A-14
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:27:15Z
+- answered_at: 2026-11-29T10:27:55Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01QhH7WQQLuByrL6xESyABXo
+- question: C5: I assumed the allowed status values are enforced by a CHECK constraint in db/migrations/20261016T090300__create_appointments.sql (line 17 per the data model), so a new migration must widen it to include STALE (merged migrations are never edited). Is that right?
+- options: Yes, confirm | No constraint exists
+- answer: Yes: the status CHECK is at line 10 (line 17 is the cancellation rule). The new migration must also widen the appointment_event.event CHECK (line 35) to allow STALE.
+
+## A-15
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T10:27:15Z
+- answered_at: 2026-11-29T10:27:55Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01QhH7WQQLuByrL6xESyABXo
+- question: C6: I assumed the SQL for the Stale update (set status STALE for SCHEDULED rows with starts_at older than 24h, and insert one appointment_event per row) goes in AppointmentRepo in api/src/repositories/appointmentRepo.ts, following the rule that SQL lives in repositories. Is that right?
+- options: Yes, confirm | SQL in the service
+- answer: Yes, confirm
