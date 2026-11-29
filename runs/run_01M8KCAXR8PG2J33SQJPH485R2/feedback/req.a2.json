@@ -1,0 +1,25 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "its status becomes `Scheduled` again at the new time, and the booking rules",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-11"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-11 is compound. It sets the status after a Stale reschedule (Scheduled again) and also requires the booking rules to be checked against the new time. These are two separately testable behaviours."
+    }
+  ],
+  "from_attempt": 2,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "feedback.v1",
+  "step": "req"
+}

@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "94e9e4a4d9689eb203bac8cb1e6a7c0ff92751e701801a4d68e12ffc2c14eb38",
-  "attempt": 1,
+  "artifact_sha256": "29a1670d61d76729a6b0e6ff412b747cda700a2bab3c9215c4bcb3ba7d4f5080",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -108,57 +108,49 @@
       "category": "correctness",
       "cites": [
         {
-          "quote": "is not marked Stale; after a reschedule it is marked Stale only if it is still Scheduled 24h after its new start time.",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-4"
+          "quote": "its status becomes `Scheduled` again at the new time, and the booking rules",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-11"
         }
       ],
       "id": "F-1",
       "severity": "major",
-      "suggested_fix": "Split into REQ-4a (rescheduled within 24h is not Stale, ticket L20) and REQ-4b (judged against new start, A-06).",
-      "text": "REQ-4 is compound: it states two behaviours (not Stale when rescheduled within 24h, and Stale-ness judged against the new start) from two different sources (ticket L20 and A-06)."
+      "suggested_fix": "Split into REQ-11 (a rescheduled Stale appointment is Scheduled again, A-09) and REQ-12 (rescheduling a Stale appointment is validated by the booking rules for the new time).",
+      "text": "REQ-11 is compound. It sets the status after a Stale reschedule (Scheduled again) and also requires the booking rules to be checked against the new time. These are two separately testable behaviours."
     },
     {
-      "category": "completeness",
+      "category": "traceability",
       "cites": [
         {
-          "quote": "Staff can mark a Stale appointment Completed or No-show, reschedule it or cancel it, as for a `Scheduled` appointment.",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-7"
+          "quote": "Should it be added as \"Moving a Scheduled appointment to a new start time; it stays Scheduled\"?",
+          "ref": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-08"
         },
         {
-          "quote": "A patient never has two overlapping Scheduled appointments.",
-          "ref": "context/intent-baseline.md#booking-rules"
+          "quote": "runs/run_01M8KCAXR8PG2J33SQJPH485R2/ide-answers.md#a-08",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-10"
         }
       ],
       "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "State that a rescheduled Stale appointment returns to Scheduled (and is checked by the booking rules), or ask the product owner.",
-      "text": "REQ-7 lets staff reschedule a Stale appointment but does not say its status afterwards; booking rules only check overlap against Scheduled appointments, so a tester cannot check the outcome."
+      "severity": "minor",
+      "suggested_fix": "Remove A-08 from REQ-10's cites and set A-08's requirements to [] (it decides only the glossary, with no REQ).",
+      "text": "REQ-10 cites A-08, and A-08 lists REQ-10, but A-08 only declined adding Reschedule to the glossary. It does not decide that staleness is judged against the new start; A-06 does."
     },
     {
-      "category": "consistency",
+      "category": "style",
       "cites": [
         {
-          "quote": "a Scheduled appointment still not closed or rescheduled 24h after its start, marked by the system",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-9"
+          "quote": "only appointments still `Scheduled` become Stale",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-5"
         }
       ],
       "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Word it as 'An appointment that was Scheduled and still not closed or rescheduled 24h after its start'.",
-      "text": "The Stale glossary text defines Stale as 'a Scheduled appointment', which blurs it with the separate Scheduled state that REQ-1 adds it alongside."
+      "suggested_fix": "Drop the trailing clause from REQ-5; REQ-2 already states the condition.",
+      "text": "REQ-5 adds a clause that repeats REQ-2's rule ('only appointments still Scheduled become Stale'), so one behaviour is stated in two REQs."
     }
   ],
-  "package_sha256": "1d92519be822800ade5590956229461dedd9035e51ecba753ed83f1ff0ecd10c",
-  "questions": [
-    {
-      "ask_role": "product_owner",
-      "blocking": false,
-      "finding_ref": "F-2",
-      "id": "Q-1",
-      "text": "When staff reschedule a Stale appointment, does it become Scheduled again (and so count for overlap checks and the upcoming list), or stay Stale with the new time?"
-    }
-  ],
-  "recorded_at": "2026-11-29T10:15:25Z",
+  "package_sha256": "655563cc414f6ba9b5e1110fb74b70dd345bd4b4a56f4229be0e2a5f7ed2bd7f",
+  "questions": [],
+  "recorded_at": "2026-11-29T10:18:44Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -169,36 +161,36 @@
   "rubric_items": [
     {
       "id": "RR-R1",
-      "reason": "All four ticket criteria and the user story map to REQ-1..REQ-5; decided extras (job, history, glossary) are covered; out-of-scope items carry reasons.",
+      "reason": "All four ticket criteria map to REQ-1..REQ-4, with REQ-5 derived and confirmed; the decided extras (job, history, glossary, reschedule outcome) are covered; out-of-scope items carry reasons.",
       "score": 5
     },
     {
       "id": "RR-R2",
-      "reason": "Most REQs are atomic and checkable; REQ-4 bundles two behaviours and REQ-7 leaves the status after rescheduling a Stale appointment undefined.",
+      "reason": "Previous F-1 is fixed (REQ-4 and REQ-10 are now separate). REQ-11 still bundles two checks: the status returns to Scheduled, and the booking rules are validated against the new time.",
       "score": 4
     },
     {
       "id": "RR-R3",
-      "reason": "Every known status cites the ticket line or an IDE answer that says what the REQ states; no invented values.",
+      "reason": "Each known status cites a ticket line or an IDE answer that says what the REQ states. Nothing is invented. A-03 and A-04 record their mismatches against the glossary.",
       "score": 5
     },
     {
       "id": "RR-R4",
-      "reason": "Glossary clashes (Scheduled, Actor) were asked and recorded as mismatches; the booking-rules overlap clash with changeable Stale appointments is only noted in the summary.",
-      "score": 4
+      "reason": "The glossary clashes (Scheduled, Actor) were answered and recorded as mismatches. The overlap gap with the booking rules was asked as Q-07 and answered in A-09, so previous F-2 is resolved.",
+      "score": 5
     },
     {
       "id": "RR-R5",
-      "reason": "Questions were minimal, offered real options and defaults, and were all answered in the IDE.",
+      "reason": "Questions were minimal, offered real options with defaults, and are all answered in ide-answers.md.",
       "score": 5
     },
     {
       "id": "RR-R6",
-      "reason": "Plain and readable; the Stale glossary text calls it 'a Scheduled appointment' although Stale is a separate state.",
-      "score": 4
+      "reason": "Plain and readable. The Stale glossary wording is the text the user approved in A-07, so previous F-3 is no longer a finding.",
+      "score": 5
     }
   ],
-  "rubric_score": 4.6,
+  "rubric_score": 4.8,
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
   "schema": "review.v1",
   "status": "ok",

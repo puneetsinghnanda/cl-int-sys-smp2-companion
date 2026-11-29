@@ -90,3 +90,14 @@ entries as the user's own answers.
 - question: Q-06: "Reschedule" is not in the glossary, though the system already reschedules appointments. Should it be added as "Moving a Scheduled appointment to a new start time; it stays Scheduled"?
 - options: Add as written (proposed default) | Not now
 - answer: Not now
+
+## A-09
+- step: req
+- attempt: 2
+- asked_at: 2026-11-29T10:15:41Z
+- answered_at: 2026-11-29T10:15:52Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01MJYtPDzHphNRZJ2NVEZLMs
+- question: Q-07: When staff reschedule a Stale appointment (allowed per A-03), what is its status afterwards? Booking rules only check overlaps against Scheduled appointments.
+- options: Scheduled again (proposed default) | Stays Stale
+- answer: Scheduled again (proposed default)

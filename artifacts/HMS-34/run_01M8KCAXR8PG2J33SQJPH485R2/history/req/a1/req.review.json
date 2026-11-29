@@ -1,0 +1,206 @@
+{
+  "artifact_sha256": "94e9e4a4d9689eb203bac8cb1e6a7c0ff92751e701801a4d68e12ffc2c14eb38",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "COMPLETED, CANCELLED or NO_SHOW",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "[starts_at, ends_at) in UTC",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No background jobs exist yet. Reminders or clean-ups would be the first.",
+          "ref": "context/architecture.md#open-points"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Only Scheduled appointments can change.",
+          "ref": "context/glossary.md#scheduled"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "In the MVP always `staff`",
+          "ref": "context/glossary.md#actor"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"/api/appointments/:id/reschedule\"",
+          "ref": "context/generated/api-inventory.json#L301"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Completed and No-show are allowed only after the start time.",
+          "ref": "context/intent-baseline.md#closed-appointments"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Closing: a Scheduled appointment is rescheduled, cancelled with a reason, or marked Completed or No-show.",
+          "ref": "context/system-baseline.md#key-flows"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "is not marked Stale; after a reschedule it is marked Stale only if it is still Scheduled 24h after its new start time.",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-4"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Split into REQ-4a (rescheduled within 24h is not Stale, ticket L20) and REQ-4b (judged against new start, A-06).",
+      "text": "REQ-4 is compound: it states two behaviours (not Stale when rescheduled within 24h, and Stale-ness judged against the new start) from two different sources (ticket L20 and A-06)."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Staff can mark a Stale appointment Completed or No-show, reschedule it or cancel it, as for a `Scheduled` appointment.",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-7"
+        },
+        {
+          "quote": "A patient never has two overlapping Scheduled appointments.",
+          "ref": "context/intent-baseline.md#booking-rules"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "State that a rescheduled Stale appointment returns to Scheduled (and is checked by the booking rules), or ask the product owner.",
+      "text": "REQ-7 lets staff reschedule a Stale appointment but does not say its status afterwards; booking rules only check overlap against Scheduled appointments, so a tester cannot check the outcome."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "a Scheduled appointment still not closed or rescheduled 24h after its start, marked by the system",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-9"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Word it as 'An appointment that was Scheduled and still not closed or rescheduled 24h after its start'.",
+      "text": "The Stale glossary text defines Stale as 'a Scheduled appointment', which blurs it with the separate Scheduled state that REQ-1 adds it alongside."
+    }
+  ],
+  "package_sha256": "1d92519be822800ade5590956229461dedd9035e51ecba753ed83f1ff0ecd10c",
+  "questions": [
+    {
+      "ask_role": "product_owner",
+      "blocking": false,
+      "finding_ref": "F-2",
+      "id": "Q-1",
+      "text": "When staff reschedule a Stale appointment, does it become Scheduled again (and so count for overlap checks and the upcoming list), or stay Stale with the new time?"
+    }
+  ],
+  "recorded_at": "2026-11-29T10:15:25Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All four ticket criteria and the user story map to REQ-1..REQ-5; decided extras (job, history, glossary) are covered; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Most REQs are atomic and checkable; REQ-4 bundles two behaviours and REQ-7 leaves the status after rescheduling a Stale appointment undefined.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every known status cites the ticket line or an IDE answer that says what the REQ states; no invented values.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "Glossary clashes (Scheduled, Actor) were asked and recorded as mismatches; the booking-rules overlap clash with changeable Stale appointments is only noted in the summary.",
+      "score": 4
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Questions were minimal, offered real options and defaults, and were all answered in the IDE.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain and readable; the Stale glossary text calls it 'a Scheduled appointment' although Stale is a separate state.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.6,
+  "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
