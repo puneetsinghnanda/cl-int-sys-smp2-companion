@@ -1,0 +1,145 @@
+{
+  "artifact_sha256": "1cda2685f691fe1e137a4c01d09a5377d3868b915fa163fa381d08506a0e283e",
+  "attempt": 1,
+  "finished_at": "2026-11-29T18:18:31Z",
+  "gates": [
+    {
+      "check_ids": [
+        "GEN-SCHEMA-01"
+      ],
+      "codes": [
+        "E-H1-04"
+      ],
+      "detail": "envelope /known/0: 'C1' does not match '^[A-Z]+-[0-9]+$'; envelope /known/1: 'C2' does not match '^[A-Z]+-[0-9]+$'; envelope /known/2: 'C3' does not match '^[A-Z]+-[0-9]+$'; envelope /known/3: 'C4' does not match '^[A-Z]+-[0-9]+$'; envelope /known/4: 'C5' does not match '^[A-Z]+-[0-9]+$'; body /known/0: 'C1' does not match '^[A-Z]+-[0-9]+$'; body /known/1: 'C2' does not match '^[A-Z]+-[0-9]+$'; body /known/2: 'C3' does not match '^[A-Z]+-[0-9]+$'; body /known/3: 'C4' does not match '^[A-Z]+-[0-9]+$'; body /known/4: 'C5' does not match '^[A-Z]+-[0-9]+$'",
+      "id": "H1",
+      "pass": false,
+      "status": "fail"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H2",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H3",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H4",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H5",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H6",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H7",
+      "pass": true,
+      "status": "pass"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md",
+      "sha256": "3f3f33d9945735e793d04c7b1d79ba686700ce56dcdee71f6f8566e08928873c",
+      "verification_sha256": "08397e5514544772ca6a996f932b5067547e8b5341416238a70ec7b78e183084"
+    },
+    {
+      "path": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md",
+      "sha256": "490a4a4869b22b24cf30048778ff26f321b7805bf549411ebec627234bc4ebe2",
+      "verification_sha256": "f98c4feb0cf301bff3d91535980dc685785325263c18c570d47ac90e1676aa57"
+    }
+  ],
+  "product_changes": [
+    {
+      "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [],
+      "lines_added": 0,
+      "lines_deleted": 0,
+      "repo": "sample-system",
+      "tree_sha": "f2b2e6084f36f0ed4d7e353c83d1e0b4e9bc2efc"
+    }
+  ],
+  "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
+  "schema": "checks.v1",
+  "soft": [
+    {
+      "id": "GEN-SIZE-01",
+      "pass": true
+    },
+    {
+      "id": "GEN-UNK-01",
+      "pass": true
+    },
+    {
+      "id": "SC-INJ-01",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-11-29T18:16:54Z",
+  "step": "impl",
+  "tool_log_sha256": "bed55c1b578ce39b12dff7da445e11a2469ad09ca314e5fffb6ba36c05e989a6",
+  "tsl_version": "0.1.7",
+  "verifier": {
+    "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 8609,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 18125,
+        "exit_code": 0,
+        "name": "test",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 4265,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "9300676fcee7fc85b159e9b355308d04d191436e7e96d8a93deec97410a6f27e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 41359,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "cf76864ddbca040a6ef22be9af82b84651f98772bb51711928ac5157ca0c98ec",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 1187,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "5a1cea4400bf5f18180b6d2eff35db1be83f6e03aa19603fd628c0484b8d90a3",
+        "status": "pass"
+      }
+    ]
+  }
+}

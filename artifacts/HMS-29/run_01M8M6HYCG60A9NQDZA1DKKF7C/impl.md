@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M8M6HYCG60A9NQDZA1DKKF7C
 step: impl
-attempt: 1
+attempt: 2
 skill: implement@1.4.0
 inputs:
   - path: artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/design.md
@@ -38,7 +38,7 @@ claims:
     text: "Change limits allow at most `400` lines and 15 files."
     cites: ["tsl.yaml#L35"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9]
-known: [C1, C2, C3, C4, C5]
+known: [CO-1, CO-2, CO-3]
 assumed: []
 unknown:
   - {id: U-1, blocking: true}
@@ -63,18 +63,15 @@ summary: "No product edits made. The run branch has an empty diff, but the produ
 # Change: HMS-29
 
 ## Summary
-No product files were changed in this attempt. The design asks for three edits in web/src/pages/SettingsPage.tsx: the `RefList` Doctors cell (CO-1, C1), the `doctorsLinkLabel` helper (CO-2, C2) and the `DOCTOR_FILTER` map (CO-3, C3). The run branch currently measures an empty diff against base 7681f87, but the product checkout on disk already contains code labelled HMS-29 that matches CO-1 to CO-3, and the pinned module map shows the base file without it (C4). Implement cannot tell from its tools whether that checkout is this run's branch, so it stopped instead of editing. The change itself is small, well inside the `400`-line limit (C5).
+No product files were changed in this attempt. The design asks for three edits in web/src/pages/SettingsPage.tsx: the `RefList` Doctors cell (CO-1, C1), the `doctorsLinkLabel` helper (CO-2, C2) and the `DOCTOR_FILTER` map (CO-3, C3). The run branch currently measures an empty diff against base 7681f87. But the product checkout on disk already contains code labelled HMS-29 that matches CO-1 to CO-3, while the pinned module map shows the base file without it (C4). Implement cannot tell from its tools whether that checkout is this run's branch, so it stopped instead of editing. The change itself is small, well inside the `400`-line limit (C5).
 
 ## Changes
-None. No file was edited.
+None. No file was edited. REQ-1 to REQ-9 are traced but not yet implemented.
 
 ## Known
-REQ-1 to REQ-9 are traced but not yet implemented in this attempt.
-- C1: the design changes the `RefList` Doctors cell (CO-1).
-- C2: the design adds `doctorsLinkLabel` (CO-2).
-- C3: the design adds `DOCTOR_FILTER` (CO-3).
-- C4: the pinned SettingsPage.tsx does not yet contain the HMS-29 additions.
-- C5: the change limit is `400` lines.
+- CO-1: the design changes the `RefList` Doctors cell (C1); not yet built.
+- CO-2: the design adds `doctorsLinkLabel` (C2); not yet built.
+- CO-3: the design adds `DOCTOR_FILTER` (C3); not yet built.
 
 ## Assumed
 None.
