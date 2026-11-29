@@ -1,0 +1,74 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "step": "req",
+  "attempt": 1,
+  "artifact_sha256": "f2056e9e84138bbbb7e0c17574870a120883a00ea8ad6ece1f43a9c2c6eb0e2b",
+  "package_sha256": "c4b1b4d5be5360c7c224a54756035f6ad103a7d7e13c448482253c32bf4b831f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "RR-R1", "score": 5, "reason": "All four acceptance criteria map to REQ-1..REQ-4; the mechanism and display are listed under Out of scope with reasons."},
+    {"id": "RR-R2", "score": 4, "reason": "REQs are mostly atomic and checkable; REQ-2 has no bound on how soon after 24h Stale must appear, and REQ-6 bundles four transitions."},
+    {"id": "RR-R3", "score": 5, "reason": "Every known REQ cites the ticket, context or an IDE answer that says what it claims; nothing invented."},
+    {"id": "RR-R4", "score": 4, "reason": "Glossary clashes from A-02, A-04 and A-05 are recorded as mismatches with cites; the clash between cancelling a past Stale appointment and the Cancelled definition is not recorded."},
+    {"id": "RR-R5", "score": 5, "reason": "Q-04 and Q-05 are non-blocking with real options and defaults, routed to tech lead and product owner sensibly."},
+    {"id": "RR-R6", "score": 5, "reason": "Plain wording; glossary terms Scheduled, Completed, No-show, Cancelled and Actor used consistently."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "REQ-6 lets staff cancel a Stale (past) appointment, but the glossary defines Cancelled as called off before it took place. The A-02 mismatch names only the Scheduled entry, not this clash.",
+      "cites": [
+        {"ref": "context/glossary.md#cancelled", "quote": "An appointment called off before it took place"},
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md#item:REQ-6", "quote": "reschedule it or cancel it"}
+      ],
+      "suggested_fix": "Extend the A-02 mismatch to note the Cancelled glossary definition (context/glossary.md#cancelled) as well."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "REQ-2 says the appointment is marked Stale after 24h but gives no bound on when; with the mechanism out of scope, a tester cannot check how soon after the 24h mark the status must show.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md#item:REQ-2", "quote": "not rescheduled within 24h after start (starts_at) is marked Stale"},
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md#out-of-scope", "quote": "How and when Stale is applied (background job, check on read or on write) is a design choice"}
+      ],
+      "suggested_fix": "State the observable condition, e.g. any read after starts_at + 24h shows Stale, or note the latency as an unknown for design."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "style",
+      "text": "REQ-6 bundles four separate transitions (Completed, No-show, reschedule, cancel) from Stale in one requirement; each is a distinct test case.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/req.md#item:REQ-6", "quote": "Staff can still mark a Stale appointment Completed or No-show, reschedule it or cancel it"}
+      ],
+      "suggested_fix": "Keep REQ-6 as the decision but list the four transitions as separately checkable conditions."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/ticket.md#L16", "quote": "Appointments have a new state"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "Status is SCHEDULED,"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#time-and-slots", "quote": "Instants are stored in UTC."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/glossary.md#actor", "quote": "In the MVP always `staff`"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/glossary.md#scheduled", "quote": "Only Scheduled appointments can change."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/architecture.md#open-points", "quote": "No background jobs exist yet."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-01", "quote": "answer: 24h after start (proposed default)"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-02", "quote": "answer: Fully changeable"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-05", "quote": "answer: system (proposed default)"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/system-baseline.md#key-flows", "quote": "Closing: a Scheduled appointment is rescheduled, cancelled with a reason"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/architecture.md#double-booking", "quote": "exclusion constraints forbid overlapping Scheduled"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/glossary.md#no-show", "quote": "A past appointment the patient did not attend"}]}
+  ],
+  "questions": []
+}

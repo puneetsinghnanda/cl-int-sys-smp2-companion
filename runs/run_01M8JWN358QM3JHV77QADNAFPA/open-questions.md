@@ -1,0 +1,38 @@
+---
+schema: open-questions.v1
+run_id: run_01M8JWN358QM3JHV77QADNAFPA
+ticket: HMS-34
+workflow: brownfield-small@1.0.0
+step: req@1.6.0
+created_at: '2026-11-29T05:39:19Z'
+status: open
+---
+
+# Open questions — HMS-34 (req step)
+
+Answer each question below the line `answer:`. Keep the ids. Then run:
+`/truminds:resume run_01M8JWN358QM3JHV77QADNAFPA`
+
+## Q-04 · non-blocking · ask: tech lead
+**Question:** Add a glossary entry for Stale?
+**Why it matters:** Later steps and reviews check terms against the glossary; Stale has no entry.
+**Evidence:** context/glossary.md#glossary, context/glossary.md#scheduled
+**Options:**
+  A. Add an entry from REQ-1 to REQ-6
+  B. Leave the glossary unchanged
+**Proposed default:** Add an entry: a Scheduled appointment not marked Completed or rescheduled within 24 hours after its start; staff can still change it.
+answer:
+answered_by:
+decision:
+
+## Q-05 · non-blocking · ask: product owner
+**Question:** When staff reschedule a Stale appointment, does it become Scheduled again at the new time?
+**Why it matters:** REQ-6 lets staff reschedule a Stale appointment; the resulting status decides whether booking rules and double-booking constraints apply to it.
+**Evidence:** context/system-baseline.md#key-flows, context/architecture.md#double-booking, context/intent-baseline.md#booking-rules
+**Options:**
+  A. Becomes Scheduled at the new time, under the normal booking rules
+  B. Stays Stale with the new time
+**Proposed default:** Becomes Scheduled at the new time, under the normal booking rules (per context/intent-baseline.md#booking-rules).
+answer:
+answered_by:
+decision:

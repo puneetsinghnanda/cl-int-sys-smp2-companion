@@ -1,0 +1,94 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:34:59Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-11-29T05:33:40Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "24h after start (proposed default)",
+            "End of next local day",
+            "24h after end"
+          ],
+          "text": "Q-01: The ticket says \"within one day\" but does not say one day from what, or how the day is counted. When does a past Scheduled appointment become Stale?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "Closed, never changes (proposed default)",
+            "Can still be closed",
+            "Fully changeable"
+          ],
+          "text": "Q-02: Once an appointment is Stale, can staff still change it (mark Completed or No-show, reschedule, cancel), or is it closed like Completed, Cancelled and No-show?"
+        },
+        {
+          "blocking": true,
+          "id": "REQ-5",
+          "options": [
+            "Yes, confirm",
+            "No-show also counts"
+          ],
+          "text": "REQ-5: I assumed only Scheduled appointments become Stale, so Cancelled and No-show appointments are never marked Stale, because only Scheduled appointments can change (glossary). Is that right?"
+        },
+        {
+          "blocking": true,
+          "id": "REQ-7",
+          "options": [
+            "Yes, confirm",
+            "Use a system actor",
+            "Do not record it"
+          ],
+          "text": "REQ-7: I assumed that marking an appointment Stale is recorded in its appointment history (appointment_event) with the actor `staff`, as every other change is. Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_015tu4gpkSmirC3E84L4F2uK"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:36:31Z",
+      "answers": [
+        "A-05"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-11-29T05:35:06Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "system (proposed default)",
+            "stale-job",
+            "Leave it to design"
+          ],
+          "text": "Q-03: You chose a separate system actor for the Stale change. The MVP records every change with the actor `staff` (glossary: Actor). What should the system actor be called in created_by/updated_by and appointment history?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_012b9rWtcNWw3GLAsu1tcQ4x"
+    }
+  ],
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "ide-questions.v1"
+}
