@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8M6HYCG60A9NQDZA1DKKF7C",
   "step": "split",
-  "attempt": 2,
-  "artifact_sha256": "3cc43b5150848cdfb4674823a01c7e5b4dc46e74c5de72c87ea285eb195f9fa9",
-  "package_sha256": "5cf8f24fc812857c1d1dd9bc183d6ddff8b4dde6e3eec020c823fbdf72b83aa7",
+  "attempt": 3,
+  "artifact_sha256": "490a4a4869b22b24cf30048778ff26f321b7805bf549411ebec627234bc4ebe2",
+  "package_sha256": "372716dc4be70abf701c71be43db3a9418faab0e1a74cb1c31899d69a31b7676",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,32 +12,20 @@
     "version": "0.1.7",
     "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
   },
-  "rubric_score": 4.45,
+  "rubric_score": 4.65,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All nine known REQs (REQ-1..REQ-9) are traced by at least one story; the intent has no assumed REQs."},
-    {"id": "SS-R2", "score": 4, "reason": "S-1..S-4 each carry one outcome; S-5 still bundles two separate constraints (Settings page unchanged, doctor list unchanged)."},
-    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then with good distractors; previous F-1 fixed by S-5 AC5, but REQ-9 is checked only for arrival from a department link, and the Inactive specialization 0-count case is still absent."},
+    {"id": "SS-R1", "score": 5, "reason": "All nine known REQs (REQ-1..REQ-9) are traced by at least one story; the intent has no assumed or unknown REQs."},
+    {"id": "SS-R2", "score": 5, "reason": "Previous F-4 resolved: the old S-5 is now S-5 (Settings page unchanged, REQ-8) and S-6 (doctor list unchanged, REQ-9); each story carries one outcome."},
+    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then with good distractors; previous F-1 fixed by S-6 AC3. Still missing the Inactive specialization 0-count case, and paging ACs do not name the 21-doctor boundary."},
     {"id": "SS-R4", "score": 5, "reason": "Values 3, 1, 0 and Cardiology come from the REQ-5 and REQ-7 examples; the paging case is stated relative to the existing page size, not an invented number."},
-    {"id": "SS-R5", "score": 4, "reason": "Readable with consistent terms; some body summaries remain fragments that drop the Given/When/Then of the front-matter ACs."}
+    {"id": "SS-R5", "score": 4, "reason": "Readable with consistent terms; some body summaries remain fragments that drop the Given/When/Then of the front-matter ACs, for example S-2 AC2."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "REQ-9 (doctor list unchanged) has a department-link and a specialization-link partition; S-5 AC4 only checks a filter change after arriving from a department count, so a regression after arriving from a specialization count would pass.",
-      "cites": [
-        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-5", "quote": "Given staff opened the doctor list from a department's Doctors count, when they change the department filter to another department"},
-        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9", "quote": "the link uses its existing filters"}
-      ],
-      "claim_ref": "C11",
-      "suggested_fix": "Add an S-5 AC: after opening the doctor list from a specialization's Doctors count, changing the specialization filter updates the list the same way as before HMS-29."
-    },
-    {
-      "id": "F-2",
       "severity": "minor",
       "category": "completeness",
-      "text": "Carried over from attempt 1 (F-2), not addressed: REQ-6 applies to departments and specializations alike, but S-3 checks the Inactive 0-count plain-text rule for a department only.",
+      "text": "Carried over (previous F-2), not addressed: REQ-6 applies to departments and specializations alike, but S-3 checks the Inactive 0-count plain-text rule for a department only.",
       "cites": [
         {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-3", "quote": "Given an Inactive department used by 0 doctors"},
         {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-6", "quote": "The count link behaves the same for Active and"}
@@ -45,10 +33,10 @@
       "suggested_fix": "Add S-3 AC4: an Inactive specialization used by 0 doctors shows 0 as plain text, not a link."
     },
     {
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "category": "correctness",
-      "text": "Carried over from attempt 1 (F-3): paging ACs still say only 'more doctors than one page shows'; A-01 gives 20 per page, so the sharpest boundary (21 doctors, one on page 2) could be stated and derived inline.",
+      "text": "Carried over (previous F-3): paging ACs still say only 'more doctors than one page shows'; A-01 gives 20 per page, so the sharpest boundary (21 doctors, one on page 2) could be stated and derived inline.",
       "cites": [
         {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-1", "quote": "Given a department is used by more doctors than one page of the doctor list shows"},
         {"ref": "runs/run_01M8M6HYCG60A9NQDZA1DKKF7C/ide-answers.md#a-01", "quote": "since the doctor list shows 20 per page (DOC-2)"}
@@ -56,20 +44,10 @@
       "suggested_fix": "Use 21 doctors, derived inline from the 20-per-page value in A-01, in S-1 AC3 and S-2 AC3."
     },
     {
-      "id": "F-4",
+      "id": "F-3",
       "severity": "minor",
       "category": "style",
-      "text": "Carried over from attempt 1 (F-4): S-5 bundles two outcomes from separate constraints (Settings page unchanged, doctor list unchanged); they would be independent if split.",
-      "cites": [
-        {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#item:S-5", "quote": "The rest of the Settings page and the doctor list stay as they are"}
-      ],
-      "suggested_fix": "Split S-5 into one story for REQ-8 and one for REQ-9."
-    },
-    {
-      "id": "F-5",
-      "severity": "minor",
-      "category": "style",
-      "text": "Carried over from attempt 1 (F-5): body summaries of some ACs are still fragments that lose the Given/When/Then of the front matter, for example S-2 AC2.",
+      "text": "Carried over (previous F-5): body summaries of some ACs are still fragments that lose the Given/When/Then of the front matter, for example S-2 AC2.",
       "cites": [
         {"ref": "artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/split.md#stories", "quote": "AC2: Any status, Inactive doctor listed (C5)."}
       ],

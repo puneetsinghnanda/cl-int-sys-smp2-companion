@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8M6HYCG60A9NQDZA1DKKF7C
 step: split
-attempt: 2
+attempt: 3
 skill: story-split@1.5.0
 inputs:
   - path: artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md
@@ -43,19 +43,19 @@ claims:
     text: "Apart from the count link, the Settings page is `unchanged`."
     cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-8"]
   - id: C11
-    text: "The doctor list is `unchanged`."
+    text: "The doctor list is unchanged; the link uses its `existing filters`."
     cites: ["artifacts/HMS-29/run_01M8M6HYCG60A9NQDZA1DKKF7C/req.md#item:REQ-9"]
   - id: C12
     text: "An `Inactive` department or specialization is kept for history but not offered for new use."
     cites: ["context/glossary.md#inactive"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9]
-known: [S-1, S-2, S-3, S-4, S-5]
+known: [S-1, S-2, S-3, S-4, S-5, S-6]
 assumed: []
 unknown: []
 questions: []
 resolves:
   - id: F-1
-    how: "S-5 AC5 checks specialization rows with and without doctors against the Settings page before HMS-29."
+    how: "S-6 checks a filter change after arriving from a department count and from a specialization count."
 stories:
   - id: S-1
     title: Open a department's doctors from its Doctors count
@@ -102,19 +102,27 @@ stories:
       - id: AC3
         text: "Given specialization Cardiology is used by 3 doctors, when a screen reader user reaches its Doctors count link on the Settings page, then the link's accessible name is \"3 doctors in Cardiology\", the same pattern as for a department."
   - id: S-5
-    title: The rest of the Settings page and the doctor list stay as they are
-    trace: [REQ-8, REQ-9]
+    title: The rest of the Settings page stays as it is
+    trace: [REQ-8]
     acceptance_criteria:
       - id: AC1
         text: "Given a department used by 3 doctors, when staff view the Settings page, then its name, status and actions show as before HMS-29 and only the Doctors number has become a link."
       - id: AC2
         text: "Given a department used by 0 doctors, when staff view the Settings page, then its whole row, including its actions, shows exactly as before HMS-29."
       - id: AC3
-        text: "Given staff open the doctor list directly, not from a Settings count, when it loads, then its filters, columns and paging are as before HMS-29."
-      - id: AC4
-        text: "Given staff opened the doctor list from a department's Doctors count, when they change the department filter to another department, then the list updates the same way a filter change did before HMS-29."
-      - id: AC5
         text: "Given a specialization used by 3 doctors and another specialization used by 0 doctors, when staff view the Settings page, then the name, status and actions of both specialization rows show as before HMS-29, and only the Doctors number 3 has become a link."
+  - id: S-6
+    title: The doctor list stays as it is
+    trace: [REQ-9]
+    acceptance_criteria:
+      - id: AC1
+        text: "Given staff open the doctor list directly, not from a Settings count, when it loads, then its filters, columns and paging are as before HMS-29."
+      - id: AC2
+        text: "Given staff opened the doctor list from a department's Doctors count, when they change the department filter to another department, then the list updates the same way a filter change did before HMS-29."
+      - id: AC3
+        text: "Given staff opened the doctor list from a specialization's Doctors count, when they change the specialization filter to another specialization, then the list updates the same way a filter change did before HMS-29."
+      - id: AC4
+        text: "Given staff opened the doctor list from a specialization's Doctors count, when they also set a department filter, then the list shows only doctors matching both filters, the same way combined filters did before HMS-29."
 ---
 # Stories: HMS-29
 
@@ -142,21 +150,26 @@ stories:
 - AC2: Specialization Cardiology with 1 doctor has the accessible name "1 doctor in Cardiology", with "doctor" singular.
 - AC3: Specialization Cardiology with 3 doctors has the accessible name "3 doctors in Cardiology", the same pattern as for a department.
 
-**S-5 The rest of the Settings page and the doctor list stay as they are.** Traces REQ-8, REQ-9.
+**S-5 The rest of the Settings page stays as it is.** Traces REQ-8.
 - AC1: In a department row with 3 doctors, name, status and actions are as before; only the number became a link (C10).
 - AC2: A department row with 0 doctors is exactly as before, including its actions.
-- AC3: The doctor list opened directly shows its filters, columns and paging as before (C11).
-- AC4: After arriving from a count link, changing the department filter behaves as before.
-- AC5: Specialization rows with 3 doctors and with 0 doctors keep their name, status and actions as before; only the number 3 became a link (C10).
+- AC3: Specialization rows with 3 doctors and with 0 doctors keep their name, status and actions as before; only the number 3 became a link.
 
-Resolves F-1: S-5 AC5 checks specialization rows with and without doctors against the Settings page before HMS-29.
+**S-6 The doctor list stays as it is.** Traces REQ-9.
+- AC1: The doctor list opened directly shows its filters, columns and paging as before (C11).
+- AC2: After arriving from a department count, changing the department filter behaves as before.
+- AC3: After arriving from a specialization count, changing the specialization filter behaves as before.
+- AC4: After arriving from a specialization count, adding a department filter narrows the list to doctors matching both, as before.
+
+Resolves F-1: S-6 checks a filter change after arriving from a department count and from a specialization count.
 
 ## Known
 - S-1: built from known REQ-1, REQ-3, REQ-4 and REQ-6.
 - S-2: built from known REQ-2, REQ-3, REQ-4 and REQ-6.
 - S-3: built from known REQ-5 and REQ-6.
 - S-4: built from known REQ-7.
-- S-5: built from known REQ-8 and REQ-9.
+- S-5: built from known REQ-8.
+- S-6: built from known REQ-9.
 
 ## Assumed
 None. The intent has no assumed requirements.
