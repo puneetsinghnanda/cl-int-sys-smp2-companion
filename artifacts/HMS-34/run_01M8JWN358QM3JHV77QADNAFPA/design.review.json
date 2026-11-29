@@ -1,0 +1,424 @@
+{
+  "artifact_sha256": "3bb4abe61847c5070113e5be9dff4245cb8f75f5a2a292da8ec660392078c1f4",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "No background jobs exist yet.",
+          "ref": "context/architecture.md#open-points"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export type AppointmentStatus = 'SCHEDULED' | 'COMPLETED' | 'CANCELLED' | 'NO_SHOW';",
+          "ref": "sample-system:api/src/types.ts#L4"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"AppointmentStatus\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/api/types.ts:AppointmentStatus"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export class AppointmentRepo {",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L58"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export class AppointmentService {",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L17"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "function shutdown(): void {",
+          "ref": "sample-system:api/src/server.ts#L13"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const DAY_MS = 24 * 60 * MINUTE;",
+          "ref": "sample-system:api/src/lib/time.ts#L9"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface Actor {",
+          "ref": "sample-system:api/src/auth/identity.ts#L17"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'))",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L10"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "actor            text NOT NULL,",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L39"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "at               timestamptz NOT NULL DEFAULT now()",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L40"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/components/StatusBadge.tsx\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/components/StatusBadge.tsx:StatusBadge"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"AppointmentDetailPage\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentDetailPage.tsx:AppointmentDetailPage"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const appointmentsRouter = Router();",
+          "ref": "sample-system:api/src/routes/appointments.ts#L8"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "exclusion constraints forbid overlapping Scheduled",
+          "ref": "context/architecture.md#double-booking"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "(`YYYYMMDDTHHMMSS__what.sql`)",
+          "ref": "context/conventions.md#database-changes"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "One free web service serves the API and the web app from the same origin.",
+          "ref": "sample-system:render.yaml#L2"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: In-process timer",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-06"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: STALE (proposed default)",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-07"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: When the sweep ran",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-08"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Every hour, fixed: a constant in code, no setting",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-10"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: system (proposed default)",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "**Proposed default:** Becomes Scheduled at the new time, under the normal booking rules",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/open-questions.md#q-05"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface AppointmentEvent {",
+          "ref": "sample-system:api/src/types.ts#L119"
+        }
+      ],
+      "claim_id": "C24",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Fully changeable",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C25",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "CHECK (event IN ('BOOKED', 'RESCHEDULED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'))",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L35"
+        },
+        {
+          "quote": "replaces the appointment status CHECK so it also allows STALE",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#components"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Extend CO-1 so the migration also replaces the appointment_event.event CHECK to allow STALE, and cite the migration line.",
+      "text": "appointment_event.event has a CHECK constraint that lists only BOOKED, RESCHEDULED, CANCELLED, COMPLETED and NO_SHOW. CO-1 only replaces the status CHECK, so inserting the STALE event fails and the sweep transaction rolls back."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "history: AppointmentEvent[];",
+          "ref": "sample-system:api/src/types.ts#L131"
+        },
+        {
+          "quote": "Field `events[].event` (string, not null): \"STALE\" for the Stale change.",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#components"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "Rename the EP-2 fields to history[].event, history[].actor and history[].at, and cite api/src/types.ts AppointmentDetail.",
+      "text": "EP-2 names the detail fields events[].event, events[].actor and events[].at, but GET /api/appointments/:id returns them under history (AppointmentDetail.history). Tests built from this design would test the wrong path."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "{name: \"events[].actor\", type: string, nullable: false, format: \"system for the Stale change, staff otherwise\", example: \"system\", status: known}",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#item:EP-2"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Cite types.ts/appointmentRepo.ts detail() to prove the fields, or mark them assumed.",
+      "text": "EP-2 is listed under assumed, and C24 says the field names must be confirmed, yet events[].event and events[].actor carry status: known."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "when the time reaches 01:01 local on 11 March",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/split.md#item:S-1"
+        },
+        {
+          "quote": "answer: Every hour, fixed: a constant in code, no setting",
+          "ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-10"
+        }
+      ],
+      "id": "F-4",
+      "severity": "major",
+      "suggested_fix": "Either get S-1 AC1 changed to allow up to an hour of sweep latency, or also derive Stale on read so AC1 holds at that instant.",
+      "text": "S-1 AC1 expects Stale at 01:01 local, one minute past the deadline. With the hourly sweep from A-10 the stored status can stay Scheduled for up to an hour. The design only redefines the test as a direct sweepStale(now) call, so AC1 as written is not served."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "UPDATE appointment SET starts_at = $2, ends_at = $3, updated_at = now(), updated_by = $4 WHERE id = $1",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L157"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Add to CO-3 that move sets status = 'SCHEDULED' (or a new repo method that does).",
+      "text": "CO-5/EP-6 say reschedule sets a Stale appointment back to SCHEDULED, but AppointmentRepo.move only updates starts_at/ends_at. No component lists the change to move."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "export const APPOINTMENT_STATUSES: readonly AppointmentStatus[] = ['SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'];",
+          "ref": "sample-system:api/src/types.ts#L5"
+        },
+        {
+          "quote": "const status = f.oneOf('status', APPOINTMENT_STATUSES);",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L35"
+        }
+      ],
+      "id": "F-6",
+      "severity": "minor",
+      "suggested_fix": "Name APPOINTMENT_STATUSES in CO-2 (and its web counterpart in CO-8, if one exists).",
+      "text": "CO-2 changes only the AppointmentStatus type. The list filter validates against the APPOINTMENT_STATUSES array, so a status=STALE filter on GET /api/appointments is rejected unless that array also gains STALE."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "plan: free",
+          "ref": "sample-system:render.yaml#L9"
+        },
+        {
+          "quote": "so one timer runs per deploy",
+          "ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md#claim:C17"
+        }
+      ],
+      "id": "F-7",
+      "severity": "minor",
+      "suggested_fix": "Add a trade-off line about the idle delay; the run-at-start sweep partly covers it.",
+      "text": "Missing trade-off line: the API runs on Render's free plan, where an idle service sleeps, so the in-process timer does not run until the next request wakes it. The design argues one timer per deploy but does not mention this delay."
+    }
+  ],
+  "package_sha256": "16c351bcf09a0d59b2815f4598a92f341c023fe62eb57d22a317d5587dcb1e05",
+  "questions": [
+    {
+      "ask_role": "product_owner",
+      "blocking": true,
+      "finding_ref": "F-4",
+      "id": "Q-1",
+      "text": "With the hourly sweep you chose, an appointment can show Scheduled for up to an hour past 24h after start. Should S-1 AC1 allow that hour of latency, or must Stale show at the exact deadline (needs a read-time check)?"
+    }
+  ],
+  "recorded_at": "2026-11-29T05:53:24Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Built on the existing route/service/repo layers, server.ts and the migration convention; the timer is the user's choice in A-06. The migration misses the appointment_event CHECK, and the repo move() path is not covered.",
+      "score": 4
+    },
+    {
+      "id": "DS-R2",
+      "reason": "Every story is mapped, but in production S-1 AC1 fails with the hourly sweep. The STALE event insert would also break the appointment_event CHECK, so S-1 and S-4 fail unless the migration is extended.",
+      "score": 3
+    },
+    {
+      "id": "DS-R3",
+      "reason": "EP-2 names the detail fields events[].*, but the API returns history[] (AppointmentDetail.history). Two of those fields are marked known. Other fields have type, nullability, format and example.",
+      "score": 2
+    },
+    {
+      "id": "DS-R4",
+      "reason": "Most choices are cited or decided by IDE answers, and the Assumed list says implement must confirm. EP-2 field names are stated as known without proof, and the event CHECK is missed even though the cited migration file has it.",
+      "score": 3
+    },
+    {
+      "id": "DS-R5",
+      "reason": "Trade-offs are given for hourly latency and idempotency. There is no trade-off line for the free Render plan sleeping while idle, which delays the in-process timer.",
+      "score": 4
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear, consistent ids and cross-references between the front matter and the body.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 3.2,
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}

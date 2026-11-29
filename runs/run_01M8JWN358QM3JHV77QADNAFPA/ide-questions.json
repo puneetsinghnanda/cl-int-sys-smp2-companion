@@ -87,6 +87,118 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_012b9rWtcNWw3GLAsu1tcQ4x"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:45:25Z",
+      "answers": [
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09"
+      ],
+      "ask_id": "ASK-03",
+      "asked_at": "2026-11-29T05:43:53Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Sweep on read (proposed default)",
+            "In-process timer",
+            "Both"
+          ],
+          "text": "Q-01: There are no background jobs in the system yet (architecture: open points). How should Stale be applied to Scheduled appointments that are past 24h after start?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "STALE (proposed default)",
+            "MARKED_STALE"
+          ],
+          "text": "Q-02: Marking an appointment Stale writes an appointment_event row. What value goes in appointment_event.event for that change?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "The 24h deadline (proposed default)",
+            "When the sweep ran"
+          ],
+          "text": "Q-03: What time should the Stale event record in appointment_event.at?"
+        },
+        {
+          "blocking": true,
+          "id": "C9",
+          "options": [
+            "Yes, confirm",
+            "Not sure, implement checks"
+          ],
+          "text": "C9: I assumed appointment.status is a text column with a CHECK constraint listing the four statuses (create_appointments migration, near line 17), so a new migration must replace that constraint to allow STALE. Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01BJn3QUYa4T1oKd5eDhLPG6"
+    },
+    {
+      "agent_id": null,
+      "answered_at": null,
+      "answers": [],
+      "ask_id": "ASK-04",
+      "asked_at": "2026-11-29T05:45:34Z",
+      "attempt": 1,
+      "close_reason": "dismissed",
+      "closed_at": "2026-11-29T05:48:14Z",
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-04",
+          "options": [
+            "Every minute, env override (proposed default)",
+            "Every 5 minutes, env override",
+            "Every minute, fixed"
+          ],
+          "text": "Q-04: You chose an in-process timer for the Stale sweep. How often should it run, and where is the interval set? (api/src/config.ts already reads integer settings from the environment with intEnv.)"
+        }
+      ],
+      "source": "hook",
+      "status": "closed",
+      "step": "design",
+      "tool_use_id": "toolu_01JL8mSRoBh8d71nnVkbTofi"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-29T05:48:23Z",
+      "answers": [
+        "A-10"
+      ],
+      "ask_id": "ASK-05",
+      "asked_at": "2026-11-29T05:48:14Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-04",
+          "options": [
+            "Every minute, env override (proposed default)",
+            "Every 5 minutes, env override",
+            "Every minute, fixed"
+          ],
+          "text": "Q-04: You chose an in-process timer for the Stale sweep. How often should it run, and where is the interval set? (api/src/config.ts already reads integer settings from the environment with intEnv.)"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_015EeN5ybo4YjtpBs9ry6NgE"
     }
   ],
   "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",

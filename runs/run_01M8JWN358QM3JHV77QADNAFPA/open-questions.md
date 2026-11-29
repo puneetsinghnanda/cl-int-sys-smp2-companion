@@ -3,7 +3,7 @@ schema: open-questions.v1
 run_id: run_01M8JWN358QM3JHV77QADNAFPA
 ticket: HMS-34
 workflow: brownfield-small@1.0.0
-step: req@1.6.0
+step: design@1.10.0
 created_at: '2026-11-29T05:39:19Z'
 status: open
 ---
@@ -33,6 +33,13 @@ decision:
   A. Becomes Scheduled at the new time, under the normal booking rules
   B. Stays Stale with the new time
 **Proposed default:** Becomes Scheduled at the new time, under the normal booking rules (per context/intent-baseline.md#booking-rules).
+answer:
+answered_by:
+decision:
+
+## Q-01 · blocking · ask: product owner · round 2
+**Question:** With the hourly sweep you chose, an appointment can show Scheduled for up to an hour past 24h after start. Should S-1 AC1 allow that hour of latency, or must Stale show at the exact deadline (needs a read-time check)?
+**Proposed default:** none
 answer:
 answered_by:
 decision:

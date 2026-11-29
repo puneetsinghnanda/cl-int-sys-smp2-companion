@@ -9,17 +9,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 1,
     "driver": "skill",
     "session_id": "a0fb29e1-87ac-48d1-b3f6-35d4b7099e87",
-    "started_at": "2026-11-29T05:42:00Z",
-    "step": "split"
+    "started_at": "2026-11-29T05:51:01Z",
+    "step": "design"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-29T05:42:54Z",
+  "heartbeat_at": "2026-11-29T05:53:24Z",
   "owner": "key_01M4Z7PKRR1JEJ36QYKQVMVDPR",
   "owner_pseudonym": "eng-dffd",
   "pack": {
@@ -53,15 +53,15 @@
   "prs": [],
   "questions": {
     "answered_sha256": {},
-    "open_blocking": 0,
-    "open_non_blocking": 2,
-    "round": 1
+    "open_blocking": 1,
+    "open_non_blocking": 0,
+    "round": 2
   },
-  "rev": 20,
+  "rev": 31,
   "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "PAUSED_INPUT",
   "step_runners": {
     "ut": {
       "context": "artifacts",
@@ -206,7 +206,52 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.md",
+          "artifact_sha256": "3bb4abe61847c5070113e5be9dff4245cb8f75f5a2a292da8ec660392078c1f4",
+          "band": "Low",
+          "cause": "first",
+          "decided_at": "2026-11-29T05:53:24Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "stories",
+              "sha256": "763a29e3381fe52dfa0f12c6433e5e8610ec7e7f3f0398d5ca917395c6d37d5a",
+              "step": "split"
+            },
+            {
+              "name": "intent",
+              "sha256": "f2056e9e84138bbbb7e0c17574870a120883a00ea8ad6ece1f43a9c2c6eb0e2b",
+              "step": "req"
+            }
+          ],
+          "metrics": {
+            "active_ms": 366000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 3623924,
+              "cache_write": 167328,
+              "calls": 30,
+              "input": 66,
+              "output": 34408,
+              "subagent_calls": 11
+            },
+            "wait_s": 261
+          },
+          "n": 1,
+          "outcome": "NEEDS-INPUT",
+          "record": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/design.verification.json",
+          "skill": "design@1.10.0",
+          "skill_started_at": "2026-11-29T05:43:01Z",
+          "started_at": "2026-11-29T05:42:57Z",
+          "write_rejects": 6
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -215,7 +260,7 @@
       },
       "id": "design",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "WAITING_INPUT"
     },
     {
       "attempts": [],
@@ -262,7 +307,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-34",
-  "updated_at": "2026-11-29T05:42:54Z",
+  "updated_at": "2026-11-29T05:53:24Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }

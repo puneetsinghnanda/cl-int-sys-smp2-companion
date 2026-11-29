@@ -57,3 +57,58 @@ entries as the user's own answers.
 - question: Q-03: You chose a separate system actor for the Stale change. The MVP records every change with the actor `staff` (glossary: Actor). What should the system actor be called in created_by/updated_by and appointment history?
 - options: system (proposed default) | stale-job | Leave it to design
 - answer: system (proposed default)
+
+## A-06
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T05:43:53Z
+- answered_at: 2026-11-29T05:45:25Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01BJn3QUYa4T1oKd5eDhLPG6
+- question: Q-01: There are no background jobs in the system yet (architecture: open points). How should Stale be applied to Scheduled appointments that are past 24h after start?
+- options: Sweep on read (proposed default) | In-process timer | Both
+- answer: In-process timer
+
+## A-07
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T05:43:53Z
+- answered_at: 2026-11-29T05:45:25Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01BJn3QUYa4T1oKd5eDhLPG6
+- question: Q-02: Marking an appointment Stale writes an appointment_event row. What value goes in appointment_event.event for that change?
+- options: STALE (proposed default) | MARKED_STALE
+- answer: STALE (proposed default)
+
+## A-08
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T05:43:53Z
+- answered_at: 2026-11-29T05:45:25Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01BJn3QUYa4T1oKd5eDhLPG6
+- question: Q-03: What time should the Stale event record in appointment_event.at?
+- options: The 24h deadline (proposed default) | When the sweep ran
+- answer: When the sweep ran
+
+## A-09
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T05:43:53Z
+- answered_at: 2026-11-29T05:45:25Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01BJn3QUYa4T1oKd5eDhLPG6
+- question: C9: I assumed appointment.status is a text column with a CHECK constraint listing the four statuses (create_appointments migration, near line 17), so a new migration must replace that constraint to allow STALE. Is that right?
+- options: Yes, confirm | Not sure, implement checks
+- answer: Yes, confirm
+
+## A-10
+- step: design
+- attempt: 1
+- asked_at: 2026-11-29T05:48:14Z
+- answered_at: 2026-11-29T05:48:23Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_015EeN5ybo4YjtpBs9ry6NgE
+- question: Q-04: You chose an in-process timer for the Stale sweep. How often should it run, and where is the interval set? (api/src/config.ts already reads integer settings from the environment with intEnv.)
+- options: Every minute, env override (proposed default) | Every 5 minutes, env override | Every minute, fixed
+- answer: Every hour, fixed: a constant in code, no setting
