@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "adced859a9c087bd32a1a5a9bb19806912a1de409eca2484dca1ee0673f25d53",
-  "attempt": 1,
+  "artifact_sha256": "1d49e96d38d54123a84819d34ffeccff02164a030e69a45b2116740e3d12b314",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -73,39 +73,26 @@
   ],
   "findings": [
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "ALTER TABLE appointment_event ADD CONSTRAINT appointment_event_event_check",
-          "ref": "sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L8"
-        },
-        {
-          "quote": "the migration re-adds the status CHECK on the whole table under an exclusive lock",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/secrev.md#findings"
-        }
-      ],
-      "id": "F-1",
-      "severity": "minor",
-      "suggested_fix": "Extend SF-1 to cover appointment_event_event_check (line 8) and apply the same NOT VALID then VALIDATE CONSTRAINT advice to it.",
-      "text": "SF-1 names only the appointment status CHECK. The migration also drops and re-adds the appointment_event CHECK, which scans and locks the event table too. That table is likely larger, with several events per appointment."
-    },
-    {
       "category": "traceability",
       "cites": [
         {
           "quote": "The SAST and secrets scans are attached by hash, unchanged.",
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/secrev.md#summary"
+        },
+        {
+          "quote": "does not say unchanged from what, or where the reports are",
+          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/history/secrev/a1/secrev.review.json#L103"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Name the report paths, or the baseline the scans are compared with, and state the result, for example no new SAST or secret hits.",
-      "text": "The summary says the scans are attached 'unchanged' but does not say unchanged from what, or where the reports are. The front matter gives only report hashes, so a reader cannot open the reports."
+      "suggested_fix": "Name the report paths or the baseline the scans are compared with, and state the result, for example no new SAST or secret hits. Add F-2 to resolves.",
+      "text": "Previous F-2 is not resolved. The summary still says the scans are attached 'unchanged' without saying unchanged from what or where the reports are, and resolves lists only F-1. The front matter gives only report hashes."
     }
   ],
-  "package_sha256": "de39562f7a2ac4a157e4f06625acedbad598da6bb8af027d3b994f29b28148e5",
+  "package_sha256": "b4992ee25d89a7442ae3028dbcffe39a60b26c5658ce33c068cc78c713bc046e",
   "questions": [],
-  "recorded_at": "2026-11-29T10:53:35Z",
+  "recorded_at": "2026-11-29T10:55:31Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -116,22 +103,22 @@
   "rubric_items": [
     {
       "id": "SC-R1",
-      "reason": "No route, input or dependency added; SQL parameterised, log is message-only, guard and constraints checked. SF-1 covers only the appointment CHECK and misses the same lock and scan on appointment_event (migration line 8).",
-      "score": 4
+      "reason": "No route, input or dependency added. SQL is parameterised, the log prints only the message, the guard locks the row, and SF-1 now covers both re-added CHECKs (migration L4 and L8). I found no missed weakness at head.",
+      "score": 5
     },
     {
       "id": "SC-R2",
-      "reason": "Each finding points at the exact line: migration L4, SYSTEM_ACTOR at L16, markStale at L165.",
+      "reason": "Each finding cites the exact line: migration L4 and L8, SYSTEM_ACTOR at L16, markStale at L165.",
       "score": 5
     },
     {
       "id": "SC-R3",
-      "reason": "All three are operational or hardening notes with no exploitable path at this point, so minor fits. No blocker or major trigger applies.",
+      "reason": "All three are operational or hardening notes with no exploitable path now, so minor fits. No blocker or major trigger applies.",
       "score": 5
     },
     {
       "id": "SC-R4",
-      "reason": "Each finding gives a concrete direction: NOT VALID plus VALIDATE CONSTRAINT, reserve or prefix the system actor, batch the update.",
+      "reason": "Each finding gives a concrete direction: NOT VALID then VALIDATE CONSTRAINT, reserve or prefix the system actor, batch the update.",
       "score": 5
     },
     {
@@ -140,7 +127,7 @@
       "score": 5
     }
   ],
-  "rubric_score": 4.65,
+  "rubric_score": 5.0,
   "run_id": "run_01M8KCAXR8PG2J33SQJPH485R2",
   "schema": "review.v1",
   "status": "ok",

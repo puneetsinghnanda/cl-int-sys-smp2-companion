@@ -2,7 +2,7 @@
 schema: secure-review.v1
 run_id: run_01M8KCAXR8PG2J33SQJPH485R2
 step: secrev
-attempt: 1
+attempt: 2
 skill: secure-code-review@1.4.0
 inputs:
   - path: artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/impl.md
@@ -37,14 +37,17 @@ known: [SF-1, SF-2, SF-3]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "SF-1 now covers both re-added CHECKs, on appointment and on the larger appointment_event table."
 scans:
   - {kind: sast, report_sha256: 87b5638cac37cd59c76dc7b71d9857db6c88e9ab26ceb5821fe172378b0d4539}
   - {kind: secrets, report_sha256: 44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131}
 findings:
   - id: SF-1
     severity: minor
-    text: "The migration re-adds the status CHECK, validating every appointment row under an exclusive table lock; on a large table use NOT VALID then VALIDATE CONSTRAINT."
-    cites: ["sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L4"]
+    text: "The migration re-adds both CHECKs, scanning appointment and the larger appointment_event table (several events per appointment) under exclusive locks; use NOT VALID then VALIDATE CONSTRAINT."
+    cites: ["sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L4", "sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L8"]
   - id: SF-2
     severity: minor
     text: "The actor value system is not reserved; once sign-in lands, a user named system would be indistinguishable in history. Reserve or prefix it in identity."
@@ -62,12 +65,14 @@ Overall risk is low. The change adds no route, input or dependency. Authorisatio
 The SAST and secrets scans are attached by hash, unchanged. No finding is above minor. The most relevant one is SF-2: the actor value `system` is not reserved, which matters for audit attribution once sign-in exists.
 
 ## Findings
-- SF-1 (minor): the migration re-adds the status CHECK on the whole table under an exclusive lock. Prefer NOT VALID plus VALIDATE CONSTRAINT on a large table. See sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L4.
+- SF-1 (minor): the migration re-adds both CHECKs, each under an exclusive lock while it validates every row. One is the status CHECK on appointment (sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L4). The other is the event CHECK on appointment_event (sample-system:db/migrations/20261129T104000__appointment_stale_status.sql#L8), which is likely the larger table, with several events per appointment. Prefer NOT VALID plus VALIDATE CONSTRAINT for both.
+
+Resolves F-1: SF-1 now covers both re-added CHECKs, on appointment and on the larger appointment_event table.
 - SF-2 (minor): the actor value system is not reserved, so a future signed-in user with that name would be indistinguishable in history. Reserve or prefix it when identity is added. See sample-system:api/src/services/appointmentService.ts#L16.
 - SF-3 (minor): `markStale` updates and locks all eligible rows in one transaction with no batch limit. Consider batching for the first run after downtime. See sample-system:api/src/repositories/appointmentRepo.ts#L165.
 
 ## Known
-- SF-1: read from the new migration at head.
+- SF-1: read from lines 4 and 8 of the new migration at head.
 - SF-2: read from the `SYSTEM_ACTOR` constant at head.
 - SF-3: read from `AppointmentRepo.markStale` at head.
 
