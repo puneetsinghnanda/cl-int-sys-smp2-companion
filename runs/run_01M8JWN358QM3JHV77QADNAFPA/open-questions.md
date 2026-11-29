@@ -5,7 +5,7 @@ ticket: HMS-34
 workflow: brownfield-small@1.0.0
 step: design@1.10.0
 created_at: '2026-11-29T05:39:19Z'
-status: open
+status: answered
 ---
 
 # Open questions — HMS-34 (req step)
@@ -21,9 +21,9 @@ Answer each question below the line `answer:`. Keep the ids. Then run:
   A. Add an entry from REQ-1 to REQ-6
   B. Leave the glossary unchanged
 **Proposed default:** Add an entry: a Scheduled appointment not marked Completed or rescheduled within 24 hours after its start; staff can still change it.
-answer:
-answered_by:
-decision:
+answer: Tech lead edits it when the PR is merged
+answered_by: eng-dffd
+decision: approve
 
 ## Q-05 · non-blocking · ask: product owner
 **Question:** When staff reschedule a Stale appointment, does it become Scheduled again at the new time?
@@ -33,13 +33,13 @@ decision:
   A. Becomes Scheduled at the new time, under the normal booking rules
   B. Stays Stale with the new time
 **Proposed default:** Becomes Scheduled at the new time, under the normal booking rules (per context/intent-baseline.md#booking-rules).
-answer:
-answered_by:
-decision:
+answer: A. Becomes Scheduled at the new time, under the normal booking rules
+answered_by: eng-dffd
+decision: approve
 
 ## Q-01 · blocking · ask: product owner · round 2
 **Question:** With the hourly sweep you chose, an appointment can show Scheduled for up to an hour past 24h after start. Should S-1 AC1 allow that hour of latency, or must Stale show at the exact deadline (needs a read-time check)?
 **Proposed default:** none
-answer:
-answered_by:
-decision:
+answer: Allow up to an hour late: keep the hourly sweep only, no read-time check
+answered_by: eng-dffd
+decision: approve
