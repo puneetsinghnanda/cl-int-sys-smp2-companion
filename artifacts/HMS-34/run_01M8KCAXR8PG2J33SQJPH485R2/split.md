@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8KCAXR8PG2J33SQJPH485R2
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
   - path: artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md
@@ -32,6 +32,9 @@ known: [S-1, S-2, S-3, S-4, S-5, S-6]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-4 AC4 shows that cancelling a Stale appointment without a reason is refused."
 stories:
   - id: S-1
     title: A Scheduled appointment left open for 24h after its start is marked Stale
@@ -75,6 +78,8 @@ stories:
         text: "Given a Stale appointment, when staff mark it No-show, then its status is No-show."
       - id: AC3
         text: "Given a Stale appointment, when staff cancel it with a reason, then its status is Cancelled and the reason is stored."
+      - id: AC4
+        text: "Given a Stale appointment, when staff try to cancel it without a reason, then the cancellation is refused and the appointment stays Stale."
   - id: S-5
     title: Staff can reschedule a Stale appointment, which makes it Scheduled again
     trace: [REQ-7, REQ-11, REQ-12]
@@ -122,6 +127,9 @@ Traces REQ-7.
 - AC1: Stale → marked Completed → Completed.
 - AC2: Stale → marked No-show → No-show.
 - AC3: Stale → cancelled with a reason → Cancelled, with the reason stored.
+- AC4: Stale → cancel without a reason (C5) → refused; it stays Stale.
+
+Resolves F-1: S-4 AC4 shows that cancelling a Stale appointment without a reason is refused.
 
 ### S-5 Staff can reschedule a Stale appointment, which makes it Scheduled again
 Traces REQ-7, REQ-11, REQ-12. The booking rules are in C4.

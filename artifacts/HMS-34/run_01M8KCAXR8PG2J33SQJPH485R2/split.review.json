@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "29eabe85c1616298d47098a1fceace718b2acd6b2e32344df2010fe429f7b6a4",
-  "attempt": 1,
+  "artifact_sha256": "887c542df0a1bd3b9a134adcf43488a606d20d6ad25c00b5c25b9e7de35a5422",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -58,27 +58,6 @@
       "category": "completeness",
       "cites": [
         {
-          "quote": "when staff cancel it with a reason, then its status is Cancelled and the reason is stored.",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-4"
-        },
-        {
-          "quote": "as for a `Scheduled` appointment",
-          "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-7"
-        },
-        {
-          "quote": "called off before it took place, with a reason",
-          "ref": "context/glossary.md#cancelled"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add an S-4 AC: Given a Stale appointment, when staff cancel it without a reason, then the cancel is refused and it stays Stale.",
-      "text": "REQ-7 makes Stale changeable 'as for a Scheduled appointment', so the cancel-needs-a-reason rule applies, but S-4 only tests cancel with a reason; no AC shows a Stale cancel without a reason is refused."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
           "quote": "it shows one new appointment_event for the change to Stale with actor system",
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-1"
         },
@@ -87,10 +66,10 @@
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/req.md#item:REQ-8"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Add an AC: Given the appointment of AC1 already Stale, when the job runs again, then no further appointment_event is written.",
-      "text": "No AC runs the job a second time over an already Stale appointment; an implementation that re-marks Stale rows each run and writes duplicate appointment_event rows would pass S-1."
+      "suggested_fix": "Add an S-1 AC: Given the appointment of AC1 already Stale, when the job runs again, then no further appointment_event is written.",
+      "text": "Still open from attempt 1: no AC runs the job again over an appointment that is already Stale. An implementation that re-marks Stale rows on every run and writes duplicate appointment_event rows would pass S-1."
     },
     {
       "category": "consistency",
@@ -104,10 +83,10 @@
           "ref": "context/glossary.md#cancelled"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "Note the glossary mismatch in S-2, or pick a cancel time the current rules accept and state why.",
-      "text": "S-2 AC3 cancels at 06:00, after the 02:00 start, while the glossary defines Cancelled as called off before it took place; the fixture may hit an existing rule. REQ-5 allows it, so the conflict should be noted for design."
+      "suggested_fix": "Note the glossary mismatch in S-2, or choose a cancel time the current rules accept and say why.",
+      "text": "Still open from attempt 1: S-2 AC3 cancels at 06:00, after the 02:00 start, but the glossary defines Cancelled as called off before it took place. REQ-5 allows it, but the AC does not note the mismatch for design."
     },
     {
       "category": "style",
@@ -117,15 +96,15 @@
           "ref": "artifacts/HMS-34/run_01M8KCAXR8PG2J33SQJPH485R2/split.md#item:S-5"
         }
       ],
-      "id": "F-4",
+      "id": "F-3",
       "severity": "minor",
       "suggested_fix": "Split AC4 into one AC for a past slot and one for a slot outside availability.",
-      "text": "S-5 AC4 joins two booking-rule partitions (past slot, outside availability) with 'or', so a test of only one passes it; two ACs would make each rule checkable on its own."
+      "text": "Still open from attempt 1: S-5 AC4 joins two booking-rule partitions (past slot, outside availability) with 'or', so a test of only one of them passes the AC."
     }
   ],
-  "package_sha256": "69782bb92d72d70eae4301a289c176d224a34f8e427f3303489bb124e12bd226",
+  "package_sha256": "1413a2cb53fabc871c8445cc46c63477c6827a2e93554e9a39b48e3244c45776",
   "questions": [],
-  "recorded_at": "2026-11-29T10:23:17Z",
+  "recorded_at": "2026-11-29T10:24:41Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -136,27 +115,27 @@
   "rubric_items": [
     {
       "id": "SS-R1",
-      "reason": "All twelve known REQs of the intent (REQ-1..REQ-12) are traced by at least one story; no assumed REQs exist.",
+      "reason": "All twelve known REQs (REQ-1..REQ-12) are traced by at least one story; the intent has no assumed REQs.",
       "score": 5
     },
     {
       "id": "SS-R2",
-      "reason": "Stories are small with one outcome each; S-1 bundles status, job and event (REQ-1/2/6/8) but still yields one observable outcome.",
+      "reason": "Stories are small, one outcome each. S-1 bundles REQ-1/2/6/8 (status, job, event) but still gives one observable outcome.",
       "score": 4
     },
     {
       "id": "SS-R3",
-      "reason": "ACs are Given/When/Then with a real time-zone boundary (02:00 local = 20:30 UTC prior day) and 24h +/-1 min cases; missing the cancel-without-reason partition for Stale and a repeat-job-run case.",
+      "reason": "ACs are Given/When/Then with a real time-zone boundary (02:00 local = 20:30 UTC on the prior day) and 24h +/-1 min cases. The cancel-without-reason gap is fixed. Still no repeat-run AC, and S-5 AC4 joins two partitions.",
       "score": 4
     },
     {
       "id": "SS-R4",
-      "reason": "24h comes from A-01, actor system from A-04, Asia/Kolkata from the baseline, glossary text from A-07; times are test fixtures with the UTC offset derived inline.",
+      "reason": "24h comes from A-01, actor system from A-04, Asia/Kolkata from the baseline (C3), glossary text from A-07. Times are test fixtures with the UTC offset worked out inline.",
       "score": 5
     },
     {
       "id": "SS-R5",
-      "reason": "Readable and consistent terms; body ACs abbreviate the front-matter ACs, and S-5 AC4 joins two partitions with 'or'.",
+      "reason": "Readable, with consistent terms. Body ACs are shortened versions of the front-matter ACs, and S-5 AC4 joins two partitions with 'or'.",
       "score": 4
     }
   ],
