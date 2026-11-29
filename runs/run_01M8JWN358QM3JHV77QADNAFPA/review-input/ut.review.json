@@ -1,0 +1,71 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8JWN358QM3JHV77QADNAFPA",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "a8e1a453a9b60894167ec42d0830952bc1ece8bd203805178e088f86c7951bce",
+  "package_sha256": "dff99525e81b152605b25c15c8da22d4ac6993e7ba4bf1cbc6dc8cdd6ca58dc3",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.5,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 4, "reason": "Sweep window, scope, guard, move, history/actor, list filter, migration and web label/actions/history are tested; only the server.ts hourly timer is untested, disclosed as U-1 with Q-01."},
+    {"id": "UT-R2", "score": 5, "reason": "Assertions check observable results: statuses via the API, sweep counts, history event/actor order, updated_by from the table, stored cancellation reason, button enabled state."},
+    {"id": "UT-R3", "score": 4, "reason": "Edges at one minute either side of 24h-after-start, repeat sweep, unknown filter 400, cancel without reason 400, past-slot 400, 409 after complete; no error path for Stale no-show or complete."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest+Supertest with freshDatabase and skipIf(pgAvailable) for API, Vitest/jsdom/Testing Library for web, titles start with HMS-34 REQ ids, files in the existing test folders."},
+    {"id": "UT-R5", "score": 5, "reason": "States it did not run tests and leaves results to the verifier; reports no coverage, matching the verifier coverage skip in checks.json."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "TP-6 is listed as assumed because the stories keep U-2 open, but open-questions Q-05 was answered (Scheduled again at the new time), so the rescheduled-Stale-becomes-Scheduled check is known, not assumed.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/ut.md#assumed", "quote": "The stories still list this status as open (stories U-2)."},
+        {"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/open-questions.md#q-05", "quote": "answer: A. Becomes Scheduled at the new time, under the normal booking rules"}
+      ],
+      "suggested_fix": "Move TP-6 to Known and cite open-questions.md#q-05 as its basis alongside C12."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "TP-3 claims one error path for each staff action on a Stale appointment, but the No-show and Complete tests on a Stale appointment have no error path; only cancel (400) and reschedule (400, 409) do.",
+      "cites": [
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/ut.md#known", "quote": "plus one error path for each action"},
+        {"ref": "artifacts/HMS-34/run_01M8JWN358QM3JHV77QADNAFPA/ut.md#tests", "quote": "HMS-34 REQ-6: staff mark a Stale appointment No-show. REQ-6, S-3 AC2."}
+      ],
+      "suggested_fix": "Either add an error-path test for no-show/complete (e.g. on a Cancelled former-Stale row expecting 409) or reword TP-3 to list the error paths actually tested."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#database-for-tests", "quote": "Without either, database tests are skipped."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script)"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/helpers.ts#L23", "quote": "doctor 1: 15-minute slots, Mon–Fri 09:00–12:00"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L139", "quote": "async sweepStale(now: Date = this.clock()): Promise<number> {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L173", "quote": "WHERE status = 'SCHEDULED' AND starts_at <= $1"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L17", "quote": "export const SYSTEM_ACTOR = 'system';"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L151", "quote": "if (current.status !== 'SCHEDULED' && current.status !== 'STALE') {"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L155", "quote": "a moved Stale appointment is Scheduled again at the new time"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L40", "quote": "at               timestamptz NOT NULL DEFAULT now()"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261129T060000__appointment_stale_status.sql#L5", "quote": "'CANCELLED', 'NO_SHOW', 'STALE'));"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L19", "quote": "STALE: 'Marked stale',"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L46", "quote": "const scheduled = a.status === 'SCHEDULED' || a.status === 'STALE';"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/server.ts#L8", "quote": "const STALE_SWEEP_MS = 60 * MINUTE;"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-01", "quote": "answer: 24h after start (proposed default)"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-02", "quote": "answer: Fully changeable"}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-03", "quote": "answer: Yes, confirm"}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-05", "quote": "answer: system (proposed default)"}]},
+    {"claim_id": "C23", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-07", "quote": "answer: STALE (proposed default)"}]},
+    {"claim_id": "C24", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-08", "quote": "answer: When the sweep ran"}]},
+    {"claim_id": "C25", "verdict": "supported", "cites": [{"ref": "runs/run_01M8JWN358QM3JHV77QADNAFPA/ide-answers.md#a-10", "quote": "answer: Every hour, fixed: a constant in code, no setting"}]}
+  ],
+  "questions": []
+}
