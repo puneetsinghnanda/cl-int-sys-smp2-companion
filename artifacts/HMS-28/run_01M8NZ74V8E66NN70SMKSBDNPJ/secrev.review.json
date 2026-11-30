@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "11c660b17cbc7a4d837aeb419084c5435013f21d50c7c5157e10735614696934",
-  "attempt": 1,
+  "artifact_sha256": "95bd4533d252bfc7af28743655f588e811fb86519eec5009f61f06b139c01549",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -151,6 +151,36 @@
       ],
       "claim_id": "C15",
       "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CONSTRAINT availability_block_no_overlap EXCLUDE USING gist (",
+          "ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L30"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "new DoctorRepo(this.db).weekdaysByDoctor(ids),",
+          "ref": "sample-system:api/src/services/doctorService.ts#L69"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
     }
   ],
   "findings": [
@@ -164,35 +194,22 @@
         {
           "quote": "uses: actions/checkout@v4",
           "ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L27"
+        },
+        {
+          "quote": "\"HIGH CONFIDENCE\",",
+          "ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L180"
         }
       ],
       "claim_ref": "C14",
       "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Add one line recording the pre-existing hits as a follow-up outside HMS-28 (e.g. pin actions to commit SHAs), without counting them against this change.",
-      "text": "The 4 pre-existing SAST hits are set aside as out of scope with no follow-up note; the ci.yml mutable action tags are flagged HIGH CONFIDENCE by the scanner and deserve a tracked follow-up."
-    },
-    {
-      "category": "traceability",
-      "cites": [
-        {
-          "quote": "weekdaysByDoctor runs once per page, over at most one page of ids.",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/secrev.md#findings"
-        },
-        {
-          "quote": "CONSTRAINT availability_block_no_overlap EXCLUDE USING gist (",
-          "ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L30"
-        }
-      ],
-      "id": "F-2",
-      "severity": "minor",
-      "suggested_fix": "Add a claim citing doctorRepo.ts#L148-L156 and the gist constraint on availability_block for the resource-use statement.",
-      "text": "The Resource use bullet carries no claim or citation; the EXISTS lookup is backed by the availability_block exclusion constraint on doctor_id and weekday, which the review could cite."
+      "suggested_fix": "Add one line recording the pre-existing hits as a follow-up outside HMS-28 (e.g. pin ci.yml actions to commit SHAs), without counting them against this change, and list F-1 under resolves.",
+      "text": "Prior F-1 is neither resolved nor answered in attempt 2: the 4 pre-existing SAST hits are still set aside with no follow-up note, though the ci.yml mutable action tags are tagged HIGH CONFIDENCE by the scanner. Only F-2 is listed under resolves."
     }
   ],
-  "package_sha256": "07b33d510bb85532ee9417cd987a28136eaba85b2ff69340ce2d15f0811cff90",
+  "package_sha256": "9ba740d3dbd975192f08354f03dd6e4c4ad477f765fd16840e4cd44634d9edd7",
   "questions": [],
-  "recorded_at": "2026-11-30T11:04:43Z",
+  "recorded_at": "2026-11-30T11:07:05Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -203,12 +220,12 @@
   "rubric_items": [
     {
       "id": "SC-R1",
-      "reason": "Covers injection, validation, authz, XSS, error leakage, logging, deps and scans. Product code confirms the allow-list, bound params, unchanged route guard and text rendering; no missed weakness found.",
+      "reason": "Covers injection, validation, authz, XSS, error leakage, logging, deps, resource use and scans. Product code confirms allow-list, bound params, unchanged route guard, text rendering and page-bounded weekday query; no missed weakness.",
       "score": 5
     },
     {
       "id": "SC-R2",
-      "reason": "All 15 claims cite the exact product line, context section or SARIF line, and each checked quote is on the cited line.",
+      "reason": "All 18 claims cite the exact product line, context section or SARIF line; each checked quote is on the cited line. The F-2 gap (uncited resource-use bullet) is now closed by C16-C18.",
       "score": 5
     },
     {
@@ -218,7 +235,7 @@
     },
     {
       "id": "SC-R4",
-      "reason": "Nothing in the change needs a fix, but the four pre-existing SAST hits (incl. high-confidence mutable action tags) are dismissed with no follow-up direction.",
+      "reason": "Nothing in the change needs a fix, but the four pre-existing SAST hits (incl. high-confidence mutable action tags) are still dismissed with no follow-up direction; prior F-1 not addressed.",
       "score": 4
     },
     {

@@ -2,7 +2,7 @@
 schema: secure-review.v1
 run_id: run_01M8NZ74V8E66NN70SMKSBDNPJ
 step: secrev
-attempt: 1
+attempt: 2
 skill: secure-code-review@1.4.0
 inputs:
   - path: artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/impl.md
@@ -59,6 +59,15 @@ claims:
   - id: C15
     text: "The weekday labels come from the fixed `WEEKDAYS` list, not from user input."
     cites: ["sample-system:web/src/lib/format.ts#L3"]
+  - id: C16
+    text: "availability_block has the `availability_block_no_overlap` GiST exclusion constraint on doctor_id and weekday, whose index backs the per-doctor, per-weekday EXISTS lookup."
+    cites: ["sample-system:db/migrations/20261016T090100__create_doctors.sql#L30"]
+  - id: C17
+    text: "The service calls `weekdaysByDoctor(ids)` once, with only the ids of the rows on the current page."
+    cites: ["sample-system:api/src/services/doctorService.ts#L69"]
+  - id: C18
+    text: "Lists answer at most `20 per page`, which bounds the ids passed to weekdaysByDoctor."
+    cites: ["context/conventions.md#lists"]
 trace: [REQ-1, REQ-8, REQ-15, REQ-18, REQ-21]
 known: [REQ-1, REQ-8, REQ-15, REQ-18, REQ-21]
 assumed: []
@@ -70,6 +79,9 @@ scans:
   - kind: secrets
     report_sha256: 44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131
 findings: []
+resolves:
+  - id: F-2
+    how: "The Resource use bullet now cites the page-bounded weekdaysByDoctor call (C17, C18) and the availability_block exclusion-constraint index that backs the EXISTS lookup (C16)."
 ---
 # Secure code review: HMS-28
 
@@ -104,11 +116,16 @@ Checked and found clean:
 - **Personal data and logging.** Weekdays are working days, not patient or contact data. No log lines
   were added (C10).
 - **Dependencies.** No package or lock file changed; the change touches 7 source and test files.
-- **Resource use.** weekdaysByDoctor runs once per page, over at most one page of ids. The EXISTS
-  subquery is per doctor and needs no extra round trips.
+- **Resource use.** weekdaysByDoctor runs once per request, with only the ids on the current page
+  (C17), which is at most 20 per page (C18). The EXISTS subquery matches on doctor_id and weekday,
+  and the GiST index of the `availability_block_no_overlap` exclusion constraint on those columns
+  backs it (C16). Neither query adds unbounded work or extra round trips per row.
 - **Scans.** Secrets: no results (C11). SAST: 4 results, all in unchanged files: the non-literal
   RegExp in codes.ts (C12), the format string in errorHandler.ts (C13), and two mutable action tags
   in ci.yml (C14). None is in a file this change touches.
+
+## Resolved findings
+- F-2: The Resource use bullet now cites the page-bounded weekdaysByDoctor call (C17, C18) and the availability_block exclusion-constraint index that backs the EXISTS lookup (C16).
 
 ## Known
 - REQ-1: the weekdays column data comes from a parameterised, read-only query (C4) and shows constant labels (C15).
