@@ -1,0 +1,177 @@
+{
+  "artifact_sha256": "37231fcd3443df1100b7e9687700e5a2e582052bb545ade3ba706ade26cbbd53",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "async get(id: number, forUpdate = false): Promise<DoctorSummary | null> {",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L99"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "feePaise: number;",
+          "ref": "sample-system:api/src/types.ts#L40"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The service's get returns `new AppointmentRepo(this.db).detail(id)` or a 404.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#claim:C3"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const doctor = (await new DoctorRepo(tx).get(current.doctor_id))!;",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L105"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "doctor: { id: r.doctor_id, code: formatCode('D', r.doctor_id), fullName: r.doctor_name },",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L32"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function rupees(paise: number): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L10"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{d.specialization.status === 'INACTIVE' && ' (Inactive)'}",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Extend doctor (proposed default)",
+          "ref": "runs/run_01M8P1T168Q555GDCGKXS5E1NJ/ide-answers.md#a-03"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "AppointmentService.get adds the doctor's current specialization, department and fee",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "AppointmentDetailPage shows Specialization, Department and Consultation fee below Doctor",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#item:CO-4"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "phone: string;",
+          "ref": "sample-system:api/src/types.ts#L38"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the return type of `detail` keeps the summary doctor; no SQL change (CO-2, type only)",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/impl.md#changes"
+        },
+        {
+          "quote": "Promise<(Omit<AppointmentDetail, 'doctor'> & Pick<AppointmentSummary, 'doctor'>) | null>",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L92"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "No code change needed; optionally note in Known that the repo edit is a compile-time consequence of CO-2.",
+      "text": "api/src/repositories/appointmentRepo.ts is changed although the design names no component for it; the change is type-only and justified as a consequence of CO-2, but the design's component list does not trace it."
+    }
+  ],
+  "package_sha256": "b6055f77ce8a98e1a06255a4ed76ca1a1f062a980603f99e84fb18acc4eedf43",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:18:56Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 to CO-4 built as designed: get loads DoctorRepo.get and copies only specialization, department, feePaise; AppointmentDoctor in API and web; three rows after Doctor with Inactive marker and rupees. EP-1 to EP-6 covered via get.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Rule stays in the service, SQL untouched in the repository, strict types, 404 via notFound kept; no contact details exposed, matching the logging-and-data convention.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Five files, all needed. The appointmentRepo detail return-type edit is not a named design component but is a required type-only consequence of CO-2 and is explained.",
+      "score": 4
+    },
+    {
+      "id": "IM-R4",
+      "reason": "Unknown appointment still throws 404 before the doctor lookup; the non-null doctor assertion follows the existing reschedule pattern and doctors with appointments cannot be deleted.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes list match the five changed files and the code line for line, including the no-phone/email rule and the unchanged SQL.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
