@@ -1,0 +1,69 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "5cf7a42596b2f7d32d3c777d68894269cd014cf3fb7bfdd849ff49864543101a",
+  "package_sha256": "4547b80b07ab1ee11527b92c2cdeaf33fdcce171b37f3708fc6124a9924330aa",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "CO-1..CO-4 and EP-1 all exercised: API detail per status, Inactive doctor/spec/dept, list rows unchanged; page rows, order, fee format, suffix, actions, history. Every AC of S-1..S-4 is named in a test."},
+    {"id": "UT-R2", "score": 4, "reason": "Assertions check exact values, key sets and rendered text. Weak spots: S-4 AC2 checks only allergies/notes, not blood group or medications, and the REQ-11 API test does not assert its setup PATCH succeeded."},
+    {"id": "UT-R3", "score": 4, "reason": "404 for unknown id, whole-rupee decimals, lakh grouping, future-appointment disabled actions, Inactive doctor/spec/dept. No web error-path test (failed fetch), but the page's error path is unchanged."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest+Supertest with pgAvailable skip and fixed clock for API; jsdom+Testing Library with stubbed fetch for web; names start with requirement IDs; files in existing test dirs; invented data."},
+    {"id": "UT-R5", "score": 5, "reason": "No counts or coverage stated; defers to checks.json, which shows the verifier test step passed and coverage skipped (exit 78), as the artifact says."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-4 AC2 names blood group, allergies and current medications, but the API test only checks allergies and a note; the fixture records no blood group or medications, so their absence is not proven.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#L136", "quote": "whose patient has a blood group, allergies and current medications recorded"},
+        {"ref": "sample-system:api/test/appointment-doctor-details.test.ts#L122", "quote": "expect(text).not.toMatch(/medicalHistory|allerg|\"phone\"|\"email\"/i);"}
+      ],
+      "suggested_fix": "Give the fixture patient a blood group and a medication (or use the test's own patient) and assert neither value nor key appears in the detail response."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The REQ-11 API test does not check that the PATCH to specializations/departments succeeded, unlike the other tests that assert status 200 before reading the detail; the restoring PATCH in finally is also unchecked.",
+      "cites": [
+        {"ref": "sample-system:api/test/appointment-doctor-details.test.ts#L97", "quote": "await request(app).patch('/api/specializations/1').send({ status: 'INACTIVE' });"}
+      ],
+      "suggested_fix": "Wrap the setup PATCH calls in expect(...status).toBe(200) as the patchDoctor tests do."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The web REQ-12 test for S-2 AC5 renders the default fixture, not an Inactive doctor, so the page-side check does not exercise the Inactive case the AC describes.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/AppointmentDetailPage.test.tsx#L96", "quote": "the Doctor row shows only the linked name, with no Inactive marker"},
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#L126", "quote": "Given an appointment whose doctor is Inactive"}
+      ],
+      "suggested_fix": "Note in ut.md that the API test proves doctor carries no status, so the page cannot mark it; or render with the Inactive scenario explicitly."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#database-for-tests", "quote": "Without either, database tests are skipped."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script)"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/helpers.ts#L37", "quote": "feePaise: 50000, slotMinutes: 15"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/helpers.ts#L10", "quote": "export const NOW = new Date('2026-10-19T02:30:00Z');"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L19", "quote": "vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response("}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/impl.md#claim:C1", "quote": "The repository's detail still starts from `toSummary(row)` and widens only its doctor."}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#L15", "quote": "\"path\": \"api/test/appointments.test.ts\""}]}
+  ],
+  "questions": []
+}
