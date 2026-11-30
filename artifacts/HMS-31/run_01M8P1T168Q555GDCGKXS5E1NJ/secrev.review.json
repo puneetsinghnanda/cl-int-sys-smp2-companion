@@ -1,0 +1,185 @@
+{
+  "artifact_sha256": "c7dcb37e35a239e5185883ea58bf5937c8418e65cb55073b8d4b5ee6f7d28633",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "requirePermission('appointments:read'),",
+          "ref": "sample-system:api/src/routes/appointments.ts#L28"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "parseId(req.params.id, 'id')",
+          "ref": "sample-system:api/src/routes/appointments.ts#L30"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "WHERE d.id = $1",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L100"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "specialization: doctor.specialization,",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L63"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "phone: string;",
+          "ref": "sample-system:api/src/types.ts#L38"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "message: 'Something went wrong'",
+          "ref": "sample-system:api/src/middleware/errorHandler.ts#L21"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "(await new DoctorRepo(this.db).get(detail.doctor.id))!",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L58"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every API request passes through `identify`, which sets the actor; routes call `requirePermission`.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{a.doctor.specialization.name}",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "doctors with appointments are never deleted",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/secrev.md#findings"
+        },
+        {
+          "quote": "doctor_id            integer NOT NULL REFERENCES doctor (id),",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L4"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite sample-system:db/migrations/20261016T090300__create_appointments.sql#L4 next to the statement.",
+      "text": "SF-1 rests its 'unlikely in practice' judgement on doctors with appointments never being deleted, but cites nothing for it. The appointment table's FK to doctor (no ON DELETE CASCADE) proves it."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "still requires `appointments:read` (C1, C9)",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/secrev.md#summary"
+        },
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_ref": "C9",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add one line noting the MVP grants every permission, so the new doctor fields are visible to any caller until sign-in lands.",
+      "text": "The review says the detail route 'still requires appointments:read' but does not note that in the MVP every permission is granted to the single staff actor, so the check is nominal today."
+    }
+  ],
+  "package_sha256": "8141908e6e0cdf8638430f3197e29b1ab48463ec9b7f2b8075b4277507a5fc55",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:25:23Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "No new route, parameterised lookup, contact fields not copied, React-escaped output, generic 500 handler: all checked; the only real weakness (non-null assertion at L58) is reported.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Every claim and SF-1 point to the exact product line; one supporting statement (doctors with appointments are never deleted) is uncited.",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "SF-1 as minor matches impact: the handler hides details and the appointment FK blocks deleting a doctor with appointments.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "SF-1 gives a clear fix: throw notFound when DoctorRepo.get returns null.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives; the single finding is real and correctly scoped.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}

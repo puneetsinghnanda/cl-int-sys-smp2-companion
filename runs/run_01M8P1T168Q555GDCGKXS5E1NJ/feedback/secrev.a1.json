@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "doctors with appointments are never deleted",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/secrev.md#findings"
+        },
+        {
+          "quote": "doctor_id            integer NOT NULL REFERENCES doctor (id),",
+          "ref": "sample-system:db/migrations/20261016T090300__create_appointments.sql#L4"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "SF-1 rests its 'unlikely in practice' judgement on doctors with appointments never being deleted, but cites nothing for it. The appointment table's FK to doctor (no ON DELETE CASCADE) proves it."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "feedback.v1",
+  "step": "secrev"
+}
