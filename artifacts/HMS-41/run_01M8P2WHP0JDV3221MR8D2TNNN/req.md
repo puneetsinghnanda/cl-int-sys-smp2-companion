@@ -2,7 +2,7 @@
 schema: intent.v1
 run_id: run_01M8P2WHP0JDV3221MR8D2TNNN
 step: req
-attempt: 1
+attempt: 2
 skill: requirement-review@1.6.0
 inputs:
 - path: artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md
@@ -44,8 +44,8 @@ claims:
 - id: C10
   text: "The ticket states no page shows `registeredAt` today."
   cites: ["artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L16-L17"]
-trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
-known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
+trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13]
+known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13]
 assumed: []
 unknown: []
 requirements:
@@ -116,11 +116,17 @@ requirements:
   statement: "Apart from the new row, the `rest of the patient page` is unchanged."
   cites: ["artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L26"]
 - id: REQ-12
-  title: No medical history or contact details elsewhere
+  title: No medical history elsewhere
   type: constraint
   status: known
-  statement: "The change adds no `medical history` and no contact details to any other page."
+  statement: "The change adds no `medical history` to any other page."
   cites: ["artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L27", "context/intent-baseline.md#data-protection"]
+- id: REQ-13
+  title: No contact details elsewhere
+  type: constraint
+  status: known
+  statement: "The change adds no `contact details` to any other page."
+  cites: ["artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L27"]
 unknowns: []
 questions: []
 answers:
@@ -156,7 +162,8 @@ day. Everything else (API, patient list, patient form, rest of the page) must st
 - REQ-9 Patient list unchanged (known).
 - REQ-10 Patient form unchanged (known).
 - REQ-11 Rest of patient page unchanged (known).
-- REQ-12 No medical history or contact details elsewhere (known).
+- REQ-12 No medical history elsewhere (known): the change adds no medical history to any other page.
+- REQ-13 No contact details elsewhere (known): the change adds no contact details to any other page.
 
 ## Known
 - REQ-1, REQ-2: ticket acceptance criterion 1.
@@ -165,6 +172,7 @@ day. Everything else (API, patient list, patient form, rest of the page) must st
 - REQ-7: ticket acceptance criterion 3.
 - REQ-8 to REQ-11: ticket acceptance criterion 4.
 - REQ-12: ticket acceptance criterion 5 and the baseline data-protection rule.
+- REQ-13: ticket acceptance criterion 5.
 
 ## Assumed
 None.

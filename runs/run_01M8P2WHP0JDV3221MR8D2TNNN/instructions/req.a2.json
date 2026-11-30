@@ -1,0 +1,66 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "AskUserQuestion"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "intent-baseline#goals",
+      "intent-baseline#constraints",
+      "glossary"
+    ],
+    "inputs": [
+      {
+        "name": "ticket",
+        "path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md",
+        "schema": "ticket-snapshot.v1",
+        "sha256": "070a63b8eda7594100f2c7df4553223995ce87208b18943c3563cadf951536e1"
+      },
+      {
+        "name": "intent_baseline",
+        "path": "context/intent-baseline.md",
+        "schema": null,
+        "sha256": "9bfd821aeb2fb9524863e346707e049e4fcfb949a6e55b90223a79194946a215"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "430a90e14c50f969f7f757089c61cf254eb21596ed6e60abb8bf59286822b9ff"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/instructions/req.a2.json",
+  "progress": {
+    "index": 1,
+    "total": 7
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/feedback/req.a1.json",
+    "seeded_from": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/history/req/a1/req.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.review-package.json",
+    "write_to": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/review-input/req.review.json"
+  },
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "say": "req: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "requirement-review@1.6.0",
+  "step": "req"
+}

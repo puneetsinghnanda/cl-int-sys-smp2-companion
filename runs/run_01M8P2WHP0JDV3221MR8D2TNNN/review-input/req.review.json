@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
   "step": "req",
-  "attempt": 1,
-  "artifact_sha256": "d6a200bdfed20de17168c94eb2034eff25bfa3a19af6dcc441ad859bd227f95c",
-  "package_sha256": "4616d6e22d18c2313fa590e43802ca225dfebd7c09453c1b7011772271cfbcba",
+  "attempt": 2,
+  "artifact_sha256": "727a542b9c8cc438e947524f9e951be2bb553c5544f095544a1c399e032c5042",
+  "package_sha256": "31ff9c67196d2550e153cac61a34a01da2d8944791f4e880872531cea56b6d9c",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,43 +12,21 @@
     "version": "0.1.8",
     "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
   },
-  "rubric_score": 4.65,
+  "rubric_score": 4.85,
   "rubric_items": [
-    {"id": "RR-R1", "score": 5, "reason": "All five acceptance criteria map to REQ-1..REQ-12, and the Out of scope items give reasons. No ask is missing."},
-    {"id": "RR-R2", "score": 4, "reason": "Most REQs are atomic and checkable, and AC4 is split into four REQs. REQ-12 still joins two separate checks (no medical history, no contact details)."},
-    {"id": "RR-R3", "score": 5, "reason": "Every REQ is known and cites the ticket, the baseline or A-01. Nothing is invented. A-01 matches what REQ-3 says."},
+    {"id": "RR-R1", "score": 5, "reason": "All five acceptance criteria map to REQ-1..REQ-13. Out of scope items give reasons. No ask is missing."},
+    {"id": "RR-R2", "score": 5, "reason": "Previous F-1 is fixed: REQ-12 (no medical history) and REQ-13 (no contact details) are now separate. Each REQ holds one checkable behaviour."},
+    {"id": "RR-R3", "score": 5, "reason": "Every REQ is known and cites the ticket, the baseline or A-01. A-01 says what REQ-3 claims. Nothing is invented."},
     {"id": "RR-R4", "score": 5, "reason": "Ticket and baseline agree (Asia/Kolkata; medical history only on the patient page). There is no conflict to raise, and the artifact claims none."},
-    {"id": "RR-R5", "score": 4, "reason": "Q-01 had real options and was routed to an engineer, but ticket lines 16-17 already answer it (registeredAt is the record creation time)."},
-    {"id": "RR-R6", "score": 4, "reason": "Plain and readable. Ordinary phrases such as `rest of the patient page`, `UTC day` and `date and time` are in code formatting for no reason."}
+    {"id": "RR-R5", "score": 4, "reason": "No new questions. The earlier Q-01 (A-01) was answerable from ticket lines 16-17, as attempt 1 noted, but REQ-3 now cites the ticket as well, and the record of the asked question cannot be undone."},
+    {"id": "RR-R6", "score": 4, "reason": "Plain and readable. Ordinary phrases such as `rest of the patient page`, `UTC day`, `API` and `contact details` are still in code formatting for no reason."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "REQ-12 is compound: it holds two separate checks (no medical history, and no contact details, on other pages). The same artifact split AC4 into REQ-8..REQ-11 one item each.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-12", "quote": "The change adds no `medical history` and no contact details to any other page."},
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L27", "quote": "The change adds no medical history and no contact details to any other page."}
-      ],
-      "suggested_fix": "Split REQ-12 into one REQ for no medical history on other pages (cite the baseline data-protection rule) and one REQ for no contact details on other pages."
-    },
-    {
-      "id": "F-2",
-      "severity": "minor",
-      "category": "other",
-      "text": "Q-01 asked whether \"Registered on\" means the record creation time, but ticket line 16 already says registeredAt is the time the patient record was created. Only the glossary is silent on it.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L16", "quote": "a UTC ISO instant, the time the patient record was"},
-        {"ref": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/ide-answers.md#a-01", "quote": "Should \"Registered on\" show that creation time?"}
-      ],
-      "suggested_fix": "Base REQ-3 on ticket lines 16-17 and the patientRepo code. Do not ask when the ticket defines the value."
-    },
-    {
-      "id": "F-3",
       "severity": "minor",
       "category": "correctness",
-      "text": "REQ-5 sets the literal zone Asia/Kolkata. The appointment times it must match read the hospital zone from settings (useSettings), so a literal zone could be hard-coded and drift from appointment times.",
+      "text": "Still open from attempt 1 (F-3): REQ-5 fixes the literal zone Asia/Kolkata, but the appointment times REQ-6 must match read the hospital zone from settings (useSettings). A hard-coded zone could drift from appointment times.",
       "cites": [
         {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-5", "quote": "The date and time are shown in the hospital time zone, `Asia/Kolkata`."},
         {"ref": "sample-system:web/src/components/AppointmentTable.tsx#L14", "quote": "const { timeZone } = useSettings();"}
@@ -56,12 +34,13 @@
       "suggested_fix": "Say the row uses the same hospital time zone setting as appointment times (default Asia/Kolkata)."
     },
     {
-      "id": "F-4",
+      "id": "F-2",
       "severity": "minor",
       "category": "style",
-      "text": "Ordinary words are in code formatting as if they were identifiers or glossary terms (rest of the patient page, UTC day, API, patient list). This is noise, not a defined term.",
+      "text": "Still open from attempt 1 (F-4): ordinary words are in code formatting as if they were identifiers or glossary terms (rest of the patient page, UTC day, API, contact details). This is noise, not a defined term.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-11", "quote": "Apart from the new row, the `rest of the patient page` is unchanged."}
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-11", "quote": "Apart from the new row, the `rest of the patient page` is unchanged."},
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-13", "quote": "The change adds no `contact details` to any other page."}
       ],
       "suggested_fix": "Keep code formatting for code names such as registeredAt and dateTime only."
     }
