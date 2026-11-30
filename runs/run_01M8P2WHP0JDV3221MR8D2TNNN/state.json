@@ -7,7 +7,7 @@
   "branch": {
     "sample-system": {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "head_sha": "19f2089ab88ff4ac1f742e76ec8464f718b70444",
+      "head_sha": "f7170223e6b62c53daa87295ef4e209012dd8792",
       "name": "tsl/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN"
     }
   },
@@ -15,17 +15,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 1,
+    "attempt": 2,
     "driver": "skill",
     "session_id": "6323acd8-b1fe-4973-a43e-a94564a61529",
-    "started_at": "2026-11-30T11:38:14Z",
+    "started_at": "2026-11-30T11:42:40Z",
     "step": "ut"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-30T11:41:05Z",
+  "heartbeat_at": "2026-11-30T11:44:46Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -60,10 +60,10 @@
   "questions": {
     "answered_sha256": {},
     "open_blocking": 0,
-    "open_non_blocking": 0,
-    "round": 0
+    "open_non_blocking": 1,
+    "round": 1
   },
-  "rev": 40,
+  "rev": 46,
   "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -352,7 +352,7 @@
       "attempts": [
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md",
+          "artifact": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/history/ut/a1/ut.md",
           "artifact_sha256": "db8c0de7fa82742195858d5a75d2a06775c9ac49093f77a8eaa21dbe1357484b",
           "band": "High",
           "cause": "first",
@@ -388,10 +388,54 @@
           },
           "n": 1,
           "outcome": "RETRY",
-          "record": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.verification.json",
+          "record": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/history/ut/a1/ut.verification.json",
           "skill": "unit-test@1.5.0",
           "skill_started_at": "2026-11-30T11:36:50Z",
           "started_at": "2026-11-30T11:35:47Z"
+        },
+        {
+          "accepted_default": true,
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md",
+          "artifact_sha256": "3af5bc4bfeff30dcee25043d68675809df77f994e1ef7dc214806768cde3ff07",
+          "band": "High",
+          "cause": "retry_review",
+          "decided_at": "2026-11-30T11:44:46Z",
+          "feedback": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/feedback/ut.a1.json",
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "e10a5a7133d9b70d425608535143962e01b7dce434b0c13f73c04c5a5837a9d6",
+              "step": "impl"
+            },
+            {
+              "name": "stories",
+              "sha256": "be06086fbee785ad065e91dfd1640b36eeaeb92e89d6f9535ccc1924cedd9147",
+              "step": "split"
+            }
+          ],
+          "metrics": {
+            "active_ms": 218000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2721244,
+              "cache_write": 85609,
+              "calls": 21,
+              "input": 46,
+              "output": 17141,
+              "subagent_calls": 12
+            },
+            "wait_s": 0
+          },
+          "n": 2,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.verification.json",
+          "skill": "unit-test@1.5.0",
+          "skill_started_at": "2026-11-30T11:41:34Z",
+          "started_at": "2026-11-30T11:41:08Z"
         }
       ],
       "budget_used": {
@@ -402,7 +446,7 @@
       },
       "id": "ut",
       "kind": "skill",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -425,7 +469,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-41",
-  "updated_at": "2026-11-30T11:41:05Z",
+  "updated_at": "2026-11-30T11:44:46Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }

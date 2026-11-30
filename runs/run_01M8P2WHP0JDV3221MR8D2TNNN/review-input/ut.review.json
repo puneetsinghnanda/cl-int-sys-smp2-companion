@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
   "step": "ut",
-  "attempt": 1,
-  "artifact_sha256": "db8c0de7fa82742195858d5a75d2a06775c9ac49093f77a8eaa21dbe1357484b",
-  "package_sha256": "a977b78f818bf729f81450bfffc63d37da7d930d7f83e8d8469eadae724a96a2",
+  "attempt": 2,
+  "artifact_sha256": "3af5bc4bfeff30dcee25043d68675809df77f994e1ef7dc214806768cde3ff07",
+  "package_sha256": "9c9d0dc4c4746502972d2b55d2fba1c8fa28cfd8ccbb9ed16d71c26b71c61ff0",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,83 +12,61 @@
     "version": "0.1.8",
     "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
   },
-  "rubric_score": 4.05,
+  "rubric_score": 4.55,
   "rubric_items": [
-    {"id": "UT-R1", "score": 4, "reason": "The new Registered on row, its position, both sides of hospital midnight and the settings zone are tested. Not tested: the page's error branch now that the hook call moved, and the 'Delete still removes' part of S-2 AC5."},
-    {"id": "UT-R2", "score": 4, "reason": "Most assertions check exact rendered text and order. A few are weak: getBy(...).toBeTruthy() presence checks, and the AC4 test checks only the dt labels, not the heading or row values."},
-    {"id": "UT-R3", "score": 3, "reason": "Covers edges well (01:30 and 23:30 around midnight, Inactive patient, non-default UTC zone). Has no error case, although the repo's HMS tests usually include one (e.g. 'REQ-10 error')."},
-    {"id": "UT-R4", "score": 5, "reason": "Uses Vitest, jsdom and Testing Library in web/src/__tests__ with TZ=UTC from the config. Test names follow the repo's 'HMS-n REQ-n' pattern."},
-    {"id": "UT-R5", "score": 5, "reason": "The 7 new tests and the PatientsPage total of 10 match the verifier test.log. Coverage is honestly not reported, and coverage.log is empty."}
+    {"id": "UT-R1", "score": 5, "reason": "Every changed path is tested: the new row, its position, both sides of hospital midnight, the settings zone, the Inactive case, and now the error branch behind the moved useSettings() call and the Delete flow (prior F-1, F-2 resolved)."},
+    {"id": "UT-R2", "score": 4, "reason": "Most assertions check exact text, order and the DELETE request. The S-2 AC4 test still checks only dt labels and section headings, not the page heading or row values, and several checks are bare toBeTruthy presence checks."},
+    {"id": "UT-R3", "score": 4, "reason": "Midnight edges, a non-default zone, an Inactive patient and a 404 error path are covered. The 'Patient not found' branch (no data, no error) and a failed Delete (setError banner) are not tested."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest, jsdom and Testing Library in web/src/__tests__, as the strategy says. Test names follow the repo's 'HMS-n REQ-n' pattern seen in the test layout."},
+    {"id": "UT-R5", "score": 5, "reason": "The 9 PatientDetailPage tests and the PatientsPage total of 10 match the a2 verifier test.log. Coverage is honestly not reported and coverage.log is empty."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
+      "severity": "minor",
       "category": "completeness",
-      "text": "The artifact says it covers S-2 AC5, but the test only checks that a Delete button exists. Nothing tests that Delete still removes the patient (confirm, deletePatient call, navigate to /patients).",
+      "text": "Carried from prior F-3: the S-2 AC4 test still checks only the dt labels and two section headings. AC4 also names the page heading (patient name and code), and no row value is checked.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md#tests", "quote": "a patient without appointments still shows Book appointment, Edit and Delete."},
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L120", "quote": "appointment, Edit and Delete actions show as before and Delete still removes the patient."},
-        {"ref": "sample-system:web/src/__tests__/PatientDetailPage.test.tsx#L99", "quote": "expect(screen.getByRole('button', { name: 'Delete' })).toBeTruthy();"}
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L116", "quote": "when staff open the patient page, then the heading, the"},
+        {"ref": "sample-system:web/src/__tests__/PatientDetailPage.test.tsx#L88", "quote": "expect(await detailTerms()).toEqual(['Date of birth', 'Registered on', 'Gender', 'Phone', 'Email', 'Address', 'Emergency contact']);"}
       ],
-      "suggested_fix": "Stub window.confirm to return true, click Delete, and assert the DELETE request is sent and the page navigates to /patients. Otherwise mark S-2 AC5 as only partly covered."
+      "suggested_fix": "Assert the h1 shows 'Test Patient 001' and 'P-000001', and check one or two row values (e.g. Phone, Email)."
     },
     {
       "id": "F-2",
-      "severity": "major",
-      "category": "completeness",
-      "text": "The changed page has no error-path test. useSettings() now runs before the early returns, but no test renders the error or 'Patient not found' branch. The repo's other HMS tests include an error case.",
+      "severity": "minor",
+      "category": "style",
+      "text": "Duplicate setup code (prior F-4 still open, and it has grown): PatientsPage.test.tsx still has two renderWith helpers, and the new Delete and error tests rebuild the MemoryRouter/Routes tree instead of reusing renderPage.",
       "cites": [
-        {"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L33", "quote": "if (patient.error || !patient.data) return <ErrorBanner message={patient.error ?? 'Patient not found'} />;"},
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md#summary", "quote": "is called with the other hooks, before the page's early returns"},
-        {"ref": "context/generated/test-layout.json#L105", "quote": "HMS-9 REQ-10 error: an unknown doctor is still 404"}
+        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L53", "quote": "function renderWith(page: unknown) {"},
+        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L100", "quote": "function renderWith(page: Page<PatientListItem>) {"},
+        {"ref": "sample-system:web/src/__tests__/PatientDetailPage.test.tsx#L109", "quote": "<MemoryRouter initialEntries={['/patients/1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"}
       ],
-      "suggested_fix": "Add an 'HMS-41 REQ-11 error' test: stub fetch to return a 404 or 500 and assert that the ErrorBanner text shows, the page does not crash and no Registered on row is shown."
+      "suggested_fix": "Let renderPage take a fetch mock and an id, use it in the Delete and error tests, and keep one file-level renderWith in PatientsPage.test.tsx."
     },
     {
       "id": "F-3",
       "severity": "minor",
-      "category": "completeness",
-      "text": "The S-2 AC4 test checks only the dt labels and the two section headings. AC4 also lists the page heading (patient name and code), and no row values are checked against 'as before'.",
+      "category": "traceability",
+      "text": "Carried from prior F-5: Q-01 and U-1 still ask about the patient API and list or dashboard leaks, but the context pack already lists API tests for them (PAT-3, PAT-8, DSH-9). The question could cite these instead.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L116", "quote": "when staff open the patient page, then the heading, the"},
-        {"ref": "sample-system:web/src/__tests__/PatientDetailPage.test.tsx#L87", "quote": "expect(await detailTerms()).toEqual(['Date of birth', 'Registered on', 'Gender', 'Phone', 'Email', 'Address', 'Emergency contact']);"}
-      ]
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md#open-questions", "quote": "are regression tests wanted for the untouched patient API"},
+        {"ref": "context/generated/test-layout.json#L251", "quote": "PAT-3: shows details, history and appointments, upcoming first"},
+        {"ref": "context/generated/test-layout.json#L256", "quote": "PAT-8: lists and appointment views never carry medical history"},
+        {"ref": "context/generated/test-layout.json#L83", "quote": "DSH-9: carries no contact details or medical history"}
+      ],
+      "suggested_fix": "In U-1, cite the existing api/test/patients.test.ts and dashboard.test.ts titles for S-2 AC1 and S-3, and narrow Q-01 to the web pages."
     },
     {
       "id": "F-4",
       "severity": "minor",
-      "category": "style",
-      "text": "Duplicate setup code: the new HMS-41 describe block adds a third renderWith helper to PatientsPage.test.tsx, nearly the same as the existing LIVE-1 one but typed as unknown.",
+      "category": "completeness",
+      "text": "The new error test covers only the patient.error branch. The 'Patient not found' fallback (no data, no error) and a failed Delete that shows the setError banner are not tested.",
       "cites": [
-        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L53", "quote": "function renderWith(page: unknown) {"},
-        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L100", "quote": "function renderWith(page: Page<PatientListItem>) {"}
+        {"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L33", "quote": "if (patient.error || !patient.data) return <ErrorBanner message={patient.error ?? 'Patient not found'} />;"},
+        {"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L28", "quote": "setError(err instanceof Error ? err.message : String(err));"}
       ],
-      "suggested_fix": "Move one renderWith helper to file scope and reuse it in both describe blocks."
-    },
-    {
-      "id": "F-5",
-      "severity": "minor",
-      "category": "traceability",
-      "text": "Q-01 and U-1 treat the patient API and the 'no medical history on lists or dashboard' checks as untested. The context pack already lists API tests for them (PAT-3, PAT-8, DSH-9), which could be cited instead of asked about.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md#open-questions", "quote": "are regression tests wanted for the untouched patient API"},
-        {"ref": "context/generated/test-layout.json#L256", "quote": "PAT-8: lists and appointment views never carry medical history"},
-        {"ref": "context/generated/test-layout.json#L83", "quote": "DSH-9: carries no contact details or medical history"},
-        {"ref": "context/generated/test-layout.json#L251", "quote": "PAT-3: shows details, history and appointments, upcoming first"}
-      ],
-      "suggested_fix": "In U-1, name the existing API tests that already cover S-2 AC1 and the API side of S-3. Keep Q-01 only for the web pages (dashboard, doctor page, appointment list)."
-    },
-    {
-      "id": "F-6",
-      "severity": "minor",
-      "category": "traceability",
-      "text": "The ut diff base (19f2089) is not the impl head (f20caa8). Nothing records what that commit holds, so the record cannot show that this step's diff contains only test files on top of the reviewed change.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md#code", "quote": "base_sha: 19f2089ab88ff4ac1f742e76ec8464f718b70444"},
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md#code", "quote": "head_sha: f20caa8002f6085e68fd6fc0f86a071dc3aa0595"}
-      ],
-      "suggested_fix": "Say why the base moved (for example a rebase or squash by tsl), or diff from the impl head_sha."
+      "suggested_fix": "Optionally add a test where DELETE returns an error and assert the banner shows and the page stays."
     }
   ],
   "claims_checked": [

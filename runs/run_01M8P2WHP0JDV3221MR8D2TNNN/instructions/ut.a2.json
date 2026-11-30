@@ -1,0 +1,71 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "test-strategy",
+      "conventions",
+      "test-layout"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md",
+        "schema": "change.v1",
+        "sha256": "e10a5a7133d9b70d425608535143962e01b7dce434b0c13f73c04c5a5837a9d6"
+      },
+      {
+        "name": "stories",
+        "path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md",
+        "schema": "stories.v1",
+        "sha256": "be06086fbee785ad065e91dfd1640b36eeaeb92e89d6f9535ccc1924cedd9147"
+      },
+      {
+        "name": "test_strategy",
+        "path": "context/test-strategy.md",
+        "schema": null,
+        "sha256": "f4bbc9d5d63dfc433c9fe466a7aa71a4fad0147baafe1f47db0c06e117ce6cba"
+      },
+      {
+        "name": "test_layout",
+        "path": "context/generated/test-layout.json",
+        "schema": null,
+        "sha256": "c0752ab8543e23547679dbe34f6381f656d36b0eb5506efb2a56f94dcb729cd6"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/instructions/ut.a2.json",
+  "progress": {
+    "index": 5,
+    "total": 7
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/feedback/ut.a1.json",
+    "seeded_from": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/history/ut/a1/ut.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ut.review-package.json",
+    "write_to": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/review-input/ut.review.json"
+  },
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "say": "ut: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "unit-test@1.5.0",
+  "step": "ut"
+}

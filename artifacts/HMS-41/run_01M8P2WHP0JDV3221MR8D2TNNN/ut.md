@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M8P2WHP0JDV3221MR8D2TNNN
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.5.0
 inputs:
 - path: artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md
@@ -18,8 +18,8 @@ pack_sha:
 code:
 - repo: sample-system
   base_sha: 19f2089ab88ff4ac1f742e76ec8464f718b70444
-  head_sha: 7f3428109edbdb295ea53c942b7b699b30d8cb59
-  diff_sha256: a711940470fb1b1f1ec652fc8e911d3b66717c7daa3da45b4280aac16c8193d3
+  head_sha: 3a1b339839c319d46e4954d1ef2d4d909d443e28
+  diff_sha256: 665b1de4a604fcb523c6c3dfe7769f83dfde48ad0a1c2da18096978cbb79b733
   files:
   - web/src/__tests__/PatientDetailPage.test.tsx
   - web/src/__tests__/PatientsPage.test.tsx
@@ -45,6 +45,11 @@ claims:
 - id: C7
   text: "The verifier skips `coverage`, so no run reports it."
   cites: ["context/test-strategy.md#gaps"]
+resolves:
+- id: F-1
+  how: "A new test clicks Delete, confirms, and checks the DELETE request and the return to the patient list."
+- id: F-2
+  how: "A new error-path test renders a failed patient request and checks the error shows with no Registered on row."
 trace: [REQ-1, REQ-2, REQ-3, REQ-5, REQ-6, REQ-7, REQ-9, REQ-11, REQ-12, REQ-13]
 known: [REQ-1, REQ-2, REQ-3, REQ-5, REQ-6, REQ-7, REQ-9, REQ-11, REQ-12, REQ-13]
 assumed: []
@@ -65,7 +70,7 @@ questions:
 ## Summary
 New web tests (Vitest, jsdom, Testing Library) cover the "Registered on" row on the patient page and
 the unchanged parts of the patient page and the patient list. The patient page had no web tests, so a
-new file `web/src/__tests__/PatientDetailPage.test.tsx` holds 7 tests; 3 tests are added to the
+new file `web/src/__tests__/PatientDetailPage.test.tsx` holds 9 tests; 3 tests are added to the
 existing `web/src/__tests__/PatientsPage.test.tsx`. Data is invented (Test Patient 001,
 user@example.com) and fetch is stubbed, so there are no network calls. Local typecheck and lint
 pass. Test counts and coverage come only from the verifier: tsl records them in checks.json when it
@@ -87,6 +92,13 @@ web/src/__tests__/PatientDetailPage.test.tsx (new):
   the appointment, and no Delete button. Covers S-2 AC4.
 - HMS-41 REQ-11: a patient without appointments still shows Book appointment, Edit and Delete.
   Covers S-2 AC5.
+- HMS-41 REQ-11: clicking Delete and confirming sends DELETE /api/patients/1 and returns to the
+  patient list. Covers S-2 AC5.
+- HMS-41 REQ-11 error: a failed patient request (404) shows the error message and neither the
+  Registered on nor the Date of birth row (error path of the changed page).
+
+Resolves F-1: A new test clicks Delete, confirms, and checks the DELETE request and the return to the patient list.
+Resolves F-2: A new error-path test renders a failed patient request and checks the error shows with no Registered on row.
 
 web/src/__tests__/PatientsPage.test.tsx (3 tests added):
 - HMS-41 REQ-9: the list's column headers are still Code, Name, Age, Gender, Phone, Status, Next
