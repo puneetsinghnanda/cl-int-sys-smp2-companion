@@ -1,0 +1,133 @@
+{
+  "artifact_sha256": "e10a5a7133d9b70d425608535143962e01b7dce434b0c13f73c04c5a5837a9d6",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "name: PatientDetailPage (patient page, PAT-3)",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function PatientDetailPage() {",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function dateTime(iso: string, timeZone: string): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L21"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function useSettings(): Settings {",
+          "ref": "sample-system:web/src/hooks/useSettings.tsx#L12"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: string;",
+          "ref": "sample-system:web/src/api/types.ts#L86"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<dt>Date of birth</dt>",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L49"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Local typecheck and lint pass.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Either cite the check output (command and result) or drop the sentence from the summary.",
+      "text": "The summary asserts local typecheck and lint pass, but no claim, run record or output backs it; a reader cannot verify it from the artifact."
+    }
+  ],
+  "package_sha256": "5e7de66a628991a4b1ac038667a2e8f0b2584d0683eeaa9de06bdf1d0df5576f",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:35:44Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 changed exactly as designed: Registered on row after Date of birth, value dateTime(p.registeredAt, timeZone), timeZone from useSettings(), dateTime added to the existing format import. CO-2..CO-5, EP-1, EP-2 untouched.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Matches the existing pattern used by AppointmentTable and other pages (const { timeZone } = useSettings()); no logging added; TypeScript usage consistent with conventions.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Single file changed (web/src/pages/PatientDetailPage.tsx), 4 lines added and 1 import line changed; no unrelated edits, no sensitive paths.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "No new endpoint. Hook called before early returns so hook order is stable; settings default to Asia/Kolkata before load; registeredAt is non-null per type, as the design decided. Loading/error paths unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes match the code line for line (imports, hook call, dt/dd pair, 4 added 1 changed). The statement that local typecheck and lint pass has no record or evidence behind it.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.9,
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
