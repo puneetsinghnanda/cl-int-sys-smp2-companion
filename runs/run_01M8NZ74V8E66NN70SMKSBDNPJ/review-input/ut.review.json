@@ -1,0 +1,85 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "d79d7a09a37a3abed135e33c8184d45b8e6da229b483750a49f6b35fe0b25aa3",
+  "package_sha256": "7f1e46c4d1d906f220a2ba6ff7e33220747a87c7322c426bdca9ff7066e43925",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 4, "reason": "Repo EXISTS filter, weekdaysByDoctor, service validation, worksOnLabel and the page select, column, address and banner are all tested. S-5 AC3 cell values and name link, and the S-5 AC2 count with an appointment, are not exercised."},
+    {"id": "UT-R2", "score": 4, "reason": "Most assertions are exact toEqual on names, totals, weekdays, field messages and banner text. The S-5 AC2 test only checks today_count === 0 with no appointment booked, which a broken count would also pass."},
+    {"id": "UT-R3", "score": 5, "reason": "Invalid weekdays (0, 8, Sat, 1.5, 6,7) give a 400, the empty value means Any day, the double block counts once, the 00:30 local block, the page-2/3 boundary, out-of-range label input, and 400 and 500 banners are all covered."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest plus Supertest with freshDatabase/pgAvailable skip for the API, and Vitest with Testing Library in the existing web test files. Every name starts with its requirement ID, as the strategy requires."},
+    {"id": "UT-R5", "score": 5, "reason": "States that the tests were not run locally and defers to the verifier. checks.json shows test pass and coverage skip (exit 78), and the artifact reports no coverage figure."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "S-5 AC2 needs F to have a Scheduled appointment today, with the Today cell showing that count under the weekday filter. The test books no appointment and asserts today_count === 0 for every row, so a count that is dropped or always zero under weekday=6 would still pass.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/ut.md#tests", "quote": "HMS-28 REQ-21: with_today rows under a weekday filter still carry today_count. Covers S-5 AC2."},
+        {"ref": "sample-system:api/test/doctors-works-on.test.ts#L162", "quote": "expect(body.items.every((d) => d.today_count === 0 && Array.isArray(d.weekdays))).toBe(true);"},
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#L119", "quote": "Given doctor F works on Saturday and has a Scheduled appointment today"}
+      ],
+      "suggested_fix": "Book a Monday 09:00 appointment for a weekday=1 doctor (e.g. Asha) with the existing book helper, then assert that doctor's today_count is 1 under weekday=1 and the other doctors stay at 0."
+    },
+    {
+      "id": "F-2",
+      "severity": "major",
+      "category": "traceability",
+      "text": "S-5 AC3 (the Code to Status cells keep their values and the name still links to the doctor page) is traced to a 500 error-banner test that checks neither. No test asserts those cell values or the name link after the column was inserted.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/ut.md#tests", "quote": "HMS-28 REQ-21: an error without field messages keeps its message unchanged. Covers S-5 AC3."},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L192", "quote": "HMS-28 REQ-21: an error without field messages keeps its message unchanged"},
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#L121", "quote": "then the Code, Name, Specialization, Department, Fee and Status cells show the same values as before this change and the name still links to the doctor's own page"}
+      ],
+      "suggested_fix": "Add a DoctorsPage test that reads a row's cells by header index, asserts the Code, Name, Specialization, Department, Fee and Status texts and the name link href, then trace S-5 AC3 to it."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The claim that HMS-6 REQ-2 covers the hospital-zone day boundary is overstated. Its bookings at 09:00 local and the 02:30Z (08:00 local) clock fall on the same UTC and local date, so a UTC-date count would also pass. The S-5 AC1 00:15 / 18:45 case is not tested.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/ut.md#tests", "quote": "The hospital-zone day boundary of the count is covered by the existing API test HMS-6 REQ-2 (C10)"},
+        {"ref": "sample-system:api/test/helpers.ts#L10", "quote": "export const NOW = new Date('2026-10-19T02:30:00Z');"},
+        {"ref": "sample-system:api/test/doctors-today.test.ts#L36", "quote": "expect((await book(app, 1, 1, MONDAY, '09:00')).status).toBe(201);"}
+      ],
+      "suggested_fix": "Either add a 00:15-local appointment case for the Today count, or reword the note so it says the boundary itself is not tested and why that is accepted."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "The new renderAt helper repeats the fetch stub and MemoryRouter setup of the existing renderPage helper in the same file. renderPage could delegate to renderAt('/doctors').",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L88", "quote": "function renderAt(path: string, doctors: (url: string) => Response = () => json(DATA)) {"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24", "quote": "function renderPage() {"}
+      ],
+      "suggested_fix": "Implement renderPage as a call to renderAt('/doctors') without the LocationProbe, or reuse renderAt in the HMS-6 tests."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#database-for-tests", "quote": "Without either, database tests are skipped."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/doctors-today.test.ts#L4", "quote": "import { freshDatabase, pgAvailable, type TestDb } from '../../db/testing/test-db';"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#L366", "quote": "web/src/__tests__/DoctorsPage.test.tsx"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#L417", "quote": "web/src/__tests__/format.test.ts"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/impl.md#claim:C1", "quote": "takes the `weekday` filter as ISO 1..7 and returns weekdays on with_today rows"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/impl.md#claim:C4", "quote": "The label helper is `worksOnLabel` in format.ts"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/doctors-today.test.ts#L35", "quote": "counts only appointments that start on today's date in the hospital zone"}]}
+  ],
+  "questions": []
+}
