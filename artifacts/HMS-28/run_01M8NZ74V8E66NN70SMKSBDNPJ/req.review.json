@@ -1,0 +1,274 @@
+{
+  "artifact_sha256": "d42f3599fb0487227e613c8ae30ed016bb8906a25344c723197e1f2b255e87b2",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Staff can list doctors, 20 per page, sorted by name, and filter by department, specialization and status.",
+          "ref": "sample-system:docs/PRD.md#L74"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Staff can view a doctor's details, weekly availability and upcoming appointments.",
+          "ref": "sample-system:docs/PRD.md#L75"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CHECK (weekday BETWEEN 1 AND 7)",
+          "ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L25"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekday: 1 = Monday .. 7 = Sunday.",
+          "ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L21"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Today</th>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const [params, setParams] = useSearchParams();",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const status = f.oneOf('status', RECORD_STATUSES);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L42"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "must be one of ${values.join(', ')}",
+          "ref": "sample-system:api/src/lib/validate.ts#L65"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const size = this.config.pageSize;",
+          "ref": "sample-system:api/src/services/doctorService.ts#L45"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];",
+          "ref": "sample-system:web/src/lib/format.ts#L3"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{weekdayName(b.weekday)}",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L95"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekday, start time, end time, in hospital local time",
+          "ref": "context/glossary.md#availability-block"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "in the MVP every",
+          "ref": "context/glossary.md#front-desk-staff"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "kept for history but not offered for new use",
+          "ref": "context/glossary.md#inactive"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Staff manage doctors, patients and appointments end to end.",
+          "ref": "context/intent-baseline.md#goals"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "http:GET:/api/doctors",
+          "ref": "context/generated/api-inventory.json#L106"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Any day leaves it out",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-15"
+        },
+        {
+          "quote": "the chosen weekday is kept in the page address",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/ticket.md#L33"
+        },
+        {
+          "quote": "else next.delete(key);",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L31"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add C6/DoctorsPage.tsx#L30-L31 as a cite for the Any-day clause, or move it to the defaults list.",
+      "text": "REQ-15 is marked known citing only ticket L33, but its clause that Any day leaves the weekday out of the address is not in the ticket; it follows the existing filter code instead, which is not cited."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "on the doctor's own page only",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C2"
+        },
+        {
+          "quote": "Staff can view a doctor's details, weekly availability and upcoming appointments.",
+          "ref": "sample-system:docs/PRD.md#L75"
+        }
+      ],
+      "claim_ref": "C2",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Drop 'only' from C2 or add ticket.md#L19 as a second cite.",
+      "text": "Claim C2 says the PRD shows weekly availability on the doctor's own page only; PRD DOC-3 lists it on the detail page but does not say 'only' (that word comes from the ticket)."
+    }
+  ],
+  "package_sha256": "45ba0604b4a9816a45ba32ffbd9c5052d88a272a23483a5a77b40988e4fc3f5b",
+  "questions": [],
+  "recorded_at": "2026-11-30T10:21:50Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All seven acceptance criteria map to REQ-1..REQ-21; out-of-scope items each carry a reason.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Criteria are split finely and checkable; REQ-15 and REQ-6 each bundle a second clause (Any day leaves the address empty / does not restrict).",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Statuses cite ticket lines, glossary or IDE answers; REQ-15 adds an Any-day detail not in the cited ticket line, and C2 attributes 'only' to the PRD.",
+      "score": 4
+    },
+    {
+      "id": "RR-R4",
+      "reason": "No clash with goals, constraints or glossary found; the two gaps were asked and answered (A-01, A-02) with mismatch noted.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Two questions, real options, proposed defaults, routed to an engineer and answered; trivial defaults taken without asking.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain wording; glossary terms Availability block, Inactive and staff used consistently.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
