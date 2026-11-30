@@ -1,0 +1,51 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "a7325122c9610fa419204d9b1ad27b927b758554e9e625f63f07800ccc6dd72d",
+  "package_sha256": "89652c2b13d3394c0a89bd3089ade2c4567f4b10d6350bd77b109fa8759335a9",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The change adds one parameterised read query and three JSX rows, with no new route. The review covers injection, exposure, access, output escaping, errors and logs. I found no missed weakness."},
+    {"id": "SC-R2", "score": 4, "reason": "Every claim and SF-1 cite the exact line. C9 cites the comment at errorHandler.ts L19 rather than the console.error call on L20, which is what actually does the logging."},
+    {"id": "SC-R3", "score": 5, "reason": "SF-1 is a non-exploitable robustness gap that answers a generic 500, so minor is the right severity."},
+    {"id": "SC-R4", "score": 5, "reason": "SF-1 gives a clear fix: check for the missing row and throw the existing not-found error."},
+    {"id": "SC-R5", "score": 5, "reason": "There are no false alarms. The only finding is real and correctly scoped."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C9 describes logging behaviour but cites L19, which is the NFR-6 comment. The console.error statement that logs only the method, route and message is on L20.",
+      "cites": [
+        {"ref": "sample-system:api/src/middleware/errorHandler.ts#L20", "quote": "console.error(`[api] ${req.method} ${req.route?.path ?? req.path} failed:`"},
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/secrev.md#claim:C9", "quote": "sample-system:api/src/middleware/errorHandler.ts#L19"}
+      ],
+      "claim_ref": "C9",
+      "suggested_fix": "Cite errorHandler.ts#L19-L20 so the citation covers both the comment and the log statement."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L121", "quote": "WHERE d.id = $1"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L122", "quote": "[row.doctor_id],"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L117", "quote": "dp.name AS department_name, dp.status AS department_status, d.fee_paise"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/appointments.ts#L28", "quote": "requirePermission('appointments:read'),"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L65", "quote": "<dd>{rupees(a.doctor.feePaise)}</dd>"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L61", "quote": "<dd>{a.doctor.specialization.name}"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/middleware/errorHandler.ts#L21", "quote": "message: 'Something went wrong'"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/middleware/errorHandler.ts#L19", "quote": "never request bodies or patient data"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L124", "quote": ").rows[0]!;"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details or medical"}]}
+  ],
+  "questions": []
+}

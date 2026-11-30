@@ -18,14 +18,14 @@
     "attempt": 1,
     "driver": "skill",
     "session_id": "c7418b1b-36cc-4b52-872f-e3e3c881d5bf",
-    "started_at": "2026-11-30T09:21:29Z",
-    "step": "ut"
+    "started_at": "2026-11-30T09:23:11Z",
+    "step": "secrev"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-30T09:22:25Z",
+  "heartbeat_at": "2026-11-30T09:23:58Z",
   "owner": "key_01M509NZNG1PKX6JV7SF0DFYHT",
   "owner_pseudonym": "eng-a037",
   "pack": {
@@ -63,7 +63,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 32,
+  "rev": 37,
   "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -372,7 +372,46 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/secrev.md",
+          "artifact_sha256": "a7325122c9610fa419204d9b1ad27b927b758554e9e625f63f07800ccc6dd72d",
+          "band": "High",
+          "cause": "first",
+          "decided_at": "2026-11-30T09:23:58Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "a9b394705424140c64d3bf8fdeed7aa7e3b00c352880be87325b67ef63bd3cec",
+              "step": "impl"
+            }
+          ],
+          "metrics": {
+            "active_ms": 90000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2040188,
+              "cache_write": 43328,
+              "calls": 16,
+              "input": 36,
+              "output": 8883,
+              "subagent_calls": 8
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/secrev.verification.json",
+          "skill": "secure-code-review@1.4.0",
+          "skill_started_at": "2026-11-30T09:22:31Z",
+          "started_at": "2026-11-30T09:22:28Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -381,7 +420,7 @@
       },
       "id": "secrev",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -392,7 +431,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-31",
-  "updated_at": "2026-11-30T09:22:25Z",
+  "updated_at": "2026-11-30T09:23:58Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }
