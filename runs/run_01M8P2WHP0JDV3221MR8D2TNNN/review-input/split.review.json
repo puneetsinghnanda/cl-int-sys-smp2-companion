@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "3ecb191828c6122aeb5f5d06bef5a3ef81ce8321fd151d5c30ddfbbb1e4bce22",
-  "package_sha256": "0f03e873802cce3c7c28cbb29e22efd0fa715295b4615b3c0316302aef5e91d2",
+  "attempt": 2,
+  "artifact_sha256": "be06086fbee785ad065e91dfd1640b36eeaeb92e89d6f9535ccc1924cedd9147",
+  "package_sha256": "c7be3651081bc9a4bc78a024bd2a29ffa1cc0a564636f82d04cdd17e25176dd7",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -15,55 +15,55 @@
   "rubric_score": 4.45,
   "rubric_items": [
     {"id": "SS-R1", "score": 5, "reason": "All 13 known REQs are traced: S-1 covers REQ-1 to REQ-7, S-2 covers REQ-8 to REQ-11 and S-3 covers REQ-12 and REQ-13. The intent has no assumed REQs."},
-    {"id": "SS-R2", "score": 4, "reason": "S-1 and S-3 each have one outcome. S-2 bundles four separate 'unchanged' constraints (API, list, form, rest of page) into one regression story. That is acceptable but broad."},
-    {"id": "SS-R3", "score": 4, "reason": "The time-zone ACs are discriminating: a browser in UTC, with instants on both sides of IST midnight. S-3 checks only 3 of the 5 medical history parts and only 4 of the other pages."},
-    {"id": "SS-R4", "score": 5, "reason": "The example instant and format come from REQ-6. The near-midnight values are derived inline from the stated UTC+05:30 offset. The column and row names match the product code."},
-    {"id": "SS-R5", "score": 4, "reason": "The terms are clear and consistent. The S-2 title describes system parts rather than a user-facing outcome."}
+    {"id": "SS-R2", "score": 4, "reason": "S-1 and S-3 each deliver one outcome. S-2 groups four separate 'unchanged' constraints (API, list, form, rest of page) into one broad regression story."},
+    {"id": "SS-R3", "score": 4, "reason": "F-1 is fixed: S-3 AC1 now seeds all five medical-history parts. The UTC-browser ACs on both sides of IST midnight discriminate well. S-3 still skips the appointment detail page, and S-1 never pins the settings time zone."},
+    {"id": "SS-R4", "score": 5, "reason": "The example instant and format come from REQ-6. The near-midnight values are derived inline from the stated UTC+05:30 offset (20:00Z gives 01:30 on 2 Oct, 18:00Z gives 23:30 on 1 Oct). The column and row names match the code."},
+    {"id": "SS-R5", "score": 4, "reason": "The terms are clear and consistent. The S-2 title still names system parts, and the 'Resolves F-1' note sits between S-3 AC1 and AC2 in the body."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
+      "severity": "minor",
       "category": "completeness",
-      "text": "S-3 AC1 seeds only blood group, allergies and notes. Chronic conditions and current medications, both part of Medical history, are not covered, so an implementation that leaks them on another page would pass.",
+      "text": "Still open from attempt 1 (was F-2). REQ-12 and REQ-13 cover 'any other page', but S-3 checks only the patient list, dashboard, doctor page and appointment list. The appointment detail page shows the patient and is still not checked.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3", "quote": "Given a patient with a blood group, allergies and notes recorded"},
-        {"ref": "context/glossary.md#medical-history", "quote": "Blood group, allergies, chronic conditions, current medications and notes of one patient."}
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3", "quote": "patient list, the dashboard, the doctor page and the appointment list"},
+        {"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L61", "quote": "{a.patient.fullName}</Link></dd>"},
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-12", "quote": "The change adds no `medical history` to any other page."}
       ],
-      "suggested_fix": "Seed all five medical-history parts (blood group, allergies, chronic conditions, current medications, notes) in the S-3 AC1 Given and assert that none of them appears."
+      "suggested_fix": "Add the appointment detail page (and the book appointment page, which loads the patient) to the page list in S-3 AC1 and AC2."
     },
     {
       "id": "F-2",
       "severity": "minor",
-      "category": "completeness",
-      "text": "REQ-12 and REQ-13 cover 'any other page', but S-3 checks only the patient list, dashboard, doctor page and appointment list. The appointment detail page shows the patient and is not checked.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3", "quote": "patient list, the dashboard, the doctor page and the appointment list"},
-        {"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L61", "quote": "{a.patient.fullName}</Link></dd>"}
-      ],
-      "suggested_fix": "Add the appointment detail page to the page list in S-3 AC1 and AC2."
-    },
-    {
-      "id": "F-3",
-      "severity": "minor",
       "category": "correctness",
-      "text": "Appointment times use the settings time zone (default Asia/Kolkata). The S-1 ACs never set that zone, so an implementation with 'Asia/Kolkata' hard-coded would pass, even though it does not match how appointment times work.",
+      "text": "Still open from attempt 1 (was F-3). Appointment times use the settings time zone, which defaults to Asia/Kolkata. No S-1 AC sets that zone, so an implementation that hard-codes 'Asia/Kolkata' would pass, even though appointment times are not formatted that way.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L89", "quote": "The value is the record creation time (`registeredAt`, decided in A-01), in the hospital time zone"},
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L92", "quote": "The value is the record creation time (`registeredAt`, decided in A-01), in the hospital time zone"},
         {"ref": "sample-system:web/src/components/AppointmentTable.tsx#L34", "quote": "<td>{dateTime(a.startsAt, timeZone)}</td>"},
         {"ref": "sample-system:web/src/hooks/useSettings.tsx#L4", "quote": "const DEFAULTS: Settings = { timeZone: 'Asia/Kolkata', currency: 'INR', pageSize: 20 };"}
       ],
       "suggested_fix": "State in S-1 that the hospital time zone comes from settings, as it does for appointment times, and that the ACs assume the settings zone is Asia/Kolkata."
     },
     {
-      "id": "F-4",
+      "id": "F-3",
       "severity": "minor",
       "category": "style",
-      "text": "The S-2 title is not user-facing: it lists system parts (API, patient list, form) rather than an outcome for front-desk staff.",
+      "text": "Still open from attempt 1 (was F-4). The S-2 title is not user-facing. It lists system parts (API, patient list, form) instead of an outcome for front-desk staff.",
       "cites": [
         {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-2", "quote": "title: API, patient list, patient form and the rest of the patient page are unchanged"}
       ],
       "suggested_fix": "Retitle it, for example 'Staff see the patient list, form and patient page as before'."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "The 'Resolves F-1' note sits in the body between S-3 AC1 and AC2. It breaks the AC list, and the resolution is already recorded in the front matter 'resolves' key.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L128", "quote": "Resolves F-1: S-3 AC1 now seeds all five medical history fields"}
+      ],
+      "suggested_fix": "Move the note below the S-3 AC list, or drop it from the body and keep only the front-matter 'resolves' entry."
     }
   ],
   "claims_checked": [

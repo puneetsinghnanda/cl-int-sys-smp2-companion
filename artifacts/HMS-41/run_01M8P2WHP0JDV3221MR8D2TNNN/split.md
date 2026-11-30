@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8P2WHP0JDV3221MR8D2TNNN
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
 - path: artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md
@@ -39,6 +39,9 @@ claims:
 - id: C9
   text: "Registered on shows the record creation time, as decided in `A-01`."
   cites: ["runs/run_01M8P2WHP0JDV3221MR8D2TNNN/ide-answers.md#a-01"]
+resolves:
+- id: F-1
+  how: "S-3 AC1 now seeds all five medical history fields, including chronic conditions and current medications."
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13]
 known: [S-1, S-2, S-3]
 assumed: []
@@ -76,7 +79,7 @@ stories:
   trace: [REQ-12, REQ-13]
   acceptance_criteria:
   - id: AC1
-    text: "Given a patient with a blood group, allergies and notes recorded, when staff open the patient list, the dashboard, the doctor page and the appointment list, then none of them shows any of that medical history."
+    text: "Given a patient with a blood group, allergies, chronic conditions, current medications and notes recorded, when staff open the patient list, the dashboard, the doctor page and the appointment list, then none of them shows any of that medical history."
   - id: AC2
     text: "Given a patient with an email, address and emergency contact recorded, when staff open the patient list, the dashboard, the doctor page and the appointment list, then none of them shows the email, address or emergency contact."
 ---
@@ -118,9 +121,11 @@ Traces: REQ-8, REQ-9, REQ-10, REQ-11.
 
 ### S-3 No medical history or contact details on other pages
 Traces: REQ-12, REQ-13.
-- AC1: Given a patient with a blood group, allergies and notes recorded, when staff open the
-  patient list, the dashboard, the doctor page and the appointment list, then none of them shows
-  any of that medical history.
+- AC1: Given a patient with a blood group, allergies, chronic conditions, current medications and
+  notes recorded, when staff open the patient list, the dashboard, the doctor page and the
+  appointment list, then none of them shows any of that medical history.
+
+Resolves F-1: S-3 AC1 now seeds all five medical history fields, including chronic conditions and current medications.
 - AC2: Given a patient with an email, address and emergency contact recorded, when staff open the
   patient list, the dashboard, the doctor page and the appointment list, then none of them shows
   the email, address or emergency contact.
