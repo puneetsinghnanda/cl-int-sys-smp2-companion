@@ -1,0 +1,181 @@
+{
+  "artifact_sha256": "43b9b8c196b502baac9d825404e9316f984b76fda6d5e6837f6c40a044cb9abd",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The design changes only the Doctors cell of `RefList`.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L29"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "send<{ items: RefEntry[] }>(`/api/${kind}`)",
+          "ref": "sample-system:web/src/api/client.ts#L51"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "vi.unstubAllGlobals();",
+          "ref": "sample-system:web/src/__tests__/setup.ts#L6"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "other pages have no web tests",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "`DoctorsPage` tests still run against that page",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ut.md#summary"
+        },
+        {
+          "quote": "describe('DoctorsPage Today column (HMS-6)'",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L42"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Either add a DoctorsPage test rendered at /doctors?departmentId=7 asserting the fetch carries departmentId=7 and the Status select shows Any status, or state plainly that REQ-4/REQ-10 have no unit test.",
+      "text": "REQ-4/REQ-10 are dropped from trace on the grounds that existing DoctorsPage tests still run, but those tests cover only the Today column; nothing checks the doctor list opened with ?departmentId= shows Any status (S-1 AC2, S-6 AC1)."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "each new entry appears in its list with a Doctors count of 0 as plain text",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+        },
+        {
+          "quote": "expect(screen.getAllByRole('button', { name: 'Add' })).toHaveLength(2);",
+          "ref": "sample-system:web/src/__tests__/SettingsPage.test.tsx#L139"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add a test that submits an Add form with a POST stub and a refreshed list, then asserts the new row's Doctors cell is '0' with no link.",
+      "text": "S-5 AC5 (Add creates an entry shown with Doctors 0 as plain text) is not exercised; the REQ-9 test only checks the Add inputs and buttons exist, yet the Known section says the Add forms are asserted."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "the browser's Back returns them to the Settings page",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-1"
+        },
+        {
+          "quote": "expect((await screen.findByTestId('doctor-list')).textContent).toBe('/doctors?departmentId=7');",
+          "ref": "sample-system:web/src/__tests__/SettingsPage.test.tsx#L112"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "In the probe route, navigate(-1) and assert the Settings page heading is shown again.",
+      "text": "S-1 AC4 / S-2 AC4 require that Back returns to the Settings page; the REQ-11 test checks only forward navigation and a missing target attribute."
+    }
+  ],
+  "package_sha256": "dfc4e7321301a77f9bb3c5cea3d905240ef57b18efa30456c71007b70b50e911",
+  "questions": [],
+  "recorded_at": "2026-11-30T04:16:01Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every branch of the changed Doctors cell is tested: link above 0, plain 0, departmentId vs specializationId by kind, no status param, singular/plural aria-label, same-router navigation.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check exact href, text, aria-label and navigated location; the REQ-9 Add form check is presence only and some getByRole calls add redundant toBeTruthy.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Edges 0, 1 (boundary) and Inactive covered; no endpoint changed so no error path is owed; Back navigation (S-1/S-2 AC4) not exercised.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest + jsdom + Testing Library in web/src/__tests__, MemoryRouter and stubbed fetch like neighbours, names use the HMS-n REQ-n prefix the existing tests use.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No pass counts or coverage invented; results deferred to the verifier and coverage stated as not measured, matching checks.json coverage skip.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
