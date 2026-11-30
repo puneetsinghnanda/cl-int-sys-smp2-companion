@@ -1,0 +1,227 @@
+{
+  "artifact_sha256": "172ec3c879a1cc207c36c19e0e63b706b45a5a73930508d1302c76f09a10584a",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "{a.doctor.fullName}</Link>",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L59"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "doctor: { id: number; code: string; fullName: string };",
+          "ref": "sample-system:web/src/api/types.ts#L51"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<td>{rupees(d.feePaise)}</td>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "minimumFractionDigits: 2, maximumFractionDigits: 2",
+          "ref": "sample-system:web/src/lib/format.ts#L11"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.specialization.status === 'INACTIVE' && ' (Inactive)'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.department.status === 'INACTIVE' && ' (Inactive)'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L74"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<td>{d.specialization.name}</td>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L82"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Fees are stored and sent as integer paise.",
+          "ref": "context/glossary.md#paise"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Medical history appears only on the patient's own page",
+          "ref": "context/intent-baseline.md#data-protection"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Doctors and patients with appointments are made Inactive, never deleted.",
+          "ref": "context/intent-baseline.md#data-protection"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "phone: string;",
+          "ref": "sample-system:web/src/api/types.ts#L37"
+        },
+        {
+          "quote": "export interface DoctorDetail extends DoctorSummary",
+          "ref": "sample-system:web/src/api/types.ts#L58"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "appointments never change.",
+          "ref": "context/intent-baseline.md#closed-appointments"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Main risks: leaking doctor contact details or patient",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md#summary"
+        },
+        {
+          "quote": "No contact details of the doctor (phone, email) are added to the appointment page.",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md#item:REQ-8"
+        },
+        {
+          "quote": "doctor: { id: number; code: string; fullName: string };",
+          "ref": "sample-system:web/src/api/types.ts#L51"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Say in REQ-8/REQ-9, or in a new constraint REQ, that the appointment response adds only specialization, department (name, status) and fee, with no phone, email or patient medical history.",
+      "text": "The summary says the API response must grow and names leakage into the response as a main risk, yet REQ-8 and REQ-9 only bar contact details and medical history from the page; no REQ limits the fields added to the appointment response."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "₹ with two decimals, as the `rupees` helper prints it.",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md#item:REQ-4"
+        },
+        {
+          "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })",
+          "ref": "sample-system:web/src/lib/format.ts#L11"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State that the fee is shown exactly as rupees(feePaise) prints it (en-IN grouping, two decimals).",
+      "text": "REQ-4 sums up the format as \"₹ with two decimals\", but rupees also applies en-IN digit grouping. A tester reading only the statement could expect ₹1500.00 instead of ₹1,500.00."
+    }
+  ],
+  "package_sha256": "3fb2bb67ac5bc3b13b8062aa726e40d7ae58989e417a6463aad45ccdff592728",
+  "questions": [],
+  "recorded_at": "2026-11-30T09:02:10Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All six acceptance criteria map to REQ-1..REQ-10; background and unasked items are listed under Out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Specialization, department and fee are split into separate REQs and each is checkable; REQ-4 states the fee format loosely (no digit grouping), and REQ-8/REQ-9 bound only the page, not the response.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every known REQ cites a ticket line, the baseline or an IDE answer; REQ-11 and REQ-12 cite A-01 and A-02, which say what the artifact claims.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "No ticket/baseline clash found: current doctor details do not change closed appointments (C13), and Inactive doctors are kept, not deleted (C11).",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Two well-scoped questions on Inactive markers, which neither the ticket nor the context answers, with real options and code cites; answered in the IDE.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain wording; glossary terms Inactive, Completed, Cancelled, No-show, Paise and Medical history are used consistently.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
