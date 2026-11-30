@@ -1,0 +1,194 @@
+{
+  "artifact_sha256": "a9b394705424140c64d3bf8fdeed7aa7e3b00c352880be87325b67ef63bd3cec",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "const summary = toSummary(row);",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L125"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface AppointmentDetail extends AppointmentSummary {",
+          "ref": "sample-system:api/src/types.ts#L128"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface AppointmentDetail extends AppointmentSummary {",
+          "ref": "sample-system:web/src/api/types.ts#L114"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{a.doctor.fullName}</Link></dd>",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L59"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function rupees(paise: number): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L10"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "JOIN specialization s ON s.id = d.specialization_id",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L27"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "JOIN department dp ON dp.id = d.department_id",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L28"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "feePaise: number;",
+          "ref": "sample-system:api/src/types.ts#L40"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Widen detail's doctor (proposed default)",
+          "ref": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/ide-answers.md#a-03"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.specialization.status === 'INACTIVE' && ' (Inactive)'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        },
+        {
+          "quote": "dp.name AS department_name, dp.status AS department_status, d.fee_paise",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L117"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": ").rows[0]!;",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L124"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Guard the missing row explicitly (e.g. throw a clear internal error) or note why the doctor FK and NOT NULL joins guarantee a row.",
+      "text": "The new doctor-details query ends with a non-null assertion on rows[0]; if no row comes back (inner joins), the code throws a TypeError and the request ends as a 500 instead of a handled error."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Tests: none added; the design names no regression test",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/impl.md#changes"
+        },
+        {
+          "quote": "shows \"₹1,50,000.50\", not \"₹150,000.50\"",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#L116"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add a repository or route test asserting doctor.specialization, doctor.department and doctor.feePaise on GET /api/appointments/:id.",
+      "text": "No test added for the widened detail response or the fee rendering, though S-1 AC3 pins an exact en-IN value (₹1,50,000.50) that a regression test could lock."
+    }
+  ],
+  "package_sha256": "47b9ff3b353b5cb81566a5c5f627ff3c6922187678bb3617fb649f6586d008ef",
+  "questions": [],
+  "recorded_at": "2026-11-30T09:17:55Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 to CO-4 and EP-1 built as designed: live doctor query in detail, widened doctor type in API and web, three rows with rupees and (Inactive) suffix; CO-5/CO-6 reused unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "SQL stays in the repository, types mirrored in web/src/api/types.ts, join copied from doctorRepo, no contact columns selected; build, lint and SAST passed.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Four files, 40 added and 3 deleted lines; SUMMARY_SELECT, toSummary, route and service untouched; no unrelated edits.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "Route/service 404 path unchanged; the new doctor query uses a non-null assertion on rows[0] instead of an explicit guard, and no test pins the new fields.",
+      "score": 4
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes list match the four files and the code at head line for line; the RecordStatus and rupees imports are named.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
