@@ -1,0 +1,211 @@
+{
+  "artifact_sha256": "6e0de20e05dc9a3480f5b0555edfbb33b549e7bf1491517f2178f75e163dbd58",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Paise to \"₹500.00\"",
+          "ref": "sample-system:web/src/lib/format.ts#L9"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.specialization.status === 'INACTIVE' && ' (Inactive)'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<dt>Email</dt>",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L77"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Blood group, allergies, chronic conditions",
+          "ref": "context/glossary.md#medical-history"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Mark no-show</button>",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L79"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "This appointment is closed and can no longer be changed.",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L82"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<dt>Cancellation reason</dt>",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L66"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Append (Inactive) (proposed default)",
+          "ref": "runs/run_01M8P1T168Q555GDCGKXS5E1NJ/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Given a Completed appointment, when front-desk staff open the appointment page, then Specialization, Department and Consultation fee show the doctor's current details.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/split.md#item:S-2"
+        },
+        {
+          "quote": "for Scheduled, Completed, Cancelled and No-show appointments alike",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/req.md#item:REQ-5"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "In each closed-status AC, change the doctor's specialization, department and fee after booking and assert the new values; add a fee change to AC1.",
+      "text": "S-2 AC2-AC4 (Completed, Cancelled, No-show) set up no change to the doctor since booking, so a booking-time snapshot passes them. Only AC1 changes anything, and only the department; a fee snapshotted at booking is never caught."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "then \"Consultation fee\" appears below \"Doctor\" as ₹500.00, not as the paise number and not without decimals.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/split.md#item:S-1"
+        },
+        {
+          "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })",
+          "ref": "sample-system:web/src/lib/format.ts#L11"
+        },
+        {
+          "quote": "The fee is shown the same way as on the doctors list",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/req.md#item:REQ-4"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "Add an AC where the fee is at least ₹1,000. Assert that the appointment page shows exactly the text the doctors list shows for that doctor, and derive the expected string inline from rupees().",
+      "text": "The fee AC uses ₹500.00, which has no digit grouping, so a plain toFixed(2) formatter passes it. The doctors list uses en-IN toLocaleString, which groups amounts of ₹1,000 and above, so the AC cannot catch that wrong format."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a Scheduled appointment whose start time has passed",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/split.md#item:S-4"
+        },
+        {
+          "quote": "disabled={!started} title={started ? undefined : 'Available once the start time has passed'}",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L76"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "suggested_fix": "Add an S-4 AC: for a Scheduled appointment that has not started, Mark completed and Mark no-show are shown but disabled with the 'Available once the start time has passed' hint, as before.",
+      "text": "REQ-11 (actions unchanged) is checked only for a Scheduled appointment whose start time has passed. The not-yet-started case, where Mark completed and Mark no-show are disabled with a tooltip, is a separate partition with no AC."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given an appointment whose doctor's specialization is Inactive and department is Active",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/split.md#item:S-3"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Add an AC where both are Inactive and both names carry \" (Inactive)\".",
+      "text": "S-3 covers specialization-only and department-only Inactive, but has no AC where both are Inactive."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "Doctor details stay current for closed appointments and Inactive doctors",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/split.md#item:S-2"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Retitle to e.g. 'Doctor details are current for every appointment status and for Inactive doctors'.",
+      "text": "The S-2 title says closed appointments and Inactive doctors, but its AC1 checks a Scheduled appointment."
+    }
+  ],
+  "package_sha256": "be6b61762bd617b27d4f7372928006a8de619283b916013af2b65c9f7981edc1",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:07:06Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 13 known REQs from req.md are traced: S-1 REQ-1..4,8; S-2 REQ-5,6; S-3 REQ-7; S-4 REQ-9..13.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "Stories are separable by outcome; S-4 groups five no-change constraints and S-1 groups three fields plus the link, which is acceptable but broad.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "All ACs are Given/When/Then and observable, but S-2 AC2-AC4 pass under a booking-time snapshot, the fee AC passes under a toFixed(2) formatter, and the not-yet-started Scheduled partition is missing.",
+      "score": 3
+    },
+    {
+      "id": "SS-R4",
+      "reason": "The only value, ₹500.00, is derived inline from the format.ts example (50000 paise / 100, two decimals); the (Inactive) marker comes from a-01 and the doctor page.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Readable, consistent terms; S-2 title says closed appointments though its AC1 is a Scheduled appointment.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.2,
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}
