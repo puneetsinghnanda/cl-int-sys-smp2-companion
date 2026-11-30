@@ -2,7 +2,7 @@
 schema: secure-review.v1
 run_id: run_01M8P1T168Q555GDCGKXS5E1NJ
 step: secrev
-attempt: 1
+attempt: 2
 skill: secure-code-review@1.4.0
 inputs:
   - path: artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/impl.md
@@ -13,6 +13,9 @@ inputs:
     sha256: 9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a
 pack_sha:
   sample-system: 7681f87749883d71abb4011d118366ca1242e1cc
+resolves:
+  - id: F-1
+    how: "SF-1 now cites the appointment table's foreign key to doctor, which keeps a doctor with appointments from being deleted."
 claims:
   - id: C1
     text: "The change adds no route; the appointment detail still requires `appointments:read`."
@@ -44,6 +47,9 @@ claims:
   - id: C10
     text: "The page renders the names as React text, `{a.doctor.specialization.name}`, so they are escaped."
     cites: ["sample-system:web/src/pages/AppointmentDetailPage.tsx#L61"]
+  - id: C11
+    text: "Every appointment row points at its doctor with `REFERENCES doctor (id)` and no ON DELETE CASCADE, so a doctor with appointments cannot be deleted."
+    cites: ["sample-system:db/migrations/20261016T090300__create_appointments.sql#L4"]
 trace: [REQ-9, REQ-10]
 known: [SF-1]
 assumed: []
@@ -58,7 +64,7 @@ findings:
   - id: SF-1
     severity: minor
     text: "AppointmentService.get asserts the doctor exists with a non-null assertion; a missing doctor row would surface as a 500 TypeError instead of a clear 404. Fix direction: throw notFound when DoctorRepo.get returns null."
-    cites: ["sample-system:api/src/services/appointmentService.ts#L58"]
+    cites: ["sample-system:api/src/services/appointmentService.ts#L58", "sample-system:db/migrations/20261016T090300__create_appointments.sql#L4"]
 ---
 # Secure code review: HMS-31
 
@@ -81,12 +87,18 @@ robustness finding.
 ## Findings
 - SF-1 (minor): `AppointmentService.get` asserts the loaded doctor exists with `!` (C8). A missing
   doctor row would become a 500 TypeError instead of a clear 404. The handler still hides the
-  details (C6), and doctors with appointments are never deleted, so this is unlikely in practice.
+  details (C6). This is unlikely in practice: the appointment table's `doctor_id` references
+  `doctor (id)` with no ON DELETE CASCADE, so the database refuses to delete a doctor who has
+  appointments (C11).
   Fix direction: throw `notFound` when `DoctorRepo.get` returns null.
-  Cite: sample-system:api/src/services/appointmentService.ts#L58.
+  Cites: sample-system:api/src/services/appointmentService.ts#L58,
+  sample-system:db/migrations/20261016T090300__create_appointments.sql#L4.
+
+Resolved from review:
+- F-1: SF-1 now cites the appointment table's foreign key to doctor, which keeps a doctor with appointments from being deleted.
 
 ## Known
-- SF-1: read from the changed line at head (C8); the impact is limited by the error handler (C6).
+- SF-1: read from the changed line at head (C8); the impact is limited by the error handler (C6) and the foreign key (C11).
 
 ## Assumed
 None.
