@@ -1,0 +1,66 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "11c660b17cbc7a4d837aeb419084c5435013f21d50c7c5157e10735614696934",
+  "package_sha256": "07b33d510bb85532ee9417cd987a28136eaba85b2ff69340ce2d15f0811cff90",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "Covers injection, validation, authz, XSS, error leakage, logging, deps and scans. Product code confirms the allow-list, bound params, unchanged route guard and text rendering; no missed weakness found."},
+    {"id": "SC-R2", "score": 5, "reason": "All 15 claims cite the exact product line, context section or SARIF line, and each checked quote is on the cited line."},
+    {"id": "SC-R3", "score": 5, "reason": "No findings is consistent with the code; pre-existing SAST hits in untouched files are correctly kept out of this change's severity."},
+    {"id": "SC-R4", "score": 4, "reason": "Nothing in the change needs a fix, but the four pre-existing SAST hits (incl. high-confidence mutable action tags) are dismissed with no follow-up direction."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives raised; the review reports no findings and the code supports that."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The 4 pre-existing SAST hits are set aside as out of scope with no follow-up note; the ci.yml mutable action tags are flagged HIGH CONFIDENCE by the scanner and deserve a tracked follow-up.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/secrev.md#findings", "quote": "None is in a file this change touches."},
+        {"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L27", "quote": "uses: actions/checkout@v4"}
+      ],
+      "claim_ref": "C14",
+      "suggested_fix": "Add one line recording the pre-existing hits as a follow-up outside HMS-28 (e.g. pin actions to commit SHAs), without counting them against this change."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The Resource use bullet carries no claim or citation; the EXISTS lookup is backed by the availability_block exclusion constraint on doctor_id and weekday, which the review could cite.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/secrev.md#findings", "quote": "weekdaysByDoctor runs once per page, over at most one page of ids."},
+        {"ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L30", "quote": "CONSTRAINT availability_block_no_overlap EXCLUDE USING gist ("}
+      ],
+      "suggested_fix": "Add a claim citing doctorRepo.ts#L148-L156 and the gist constraint on availability_block for the resource-use statement."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L26", "quote": "const WEEKDAY_VALUES = ['1', '2', '3', '4', '5', '6', '7'] as const;"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L49", "quote": "const weekdayText = f.oneOf('weekday', WEEKDAY_VALUES);"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L95", "quote": "ab.weekday = ${p(f.weekday)}"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L152", "quote": "WHERE doctor_id = ANY($1::int[]) GROUP BY doctor_id"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/doctors.ts#L14", "quote": "requirePermission('doctors:read'),"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/validate.ts#L65", "quote": "return this.fail(name, `must be one of ${values.join(', ')}`);"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "function withFieldMessages(err: unknown): never {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/ErrorBanner.tsx#L4", "quote": "{message}"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details or medical"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/secrets.sarif#L14", "quote": "\"results\": [],"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L78", "quote": "/src/api/src/lib/codes.ts"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L107", "quote": "/src/api/src/middleware/errorHandler.ts"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/verifier/impl/a1/sast.sarif#L20", "quote": "/src/.github/workflows/ci.yml"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L3", "quote": "export const WEEKDAYS = ['Monday', 'Tuesday',"}]}
+  ],
+  "questions": []
+}
