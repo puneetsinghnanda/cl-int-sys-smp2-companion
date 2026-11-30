@@ -1,0 +1,159 @@
+{
+  "artifact_sha256": "ebbf9ff12ccf1c2385c25a747eedfbd4cd52223b32d7c2da1c80614dfe28d763",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "name: \"RefList Doctors cell (web/src/pages/SettingsPage.tsx)\"",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Today the Doctors cell renders the count as plain text `{e.doctorCount}`.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#claim:C2"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "departmentId: params.get('departmentId') ?? '',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L21"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "specializationId: params.get('specializationId') ?? '',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (v !== undefined && v !== '') q.set(k, String(v));",
+          "ref": "sample-system:web/src/api/client.ts#L42"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "import { Link, useSearchParams } from 'react-router-dom';",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L1"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Route path=\"/doctors\" element={<DoctorsPage />} />",
+          "ref": "sample-system:web/src/App.tsx#L26"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "uses the singular, e.g. \"1 doctor in Cardiology\"",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "3 doctors in Cardiology",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-4"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "type Kind = 'departments' | 'specializations';",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L8"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "path: /api/doctors",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#item:EP-3"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [],
+  "package_sha256": "879322a754afee6b17ffb6e22bf81959adebff5ed25cca467a83ac3faa7dec22",
+  "questions": [],
+  "recorded_at": "2026-11-30T04:10:57Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 is implemented as designed: Link to /doctors + query({departmentId|specializationId: e.id}) by Kind when count > 0, inline singular/plural aria-label, plain 0, no target attribute, no status param. CO-2..CO-5 and EP-1..EP-3 untouched.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Uses Link from react-router-dom and the query helper as other pages do (DoctorsPage Today link); strict TS; ticket-tagged doc comment matches the file's existing PRD/HMS comment style. No API, error or DB convention is touched.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "One file changed (web/src/pages/SettingsPage.tsx), 14 lines added and 2 deleted per checks; every edit is the import, filterKey or the Doctors cell. No unrelated edits, no sensitive path.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "No new endpoint or failure path. Edges are handled: count 0 stays plain text, count 1 gets the singular name, Active and Inactive entries behave the same, and query drops empty values so no empty status is sent.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes match the diff (imports, filterKey, conditional cell, no tests); it does not mention the added HMS-29 doc comment line above filterKey, so it is not quite line for line.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.9,
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
