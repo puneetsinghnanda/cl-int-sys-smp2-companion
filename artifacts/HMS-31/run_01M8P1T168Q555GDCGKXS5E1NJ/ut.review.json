@@ -1,0 +1,206 @@
+{
+  "artifact_sha256": "47a0ded1ed4815186fe08fb89201ad182a018f45bb34f4c74ee71652b6e7c8e6",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID (DOC-1, APT-4, ...).",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "email: 'doctor01@example.com', feePaise: 50000, slotMinutes: 15,",
+          "ref": "sample-system:api/test/helpers.ts#L37"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "await ok('post', '/api/specializations', { name: 'Cardiology' });",
+          "ref": "sample-system:api/test/helpers.ts#L34"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "await request(app).patch('/api/specializations/2').send({ status: 'INACTIVE' });",
+          "ref": "sample-system:api/test/reference.test.ts#L40"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "db = await freshDatabase();",
+          "ref": "sample-system:api/test/doctors-no-shows.test.ts#L15"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L19"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const DEFAULTS: Settings = { timeZone: 'Asia/Kolkata', currency: 'INR', pageSize: 20 };",
+          "ref": "sample-system:web/src/hooks/useSettings.tsx#L4"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CO-1 changes `AppointmentService.get` to add the doctor's current details.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/impl.md#claim:C9"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID (DOC-1, APT-4, ...).",
+          "ref": "context/test-strategy.md#requirement-ids"
+        },
+        {
+          "quote": "HMS-31 error: an unknown appointment is still 404. Error path for `get`.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/ut.md#tests"
+        },
+        {
+          "quote": "Every test name\nstarts with HMS-31 and its REQ id (C2).",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/ut.md#summary"
+        }
+      ],
+      "claim_ref": "C2",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Prefix test names with the PRD IDs they protect (e.g. APT-x) or give the EP-4 and 404 tests a REQ id, and soften the summary claim.",
+      "text": "Test naming: the strategy wants names starting with the PRD requirement ID (DOC-1, APT-4); tests start with 'HMS-31 REQ-n', and the EP-4 and 404 tests carry no requirement ID, contrary to the summary's claim that every name has its REQ id."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Book, reschedule, cancel, complete and no-show return `get`, so EP-1 to EP-6 all carry\nthe new fields",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/impl.md#summary"
+        },
+        {
+          "quote": "HMS-31 (EP-4): book and cancel responses carry the same doctor fields and no phone.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/ut.md#tests"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Assert the doctor fields on the complete and no-show responses already issued in beforeAll, and add a reschedule response check.",
+      "text": "The change makes book, reschedule, cancel, complete and no-show all return the new doctor fields, but only book and cancel responses are asserted; reschedule, complete and no-show responses are not checked."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "const moved = await request(app).patch('/api/doctors/1').send({ specializationId: 2, departmentId: 2, feePaise: 150000 });",
+          "ref": "sample-system:api/test/appointments-doctor-details.test.ts#L64"
+        },
+        {
+          "quote": "const inactive = await request(app).patch('/api/doctors/1').send({ status: 'INACTIVE' });",
+          "ref": "sample-system:api/test/appointments-doctor-details.test.ts#L96"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Move the doctor in a nested describe's beforeAll, or note the order dependency in the file comment.",
+      "text": "API tests share state and depend on order: the REQ-5 test moves doctor 1 and the REQ-6 test sets doctor 1 Inactive, so running a single test or reordering changes the outcomes of the others."
+    }
+  ],
+  "package_sha256": "38537505bbbdf66a5a679f27e8ed3ce28659a04ecc0339a6920e0fb05e56d761",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:23:40Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every story AC is covered by API and/or web tests, including the move-after-booking case for all four statuses; only book and cancel of the write endpoints are asserted, not reschedule, complete or no-show.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check exact observable values: toEqual on specialization/department objects, exact fee strings, exact doctor key set, dt order, button disabled state and title.",
+      "score": 5
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Covers 404 for unknown id, Inactive department/specialization, Inactive doctor, not-yet-started partition and closed partition; no error-path test for the write endpoints whose responses changed.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Right layers, frameworks and folders (Vitest+Supertest with freshDatabase, Testing Library with stubbed fetch); test names use HMS-31 REQ-n rather than PRD IDs, and two names carry no requirement ID.",
+      "score": 4
+    },
+    {
+      "id": "UT-R5",
+      "reason": "States tests have not run locally and defers counts to the verifier; coverage honestly not reported, matching the verifier's coverage skip.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.35,
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
