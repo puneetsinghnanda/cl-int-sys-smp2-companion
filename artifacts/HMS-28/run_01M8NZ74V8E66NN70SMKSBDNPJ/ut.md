@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M8NZ74V8E66NN70SMKSBDNPJ
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.5.0
 inputs:
   - path: artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/impl.md
@@ -18,8 +18,8 @@ pack_sha:
 code:
   - repo: sample-system
     base_sha: b059ede9cf977453fb86180c16d63ffaa837902f
-    head_sha: ba036a88b87ad228eae8e6da88f916913265aa44
-    diff_sha256: f3363f8dfa7dd860617797489d90455be08382b8f3ff05da0f9ba9f2a43396ad
+    head_sha: c5ea1a383057f87ec45de0b48d74d3dfbf19e6a5
+    diff_sha256: 4bab3738a44d60238e66edcc73aa4d7b4f0bd171d147fa9016aaa4311f9aabb5
     files:
       - api/test/doctors-works-on.test.ts
       - web/src/__tests__/DoctorsPage.test.tsx
@@ -60,6 +60,11 @@ known: [S-1, S-2, S-3, S-4, S-5]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "The S-5 AC2 API test now books Asha (Monday and Saturday) today and asserts her Today count is 1 under weekday=6 while the others stay 0."
+  - id: F-2
+    how: "A new web test asserts the Code to Status cell values and the name link of a row after the Works on column was added."
 ---
 # Unit tests: HMS-28
 
@@ -96,7 +101,7 @@ api/test/doctors-works-on.test.ts (new):
 - HMS-28 REQ-21: without with_today the rows have no weekdays or today_count, and the doctor detail has no weekdays. Covers S-5 AC3.
 - HMS-28 REQ-21: at Any day, search by code (D-nnnn) and by part of the name finds Chetan, who has no availability. Covers S-5 AC4.
 - HMS-28 REQ-21: at Any day, the department, specialization and status filters list the same doctors as before (Chetan included, Meera only under Inactive). Covers S-5 AC5.
-- HMS-28 REQ-21: with_today rows under a weekday filter still carry today_count. Covers S-5 AC2.
+- HMS-28 REQ-21: Asha works Monday and Saturday; with a Scheduled appointment today (Monday 09:00 on the fixed clock), weekday=6 shows her today_count as 1 while Farah, Lata and Meera show 0. Covers S-5 AC2.
 - HMS-28 REQ-12, REQ-13, REQ-14 (42-doctor fixture, created in reverse name order): 21 Saturday doctors and 21 Monday-only doctors, unfiltered total 42. weekday=6 gives page 1 with 20 doctors in name order and total 21, page 2 with only the 21st (041), and page 3 empty. Doctor 001 has two Saturday blocks and is counted once. Covers S-3 AC4, S-3 AC5.
 
 web/src/__tests__/format.test.ts (extended):
@@ -116,8 +121,13 @@ web/src/__tests__/DoctorsPage.test.tsx (extended):
 - HMS-28 REQ-16: Back returns to ?departmentId=1 with Any day, and Forward restores Saturday. Covers S-4 AC2.
 - HMS-28 REQ-17: a copied link with weekday=6 and status ACTIVE restores both selects and the request. Covers S-4 AC3.
 - HMS-28 REQ-18: a 400 with a weekday field message shows the banner "Some fields are not valid: weekday must be one of 1, 2, 3, 4, 5, 6, 7" and no table. Covers S-4 AC4.
-- HMS-28 REQ-21: an error without field messages keeps its message unchanged. Covers S-5 AC3.
+- HMS-28 REQ-21: a row's cells read D-0001, Test Doctor 001, its specialization, its department, the fee in rupees, Active, "Mon, Wed" and 3, and the name links to /doctors/1. Covers S-5 AC3.
+- HMS-28 REQ-21: an error without field messages keeps its message unchanged. Edge path of the error banner.
 - HMS-6 tests (existing, unchanged): the Today count links to that doctor's appointments today, and 0 is still linked. Covers S-5 AC1. The hospital-zone day boundary of the count is covered by the existing API test HMS-6 REQ-2 (C10), whose code HMS-28 does not change.
+
+## Resolved findings
+- F-1: The S-5 AC2 API test now books Asha (Monday and Saturday) today and asserts her Today count is 1 under weekday=6 while the others stay 0.
+- F-2: A new web test asserts the Code to Status cell values and the name link of a row after the Works on column was added.
 
 ## Known
 - S-1: covered by the API weekdays tests, the worksOnLabel tests and the page column tests.
@@ -131,7 +141,6 @@ None.
 
 ## Unknown
 None open. Notes on the self-check hint `unit-test.ac-values-in-tests`:
-- S-4 AC4 "01": this value comes from the cited answer id (ide-answers.md#a-01), not from test data. The AC's own value, "must be one of ...", is asserted word for word in both REQ-18 tests.
 - S-5 AC1 "00:15 / 18:45": HMS-28 does not change the today count. It is computed by the unchanged `countTodayByDoctor` path, and the existing HMS-6 REQ-2 API test covers its hospital-zone date rule (C10). A new 00:15 case would retest unchanged code, so none was added.
 
 ## Open questions
