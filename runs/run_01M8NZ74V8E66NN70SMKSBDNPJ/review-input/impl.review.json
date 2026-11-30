@@ -1,0 +1,51 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "ee67c9415a048d75084412d4dd41c9a1ee34d88bc8edc034b4f9620eebb85f0e",
+  "package_sha256": "9028775e49bc3562cc7f78801f322589155b6ea984e1af591fd319169e69f241",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.9,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1, CO-2, CO-3, CO-5, CO-6, CO-7 and EP-1 are built as designed: EXISTS in the shared WHERE, weekdaysByDoctor, oneOf 1..7, weekdays on with_today rows, select, column after Status, field messages in the banner."},
+    {"id": "IM-R2", "score": 5, "reason": "SQL stays in the repository, rules in the service, validation through Fields/oneOf giving a 400 with one message per field; list shape and page size unchanged."},
+    {"id": "IM-R3", "score": 5, "reason": "7 files, 74 added and 10 deleted lines, all named by the design; the only test edit is the header-order test the design changes, plus the fixture field the type needs."},
+    {"id": "IM-R4", "score": 5, "reason": "Invalid weekday fails through oneOf, empty value is absent, empty id list short-circuits, doctors without blocks get [], and 400 field messages reach the banner."},
+    {"id": "IM-R5", "score": 4, "reason": "Summary matches the diff, except it omits that worksOnLabel also drops values outside 1..7."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "worksOnLabel also filters out numbers outside 1..7, which neither the design CO-2 nor the summary mentions; the summary lists only de-duplicate, sort, map and join.",
+      "cites": [
+        {"ref": "sample-system:web/src/lib/format.ts#L11", "quote": ".filter((n) => n >= 1 && n <= 7)"},
+        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/impl.md#summary", "quote": "removes duplicates, sorts, maps each"}
+      ],
+      "claim_ref": "C4",
+      "suggested_fix": "Mention the 1..7 range filter in the CO-2 summary line, or drop it to match the design exactly."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L49", "quote": "const weekdayText = f.oneOf('weekday', WEEKDAY_VALUES);"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L95", "quote": "EXISTS (SELECT 1 FROM availability_block ab WHERE ab.doctor_id = d.id"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L58", "quote": "weekday: weekdayText === undefined ? undefined : Number(weekdayText)"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L10", "quote": "export function worksOnLabel(isoWeekdays: number[]): string"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74", "quote": "<select aria-label=\"Works on\" value={filters.weekday}"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L47", "quote": "weekdays: number[];"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L129", "quote": "WHERE doctor_id = ANY($1::int[])"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/validate.ts#L65", "quote": "must be one of ${values.join(', ')}"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/validate.ts#L28", "quote": "(typeof v === 'string' && v.trim() === '')"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L47", "quote": "'Fee', 'Status', 'Works on', 'Today'"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L21", "quote": "weekday: 1 = Monday .. 7 = Sunday"}]}
+  ],
+  "questions": []
+}
