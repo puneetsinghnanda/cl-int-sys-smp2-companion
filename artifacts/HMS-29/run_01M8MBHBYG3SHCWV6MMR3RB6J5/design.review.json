@@ -1,0 +1,346 @@
+{
+  "artifact_sha256": "f3645e31a3ecae729b7058d85cac1014c4bbcce2a2e8fd87b8b55a2814045c51",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "function RefList({ kind, title }: { kind: Kind; title: string }) {",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L23"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<td>{e.doctorCount}</td>",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "type Kind = 'departments' | 'specializations';",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L8"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "departmentId: params.get('departmentId') ?? '',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L21"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "specializationId: params.get('specializationId') ?? '',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<option value=\"\">Any status</option>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L56"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function query(params: Record<string, string | number | undefined>): string {",
+          "ref": "sample-system:web/src/api/client.ts#L40"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (v !== undefined && v !== '') q.set(k, String(v));",
+          "ref": "sample-system:web/src/api/client.ts#L42"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface RefEntry {",
+          "ref": "sample-system:web/src/api/types.ts#L18"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "id: number;",
+          "ref": "sample-system:web/src/api/types.ts#L19"
+        },
+        {
+          "quote": "doctorCount: number;",
+          "ref": "sample-system:web/src/api/types.ts#L22"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "(SELECT count(*) FROM doctor d WHERE d.${this.kind}_id = r.id) AS doctor_count",
+          "ref": "sample-system:api/src/repositories/referenceRepo.ts#L24"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (f.status !== undefined) where.push(`d.status = ${p(f.status)}`);",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L90"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "this.select('')} ORDER BY lower(r.name)",
+          "ref": "sample-system:api/src/repositories/referenceRepo.ts#L29"
+        },
+        {
+          "quote": "refs.data?.[0].map((d) => <option key={d.id} value={d.id}>{d.name}</option>)",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L49"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "import { Link, useSearchParams } from 'react-router-dom';",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L1"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Route path=\"/doctors\" element={<DoctorsPage />} />",
+          "ref": "sample-system:web/src/App.tsx#L26"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "departmentsRouter.get('/', requirePermission('reference:read'), asyncHandler(h.list));",
+          "ref": "sample-system:api/src/routes/departments.ts#L9"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/specializations.ts\",",
+          "ref": "context/generated/api-inventory.json#L196"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/doctors.ts\",",
+          "ref": "context/generated/api-inventory.json#L112"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "e.g. \"1 doctor in Cardiology\"",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "I assumed the count link opens the doctor list in the same tab",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:web\",",
+          "ref": "context/generated/module-map.json#L62"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Each Settings entry carries its id and `doctorCount`.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#claim:C10"
+        },
+        {
+          "quote": "doctorCount: number;",
+          "ref": "sample-system:web/src/api/types.ts#L22"
+        }
+      ],
+      "claim_ref": "C10",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite sample-system:web/src/api/types.ts#L19-L22.",
+      "text": "C10 says each entry carries its id and doctorCount, but it cites only types.ts L22, which holds doctorCount alone. The id field is at L19."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "so Inactive entries are offered in the doctor list's filters",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#claim:C13"
+        },
+        {
+          "quote": "refs.data?.[0].map((d) => <option key={d.id} value={d.id}>{d.name}</option>)",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L49"
+        }
+      ],
+      "claim_ref": "C13",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add sample-system:web/src/pages/DoctorsPage.tsx#L49 (and L53) to the C13 cites.",
+      "text": "C13 says Inactive entries are offered in the doctor list's filters, but it cites only the reference repo query. The fact that the filter renders every entry is in DoctorsPage L49, which is not cited."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "aria-label={…}>{e.doctorCount}</Link>",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#components"
+        },
+        {
+          "quote": "worded \"<n> doctors in <name>\" and \"1 doctor in <name>\"",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/design.md#overview"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Write the expression in CO-1, e.g. aria-label={`${e.doctorCount} ${e.doctorCount === 1 ? 'doctor' : 'doctors'} in ${e.name}`}.",
+      "text": "The CO-1 render spec elides the accessible-name expression as aria-label={…}. The exact singular/plural template is given only in the trade-off line, so the component spec is not self-contained."
+    }
+  ],
+  "package_sha256": "5d9ec71e0908e306e806100e73396167d4b4f07746db56afdd87dbfeff73a556",
+  "questions": [],
+  "recorded_at": "2026-11-30T03:58:02Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Web-only change in the existing RefList cell, reusing Link, the query helper and the URL params DoctorsPage already reads. It goes through client.ts as the architecture requires, and adds no new parts.",
+      "score": 5
+    },
+    {
+      "id": "DS-R2",
+      "reason": "S-1 to S-6 each map to components. Department and specialization params, Any status, count parity (all-status count against an unfiltered status), 0 shown as plain text, Inactive entries, same tab and the unchanged pages are all covered.",
+      "score": 5
+    },
+    {
+      "id": "DS-R3",
+      "reason": "No new or changed API fields. The link target is exact, but CO-1 elides the aria-label expression as {…}. The exact template appears only in the trade-off text.",
+      "score": 4
+    },
+    {
+      "id": "DS-R4",
+      "reason": "Every location is proven by product code or module-map facts, and the wording and tab choices cite A-01 and A-02. Two claims cite less than they state (C10, C13).",
+      "score": 4
+    },
+    {
+      "id": "DS-R5",
+      "reason": "The trade-offs explain the link inside the existing cell, aria-label against visible text, an inline helper instead of a shared one, and same-tab navigation.",
+      "score": 5
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear and consistent. The aria-label placeholder in CO-1 leaves the reader to put the template together from the Overview.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.6,
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}
