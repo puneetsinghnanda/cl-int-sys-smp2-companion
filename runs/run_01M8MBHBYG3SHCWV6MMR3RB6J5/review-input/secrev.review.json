@@ -1,0 +1,49 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "e73ecc0886aeca3c827ecf4b9879770a79c39fb7a3c6b7354abc950f7ca4b6be",
+  "package_sha256": "ae88e4772827c84c5a2f5f6034948601a452afb37312e211ff06dc5b8036fc9f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.7",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 5.0,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The diff is one Link in RefList with a fixed path, a literal param name and a numeric id encoded by URLSearchParams. It adds no route, endpoint or log. No real weakness was missed, and the four SAST results all sit in files outside the diff."},
+    {"id": "SC-R2", "score": 5, "reason": "Every claim cites the exact line: SettingsPage.tsx L30/L66/L67, client.ts L41, secrets.sarif L1185, plus the architecture and conventions anchors. All were checked against the product code and the scan files."},
+    {"id": "SC-R3", "score": 5, "reason": "Reporting no findings and an overall risk of low fits a client-side link to an existing route. Identity and permissions are unchanged in the MVP."},
+    {"id": "SC-R4", "score": 5, "reason": "No findings needed fixes. The rationale for each area (link target, output encoding, authorisation, scans) is concrete and can be checked."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives. The four SAST results were correctly excluded as being outside the diff (ci.yml, codes.ts, errorHandler.ts)."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "Wording: C5 says the entry name reaches the page only in aria-label. RefList also renders it as text in the Name cell (pre-existing and React-escaped), so the claim holds for the diff only.",
+      "cites": [
+        {"ref": "sample-system:web/src/pages/SettingsPage.tsx#L63", "quote": "<td>{e.name}</td>"},
+        {"ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/secrev.md#claim:C5", "quote": "The entry name reaches the page only as a React attribute value in `aria-label`."}
+      ],
+      "claim_ref": "C5",
+      "suggested_fix": "Scope C5 to the change, e.g. 'In the new link, the entry name appears only in the React-escaped aria-label attribute.'"
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/impl.md#claim:C1", "quote": "The design changes only the Doctors cell of `RefList`."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/SettingsPage.tsx#L66", "quote": "<Link to={`/doctors${query({ [filterKey]: e.id })}`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L41", "quote": "const q = new URLSearchParams();"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/SettingsPage.tsx#L30", "quote": "const filterKey = kind === 'departments' ? 'departmentId' : 'specializationId';"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/SettingsPage.tsx#L67", "quote": "aria-label={`${e.doctorCount} ${e.doctorCount === 1 ? 'doctor' : 'doctors'} in ${e.name}`}>"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/verifier/impl/a1/secrets.sarif#L1185", "quote": "\"results\": []"}]}
+  ],
+  "questions": []
+}

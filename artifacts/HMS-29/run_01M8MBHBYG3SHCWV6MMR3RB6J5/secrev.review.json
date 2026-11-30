@@ -1,0 +1,158 @@
+{
+  "artifact_sha256": "e73ecc0886aeca3c827ecf4b9879770a79c39fb7a3c6b7354abc950f7ca4b6be",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "The design changes only the Doctors cell of `RefList`.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link to={`/doctors${query({ [filterKey]: e.id })}`}",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L66"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const q = new URLSearchParams();",
+          "ref": "sample-system:web/src/api/client.ts#L41"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const filterKey = kind === 'departments' ? 'departmentId' : 'specializationId';",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L30"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-label={`${e.doctorCount} ${e.doctorCount === 1 ? 'doctor' : 'doctors'} in ${e.name}`}>",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L67"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"results\": []",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/verifier/impl/a1/secrets.sarif#L1185"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "<td>{e.name}</td>",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L63"
+        },
+        {
+          "quote": "The entry name reaches the page only as a React attribute value in `aria-label`.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/secrev.md#claim:C5"
+        }
+      ],
+      "claim_ref": "C5",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Scope C5 to the change, e.g. 'In the new link, the entry name appears only in the React-escaped aria-label attribute.'",
+      "text": "Wording: C5 says the entry name reaches the page only in aria-label. RefList also renders it as text in the Name cell (pre-existing and React-escaped), so the claim holds for the diff only."
+    }
+  ],
+  "package_sha256": "ae88e4772827c84c5a2f5f6034948601a452afb37312e211ff06dc5b8036fc9f",
+  "questions": [],
+  "recorded_at": "2026-11-30T04:19:11Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The diff is one Link in RefList with a fixed path, a literal param name and a numeric id encoded by URLSearchParams. It adds no route, endpoint or log. No real weakness was missed, and the four SAST results all sit in files outside the diff.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Every claim cites the exact line: SettingsPage.tsx L30/L66/L67, client.ts L41, secrets.sarif L1185, plus the architecture and conventions anchors. All were checked against the product code and the scan files.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Reporting no findings and an overall risk of low fits a client-side link to an existing route. Identity and permissions are unchanged in the MVP.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No findings needed fixes. The rationale for each area (link target, output encoding, authorisation, scans) is concrete and can be checked.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives. The four SAST results were correctly excluded as being outside the diff (ci.yml, codes.ts, errorHandler.ts).",
+      "score": 5
+    }
+  ],
+  "rubric_score": 5.0,
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
