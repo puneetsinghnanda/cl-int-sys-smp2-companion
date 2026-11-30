@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "printed with ₹, en-IN grouping and two decimals",
+          "ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#item:S-1"
+        },
+        {
+          "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })",
+          "ref": "sample-system:web/src/lib/format.ts#L11"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "S-1 AC3 claims en-IN grouping, but the fee it uses (₹1,500.50) is grouped the same way in en-US and en-IN. A formatter using the default locale or en-US would still pass. The grouping only differs from one lakh upwards."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "schema": "feedback.v1",
+  "step": "split"
+}

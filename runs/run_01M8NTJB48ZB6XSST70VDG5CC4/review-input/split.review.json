@@ -1,0 +1,71 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "step": "split",
+  "attempt": 1,
+  "artifact_sha256": "ec484c519e72693648ec0b2e7cfdd32eabe8d7bc68cffc72bcd9be2407531c4a",
+  "package_sha256": "a701bbd18c2740fc273386dc383c42165f003ee4197055e46a603d822cda5996",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
+  },
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "SS-R1", "score": 5, "reason": "All twelve known REQs are traced. REQ-5's Scheduled case is covered by S-1, and its closed statuses by S-2."},
+    {"id": "SS-R2", "score": 4, "reason": "S-1 and S-3 each have one outcome. S-2 combines closed-status currency with the Inactive doctor, and S-4 combines data protection with the unchanged page."},
+    {"id": "SS-R3", "score": 4, "reason": "All ACs are Given/When/Then and observable. Most rule out the likeliest wrong implementation. S-1 AC3's fee value does not test en-IN grouping, and the Inactive-doctor case never checks that no suffix is added."},
+    {"id": "SS-R4", "score": 5, "reason": "Fee values come from the rupees example or are derived inline (150050 / 100, 60000 / 100). Labels and the suffix come from the intent and the IDE answers."},
+    {"id": "SS-R5", "score": 5, "reason": "Clear and consistent wording. Row labels, status names and the suffix match the intent and the product code."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "correctness",
+      "text": "S-1 AC3 claims en-IN grouping, but the fee it uses (₹1,500.50) is grouped the same way in en-US and en-IN. A formatter using the default locale or en-US would still pass. The grouping only differs from one lakh upwards.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#item:S-1", "quote": "printed with ₹, en-IN grouping and two decimals"},
+        {"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"}
+      ],
+      "suggested_fix": "Use a fee of at least one lakh, for example 10000000 paise (10000000 / 100 = 100000.00), and expect \"₹1,00,000.00\", not \"₹100,000.00\"."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "No AC for an Inactive doctor checks that his Active specialization and department get no \" (Inactive)\" suffix. A suffix keyed on the doctor's status instead of their own status would pass S-2 AC4.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#item:S-2", "quote": "are shown with the doctor's current values"},
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md#item:REQ-11", "quote": "When the doctor's specialization or department is Inactive"}
+      ],
+      "suggested_fix": "In S-2 AC4, state that the specialization and department are Active and are shown without the \" (Inactive)\" suffix."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "style",
+      "text": "S-4 combines two outcomes, not adding sensitive data (REQ-8, REQ-9) and leaving the page unchanged (REQ-10). The title says so with \"and\".",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md#item:S-4", "quote": "No sensitive data is added and the rest of the page is unchanged"}
+      ],
+      "suggested_fix": "Split S-4 into a data-protection story (AC1, AC2) and an unchanged-page story (AC3 to AC5)."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L9", "quote": "Paise to \"₹500.00\""}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/glossary.md#paise", "quote": "Fees are stored and sent as integer paise."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L82", "quote": "This appointment is closed and can no longer be changed."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L74", "quote": "onClick={() => setMode('reschedule')}>Reschedule</button>"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L66", "quote": "<dt>Cancellation reason</dt>"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/ide-answers.md#a-01", "quote": "answer: Append (Inactive) (proposed default)"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/ide-answers.md#a-02", "quote": "answer: No marker (proposed default)"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L37", "quote": "phone: string;"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L104", "quote": "medicalHistory: {"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L16", "quote": "CANCELLED: 'Cancelled',"}]}
+  ],
+  "questions": []
+}
