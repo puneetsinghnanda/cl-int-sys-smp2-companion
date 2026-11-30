@@ -37,6 +37,45 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_01A5PNyJDx2JviULsgWzEB2z"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-11-30T10:34:57Z",
+      "answers": [
+        "A-03",
+        "A-04"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-11-30T10:33:20Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "weekday=1..7 (proposed default)",
+            "worksOn=1..7",
+            "weekday=MON..SUN"
+          ],
+          "text": "Q-01: HMS-28 adds a weekday filter to GET /api/doctors, and the doctor list keeps it in the page address under the same name. Which query parameter name and value form should it use?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "weekdays: number[] on list-page rows (proposed default)",
+            "weekdays: number[] on every list item",
+            "worksOn: preformatted string"
+          ],
+          "text": "Q-02: The doctor list needs each doctor's weekdays for the new \"Works on\" column. Which field should GET /api/doctors return, and on which rows?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_0167uqL5cHSi7jEHeK8kki3V"
     }
   ],
   "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
