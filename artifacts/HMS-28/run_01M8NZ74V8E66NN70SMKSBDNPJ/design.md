@@ -2,7 +2,7 @@
 schema: design.v1
 run_id: run_01M8NZ74V8E66NN70SMKSBDNPJ
 step: design
-attempt: 1
+attempt: 2
 skill: design@1.10.0
 inputs:
   - path: artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md
@@ -107,17 +107,35 @@ claims:
   - id: C29
     text: "The API client builds query strings with `query`, dropping empty values."
     cites: ["context/generated/module-map.json#sym:sample-system:web/src/api/client.ts:query"]
+  - id: C30
+    text: "A 400 VALIDATION carries the generic message `Some fields are not valid`; the per-field messages are only in fields."
+    cites: ["sample-system:api/src/lib/errors.ts#L16"]
+  - id: C31
+    text: "The web client keeps the response's `error.message` as the error message."
+    cites: ["sample-system:web/src/api/client.ts#L31"]
+  - id: C32
+    text: "The web client's `ApiError` keeps the per-field messages in fields."
+    cites: ["context/generated/module-map.json#sym:sample-system:web/src/api/client.ts:ApiError"]
+  - id: C33
+    text: "useAsync stores only the thrown error's message: `err.message`."
+    cites: ["sample-system:web/src/hooks/useAsync.ts#L19"]
+  - id: C34
+    text: "The doctor list shows list.error in an `ErrorBanner`."
+    cites: ["sample-system:web/src/pages/DoctorsPage.tsx#L61"]
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20, REQ-21]
 known: [S-1, S-2, S-3, S-4, S-5]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "DoctorsPage now turns a 400 ApiError's field messages into the banner text, so an invalid weekday shows \"weekday must be one of 1, 2, 3, 4, 5, 6, 7\"."
 components:
   - id: CO-1
-    name: "DoctorsPage: Works on filter (select) and Works on column after Status"
+    name: "DoctorsPage: Works on filter (select), Works on column after Status, and field messages in the list error banner"
     module: module:sample-system:web
     change: changed
-    cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-02", "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-03"]
+    cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-02", "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-03", "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-01", "context/generated/module-map.json#sym:sample-system:web/src/api/client.ts:ApiError"]
   - id: CO-2
     name: "format.ts: new helper worksOnLabel(weekdays) -> \"Mon, Wed, Sat\" or \"No availability\""
     module: module:sample-system:web
@@ -205,8 +223,15 @@ a format helper and the web type; the service, repository and API type; the rout
 the new parameter through unchanged.
 
 - Filter: GET /api/doctors takes `weekday=1..7` (A-03). The service validates it with `oneOf`
-  like the status filter (C11), so an invalid value is a 400 "must be one of ..." (C12, C19) and the
-  page shows its error banner (A-01). The repository adds
+  like the status filter (C11), so an invalid value is a 400 VALIDATION with
+  fields.weekday "must be one of 1, 2, 3, 4, 5, 6, 7" (C12, C19). The API's top-level message is only
+  "Some fields are not valid" (C30), the client keeps that as the message (C31), and useAsync keeps
+  only the message (C33). So DoctorsPage's list fetcher catches an `ApiError` (C32) that has field
+  messages and rethrows it as an Error whose message is the generic message, then ": ", then each field
+  as "<name> <message>" joined with "; ". The `ErrorBanner` (C34) then reads
+  "Some fields are not valid: weekday must be one of 1, 2, 3, 4, 5, 6, 7" (A-01). An invalid status
+  in the address gets the same treatment. Trade-off: the mapping stays on this page instead of
+  changing the shared client or useAsync, so other pages' banners are untouched. The repository adds
   `EXISTS (SELECT 1 FROM availability_block ab WHERE ab.doctor_id = d.id AND ab.weekday = $n)` to the
   shared WHERE clause, so the rows and the `count(*)` total (C10) both honour it, a doctor with two
   Saturday blocks is one row, and the name order (C20) and 20 per page (C13) stay as they are.
@@ -231,7 +256,7 @@ the new parameter through unchanged.
   C23). Inactive doctors are not treated specially.
 
 ## Components
-- CO-1 DoctorsPage (changed): adds the Works on select and the Works on column after Status. The Today column, the other filters and the search stay as they are.
+- CO-1 DoctorsPage (changed): adds the Works on select and the Works on column after Status. Its list fetcher adds a 400 ApiError's field messages to the banner text. The Today column, the other filters and the search stay as they are.
 - CO-2 worksOnLabel in web/src/lib/format.ts (new function in an existing file): turns weekdays into "Mon, Wed, Sat", or "No availability" when there are none.
 - CO-3 web DoctorListRow (changed): adds `weekdays: number[]`.
 - CO-4 api client doctorsWithToday (existing): `query` already passes `weekday` through and drops it when empty (C29).
@@ -258,7 +283,10 @@ Tests that will need touching (for the unit-test step): the DoctorsPage web test
 - S-1: the column data is `weekdays` on with_today rows (A-04, C26), labels come from WEEKDAYS (C2), and the position follows A-02 (C28).
 - S-2: the filter is `weekday=1..7` (A-03, C25); it is an EXISTS on the stored local weekday (C14, C22).
 - S-3: the weekday condition joins the shared WHERE, so search, the other filters, the total (C10), the order (C20) and the page size (C13) all apply.
-- S-4: the filter lives in the address like the others (C15, C16); an invalid value is a 400 from `oneOf` (C11, C12, A-01, C27).
+- S-4: the filter lives in the address like the others (C15, C16). An invalid value is a 400 from `oneOf` (C11, C12, A-01, C27), and the page adds its field message to the banner (C30 to C34).
+
+## Resolved findings
+- F-1: DoctorsPage now turns a 400 ApiError's field messages into the banner text, so an invalid weekday shows "weekday must be one of 1, 2, 3, 4, 5, 6, 7".
 - S-5: the plain list and today_count are unchanged (C17, C24); the page keeps its existing columns (C23).
 
 ## Assumed

@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "005bab72b84e287d73d1509191c252cd39e7042090857eab271abeaa513e7fd6",
-  "attempt": 1,
+  "artifact_sha256": "1f42e02e825652660772f1de54de006a1a26f7c6e7ce5fe7e2aa641ebb24be02",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -291,51 +291,101 @@
       ],
       "claim_id": "C29",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "completeness",
       "cites": [
-        {
-          "quote": "shows its error banner naming the allowed values",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-4"
-        },
-        {
-          "quote": "so an invalid value is a 400 \"must be one of ...\" (C12, C19)",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/design.md#overview"
-        },
         {
           "quote": "super(400, 'VALIDATION', 'Some fields are not valid', { fields });",
           "ref": "sample-system:api/src/lib/errors.ts#L16"
-        },
+        }
+      ],
+      "claim_id": "C30",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
         {
           "quote": "if (error.message) message = error.message;",
           "ref": "sample-system:web/src/api/client.ts#L31"
+        }
+      ],
+      "claim_id": "C31",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "readonly fields: Record<string, string> = {},",
+          "ref": "sample-system:web/src/api/client.ts#L11"
         },
+        {
+          "quote": "message: err.message, ...err.details",
+          "ref": "sample-system:api/src/middleware/errorHandler.ts#L12"
+        }
+      ],
+      "claim_id": "C32",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "err instanceof Error ? err.message : String(err)",
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L19"
+        }
+      ],
+      "claim_id": "C33",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
         {
           "quote": "{list.error && <ErrorBanner message={list.error} />}",
           "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
         }
       ],
-      "claim_ref": "C12",
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add a DoctorsPage change that shows ApiError.fields.weekday (or all field messages) in the banner, and add a test for it. Or record a mismatch with S-4 AC4 and the 'as for an invalid status' premise, which today also shows only the generic text.",
-      "text": "S-4 AC4 needs the banner to name the allowed values. A 400 VALIDATION has the message 'Some fields are not valid', the client keeps only error.message, and the page shows list.error. The banner never shows 'must be one of ...', and the design does not change the page."
+      "claim_id": "C34",
+      "verdict": "supported"
     }
   ],
-  "package_sha256": "6a1f1250f403e1cdc93e5f19beb919e38bf0c0d7233ff5440f5ebd8123cb9a9a",
-  "questions": [
+  "findings": [
     {
-      "ask_role": "product_owner",
-      "blocking": false,
-      "finding_ref": "F-1",
-      "id": "Q-1",
-      "text": "S-4 AC4 wants the banner to name the allowed values, but today an invalid status also shows only 'Some fields are not valid'. Should the doctor list banner show the field message for every filter (which changes current status behaviour), or only for weekday?"
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "in the address gets the same treatment",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/design.md#overview"
+        },
+        {
+          "quote": "instead of a list, as for an invalid status",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-4"
+        },
+        {
+          "quote": "The rest of the doctor list keeps working as before",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-5"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Under Known, record that the invalid-status banner change is a deliberate side effect needed for parity with S-4 AC4, and add one trade-off line. Or limit the mapping to the weekday field and say so.",
+      "text": "The design also changes the invalid-status banner, which today shows only 'Some fields are not valid', to add the field messages. No IDE answer or story backs this. S-4 AC4 says only 'as for an invalid status', and S-5 says the rest keeps working as before."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "S-5: the plain list and today_count are unchanged (C17, C24)",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/design.md#resolved-findings"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Move the S-5 line to the end of the Known section.",
+      "text": "The S-5 Known line is under 'Resolved findings' instead of 'Known'. S-5 is not a finding."
     }
   ],
-  "recorded_at": "2026-11-30T10:39:34Z",
+  "package_sha256": "f4627e4a6a9c07ec9fb39338ac08922fd7ee137a5fab70c4cba7220082bb9331",
+  "questions": [],
+  "recorded_at": "2026-11-30T10:43:00Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -346,36 +396,36 @@
   "rubric_items": [
     {
       "id": "DS-R1",
-      "reason": "Stays in the existing layers: page, format.ts, web and API types, DoctorService, DoctorRepo. Router and client pass the parameter through. No migration and no new module.",
+      "reason": "Works within the existing layers: DoctorsPage, format.ts, the web and API types, DoctorService, DoctorRepo. The router and client pass the parameter through unchanged. No migration and no new module. The banner mapping stays on the page, not in the shared client or useAsync.",
       "score": 5
     },
     {
       "id": "DS-R2",
-      "reason": "S-1, S-2, S-3 and S-5 are served. S-4 AC4 is not: the banner would show the generic 'Some fields are not valid', not the allowed values, and the design does not change the page to show the field message.",
-      "score": 3
+      "reason": "S-1 to S-5 are all served. Prior F-1 is resolved: the page turns ApiError.fields into the banner text, so S-4 AC4 now shows 'must be one of 1, 2, 3, 4, 5, 6, 7'. The chain is errorHandler spreads details, the client keeps fields, the page rethrows.",
+      "score": 5
     },
     {
       "id": "DS-R3",
-      "reason": "weekday, items[].weekdays and total each give type, nullability, format and an example. The 400 field message is spelled out exactly. The repo method signature and the DoctorFilter field are typed.",
+      "reason": "weekday, items[].weekdays and total each give type, nullability, format and an example. The exact banner string, the weekdaysByDoctor signature, the SQL and DoctorFilter.weekday?: number are all stated.",
       "score": 5
     },
     {
       "id": "DS-R4",
-      "reason": "Choices are cited or decided by A-01 to A-04, and all 29 claims check out. But 'the page shows its error banner' with 'must be one of' is stated as fact, and the product code shows otherwise.",
+      "reason": "All 34 claims check out against the product code and the IDE answers. One exception: the design also changes the invalid-status banner text, and that choice has no cited answer. Last attempt's review raised it as a product question.",
       "score": 4
     },
     {
       "id": "DS-R5",
-      "reason": "Trade-offs are given for EXISTS versus JOIN, the extra per-page weekdays query versus changing the shared SELECT, and deriving short names from WEEKDAYS.",
+      "reason": "Trade-offs are given for mapping on the page versus in the shared client, EXISTS versus JOIN, the extra per-page query versus changing the shared SELECT, and deriving short names from WEEKDAYS.",
       "score": 5
     },
     {
       "id": "DS-R6",
-      "reason": "Clear and consistent. Overview, components, stories served and Known all line up with the front matter.",
-      "score": 5
+      "reason": "Clear overall, but the S-5 Known line sits under 'Resolved findings' instead of 'Known'.",
+      "score": 4
     }
   ],
-  "rubric_score": 4.35,
+  "rubric_score": 4.8,
   "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
   "schema": "review.v1",
   "status": "ok",
