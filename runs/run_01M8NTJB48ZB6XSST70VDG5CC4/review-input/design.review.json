@@ -1,0 +1,95 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "0ad8a01e84dc6b7aa6da5df36b11cad6a18d0d862fe307436985412dc68e1456",
+  "package_sha256": "3381ba72c03646db88546c2ced58eeda603862ec10c15de7607acf7b27f002bb",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "Built on the existing route, service, repository, both type files and the rupees helper; follows the layered rule and the client-only web rule; no new modules or infrastructure."},
+    {"id": "DS-R2", "score": 5, "reason": "S-1 to S-4 each mapped to components; live read covers S-2 closed/Inactive cases, status fields cover S-3, column-limited select covers S-4 AC1/AC2, page rows left alone for S-4 AC3-AC5."},
+    {"id": "DS-R3", "score": 4, "reason": "All seven new EP-1 fields have name, type, nullability, format and example; fee example matches S-1 AC3. CO-2 type sketch omits types for id/code, and the widened POST responses (incl. book) are not listed as changed contracts."},
+    {"id": "DS-R4", "score": 4, "reason": "All claims verified against product code; contract choice decided by cited A-03. CO-6 cites only the architecture section, not client.ts, and CO-5/CO-6 sit in no known/assumed/unknown bucket."},
+    {"id": "DS-R5", "score": 5, "reason": "Detail-only scope, own short join vs DoctorRepo reuse, live reads, and the bigger action responses each carry a stated trade-off."},
+    {"id": "DS-R6", "score": 5, "reason": "Clear overview, components, field list and story mapping; consistent with front matter."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The design lists reschedule, cancel, complete and no-show as endpoints whose detail response widens, but POST /api/appointments (book) also returns this.get(id) and will carry the widened doctor too; it is not mentioned.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/design.md#overview", "quote": "The action endpoints (reschedule, cancel, complete, no-show) are unchanged in code"},
+        {"ref": "sample-system:api/src/routes/appointments.ts#L22", "quote": "res.status(201).json(await ctx(req).services.appointments.book("},
+        {"ref": "sample-system:api/src/services/appointmentService.ts#L83", "quote": "return this.get(id);"}
+      ],
+      "suggested_fix": "Add POST /api/appointments to the list of endpoints that now answer with the widened doctor."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "CO-6 names web/src/api/client.ts but cites only the architecture section; the appointment call line in client.ts is available and should be cited directly.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/design.md#item:CO-6", "quote": "name: \"API client appointment call (web/src/api/client.ts)\""},
+        {"ref": "sample-system:web/src/api/client.ts#L78", "quote": "appointment: (id: number | string) => send<AppointmentDetail>(`/api/appointments/${id}`)"}
+      ],
+      "suggested_fix": "Cite sample-system:web/src/api/client.ts#L78 on CO-6."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "Components CO-5 and CO-6 appear in no status bucket: known lists CO-1 to CO-4, EP-1 and stories only, while assumed and unknown are empty.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/design.md#known", "quote": "known: [CO-1, CO-2, CO-3, CO-4, EP-1, S-1, S-2, S-3, S-4]"}
+      ],
+      "suggested_fix": "Add CO-5 and CO-6 to known with their citations."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "The CO-2 type sketch leaves id, code and fullName untyped and nested id/name untyped, so it is not a literal TypeScript shape.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/design.md#components", "quote": "`{ id; code; fullName; specialization: { id; name; status: RecordStatus }; department: { id; name;"}
+      ],
+      "suggested_fix": "Write the override with types, e.g. { id: number; code: string; fullName: string; specialization: { id: number; name: string; status: RecordStatus }; ... }."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/appointments.ts#L28", "quote": "requirePermission('appointments:read'),"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/appointments.ts#L30", "quote": "res.json(await ctx(req).services.appointments.get(parseId(req.params.id, 'id')));"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/appointmentService.ts#L55", "quote": "const detail = await new AppointmentRepo(this.db).detail(id);"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L110", "quote": "return { ...toSummary(row), reason: row.reason, cancellationReason: row.cancellation_reason, history };"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L21", "quote": "export const SUMMARY_SELECT = `"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L3", "quote": "import { SUMMARY_SELECT, toSummary } from './appointmentRepo';"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L53", "quote": "doctor: { id: number; code: string; fullName: string };"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L128", "quote": "export interface AppointmentDetail extends AppointmentSummary {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L114", "quote": "export interface AppointmentDetail extends AppointmentSummary {"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L36", "quote": "specialization: { id: number; name: string; status: RecordStatus };"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L37", "quote": "department: { id: number; name: string; status: RecordStatus };"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L40", "quote": "feePaise: number;"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L27", "quote": "JOIN specialization s ON s.id = d.specialization_id"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L28", "quote": "JOIN department dp ON dp.id = d.department_id"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L25", "quote": "d.phone, d.email, d.fee_paise, d.slot_minutes, d.status"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L1", "quote": "export type RecordStatus = 'ACTIVE' | 'INACTIVE';"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L59", "quote": "{a.doctor.fullName}</Link></dd>"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72", "quote": "{d.specialization.status === 'INACTIVE' && ' (Inactive)'}"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "context/glossary.md#paise", "quote": "Fees are stored and sent as integer paise."}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/ide-answers.md#a-03", "quote": "answer: Widen detail's doctor (proposed default)"}]},
+    {"claim_id": "C23", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details or medical"}]}
+  ],
+  "questions": []
+}

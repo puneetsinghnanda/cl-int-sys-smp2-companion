@@ -24,3 +24,14 @@ entries as the user's own answers.
 - question: Q-02: When the appointment's doctor is Inactive, should the appointment page mark the doctor as Inactive next to the name? Today the page shows only the linked name (AppointmentDetailPage.tsx L59); the ticket only says the details still show (AC 3).
 - options: No marker (proposed default) | Show Inactive badge
 - answer: No marker (proposed default)
+
+## A-03
+- step: design
+- attempt: 1
+- asked_at: 2026-11-30T09:06:52Z
+- answered_at: 2026-11-30T09:08:55Z
+- answered_by: eng-a037
+- tool_use_id: toolu_01MSAbwaDdVM42W3LuRs991r
+- question: Q-01: GET /api/appointments/:id must now return the doctor's specialization, department and fee. Where should these fields go in the AppointmentDetail response?
+- options: Widen detail's doctor (proposed default) | New doctorProfile field
+- answer: Widen detail's doctor (proposed default)
