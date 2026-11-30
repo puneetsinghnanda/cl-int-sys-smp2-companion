@@ -1,0 +1,219 @@
+{
+  "artifact_sha256": "d6a200bdfed20de17168c94eb2034eff25bfa3a19af6dcc441ad859bd227f95c",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: string;",
+          "ref": "sample-system:web/src/api/types.ts#L86"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "PAT-3: details, medical history (shown only here, PAT-8) and appointments.",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L13"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<dt>Date of birth</dt>",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L49"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function dateTime(iso: string, timeZone: string): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L21"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return new Date(iso).toLocaleString('en-IN', {",
+          "ref": "sample-system:web/src/lib/format.ts#L22"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Medical history appears only on the patient's own page",
+          "ref": "context/intent-baseline.md#data-protection"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "but no page shows it today",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L17"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The change adds no `medical history` and no contact details to any other page.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-12"
+        },
+        {
+          "quote": "The change adds no medical history and no contact details to any other page.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L27"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Split REQ-12 into one REQ for no medical history on other pages (cite the baseline data-protection rule) and one REQ for no contact details on other pages.",
+      "text": "REQ-12 is compound: it holds two separate checks (no medical history, and no contact details, on other pages). The same artifact split AC4 into REQ-8..REQ-11 one item each."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "a UTC ISO instant, the time the patient record was",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/ticket.md#L16"
+        },
+        {
+          "quote": "Should \"Registered on\" show that creation time?",
+          "ref": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/ide-answers.md#a-01"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Base REQ-3 on ticket lines 16-17 and the patientRepo code. Do not ask when the ticket defines the value.",
+      "text": "Q-01 asked whether \"Registered on\" means the record creation time, but ticket line 16 already says registeredAt is the time the patient record was created. Only the glossary is silent on it."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The date and time are shown in the hospital time zone, `Asia/Kolkata`.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-5"
+        },
+        {
+          "quote": "const { timeZone } = useSettings();",
+          "ref": "sample-system:web/src/components/AppointmentTable.tsx#L14"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Say the row uses the same hospital time zone setting as appointment times (default Asia/Kolkata).",
+      "text": "REQ-5 sets the literal zone Asia/Kolkata. The appointment times it must match read the hospital zone from settings (useSettings), so a literal zone could be hard-coded and drift from appointment times."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "Apart from the new row, the `rest of the patient page` is unchanged.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-11"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Keep code formatting for code names such as registeredAt and dateTime only.",
+      "text": "Ordinary words are in code formatting as if they were identifiers or glossary terms (rest of the patient page, UTC day, API, patient list). This is noise, not a defined term."
+    }
+  ],
+  "package_sha256": "4616d6e22d18c2313fa590e43802ca225dfebd7c09453c1b7011772271cfbcba",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:22:53Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All five acceptance criteria map to REQ-1..REQ-12, and the Out of scope items give reasons. No ask is missing.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Most REQs are atomic and checkable, and AC4 is split into four REQs. REQ-12 still joins two separate checks (no medical history, no contact details).",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every REQ is known and cites the ticket, the baseline or A-01. Nothing is invented. A-01 matches what REQ-3 says.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "Ticket and baseline agree (Asia/Kolkata; medical history only on the patient page). There is no conflict to raise, and the artifact claims none.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Q-01 had real options and was routed to an engineer, but ticket lines 16-17 already answer it (registeredAt is the record creation time).",
+      "score": 4
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain and readable. Ordinary phrases such as `rest of the patient page`, `UTC day` and `date and time` are in code formatting for no reason.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.65,
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
