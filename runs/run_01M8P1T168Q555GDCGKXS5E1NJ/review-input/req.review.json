@@ -1,0 +1,65 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "step": "req",
+  "attempt": 1,
+  "artifact_sha256": "0eb87e1f3972cd94f0e7e684f1240a2653d461dd084c2da09747e183539ec606",
+  "package_sha256": "16e7ff3ca575c7cdd6ab9f419d3fcb7729c096fbf372804a42420c3d7a281700",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
+  },
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "RR-R1", "score": 5, "reason": "All six acceptance criteria and the user story map to REQ-1..REQ-13; out-of-scope items each carry a reason."},
+    {"id": "RR-R2", "score": 4, "reason": "Criterion 1 and 6 split into atomic REQs; each is checkable. REQ-13 is a broad 'rest unchanged' constraint whose field list is illustrative rather than exhaustive."},
+    {"id": "RR-R3", "score": 5, "reason": "Every known status cites the ticket, an IDE answer or code; claims C1-C13 verified against code and context. Nothing invented."},
+    {"id": "RR-R4", "score": 4, "reason": "No clear conflict missed, but the reading of the closed-appointments rule against showing current doctor details on closed appointments is argued in prose, not recorded as an assumption."},
+    {"id": "RR-R5", "score": 4, "reason": "Two non-blocking questions with real options; Q-02 was answerable from context/data-model.md#doctors, which the artifact itself cites in C10."},
+    {"id": "RR-R6", "score": 5, "reason": "Plain wording; glossary terms (Front-desk staff, Inactive, Medical history, Paise) used consistently; missing terms flagged."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "other",
+      "text": "Q-02 (meaning of Specialization, Department, Consultation fee) was asked although the context pack answers it: data-model.md#doctors states it, and the artifact cites that section in C10.",
+      "cites": [
+        {"ref": "context/data-model.md#doctors", "quote": "A doctor has one specialization, one department, a fee in integer paise"},
+        {"ref": "runs/run_01M8P1T168Q555GDCGKXS5E1NJ/ide-answers.md#a-02", "quote": "Should they mean what the data model says"}
+      ],
+      "suggested_fix": "Mark REQ-1..REQ-3 known from context/data-model.md#doctors directly and drop the question in future attempts."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "REQ-5 shows current (mutable) doctor details on closed appointments; the artifact reads the baseline 'never change' rule as not covering displayed doctor data only in Summary prose, without recording it as an explicit basis.",
+      "cites": [
+        {"ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/req.md#summary", "quote": "so this is display-only and must not alter the appointment"},
+        {"ref": "context/intent-baseline.md#closed-appointments", "quote": "Completed, Cancelled and No-show"},
+        {"ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/req.md#item:REQ-5", "quote": "for Scheduled, Completed, Cancelled and No-show appointments alike"}
+      ],
+      "suggested_fix": "State in REQ-5's Known basis that C9 governs the appointment record, not joined doctor data, citing ticket L25-L26 and the baseline."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L59", "quote": "<Link to={`/doctors/${a.doctor.id}`}>{a.doctor.fullName}</Link>"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L72", "quote": "d.specialization.status === 'INACTIVE' && ' (Inactive)'"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84", "quote": "<td>{rupees(d.feePaise)}</td>"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "minimumFractionDigits: 2, maximumFractionDigits: 2"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L51", "quote": "doctor: { id: number; code: string; fullName: string };"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L39", "quote": "feePaise: number;"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#data-protection", "quote": "Medical history appears only on the patient's own page"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata, currency INR"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#closed-appointments", "quote": "appointments never change."}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/data-model.md#doctors", "quote": "A doctor has one specialization, one department, a fee in integer paise"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/glossary.md#inactive", "quote": "kept for history but not offered for new use"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L74", "quote": "onClick={() => setMode('reschedule')}>Reschedule</button>"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L88", "quote": "<h2>History</h2>"}]}
+  ],
+  "questions": []
+}
