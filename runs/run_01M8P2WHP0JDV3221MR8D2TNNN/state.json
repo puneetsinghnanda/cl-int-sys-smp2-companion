@@ -9,17 +9,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 1,
     "driver": "skill",
     "session_id": "6323acd8-b1fe-4973-a43e-a94564a61529",
-    "started_at": "2026-11-30T11:23:24Z",
-    "step": "req"
+    "started_at": "2026-11-30T11:25:40Z",
+    "step": "split"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-11-30T11:24:36Z",
+  "heartbeat_at": "2026-11-30T11:27:29Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -57,7 +57,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 12,
+  "rev": 17,
   "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -142,16 +142,55 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md",
+          "artifact_sha256": "3ecb191828c6122aeb5f5d06bef5a3ef81ce8321fd151d5c30ddfbbb1e4bce22",
+          "band": "High",
+          "cause": "first",
+          "decided_at": "2026-11-30T11:27:29Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "intent",
+              "sha256": "727a542b9c8cc438e947524f9e951be2bb553c5544f095544a1c399e032c5042",
+              "step": "req"
+            }
+          ],
+          "metrics": {
+            "active_ms": 170000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 1149388,
+              "cache_write": 58441,
+              "calls": 15,
+              "input": 36,
+              "output": 17645,
+              "subagent_calls": 9
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "RETRY",
+          "record": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.verification.json",
+          "skill": "story-split@1.6.0",
+          "skill_started_at": "2026-11-30T11:24:45Z",
+          "started_at": "2026-11-30T11:24:39Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
-        "review": 0,
+        "review": 1,
         "rework": 0,
         "verifier": 0
       },
       "id": "split",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -210,7 +249,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-41",
-  "updated_at": "2026-11-30T11:24:36Z",
+  "updated_at": "2026-11-30T11:27:29Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }

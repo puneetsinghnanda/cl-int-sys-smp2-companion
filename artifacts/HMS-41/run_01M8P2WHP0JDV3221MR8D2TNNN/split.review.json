@@ -1,0 +1,208 @@
+{
+  "artifact_sha256": "3ecb191828c6122aeb5f5d06bef5a3ef81ce8321fd151d5c30ddfbbb1e4bce22",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<dt>Date of birth</dt>",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L49"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function dateTime(iso: string, timeZone: string): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L21"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The date and time are shown in the hospital time zone, `Asia/Kolkata`.",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/req.md#item:REQ-5"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Next appointment</th>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L66"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{p.appointments.length === 0 && <button",
+          "ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L44"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "kept for history but not offered for new use",
+          "ref": "context/glossary.md#inactive"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Blood group, allergies, chronic conditions, current medications and notes of one patient.",
+          "ref": "context/glossary.md#medical-history"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Yes, record creation time (proposed default)",
+          "ref": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a patient with a blood group, allergies and notes recorded",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3"
+        },
+        {
+          "quote": "Blood group, allergies, chronic conditions, current medications and notes of one patient.",
+          "ref": "context/glossary.md#medical-history"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Seed all five medical-history parts (blood group, allergies, chronic conditions, current medications, notes) in the S-3 AC1 Given and assert that none of them appears.",
+      "text": "S-3 AC1 seeds only blood group, allergies and notes. Chronic conditions and current medications, both part of Medical history, are not covered, so an implementation that leaks them on another page would pass."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "patient list, the dashboard, the doctor page and the appointment list",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3"
+        },
+        {
+          "quote": "{a.patient.fullName}</Link></dd>",
+          "ref": "sample-system:web/src/pages/AppointmentDetailPage.tsx#L61"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add the appointment detail page to the page list in S-3 AC1 and AC2.",
+      "text": "REQ-12 and REQ-13 cover 'any other page', but S-3 checks only the patient list, dashboard, doctor page and appointment list. The appointment detail page shows the patient and is not checked."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The value is the record creation time (`registeredAt`, decided in A-01), in the hospital time zone",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#L89"
+        },
+        {
+          "quote": "<td>{dateTime(a.startsAt, timeZone)}</td>",
+          "ref": "sample-system:web/src/components/AppointmentTable.tsx#L34"
+        },
+        {
+          "quote": "const DEFAULTS: Settings = { timeZone: 'Asia/Kolkata', currency: 'INR', pageSize: 20 };",
+          "ref": "sample-system:web/src/hooks/useSettings.tsx#L4"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "State in S-1 that the hospital time zone comes from settings, as it does for appointment times, and that the ACs assume the settings zone is Asia/Kolkata.",
+      "text": "Appointment times use the settings time zone (default Asia/Kolkata). The S-1 ACs never set that zone, so an implementation with 'Asia/Kolkata' hard-coded would pass, even though it does not match how appointment times work."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "title: API, patient list, patient form and the rest of the patient page are unchanged",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-2"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Retitle it, for example 'Staff see the patient list, form and patient page as before'.",
+      "text": "The S-2 title is not user-facing: it lists system parts (API, patient list, form) rather than an outcome for front-desk staff."
+    }
+  ],
+  "package_sha256": "0f03e873802cce3c7c28cbb29e22efd0fa715295b4615b3c0316302aef5e91d2",
+  "questions": [],
+  "recorded_at": "2026-11-30T11:27:29Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 13 known REQs are traced: S-1 covers REQ-1 to REQ-7, S-2 covers REQ-8 to REQ-11 and S-3 covers REQ-12 and REQ-13. The intent has no assumed REQs.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "S-1 and S-3 each have one outcome. S-2 bundles four separate 'unchanged' constraints (API, list, form, rest of page) into one regression story. That is acceptable but broad.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "The time-zone ACs are discriminating: a browser in UTC, with instants on both sides of IST midnight. S-3 checks only 3 of the 5 medical history parts and only 4 of the other pages.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "The example instant and format come from REQ-6. The near-midnight values are derived inline from the stated UTC+05:30 offset. The column and row names match the product code.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "The terms are clear and consistent. The S-2 title describes system parts rather than a user-facing outcome.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.45,
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}

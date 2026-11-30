@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Given a patient with a blood group, allergies and notes recorded",
+          "ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/split.md#item:S-3"
+        },
+        {
+          "quote": "Blood group, allergies, chronic conditions, current medications and notes of one patient.",
+          "ref": "context/glossary.md#medical-history"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "S-3 AC1 seeds only blood group, allergies and notes. Chronic conditions and current medications, both part of Medical history, are not covered, so an implementation that leaks them on another page would pass."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "schema": "feedback.v1",
+  "step": "split"
+}
