@@ -1,0 +1,265 @@
+{
+  "artifact_sha256": "31f3b5c9cebfbd4cd1d7a470611cc534182dd4991e107f4062ca5afa6f1fe9e1",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "the number in the Doctors column of a department is a link to the doctor list filtered to that department",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "is a link to the doctor list filtered to that specialization",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-2"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The linked doctor list opens with the status filter left at",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-3"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "shows the same number of doctors as the Settings page count",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-4"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A count of 0 is shown as plain text, not a link.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-5"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "works the same for Active and Inactive departments and specializations",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-6"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "the number of doctors and the entry name, for example",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-7"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "options: Yes, confirm | Always plural",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "options: Yes, confirm | New tab",
+          "ref": "runs/run_01M8MBHBYG3SHCWV6MMR3RB6J5/ide-answers.md#a-02"
+        },
+        {
+          "quote": "opens the doctor list in the same tab",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#item:REQ-11"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "An entry used by any doctor `cannot be` deleted.",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/req.md#claim:C2"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A doctor, patient, department or specialization kept for history but not offered for new use.",
+          "ref": "context/glossary.md#inactive"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a department used by 3 doctors, when staff view its row on the Settings page",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+        },
+        {
+          "quote": "<RefList kind=\"specializations\" title=\"Specializations\" />",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L17"
+        },
+        {
+          "quote": "<button type=\"submit\">Add</button>",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L79"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add S-5 ACs that a specialization row keeps its name, status and actions as before, and that adding a new department or specialization from the Settings form still works as before.",
+      "text": "REQ-9 (rest of Settings page unchanged) is checked only on department rows. Specialization rows and the Add entry form are partitions of the unchanged page and have no AC in S-5."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "then the list updates as it does today for a filter set by hand",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State a concrete outcome, e.g. after opening from Cardiology's count and setting Status to Inactive, only Cardiology's Inactive doctor is listed; clearing Department lists doctors of all departments.",
+      "text": "S-5 AC4's Then is 'updates as it does today', which names no observable result. A link-set filter that a URL param re-applies after a manual change could still be argued to pass."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "Given staff are on the Settings page, when they select a department's count, then the doctor list opens in the same tab",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-1"
+        },
+        {
+          "quote": "Given staff are on the Settings page, when they select a specialization's count, then the doctor list opens in the same tab",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-2"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "text": "S-1 AC4 and S-2 AC4 share the same Given and Then (same tab, Back returns to Settings) and differ only in the entry kind."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the Delete partition follows the rule that an entry in use `cannot be` deleted (C10)",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#known"
+        },
+        {
+          "quote": "{e.doctorCount === 0 && (",
+          "ref": "sample-system:web/src/pages/SettingsPage.tsx#L69"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Cite sample-system:web/src/pages/SettingsPage.tsx#L69-L71 as the source for the current Delete visibility and the Rename/Activate/Deactivate action names.",
+      "text": "S-5 AC1 says 'no Delete action is offered' for an entry in use, sourced only from C10 'cannot be deleted' (which could also mean a refused delete). The product code confirms this, but the artifact does not cite it."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "matching the Settings count of 3",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-1"
+        },
+        {
+          "quote": "DOC-2: 20 per page by name",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L12"
+        },
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Add an AC with a count above 20 (derived from the 20-per-page limit, e.g. 21) stating the linked list spans 2 pages and holds all 21 doctors across them.",
+      "text": "The REQ-4 count match is tested only with 3 doctors. The doctor list shows 20 per page and no total, so an entry with more than 20 doctors (the list's page limit) is never tested."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "trace: [REQ-9, REQ-10]",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+        }
+      ],
+      "id": "F-6",
+      "severity": "minor",
+      "suggested_fix": "Split S-5 into one story per unchanged surface, or state why they are kept together.",
+      "text": "S-5 bundles two separate regression outcomes, Settings page unchanged (REQ-9) and doctor list unchanged (REQ-10), into one story."
+    }
+  ],
+  "package_sha256": "42433e090a980c96a60fc383ef70b5cd0b1a411446a4ba3610bdc79a62c1dabb",
+  "questions": [],
+  "recorded_at": "2026-11-30T03:44:32Z",
+  "recorded_by": "tsl@0.1.7",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.7"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 11 known REQs (REQ-1..REQ-11) are traced by at least one story; no assumed REQs exist.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "S-1..S-4 each deliver one outcome; S-5 bundles two separate regression outcomes (Settings page unchanged, doctor list unchanged).",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "ACs are Given/When/Then and discriminate (Inactive doctor vs Active-only filter, count 1 vs 0, singular name). Gaps: S-5 AC4 oracle is 'as it does today'; unchanged Settings partitions (specialization rows, Add form) lack ACs.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "Counts, 'Any status', example names come from the intent. Action names and 'no Delete action is offered' are right per product code but sourced only from C10 'cannot be deleted', not cited inline.",
+      "score": 4
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Clear and consistent terms; S-4 AC3 uses a placeholder name while other ACs use concrete names, and S-1/S-2 AC4 duplicate wording.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.3,
+  "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}

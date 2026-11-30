@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "31f3b5c9cebfbd4cd1d7a470611cc534182dd4991e107f4062ca5afa6f1fe9e1",
-  "attempt": 1,
+  "artifact_sha256": "cda3392ba2a60145c3d6c7105b3ffe2e73723a6b61e2ad8f2291b7b47984502a",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -115,42 +115,41 @@
       ],
       "claim_id": "C11",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "completeness",
       "cites": [
-        {
-          "quote": "Given a department used by 3 doctors, when staff view its row on the Settings page",
-          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
-        },
         {
           "quote": "<RefList kind=\"specializations\" title=\"Specializations\" />",
           "ref": "sample-system:web/src/pages/SettingsPage.tsx#L17"
-        },
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
         {
           "quote": "<button type=\"submit\">Add</button>",
           "ref": "sample-system:web/src/pages/SettingsPage.tsx#L79"
         }
       ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add S-5 ACs that a specialization row keeps its name, status and actions as before, and that adding a new department or specialization from the Settings form still works as before.",
-      "text": "REQ-9 (rest of Settings page unchanged) is checked only on department rows. Specialization rows and the Add entry form are partitions of the unchanged page and have no AC in S-5."
-    },
+      "claim_id": "C13",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
     {
       "category": "correctness",
       "cites": [
         {
           "quote": "then the list updates as it does today for a filter set by hand",
-          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-6"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "State a concrete outcome, e.g. after opening from Cardiology's count and setting Status to Inactive, only Cardiology's Inactive doctor is listed; clearing Department lists doctors of all departments.",
-      "text": "S-5 AC4's Then is 'updates as it does today', which names no observable result. A link-set filter that a URL param re-applies after a manual change could still be argued to pass."
+      "suggested_fix": "State a concrete outcome. For example: after opening from Cardiology's count and setting Status to Inactive, only Cardiology's Inactive doctor is listed, and choosing All departments lists doctors of every department.",
+      "text": "Prior F-2 is still open. S-6 AC2 (moved from S-5) still ends 'updates as it does today', which names no observable result. A URL param that re-applies the linked filter after a manual change could still pass."
     },
     {
       "category": "consistency",
@@ -164,9 +163,9 @@
           "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-2"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
-      "text": "S-1 AC4 and S-2 AC4 share the same Given and Then (same tab, Back returns to Settings) and differ only in the entry kind."
+      "text": "Prior F-3 is still open. S-1 AC4 and S-2 AC4 share the same Given and Then (same tab, Back returns to Settings) and differ only in the entry kind."
     },
     {
       "category": "traceability",
@@ -180,10 +179,10 @@
           "ref": "sample-system:web/src/pages/SettingsPage.tsx#L69"
         }
       ],
-      "id": "F-4",
+      "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Cite sample-system:web/src/pages/SettingsPage.tsx#L69-L71 as the source for the current Delete visibility and the Rename/Activate/Deactivate action names.",
-      "text": "S-5 AC1 says 'no Delete action is offered' for an entry in use, sourced only from C10 'cannot be deleted' (which could also mean a refused delete). The product code confirms this, but the artifact does not cite it."
+      "suggested_fix": "Add a claim citing sample-system:web/src/pages/SettingsPage.tsx#L64-L70 as the source for the action names and the Delete visibility.",
+      "text": "Prior F-4 is still open. 'No Delete action is offered' and the Rename/Activate/Deactivate names are sourced only from C10 'cannot be deleted'. The product code confirms them, but the artifact cites only L17 and L79, not L64-L70."
     },
     {
       "category": "completeness",
@@ -201,28 +200,41 @@
           "ref": "sample-system:web/src/components/Pagination.tsx#L16"
         }
       ],
-      "id": "F-5",
+      "id": "F-4",
       "severity": "minor",
-      "suggested_fix": "Add an AC with a count above 20 (derived from the 20-per-page limit, e.g. 21) stating the linked list spans 2 pages and holds all 21 doctors across them.",
-      "text": "The REQ-4 count match is tested only with 3 doctors. The doctor list shows 20 per page and no total, so an entry with more than 20 doctors (the list's page limit) is never tested."
+      "suggested_fix": "Add an AC with a count above the 20-per-page limit (for example 21, derived inline from that limit): the linked list spans 2 pages and holds all 21 doctors.",
+      "text": "Prior F-5 is still open. The REQ-4 count match is tested only with 3 doctors. The doctor list shows 20 per page and no total, so an entry with more than 20 doctors is never tested."
     },
     {
       "category": "style",
       "cites": [
         {
-          "quote": "trace: [REQ-9, REQ-10]",
-          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-5"
+          "quote": "3 doctors in <that specialization's name>",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#item:S-4"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Name the specialization in the Given (for example 'a specialization named X') and expect the exact string '3 doctors in X'.",
+      "text": "S-4 AC3 uses a placeholder '<that specialization's name>' in its expected accessible name, while the department ACs use a concrete name. A tester cannot check an exact string."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the doctor list checks moved to S-6",
+          "ref": "artifacts/HMS-29/run_01M8MBHBYG3SHCWV6MMR3RB6J5/split.md#resolves"
         }
       ],
       "id": "F-6",
       "severity": "minor",
-      "suggested_fix": "Split S-5 into one story per unchanged surface, or state why they are kept together.",
-      "text": "S-5 bundles two separate regression outcomes, Settings page unchanged (REQ-9) and doctor list unchanged (REQ-10), into one story."
+      "suggested_fix": "List F-6 under resolves, and either fix F-2 to F-5 or state why each is accepted as is.",
+      "text": "resolves lists only F-1, but the S-5/S-6 split also addresses prior F-6. Prior F-2 to F-5 are left unchanged, and the artifact gives no reason."
     }
   ],
-  "package_sha256": "42433e090a980c96a60fc383ef70b5cd0b1a411446a4ba3610bdc79a62c1dabb",
+  "package_sha256": "ebbdcccef6421813ee861a2220920f1ac6313c5adb1b0b16458eeb0dfa9232a1",
   "questions": [],
-  "recorded_at": "2026-11-30T03:44:32Z",
+  "recorded_at": "2026-11-30T03:48:30Z",
   "recorded_by": "tsl@0.1.7",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -233,31 +245,31 @@
   "rubric_items": [
     {
       "id": "SS-R1",
-      "reason": "All 11 known REQs (REQ-1..REQ-11) are traced by at least one story; no assumed REQs exist.",
+      "reason": "All 11 known REQs are traced. REQ-9 now covers specialization rows and the Add forms (S-5 AC3-AC5), which resolves prior F-1. There are no assumed REQs.",
       "score": 5
     },
     {
       "id": "SS-R2",
-      "reason": "S-1..S-4 each deliver one outcome; S-5 bundles two separate regression outcomes (Settings page unchanged, doctor list unchanged).",
-      "score": 4
+      "reason": "Each story now has one outcome. Settings unchanged (S-5) and doctor list unchanged (S-6) are separate stories, so prior F-6 is resolved.",
+      "score": 5
     },
     {
       "id": "SS-R3",
-      "reason": "ACs are Given/When/Then and discriminate (Inactive doctor vs Active-only filter, count 1 vs 0, singular name). Gaps: S-5 AC4 oracle is 'as it does today'; unchanged Settings partitions (specialization rows, Add form) lack ACs.",
+      "reason": "ACs are Given/When/Then and discriminate (an Inactive doctor in the count, 1 vs 0, singular name). Still open: S-6 AC2 has no concrete oracle, and the count match is never tested past the 20-per-page limit.",
       "score": 4
     },
     {
       "id": "SS-R4",
-      "reason": "Counts, 'Any status', example names come from the intent. Action names and 'no Delete action is offered' are right per product code but sourced only from C10 'cannot be deleted', not cited inline.",
+      "reason": "Counts, Cardiology and Any status come from the intent. C12 and C13 now cite code for the lists and Add, but the action names and the hidden Delete still trace only to C10, not to SettingsPage L64-L70.",
       "score": 4
     },
     {
       "id": "SS-R5",
-      "reason": "Clear and consistent terms; S-4 AC3 uses a placeholder name while other ACs use concrete names, and S-1/S-2 AC4 duplicate wording.",
+      "reason": "Readable with consistent terms. S-4 AC3 uses a placeholder name, and S-1/S-2 AC4 repeat the same wording.",
       "score": 4
     }
   ],
-  "rubric_score": 4.3,
+  "rubric_score": 4.5,
   "run_id": "run_01M8MBHBYG3SHCWV6MMR3RB6J5",
   "schema": "review.v1",
   "status": "ok",
