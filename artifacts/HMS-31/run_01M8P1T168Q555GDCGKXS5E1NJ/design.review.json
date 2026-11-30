@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "4e68c7656bdc5d43f9b27710a78cb19b35855af1099b58adbf0bf865bab0d556",
-  "attempt": 1,
+  "artifact_sha256": "bcd624c3e9f8185fdceecaab635ecefc93016f32d24f52075007dee123003c6a",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -181,30 +181,23 @@
       ],
       "claim_id": "C18",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "completeness",
       "cites": [
         {
           "quote": "return this.get(id);",
           "ref": "sample-system:api/src/services/appointmentService.ts#L83"
         },
         {
-          "quote": "res.status(201).json(await ctx(req).services.appointments.book(",
-          "ref": "sample-system:api/src/routes/appointments.ts#L22"
-        },
-        {
-          "quote": "Only the detail\nchanges.",
-          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#overview"
+          "quote": "services.appointments.close(parseId(req.params.id, 'id'), 'NO_SHOW'",
+          "ref": "sample-system:api/src/routes/appointments.ts#L62"
         }
       ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "List POST /api/appointments and the /:id/reschedule, /cancel, /complete, /no-show endpoints as changed with the same three fields, or state they also carry them and why that is acceptable.",
-      "text": "Book, reschedule, cancel, complete and no-show all return this.get(id), so changing AppointmentService.get also widens doctor in those POST responses. The design lists only EP-1 as changed and says only the detail changes and routes do not change."
-    },
+      "claim_id": "C19",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
     {
       "category": "completeness",
       "cites": [
@@ -217,28 +210,32 @@
           "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#components"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "State the null handling in CO-1, e.g. non-null assertion justified by the appointment's doctor foreign key.",
-      "text": "DoctorRepo.get returns DoctorSummary | null; CO-1 spreads its fields onto doctor without saying how a null result is handled (non-null assertion as in reschedule, or 404)."
+      "suggested_fix": "State in CO-1 that the result is non-null by the appointment's doctor foreign key and is asserted, as reschedule does at appointmentService.ts#L95.",
+      "text": "Prior F-2 not resolved: DoctorRepo.get returns DoctorSummary | null, and CO-1 still spreads its fields onto doctor without saying how a null result is handled (non-null assertion as reschedule does, or an error)."
     },
     {
       "category": "traceability",
       "cites": [
         {
+          "quote": "sample-system:api/src/repositories/doctorRepo.ts#L22",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#item:CO-6"
+        },
+        {
           "quote": "async get(id: number, forUpdate = false)",
           "ref": "sample-system:api/src/repositories/doctorRepo.ts#L99"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "Cite doctorRepo.ts#L99 for CO-6 and keep L27 for the join (C9).",
-      "text": "CO-6 cites doctorRepo.ts#L22, the SELECT constant, not DoctorRepo.get itself, which is declared at L99."
+      "suggested_fix": "Cite doctorRepo.ts#L99 for CO-6; keep L27 for the join claim C9.",
+      "text": "Prior F-3 not resolved: CO-6 DoctorRepo.get still cites doctorRepo.ts#L22, the SELECT constant, while the get method is declared at L99."
     }
   ],
-  "package_sha256": "41beca0445029b5447b244e7495b1e61cc45c54923f8c59d56f28aa29eca9843",
+  "package_sha256": "007f22397a2b60d4a76662836c2d8a0895012710dc96ad2aa2e3bbb748c277bc",
   "questions": [],
-  "recorded_at": "2026-11-30T11:13:01Z",
+  "recorded_at": "2026-11-30T11:15:01Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -249,27 +246,27 @@
   "rubric_items": [
     {
       "id": "DS-R1",
-      "reason": "Reuses AppointmentService.get, DoctorRepo.get, the rupees helper and the existing api.appointment client call; no new module, table or infrastructure.",
+      "reason": "Reuses AppointmentService.get, DoctorRepo.get, the rupees helper and the existing api.appointment client call; no new module, table, route or infrastructure.",
       "score": 5
     },
     {
       "id": "DS-R2",
-      "reason": "S-1 to S-4 and their criteria map to CO-1..CO-6: current values via DoctorRepo.get, Inactive marker per A-01, en-IN fee via rupees, no phone/email copied.",
+      "reason": "S-1 to S-4 and every criterion map to CO-1..CO-6: current values via DoctorRepo.get join, Inactive marker per A-01, en-IN fee via rupees, phone/email not copied.",
       "score": 5
     },
     {
       "id": "DS-R3",
-      "reason": "EP-1 fields have name, type, nullability, format and example, but the same shape change reaches the five POST appointment endpoints that return service.get, and they are not listed.",
-      "score": 4
+      "reason": "EP-1 to EP-6 now each list the three new doctor fields with type, nullability, format and example; the write responses that reuse get are covered (prior F-1 resolved).",
+      "score": 5
     },
     {
       "id": "DS-R4",
-      "reason": "Claims are cited and the shape is decided by A-03, but the text states only the detail changes, which the code contradicts for the POST responses.",
+      "reason": "Claims check out against the code and A-03 decides the shape, but CO-1 still leaves the nullable DoctorRepo.get result unaddressed and CO-6 still cites the SELECT constant, not get.",
       "score": 4
     },
     {
       "id": "DS-R5",
-      "reason": "Extra query vs second join and detail-only vs toSummary trade-offs are both explained.",
+      "reason": "Trade-offs given for extra query vs second join, detail-only vs toSummary, and the wider write responses vs a second narrower type.",
       "score": 5
     },
     {
@@ -278,7 +275,7 @@
       "score": 5
     }
   ],
-  "rubric_score": 4.65,
+  "rubric_score": 4.85,
   "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
   "schema": "review.v1",
   "status": "ok",
