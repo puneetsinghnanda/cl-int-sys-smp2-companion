@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "0644d6d8575a3cc917fac41d1657231425490fc75a29d7954c9dc361d5c370e4",
-  "attempt": 1,
+  "artifact_sha256": "1452d00be19811f158a5b0c8387393ab8a31fdd643e0200b2921ae91bf990921",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -105,57 +105,6 @@
   ],
   "findings": [
     {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "and further doctors who do not work on Saturday sort between them by name",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-3"
-        },
-        {
-          "quote": "computed from the doctors that match all chosen filters, Works on included",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-14"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "State exactly 21 Saturday doctors and at least 20 non-Saturday doctors (total over 40), so an unfiltered count would show a third page and the AC fails.",
-      "text": "S-3 AC4 does not fix how many non-Saturday doctors exist. With 21 Saturday doctors and only a few others, a page count taken from the unfiltered total still gives 2 pages, so 'no third page' passes the likeliest wrong implementation of REQ-14."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "Given doctor F works on Saturday, doctor G works on Friday and Sunday but not Saturday",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2"
-        },
-        {
-          "quote": "who have at least one availability block on that weekday",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-8"
-        }
-      ],
-      "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "Add an S-2 AC: a doctor with a morning and an afternoon block on Saturday appears exactly once when Saturday is chosen, and the total and page count count them once.",
-      "text": "Every filter AC uses doctors with a single block on the chosen day. A JOIN on availability blocks would list a doctor with two Saturday blocks twice and inflate the count, and no AC fails it. REQ-8 lists doctors, not blocks."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "including its existing columns (Today among them), search and filters",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-21"
-        },
-        {
-          "quote": "Given staff type a doctor's code in the search box with",
-          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-5"
-        }
-      ],
-      "id": "F-3",
-      "severity": "major",
-      "suggested_fix": "Add S-5 ACs: at Any day, name search and each of the department, specialization and status filters list the same doctors as before, including doctors with no availability.",
-      "text": "REQ-21 keeps search and filters unchanged, but S-5 only checks code search at Any day. Nothing checks that name search and the department, specialization and status filters at Any day give the same results as before."
-    },
-    {
       "category": "completeness",
       "cites": [
         {
@@ -167,10 +116,10 @@
           "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C3"
         }
       ],
-      "id": "F-4",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Name both a non-weekday value and the values just outside the valid range (for a numeric form, 0 and 8), and expect the error banner for each.",
-      "text": "S-4 AC4 gives no concrete invalid value. A tester using text like 'xyz' would not catch an implementation that accepts out-of-range numbers such as 0 or 8, even though stored weekdays are limited to 1 to 7."
+      "suggested_fix": "Expect the error banner both for a non-weekday text value and for values just outside the valid range in whatever form design picks (for example 0 and 8 for ISO numbers).",
+      "text": "Previous F-4 is still open. S-4 AC4 still gives no concrete invalid weekday, so a tester may try only a text value and miss an implementation that accepts out-of-range values. The value form is left to design."
     },
     {
       "category": "style",
@@ -180,16 +129,16 @@
           "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2"
         }
       ],
-      "id": "F-5",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Write: 'in UTC that start is Sunday 19:00, so a UTC weekday would wrongly give Sunday'.",
-      "text": "S-2 AC4's 'before midnight local' is confusing: 19:00 UTC on Sunday is 00:30 on Monday local time. The note is unclear about which side of midnight is meant."
+      "text": "Previous F-5 is still open. S-2 AC4 still says 'before midnight local', which is unclear: 19:00 UTC Sunday is 00:30 Monday local, just after midnight."
     },
     {
       "category": "completeness",
       "cites": [
         {
-          "quote": "whose name also matches the search text, does not",
+          "quote": "Given doctors F and J both work on Saturday and doctor K, whose name also matches the search text, does not",
           "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-3"
         },
         {
@@ -197,15 +146,28 @@
           "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-10"
         }
       ],
-      "id": "F-6",
+      "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Rephrase so the setup clearly shows who works on Saturday and who matches the search, and add a doctor-code search case combined with Works on.",
-      "text": "S-3 AC1 tests the weekday filter with name search only, and its sentence about J and K is hard to parse. REQ-10 says search covers name or doctor code."
+      "suggested_fix": "State who works on Saturday and who matches the search separately, say J does not match, and add a doctor-code search combined with Works on Saturday.",
+      "text": "Previous F-6 is still open. S-3 AC1 is still hard to parse: J's role is unclear and 'also' implies F matches without saying so. Only name search is combined with Works on, though REQ-10 covers name or doctor code."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "then the list again shows every doctor that matches the other filters, F and C included.",
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Add to S-2 AC5's Given: 'and doctor C has no availability blocks'.",
+      "text": "S-2 AC5 expects doctor C to be listed, but its Given only sets up F. C (no availability blocks) is defined in other ACs, not in this one."
     }
   ],
-  "package_sha256": "3467b410141723cc3c14c5ceb6c978a727b41673ee20c3aacd3b83854a1efd24",
+  "package_sha256": "0edbcf1e80157d49e2e0e8420a7929ce561a2d8a48b135c15774ea2ce513a1ab",
   "questions": [],
-  "recorded_at": "2026-11-30T10:29:55Z",
+  "recorded_at": "2026-11-30T10:32:17Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -216,31 +178,31 @@
   "rubric_items": [
     {
       "id": "SS-R1",
-      "reason": "All 21 known REQs are traced by S-1 to S-5; the intent has no assumed or unknown REQs.",
+      "reason": "All 21 known REQs are traced across S-1 to S-5; the intent has no assumed or unknown REQs.",
       "score": 5
     },
     {
       "id": "SS-R2",
-      "reason": "Stories are mostly single-outcome; S-3 bundles search, other filters, sort order and paging (six REQs).",
+      "reason": "Most stories have one outcome. S-3 still bundles search, the other filters, sort order and paging (six REQs).",
       "score": 4
     },
     {
       "id": "SS-R3",
-      "reason": "ACs are Given/When/Then, and the time-zone and Sunday-last cases are discriminating. But the paging AC cannot catch an unfiltered page count, no AC catches duplicate rows from multi-block days, and the REQ-21 filter partitions are thin.",
-      "score": 3
+      "reason": "The previous majors are fixed: S-3 AC4 now catches an unfiltered page count, multi-block doctors must appear once, and REQ-21 search and filter partitions are covered. Minor gaps remain: S-4 AC4 gives no concrete invalid value and S-3 AC1 has no code search.",
+      "score": 4
     },
     {
       "id": "SS-R4",
-      "reason": "20 per page, the column order, Asia/Kolkata and the UTC offsets come from the intent, the IDE answers or the glossary, or are derived inline (00:30 local = 19:00 UTC the day before).",
+      "reason": "20 per page, the column order, Asia/Kolkata and the UTC offsets come from the intent, the IDE answers or the glossary. 21 and the UTC times are derived inline.",
       "score": 5
     },
     {
       "id": "SS-R5",
-      "reason": "Readable and consistent. A few phrasings are awkward, e.g. 'before midnight local' in S-2 AC4 and the K/J sentence in S-3 AC1.",
+      "reason": "Readable and uses consistent terms. Some awkward wording remains: 'before midnight local' in S-2 AC4, the J/K sentence in S-3 AC1, and doctor C is used in S-2 AC5 without being set up.",
       "score": 4
     }
   ],
-  "rubric_score": 4.2,
+  "rubric_score": 4.45,
   "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
   "schema": "review.v1",
   "status": "ok",

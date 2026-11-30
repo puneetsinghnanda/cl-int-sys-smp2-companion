@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8NZ74V8E66NN70SMKSBDNPJ
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
   - path: artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md
@@ -47,6 +47,13 @@ known: [S-1, S-2, S-3, S-4, S-5]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-3 AC4 now has as many non-Saturday doctors as Saturday ones, so a page count from the unfiltered total would wrongly offer a third page."
+  - id: F-2
+    how: "S-2 AC3 and S-3 AC4 now include a doctor with two Saturday blocks, who must be listed and counted once."
+  - id: F-3
+    how: "S-5 AC4 now checks name and code search, and new S-5 AC5 checks the department, specialization and status filters at Any day."
 stories:
   - id: S-1
     title: See which weekdays each doctor works on the doctor list
@@ -71,7 +78,7 @@ stories:
       - id: AC2
         text: "Given the doctor list is open, when staff open the \"Works on\" filter, then it offers \"Any day\" followed by Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday, and only one of them can be chosen at a time."
       - id: AC3
-        text: "Given doctor F works on Saturday, doctor G works on Friday and Sunday but not Saturday, and doctor C has no availability blocks, when staff choose \"Works on\" Saturday, then F is listed and neither G nor C is listed."
+        text: "Given doctor F has a morning block and an afternoon block on Saturday, doctor G works on Friday and Sunday but not Saturday, and doctor C has no availability blocks, when staff choose \"Works on\" Saturday, then F is listed exactly once (one row, not one per block) and neither G nor C is listed."
       - id: AC4
         text: "Given doctor H has one block on Monday starting at 00:30 hospital local time (Asia/Kolkata = UTC+05:30, so in UTC that start falls on Sunday at 19:00, before midnight local), when staff choose \"Works on\" Monday, then H is listed and H's \"Works on\" cell shows \"Mon\"; when staff choose Sunday, then H is not listed."
       - id: AC5
@@ -87,7 +94,7 @@ stories:
       - id: AC3
         text: "Given Active doctor F and Inactive doctor M both work on Saturday, when staff choose \"Works on\" Saturday with status Any status, then both are listed; with status Active only F is listed; with status Inactive only M is listed."
       - id: AC4
-        text: "Given the 21st doctor by name among those who work on Saturday exists, and further doctors who do not work on Saturday sort between them by name, when staff choose \"Works on\" Saturday, then the first page shows the first twenty Saturday doctors only (20 per page), the second page shows only the 21st, and the pager offers no third page."
+        text: "Given exactly 21 doctors work on Saturday (one past 20 per page), the first of them by name has two Saturday blocks, and as many again do not work on Saturday and sort between them by name (so the unfiltered list runs to a third page), when staff choose \"Works on\" Saturday, then the first page shows the first twenty Saturday doctors only, each once, the second page shows only the 21st, and the pager offers no third page."
       - id: AC5
         text: "Given doctors named Asha, Bina and Chetan all work on Saturday and were added in the order Chetan, Asha, Bina, when staff choose \"Works on\" Saturday, then they are listed as Asha, Bina, Chetan (sorted by name)."
   - id: S-4
@@ -113,7 +120,9 @@ stories:
       - id: AC3
         text: "Given a doctor is listed, when staff open the doctor list, then the Code, Name, Specialization, Department, Fee and Status cells show the same values as before this change and the name still links to the doctor's own page."
       - id: AC4
-        text: "Given staff type a doctor's code in the search box with \"Works on\" left at Any day, when the list refreshes, then that doctor is listed exactly as before this change."
+        text: "Given doctor F has no availability blocks and doctor N's name does not match F's, with \"Works on\" left at Any day, when staff search first by F's code and then by part of F's name, then each time F is listed (showing \"No availability\") and N is not, exactly as before this change."
+      - id: AC5
+        text: "Given Active doctor F (department X, specialization P, no availability blocks) and Inactive doctor M (department Y, specialization Q, with a Saturday block), with \"Works on\" left at Any day, when staff filter by department X, then by specialization P, then by status Active, then by status Inactive, then the first three filters each list F and not M, and status Inactive lists M and not F, exactly as before this change."
 ---
 # Stories: HMS-28
 
@@ -131,7 +140,7 @@ Traces: REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-19.
 Traces: REQ-6, REQ-7, REQ-8, REQ-9.
 - AC1: Given doctor E works on Monday only and doctor C has no availability blocks, when staff open the doctor list without choosing a weekday, then the "Works on" filter shows "Any day" and both E and C are listed.
 - AC2: Given the doctor list is open, when staff open the "Works on" filter, then it offers "Any day" followed by Monday to Sunday, and only one of them can be chosen at a time.
-- AC3: Given doctor F works on Saturday, doctor G works on Friday and Sunday but not Saturday, and doctor C has no availability blocks, when staff choose "Works on" Saturday, then F is listed and neither G nor C is listed.
+- AC3: Given doctor F has a morning block and an afternoon block on Saturday, doctor G works on Friday and Sunday but not Saturday, and doctor C has no availability blocks, when staff choose "Works on" Saturday, then F is listed exactly once (one row, not one per block) and neither G nor C is listed.
 - AC4: Given doctor H has one block on Monday starting at 00:30 hospital local time (Asia/Kolkata = UTC+05:30, so in UTC that start falls on Sunday at 19:00, before midnight local; C2, C3), when staff choose "Works on" Monday, then H is listed and shows "Mon"; when staff choose Sunday, then H is not listed.
 - AC5: Given doctor F works on Saturday, when staff choose "Works on" Saturday and then "Any day" again, then the list again shows every doctor that matches the other filters, F and C included.
 
@@ -140,7 +149,7 @@ Traces: REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-20.
 - AC1: Given doctors F and J both work on Saturday and doctor K, whose name also matches the search text, does not, when staff search for text matching F and K and choose "Works on" Saturday, then only F is listed.
 - AC2: Given doctors F and L both work on Saturday, F in department X with specialization P and L in department Y, when staff choose department X, specialization P and "Works on" Saturday, then F is listed and L is not.
 - AC3: Given Active doctor F and Inactive doctor M both work on Saturday, when staff choose "Works on" Saturday with status Any status, then both are listed; with Active only F; with Inactive only M.
-- AC4: Given the 21st doctor by name among those who work on Saturday exists, and doctors who do not work on Saturday sort between them, when staff choose "Works on" Saturday, then the first page shows the first twenty Saturday doctors only (20 per page, C9), the second page shows only the 21st, and the pager offers no third page.
+- AC4: Given exactly 21 doctors work on Saturday (one past 20 per page, C9), the first of them by name has two Saturday blocks, and as many again do not work on Saturday and sort between them (so the unfiltered list runs to a third page), when staff choose "Works on" Saturday, then the first page shows the first twenty Saturday doctors only, each once, the second page shows only the 21st, and the pager offers no third page.
 - AC5: Given doctors named Asha, Bina and Chetan all work on Saturday and were added in the order Chetan, Asha, Bina, when staff choose "Works on" Saturday, then they are listed as Asha, Bina, Chetan.
 
 ### S-4 Keep the chosen weekday in the page address
@@ -155,7 +164,13 @@ Traces: REQ-21.
 - AC1: Given doctor A has a Scheduled appointment starting at 00:15 hospital local time today (Asia/Kolkata = UTC+05:30, so in UTC it starts at 18:45 on the previous date) and doctor B has none today, when staff open the doctor list, then A's Today cell shows 1 and links to A's appointments for today, and B's shows 0 (C4).
 - AC2: Given doctor F works on Saturday and has a Scheduled appointment today, when staff choose "Works on" Saturday, then F's Today cell still shows F's count for today and links to those appointments.
 - AC3: Given a doctor is listed, when staff open the doctor list, then the Code, Name, Specialization, Department, Fee and Status cells show the same values as before and the name still links to the doctor's own page.
-- AC4: Given staff type a doctor's code in the search box with "Works on" left at Any day, when the list refreshes, then that doctor is listed exactly as before.
+- AC4: Given doctor F has no availability blocks and doctor N's name does not match F's, with "Works on" left at Any day, when staff search first by F's code and then by part of F's name, then each time F is listed (showing "No availability") and N is not, exactly as before.
+- AC5: Given Active doctor F (department X, specialization P, no availability blocks) and Inactive doctor M (department Y, specialization Q, with a Saturday block), with "Works on" left at Any day, when staff filter by department X, then by specialization P, then by status Active, then by status Inactive, then the first three filters each list F and not M, and status Inactive lists M and not F, exactly as before.
+
+## Resolved findings
+- F-1: S-3 AC4 now has as many non-Saturday doctors as Saturday ones, so a page count from the unfiltered total would wrongly offer a third page.
+- F-2: S-2 AC3 and S-3 AC4 now include a doctor with two Saturday blocks, who must be listed and counted once.
+- F-3: S-5 AC4 now checks name and code search, and new S-5 AC5 checks the department, specialization and status filters at Any day.
 
 ## Known
 - S-1: built from known REQ-1 to REQ-5 and REQ-19 (ticket criteria 1, 2 and 6; column position from A-02).

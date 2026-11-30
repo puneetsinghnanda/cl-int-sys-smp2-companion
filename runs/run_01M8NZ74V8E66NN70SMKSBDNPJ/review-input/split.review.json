@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8NZ74V8E66NN70SMKSBDNPJ",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "0644d6d8575a3cc917fac41d1657231425490fc75a29d7954c9dc361d5c370e4",
-  "package_sha256": "3467b410141723cc3c14c5ceb6c978a727b41673ee20c3aacd3b83854a1efd24",
+  "attempt": 2,
+  "artifact_sha256": "1452d00be19811f158a5b0c8387393ab8a31fdd643e0200b2921ae91bf990921",
+  "package_sha256": "0edbcf1e80157d49e2e0e8420a7929ce561a2d8a48b135c15774ea2ce513a1ab",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,92 +12,197 @@
     "version": "0.1.8",
     "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
   },
-  "rubric_score": 4.2,
+  "rubric_score": 4.45,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All 21 known REQs are traced by S-1 to S-5; the intent has no assumed or unknown REQs."},
-    {"id": "SS-R2", "score": 4, "reason": "Stories are mostly single-outcome; S-3 bundles search, other filters, sort order and paging (six REQs)."},
-    {"id": "SS-R3", "score": 3, "reason": "ACs are Given/When/Then, and the time-zone and Sunday-last cases are discriminating. But the paging AC cannot catch an unfiltered page count, no AC catches duplicate rows from multi-block days, and the REQ-21 filter partitions are thin."},
-    {"id": "SS-R4", "score": 5, "reason": "20 per page, the column order, Asia/Kolkata and the UTC offsets come from the intent, the IDE answers or the glossary, or are derived inline (00:30 local = 19:00 UTC the day before)."},
-    {"id": "SS-R5", "score": 4, "reason": "Readable and consistent. A few phrasings are awkward, e.g. 'before midnight local' in S-2 AC4 and the K/J sentence in S-3 AC1."}
+    {
+      "id": "SS-R1",
+      "score": 5,
+      "reason": "All 21 known REQs are traced across S-1 to S-5; the intent has no assumed or unknown REQs."
+    },
+    {
+      "id": "SS-R2",
+      "score": 4,
+      "reason": "Most stories have one outcome. S-3 still bundles search, the other filters, sort order and paging (six REQs)."
+    },
+    {
+      "id": "SS-R3",
+      "score": 4,
+      "reason": "The previous majors are fixed: S-3 AC4 now catches an unfiltered page count, multi-block doctors must appear once, and REQ-21 search and filter partitions are covered. Minor gaps remain: S-4 AC4 gives no concrete invalid value and S-3 AC1 has no code search."
+    },
+    {
+      "id": "SS-R4",
+      "score": 5,
+      "reason": "20 per page, the column order, Asia/Kolkata and the UTC offsets come from the intent, the IDE answers or the glossary. 21 and the UTC times are derived inline."
+    },
+    {
+      "id": "SS-R5",
+      "score": 4,
+      "reason": "Readable and uses consistent terms. Some awkward wording remains: 'before midnight local' in S-2 AC4, the J/K sentence in S-3 AC1, and doctor C is used in S-2 AC5 without being set up."
+    }
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "S-3 AC4 does not fix how many non-Saturday doctors exist. With 21 Saturday doctors and only a few others, a page count taken from the unfiltered total still gives 2 pages, so 'no third page' passes the likeliest wrong implementation of REQ-14.",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "Previous F-4 is still open. S-4 AC4 still gives no concrete invalid weekday, so a tester may try only a text value and miss an implementation that accepts out-of-range values. The value form is left to design.",
       "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-3", "quote": "and further doctors who do not work on Saturday sort between them by name"},
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-14", "quote": "computed from the doctors that match all chosen filters, Works on included"}
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-4",
+          "quote": "whose weekday value is not a valid weekday (for example a hand-edited link)"
+        },
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C3",
+          "quote": "weekday BETWEEN 1 AND 7"
+        }
       ],
-      "suggested_fix": "State exactly 21 Saturday doctors and at least 20 non-Saturday doctors (total over 40), so an unfiltered count would show a third page and the AC fails."
+      "suggested_fix": "Expect the error banner both for a non-weekday text value and for values just outside the valid range in whatever form design picks (for example 0 and 8 for ISO numbers)."
     },
     {
       "id": "F-2",
-      "severity": "major",
-      "category": "completeness",
-      "text": "Every filter AC uses doctors with a single block on the chosen day. A JOIN on availability blocks would list a doctor with two Saturday blocks twice and inflate the count, and no AC fails it. REQ-8 lists doctors, not blocks.",
-      "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2", "quote": "Given doctor F works on Saturday, doctor G works on Friday and Sunday but not Saturday"},
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-8", "quote": "who have at least one availability block on that weekday"}
-      ],
-      "suggested_fix": "Add an S-2 AC: a doctor with a morning and an afternoon block on Saturday appears exactly once when Saturday is chosen, and the total and page count count them once."
-    },
-    {
-      "id": "F-3",
-      "severity": "major",
-      "category": "completeness",
-      "text": "REQ-21 keeps search and filters unchanged, but S-5 only checks code search at Any day. Nothing checks that name search and the department, specialization and status filters at Any day give the same results as before.",
-      "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-21", "quote": "including its existing columns (Today among them), search and filters"},
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-5", "quote": "Given staff type a doctor's code in the search box with"}
-      ],
-      "suggested_fix": "Add S-5 ACs: at Any day, name search and each of the department, specialization and status filters list the same doctors as before, including doctors with no availability."
-    },
-    {
-      "id": "F-4",
-      "severity": "minor",
-      "category": "completeness",
-      "text": "S-4 AC4 gives no concrete invalid value. A tester using text like 'xyz' would not catch an implementation that accepts out-of-range numbers such as 0 or 8, even though stored weekdays are limited to 1 to 7.",
-      "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-4", "quote": "whose weekday value is not a valid weekday (for example a hand-edited link)"},
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C3", "quote": "weekday BETWEEN 1 AND 7"}
-      ],
-      "suggested_fix": "Name both a non-weekday value and the values just outside the valid range (for a numeric form, 0 and 8), and expect the error banner for each."
-    },
-    {
-      "id": "F-5",
       "severity": "minor",
       "category": "style",
-      "text": "S-2 AC4's 'before midnight local' is confusing: 19:00 UTC on Sunday is 00:30 on Monday local time. The note is unclear about which side of midnight is meant.",
+      "text": "Previous F-5 is still open. S-2 AC4 still says 'before midnight local', which is unclear: 19:00 UTC Sunday is 00:30 Monday local, just after midnight.",
       "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2", "quote": "so in UTC that start falls on Sunday at 19:00, before midnight local"}
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2",
+          "quote": "so in UTC that start falls on Sunday at 19:00, before midnight local"
+        }
       ],
       "suggested_fix": "Write: 'in UTC that start is Sunday 19:00, so a UTC weekday would wrongly give Sunday'."
     },
     {
-      "id": "F-6",
+      "id": "F-3",
       "severity": "minor",
       "category": "completeness",
-      "text": "S-3 AC1 tests the weekday filter with name search only, and its sentence about J and K is hard to parse. REQ-10 says search covers name or doctor code.",
+      "text": "Previous F-6 is still open. S-3 AC1 is still hard to parse: J's role is unclear and 'also' implies F matches without saying so. Only name search is combined with Works on, though REQ-10 covers name or doctor code.",
       "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-3", "quote": "whose name also matches the search text, does not"},
-        {"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-10", "quote": "(name or doctor code)"}
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-3",
+          "quote": "Given doctors F and J both work on Saturday and doctor K, whose name also matches the search text, does not"
+        },
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-10",
+          "quote": "(name or doctor code)"
+        }
       ],
-      "suggested_fix": "Rephrase so the setup clearly shows who works on Saturday and who matches the search, and add a doctor-code search case combined with Works on."
+      "suggested_fix": "State who works on Saturday and who matches the search separately, say J does not match, and add a doctor-code search combined with Works on Saturday."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "S-2 AC5 expects doctor C to be listed, but its Given only sets up F. C (no availability blocks) is defined in other ACs, not in this one.",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/split.md#item:S-2",
+          "quote": "then the list again shows every doctor that matches the other filters, F and C included."
+        }
+      ],
+      "suggested_fix": "Add to S-2 AC5's Given: 'and doctor C has no availability blocks'."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C4", "quote": "The weekday numbering is ISO: `1 = Monday` up to 7 = Sunday."}]},
-    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/glossary.md#availability-block", "quote": "weekday, start time, end time, in hospital local time"}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C17", "quote": "The hospital time zone is `Asia/Kolkata`."}]},
-    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C5", "quote": "already ends with a `Today` column (HMS-6), after Status"}]},
-    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C6", "quote": "keeps its filters in the page address through `useSearchParams`"}]},
-    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C9", "quote": "answers with the message `must be one of` the allowed values"}]},
-    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-01", "quote": "answer: Show error (proposed default)"}]},
-    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-02", "quote": "answer: After Status (proposed default)"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-13", "quote": "The filtered list stays at `20 per page`."}]},
-    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/glossary.md#inactive", "quote": "kept for history but not offered for new use"}]}
+    {
+      "claim_id": "C1",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C4",
+          "quote": "The weekday numbering is ISO: `1 = Monday` up to 7 = Sunday."
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "context/glossary.md#availability-block",
+          "quote": "weekday, start time, end time, in hospital local time"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C17",
+          "quote": "The hospital time zone is `Asia/Kolkata`."
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C5",
+          "quote": "already ends with a `Today` column (HMS-6), after Status"
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C6",
+          "quote": "keeps its filters in the page address through `useSearchParams`"
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#claim:C9",
+          "quote": "answers with the message `must be one of` the allowed values"
+        }
+      ]
+    },
+    {
+      "claim_id": "C7",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-01",
+          "quote": "answer: Show error (proposed default)"
+        }
+      ]
+    },
+    {
+      "claim_id": "C8",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "runs/run_01M8NZ74V8E66NN70SMKSBDNPJ/ide-answers.md#a-02",
+          "quote": "answer: After Status (proposed default)"
+        }
+      ]
+    },
+    {
+      "claim_id": "C9",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8NZ74V8E66NN70SMKSBDNPJ/req.md#item:REQ-13",
+          "quote": "The filtered list stays at `20 per page`."
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "context/glossary.md#inactive",
+          "quote": "kept for history but not offered for new use"
+        }
+      ]
+    }
   ],
   "questions": []
 }
