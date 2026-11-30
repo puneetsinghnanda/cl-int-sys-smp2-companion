@@ -1,0 +1,45 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "436a21a6925c2c045cb100445a4dfb9c740aa12edb0b6f87222f5e4736d1a7e7",
+  "package_sha256": "3f62cd95cab0369c6cb490460c7faa2e8051d01aa2bd91aa767a5ae23b1a236a",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The diff is one display row in PatientDetailPage (import, useSettings call, dt/dd pair). It adds no route, request, input, logging or new data exposure, so 'no findings' holds."},
+    {"id": "SC-R2", "score": 4, "reason": "Claims cite the exact lines (L20, L54) and the right context sections. The summary does not locate or triage the 4 existing SAST results in the attached report."},
+    {"id": "SC-R3", "score": 5, "reason": "Calling the change low risk with no findings fits the impact: a JSX-escaped timestamp the existing API already returns."},
+    {"id": "SC-R4", "score": 5, "reason": "There is no real weakness in the diff, so no fix is needed. Nothing actionable is missing."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives are raised."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The attached SAST report holds 4 results (ci.yml action tags, codes.ts non-literal RegExp, errorHandler.ts format string), all outside the diff. The artifact says only that it 'found nothing to add' and does not mark them as existing and out of scope.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/secrev.md#summary", "quote": "The SAST and secrets scans from the verifier are attached by hash"},
+        {"ref": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/verifier/impl/a1/sast.sarif#L78", "quote": "\"uri\": \"/src/api/src/lib/codes.ts\""}
+      ],
+      "suggested_fix": "Add one line saying the SAST report has 4 existing results, none in web/src/pages/PatientDetailPage.tsx, and that they are out of scope for HMS-41."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/impl.md#claim:C1", "quote": "The design changes only CO-1 `PatientDetailPage`."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L54", "quote": "<dd>{dateTime(p.registeredAt, timeZone)}</dd>"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L20", "quote": "const { timeZone } = useSettings();"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details or medical"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]}
+  ],
+  "questions": []
+}
