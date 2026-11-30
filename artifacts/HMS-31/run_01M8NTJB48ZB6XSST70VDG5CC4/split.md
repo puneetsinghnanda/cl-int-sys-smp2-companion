@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8NTJB48ZB6XSST70VDG5CC4
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
   - path: artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md
@@ -50,6 +50,9 @@ known: [S-1, S-2, S-3, S-4]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-1 AC3 now uses a fee of one lakh rupees or more, where en-IN grouping differs from en-US."
 stories:
   - id: S-1
     title: See the doctor's specialization, department and fee on the appointment page
@@ -60,7 +63,7 @@ stories:
       - id: AC2
         text: "Given a Scheduled appointment whose doctor has an Active department, when front-desk staff open the appointment page, then a \"Department\" row below \"Doctor\" shows that doctor's department name, not the specialization name."
       - id: AC3
-        text: "Given a Scheduled appointment whose doctor's fee is 150050 paise, when front-desk staff open the appointment page, then a \"Consultation fee\" row below \"Doctor\" shows \"₹1,500.50\" (150050 / 100 = 1500.50, printed with ₹, en-IN grouping and two decimals as `rupees` does on the doctors list)."
+        text: "Given a Scheduled appointment whose doctor's fee is 15000050 paise, when front-desk staff open the appointment page, then a \"Consultation fee\" row below \"Doctor\" shows \"₹1,50,000.50\", not \"₹150,000.50\" (15000050 / 100 = 150000.50, printed with ₹, en-IN lakh grouping and two decimals as `rupees` does on the doctors list)."
       - id: AC4
         text: "Given a Scheduled appointment whose doctor's fee is 50000 paise, when front-desk staff open the appointment page, then the \"Consultation fee\" row shows \"₹500.00\" with both decimals, not \"₹500\" (the `rupees` example: 50000 / 100 = 500.00)."
       - id: AC5
@@ -110,7 +113,7 @@ stories:
 Traces REQ-1, REQ-2, REQ-3, REQ-4, REQ-7.
 - AC1: Given a Scheduled appointment whose doctor has an Active specialization, when front-desk staff open the appointment page, then a "Specialization" row directly below "Doctor" shows that doctor's specialization name.
 - AC2: Given a Scheduled appointment whose doctor has an Active department, when front-desk staff open the appointment page, then a "Department" row below "Doctor" shows that doctor's department name, not the specialization name.
-- AC3: Given a Scheduled appointment whose doctor's fee is 150050 paise, when front-desk staff open the appointment page, then a "Consultation fee" row below "Doctor" shows "₹1,500.50" (150050 / 100 = 1500.50, printed with ₹, en-IN grouping and two decimals as `rupees` does on the doctors list).
+- AC3: Given a Scheduled appointment whose doctor's fee is 15000050 paise, when front-desk staff open the appointment page, then a "Consultation fee" row below "Doctor" shows "₹1,50,000.50", not "₹150,000.50" (15000050 / 100 = 150000.50, printed with ₹, en-IN lakh grouping and two decimals as `rupees` does on the doctors list).
 - AC4: Given a Scheduled appointment whose doctor's fee is 50000 paise, when front-desk staff open the appointment page, then the "Consultation fee" row shows "₹500.00" with both decimals, not "₹500" (the `rupees` example: 50000 / 100 = 500.00).
 - AC5: Given any appointment, when front-desk staff select the doctor's name in the "Doctor" row, then the doctor page of that appointment's doctor opens.
 
@@ -151,3 +154,6 @@ five-criterion limit; S-2 covers the closed statuses Completed, Cancelled and No
 
 ## Open questions
 None
+
+## Resolved findings
+- F-1: S-1 AC3 now uses a fee of one lakh rupees or more, where en-IN grouping differs from en-US.

@@ -1,0 +1,57 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "glossary"
+    ],
+    "inputs": [
+      {
+        "name": "intent",
+        "path": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/req.md",
+        "schema": "intent.v1",
+        "sha256": "172ec3c879a1cc207c36c19e0e63b706b45a5a73930508d1302c76f09a10584a"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "430a90e14c50f969f7f757089c61cf254eb21596ed6e60abb8bf59286822b9ff"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/instructions/split.a2.json",
+  "progress": {
+    "index": 2,
+    "total": 7
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/feedback/split.a1.json",
+    "seeded_from": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/history/split/a1/split.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-31/run_01M8NTJB48ZB6XSST70VDG5CC4/split.review-package.json",
+    "write_to": "runs/run_01M8NTJB48ZB6XSST70VDG5CC4/review-input/split.review.json"
+  },
+  "run_id": "run_01M8NTJB48ZB6XSST70VDG5CC4",
+  "say": "split: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "story-split@1.6.0",
+  "step": "split"
+}
