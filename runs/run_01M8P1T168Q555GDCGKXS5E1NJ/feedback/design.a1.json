@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "return this.get(id);",
+          "ref": "sample-system:api/src/services/appointmentService.ts#L83"
+        },
+        {
+          "quote": "res.status(201).json(await ctx(req).services.appointments.book(",
+          "ref": "sample-system:api/src/routes/appointments.ts#L22"
+        },
+        {
+          "quote": "Only the detail\nchanges.",
+          "ref": "artifacts/HMS-31/run_01M8P1T168Q555GDCGKXS5E1NJ/design.md#overview"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "Book, reschedule, cancel, complete and no-show all return this.get(id), so changing AppointmentService.get also widens doctor in those POST responses. The design lists only EP-1 as changed and says only the detail changes and routes do not change."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8P1T168Q555GDCGKXS5E1NJ",
+  "schema": "feedback.v1",
+  "step": "design"
+}

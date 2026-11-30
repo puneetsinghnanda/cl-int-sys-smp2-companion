@@ -24,3 +24,14 @@ entries as the user's own answers.
 - question: Q-02: The glossary has no entries for Specialization, Department or Consultation fee. Should they mean what the data model says (a doctor has one specialization, one department and a fee in integer paise)?
 - options: Use data model meaning (proposed default) | Ask the product owner
 - answer: Use data model meaning (proposed default)
+
+## A-03
+- step: design
+- attempt: 1
+- asked_at: 2026-11-30T11:09:29Z
+- answered_at: 2026-11-30T11:09:54Z
+- answered_by: eng-dffd
+- tool_use_id: toolu_01SSLRqiY6VjzBLycZcB1ws5
+- question: Q-01: GET /api/appointments/:id has to carry the doctor's specialization, department and fee. Today its `doctor` object has only id, code and fullName. Which shape should the response use?
+- options: Extend doctor (proposed default) | New doctorDetails object | Web calls GET /api/doctors/:id
+- answer: Extend doctor (proposed default)
