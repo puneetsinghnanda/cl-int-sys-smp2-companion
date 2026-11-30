@@ -1,0 +1,71 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8P2WHP0JDV3221MR8D2TNNN",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "cf7b9917aa0325a78c3b50cc63d3ed637d77e58c51504d1801c980e19f3db53e",
+  "package_sha256": "a1bf073672a4ea920b2bf43bbb0decc3f949b3fc7b73f0e2b3480389d6f9d9f7",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "One changed web component (PatientDetailPage) reusing existing dateTime, useSettings, the registeredAt mapping and type; no new modules, endpoints or infrastructure; follows the AppointmentTable pattern."},
+    {"id": "DS-R2", "score": 5, "reason": "S-1 AC1-AC4 served by dateTime(p.registeredAt, timeZone) placed after Date of birth for all statuses; S-2 and S-3 served by touching nothing outside CO-1."},
+    {"id": "DS-R3", "score": 5, "reason": "No new or changed API fields; the UI value names its source field (registeredAt: string, non-null ISO instant), formatter, zone source and an exact example output matching the ACs."},
+    {"id": "DS-R4", "score": 4, "reason": "Choices are cited and A-01 is cited correctly; one claim (C14) says instants are 'shown' in HOSPITAL_TZ, which the cited architecture section does not state."},
+    {"id": "DS-R5", "score": 5, "reason": "Trade-offs cover client-side formatting vs new API field, settings zone vs hard-coded Asia/Kolkata, and no null handling, each with a reason."},
+    {"id": "DS-R6", "score": 5, "reason": "Short, consistent ids, clear story mapping and component list."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "Design does not say where useSettings() is called. PatientDetailPage returns early while loading; calling the hook next to `const p = patient.data` would break the rules of hooks when the page goes from loading to loaded.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/design.md#components", "quote": "`dateTime(p.registeredAt, timeZone)` with `timeZone` from `useSettings()`"},
+        {"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L31", "quote": "if (patient.loading && !patient.data) return <Loading />;"}
+      ],
+      "suggested_fix": "State that `const { timeZone } = useSettings();` goes at the top of PatientDetailPage with the other hooks, before the loading/error early returns, as AppointmentTable does."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C14 says instants are shown in HOSPITAL_TZ, but the cited architecture section only says availability, slots and 'today' use the hospital zone. The display rule comes from useSettings (C7), not this section.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8P2WHP0JDV3221MR8D2TNNN/design.md#claim:C14", "quote": "Instants are stored in UTC and shown in the hospital time zone `HOSPITAL_TZ`."},
+        {"ref": "context/architecture.md#time-and-slots", "quote": "Availability, slots and \"today\" use the hospital time zone"}
+      ],
+      "claim_ref": "C14",
+      "suggested_fix": "Narrow C14 to 'Instants are stored in UTC' or cite the useSettings doc comment for the display rule."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L14", "quote": "export function PatientDetailPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L14", "quote": "export function PatientDetailPage() {"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L49", "quote": "<dt>Date of birth</dt>"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientDetailPage.tsx#L9", "quote": "import { GENDER_LABEL } from '../lib/format';"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L21", "quote": "export function dateTime(iso: string, timeZone: string): string {"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [
+      {"ref": "sample-system:web/src/lib/format.ts#L22", "quote": "return new Date(iso).toLocaleString('en-IN', {"},
+      {"ref": "sample-system:web/src/lib/format.ts#L23", "quote": "timeZone, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,"}
+    ]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useSettings.tsx#L11", "quote": "Hospital settings from GET /api/settings: time zone for every date shown"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useSettings.tsx#L4", "quote": "timeZone: 'Asia/Kolkata'"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/health.ts#L21", "quote": "const { timeZone, currency, pageSize } = ctx(req).config;"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/patientRepo.ts#L96", "quote": "registeredAt: r.created_at.toISOString(),"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L86", "quote": "registeredAt: string;"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L166", "quote": "\"id\": \"http:GET:/api/patients/:id\","}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C14", "verdict": "unsupported", "cites": [{"ref": "context/architecture.md#time-and-slots", "quote": "Availability, slots and \"today\" use the hospital time zone"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/AppointmentTable.tsx#L14", "quote": "const { timeZone } = useSettings();"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "runs/run_01M8P2WHP0JDV3221MR8D2TNNN/ide-answers.md#a-01", "quote": "answer: Yes, record creation time (proposed default)"}]}
+  ],
+  "questions": []
+}
