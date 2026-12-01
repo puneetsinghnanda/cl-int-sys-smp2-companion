@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "returns Active doctors with at least one block on that weekday",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md#components"
+        },
+        {
+          "quote": "who has at least one slot today in the hospital time zone",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#item:REQ-2"
+        },
+        {
+          "quote": "for (let m = from; m + slotMinutes <= to; m += slotMinutes) starts.push(m);",
+          "ref": "sample-system:api/src/lib/slots.ts#L15"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "On duty means at least one slot today (REQ-2, A-04). CO-3 and the Overview select doctors with a block on the weekday. A block shorter than slotMinutes yields no slots, so such a doctor is listed with 0/0 'Fully booked' instead of omitted (S-1 AC4)."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "feedback.v1",
+  "step": "design"
+}

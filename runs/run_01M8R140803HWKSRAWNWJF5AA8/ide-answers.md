@@ -46,3 +46,25 @@ entries as the user's own answers.
 - question: Q-04: The terms 'on duty' and 'day schedule' are not in the glossary. Use these meanings for HMS-23: 'on duty' = an Active doctor with at least one slot today in hospital time; 'day schedule' = the doctor page's per-day slot list (APT-10, slots Free/Booked/Past)?
 - options: Use these meanings (proposed default) | Ask product owner
 - answer: Use these meanings (proposed default)
+
+## A-05
+- step: design
+- attempt: 1
+- asked_at: 2026-12-01T05:37:08Z
+- answered_at: 2026-12-01T05:37:14Z
+- answered_by: eng-3c51
+- tool_use_id: toolu_01US8s9ZZJVsTDiefHqYutuZ
+- question: Q-01: Where should the dashboard get the 'On duty today' rows from?
+- options: Add onDuty to GET /api/dashboard (proposed default) | New GET /api/dashboard/on-duty
+- answer: Add onDuty to GET /api/dashboard (proposed default)
+
+## A-06
+- step: design
+- attempt: 1
+- asked_at: 2026-12-01T05:37:08Z
+- answered_at: 2026-12-01T05:37:14Z
+- answered_by: eng-3c51
+- tool_use_id: toolu_01US8s9ZZJVsTDiefHqYutuZ
+- question: Q-02: In what format should the API return each row's next free slot time?
+- options: nextFree "HH:MM" local (proposed default) | nextFree ISO UTC instant
+- answer: nextFree "HH:MM" local (proposed default)
