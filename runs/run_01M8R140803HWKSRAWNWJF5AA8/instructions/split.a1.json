@@ -1,0 +1,53 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "glossary"
+    ],
+    "inputs": [
+      {
+        "name": "intent",
+        "path": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md",
+        "schema": "intent.v1",
+        "sha256": "8f285998d614b1c0f9fb0feebbba801f60fe87cc0781b1abffcd9beb6206c92c"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "430a90e14c50f969f7f757089c61cf254eb21596ed6e60abb8bf59286822b9ff"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8R140803HWKSRAWNWJF5AA8/instructions/split.a1.json",
+  "progress": {
+    "index": 2,
+    "total": 7
+  },
+  "retry": null,
+  "review": {
+    "package_path": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.review-package.json",
+    "write_to": "runs/run_01M8R140803HWKSRAWNWJF5AA8/review-input/split.review.json"
+  },
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "say": "split: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "story-split@1.6.0",
+  "step": "split"
+}

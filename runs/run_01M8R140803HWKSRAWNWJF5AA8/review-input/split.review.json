@@ -1,0 +1,67 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "step": "split",
+  "attempt": 1,
+  "artifact_sha256": "6ec1ea3b3af4b1a7120fd3d94f18c61ccb02a09cba5006477821496e8d0f2e0d",
+  "package_sha256": "3a0d0e0ecff610014a88b070ca94dbe6cd3157db607b7d8783cfa96276d024d0",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "SS-R1", "score": 5, "reason": "All 21 known REQs (REQ-1 to REQ-21) are traced by at least one story; no assumed REQs exist."},
+    {"id": "SS-R2", "score": 4, "reason": "Stories are small and independent; S-2 bundles several row fields (name, department, counts, Inactive marker, no contact details) but they form one row-display outcome."},
+    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then with strong time-zone and boundary cases (04:30 IST, exactly 10:30, 11th row). S-2 AC2 omits the time of now, and S-6 AC1 does not force data that would expose a Period-driven implementation."},
+    {"id": "SS-R4", "score": 5, "reason": "Values come from the intent or are derived inline: UTC offsets are worked out (04:30 IST = 23:00 UTC Monday), and eleven rows is derived from the next-10 limit (C5)."},
+    {"id": "SS-R5", "score": 4, "reason": "Clear and consistent terms. The body ACs are terse paraphrases of the front matter, and S-6 AC3 'look the same' is vaguer than AC2's 'same values and links'."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "S-2 AC2 never sets now. A cancelled slot that is not taken is FREE only if it starts after now and is PAST otherwise. If the test runs after 11:00, '11:00 counted as free' contradicts the day-schedule rule that the AC is checking against.",
+      "cites": [
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md#item:S-2", "quote": "with 11:00 counted as free"},
+        {"ref": "sample-system:api/src/services/doctorService.ts#L161", "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'"}
+      ],
+      "suggested_fix": "Add 'Given now is 09:45 hospital time' (or another time before 11:00) to S-2 AC2."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-6 AC1 only compares rows under Last 30 days and Today. It does not require a doctor who has slots on another day in the period, so with typical seed data an implementation that wrongly uses Period could still pass.",
+      "cites": [
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md#item:S-6", "quote": "Given the Period selector is set to Last 30 days, when staff open the dashboard"}
+      ],
+      "suggested_fix": "Add to the Given an Active doctor with availability only on another weekday inside the last 30 days, and a booked past-day slot, and assert that this doctor is absent and the counts are unchanged."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "style",
+      "text": "S-6 AC3's 'look the same as before this change' is less checkable than AC2's 'same values and links'. It is also unclear whether the new empty-state section counts as part of the unchanged look.",
+      "cites": [
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md#item:S-6", "quote": "the tiles and the upcoming appointments list look the same as before this change"}
+      ],
+      "suggested_fix": "State the observable outputs: tile values, tile links and the upcoming list's empty state are identical to the pre-change build."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#item:REQ-21", "quote": "Today, now and slot times are taken in the hospital time zone, `Asia/Kolkata`."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L161", "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/glossary.md#cancelled", "quote": "its slot becomes free again"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/glossary.md#period", "quote": "Today, Last 7 days or Last 30 days"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#claim:C11", "quote": "The dashboard's upcoming appointments list shows the `next 10`."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-01", "quote": "answer: List, Fully booked (proposed default)"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-02", "quote": "answer: Append \"(Inactive)\" (proposed default)"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-03", "quote": "answer: No cap, all rows (proposed default)"}]}
+  ],
+  "questions": []
+}
