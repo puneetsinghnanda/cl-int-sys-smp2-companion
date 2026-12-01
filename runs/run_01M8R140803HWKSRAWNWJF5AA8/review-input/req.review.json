@@ -1,0 +1,65 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "step": "req",
+  "attempt": 1,
+  "artifact_sha256": "8f285998d614b1c0f9fb0feebbba801f60fe87cc0781b1abffcd9beb6206c92c",
+  "package_sha256": "34cbdc21229ffc8343e928441944689368845b88c17f95358451e68e7e1a637d",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "RR-R1", "score": 5, "reason": "All eight acceptance criteria map to REQ-1..REQ-19; the walk-in booking action and build details are out of scope with reasons; the row cap gap is closed by REQ-20."},
+    {"id": "RR-R2", "score": 4, "reason": "REQs are split one behaviour each and are checkable. REQ-12 leaves the tie order direction implicit."},
+    {"id": "RR-R3", "score": 5, "reason": "Every known item cites the ticket line or an IDE answer (A-01..A-04). Claims C1-C14 check out against code, PRD and context."},
+    {"id": "RR-R4", "score": 5, "reason": "No unresolved clash with the baseline. REQ-9 matches the booking rule that a free slot must be in the future, and REQ-21 matches the Asia/Kolkata constraint."},
+    {"id": "RR-R5", "score": 5, "reason": "Four questions, each with a real choice and a proposed default, all answered in the IDE. None is answered by the context pack."},
+    {"id": "RR-R6", "score": 5, "reason": "Plain wording. Terms missing from the glossary (on duty, day schedule) are flagged and defined through A-04."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The ticket ties the day schedule to PRD DOC-3. A-04 defines it as the APT-10 per-day slot list, which differs from the ticket. The artifact still records 'No mismatch' for A-04.",
+      "cites": [
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ticket.md#L17", "quote": "the day schedule (PRD DOC-3)"},
+        {"ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-04", "quote": "the doctor page's per-day slot list (APT-10, slots Free/Booked/Past)"},
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#L284", "quote": "answered by eng-3c51; decides REQ-2, REQ-8. No mismatch."}
+      ],
+      "suggested_fix": "Record in A-04's mismatch that the ticket cites DOC-3 and the answer uses APT-10 for the day schedule."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "REQ-12 does not say which way ties are ordered by doctor name (A to Z is likely), so a tester has to assume the direction.",
+      "cites": [
+        {"ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#item:REQ-12", "quote": "Rows with equal free slots are ordered `by doctor name`."}
+      ],
+      "suggested_fix": "State the tie order as ascending (A to Z) by doctor name, or list it as a small default."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L161", "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L157", "quote": "the one slot-state rule shared by the day schedule and the next 7 days"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L181", "quote": "booked: states.filter((x) => x.state === 'BOOKED').length"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L182", "quote": "free: states.filter((x) => x.state === 'FREE').length"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L177", "quote": "if (states.length === 0) return { date, available: false, booked: null, free: null };"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L74", "quote": "{d.department.status === 'INACTIVE' && ' (Inactive)'}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L115", "quote": "<Link to={`/doctors/${d.id}?date=${n.date}`}>"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/slots.ts#L42", "quote": "String(Math.floor(m / 60)).padStart(2, '0')"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:docs/PRD.md#L177", "quote": "The dashboard shows no medical history and no contact details."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:docs/PRD.md#L169", "quote": "The dashboard also lists the next 10"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/glossary.md#period", "quote": "Today, Last 7 days or Last 30 days"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/glossary.md#inactive", "quote": "kept for history but not offered for new use"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "context/glossary.md#front-desk-staff", "quote": "user acts as `staff`."}]}
+  ],
+  "questions": []
+}

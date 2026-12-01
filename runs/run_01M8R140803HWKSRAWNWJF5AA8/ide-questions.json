@@ -1,0 +1,81 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-01T05:29:05Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-12-01T05:28:58Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "List, Fully booked (proposed default)",
+            "List, show 'Finished'",
+            "Hide the doctor"
+          ],
+          "text": "Q-01: A doctor has availability today, but every slot has already passed (shift is over). The ticket lists every Active doctor 'who has availability today' and says 'Fully booked' when no free slots are left. Should such a doctor still be listed?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "Append \"(Inactive)\" (proposed default)",
+            "Name only"
+          ],
+          "text": "Q-02: The section shows the doctor's department. If that department is Inactive, should the row mark it the way the doctor page does?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "No cap, all rows (proposed default)",
+            "Cap at 10"
+          ],
+          "text": "Q-03: The ticket sets no limit on the number of rows in 'On duty today'. The dashboard's appointment list stops at 10. Should this section be capped?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_01CNYuqqjY3Na4cARC2XsCwY"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-01T05:30:06Z",
+      "answers": [
+        "A-04"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-01T05:30:06Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-04",
+          "options": [
+            "Use these meanings (proposed default)",
+            "Ask product owner"
+          ],
+          "text": "Q-04: The terms 'on duty' and 'day schedule' are not in the glossary. Use these meanings for HMS-23: 'on duty' = an Active doctor with at least one slot today in hospital time; 'day schedule' = the doctor page's per-day slot list (APT-10, slots Free/Booked/Past)?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_01NpLGRhAPf87kAhQxoESotR"
+    }
+  ],
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "ide-questions.v1"
+}
