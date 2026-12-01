@@ -1,0 +1,147 @@
+{
+  "artifact_sha256": "cf7b546ab5d9712030ea2d423abdbaff0682aec9c09e02ba0769675ad6886edd",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "name: DoctorsPage (web/src/pages/DoctorsPage.tsx)",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "directly inside the loaded-data fragment, which is where the count goes",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#claim:C7"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#claim:C10"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "path: /api/doctors",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#item:EP-1"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Yes, confirm",
+          "ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:web\"",
+          "ref": "context/generated/module-map.json#module:sample-system:web"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "adds the count paragraph and its comment (5 lines) before the table",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/impl.md#changes"
+        },
+        {
+          "quote": "\"lines_added\": 4",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/impl.checks.json#L75"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Change '(5 lines)' to '(4 lines)' in the Changes section.",
+      "text": "The Changes section says the paragraph and comment are 5 lines, but the recorded product change adds 4 lines (comment, <p> open, text expression, </p>)."
+    }
+  ],
+  "package_sha256": "13649ad4b59539206541bc0707d442fffecd6bc6cedf127737333864a4e63413",
+  "questions": [],
+  "recorded_at": "2026-12-01T10:14:04Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "Head DoctorsPage.tsx adds exactly the design's muted aria-live paragraph with '1 doctor' / `${total} doctors` inside the list.data fragment immediately before <table>; CO-2..CO-4 and EP-1 untouched as designed.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Mirrors the PatientsPage LIVE-1 pattern (class, aria-live, wording, ticket-tagged comment); reads the list total per the lists convention; no API, DB or layout conventions touched.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "One file, 4 lines added, 0 deleted per checks; no unrelated edits; build, test, lint, sast and secrets pass.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "Placing the count inside the list.data fragment hides it during first load and after a failed load (A-01); total===1 and 0 cases produce the singular and '0 doctors' wording required by S-1.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary matches the diff in content and placement, but states the change is 5 lines while the recorded diff adds 4.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.9,
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
