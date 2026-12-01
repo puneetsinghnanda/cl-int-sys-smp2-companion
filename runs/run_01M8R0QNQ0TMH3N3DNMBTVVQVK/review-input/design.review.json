@@ -1,0 +1,56 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "daa94bb1862b9b096013d14b81eae85ca3f00348bfa890aa1e26a99754ead879",
+  "package_sha256": "ef960772c4732ba73839b4ecf01fe97905c99f39c693484e4250714159dc7ff6",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "One line in the existing doctor page, reusing useAsync, the existing endpoint and the patient list pattern; no new parts."},
+    {"id": "DS-R2", "score": 5, "reason": "S-1 to S-4 and all their criteria follow from the count line inside the data block and the existing load hook; checked against the product code."},
+    {"id": "DS-R3", "score": 5, "reason": "No new or changed field. Text rule, class, aria-live value, data source and position are given exactly."},
+    {"id": "DS-R4", "score": 4, "reason": "Files and states are proven by code lines, but the key fact that total counts all matching doctors on all pages is not cited to the code that computes it."},
+    {"id": "DS-R5", "score": 5, "reason": "Both non-obvious choices (no shared component, line inside the data block) are explained with their cost."},
+    {"id": "DS-R6", "score": 5, "reason": "Short, clear and consistent; each state is mapped to its criterion."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The design says total counts every matching doctor on all pages, but C9 cites only the list response shape, which does not say that. The statement is true: the doctor count query uses the same filter clause without LIMIT; it should be cited.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/design.md#L99", "quote": "so it counts every matching doctor on all pages"},
+        {"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."},
+        {"ref": "sample-system:api/src/repositories/doctorRepo.ts#L92", "quote": "SELECT count(*) AS n FROM doctor d ${clause}"}
+      ],
+      "claim_ref": "C9",
+      "suggested_fix": "Add a claim citing sample-system:api/src/repositories/doctorRepo.ts#L92 for the count over all matching doctors."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L21", "quote": "export function PatientsPage() {"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63", "quote": "{list.data && ("}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L62", "quote": "{list.loading && !list.data && <Loading />}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L15", "quote": "setState((s) => ({ ...s, loading: true, error: undefined }));"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L19", "quote": "setState({ data: undefined, error:"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/doctors.ts#L12", "quote": "doctorsRouter.get("}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92", "quote": "total={list.data.total}"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L10", "quote": "export function useAsync<T>("}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "params.toString()"}]}
+  ],
+  "questions": []
+}
