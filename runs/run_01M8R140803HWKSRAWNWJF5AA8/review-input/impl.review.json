@@ -1,0 +1,40 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "3a69d4c5633764dba3c9c0df5dee939e010df2b63b293dd4a8b7b21c7ab36877",
+  "package_sha256": "564fde195e77e913ad484b6f3c04c4b2b1cf2c775d2a00413c6a5dc194dc4709",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 5,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1..CO-8 and EP-1 are all present in the product code with the design's signatures, fields, sort, F-1 empty-slot filter, link, Inactive marker and empty message."},
+    {"id": "IM-R2", "score": 5, "reason": "Rules in services, SQL in repositories, shared helper in api/src/lib as the code-layout convention requires; no contact fields selected; no migrations needed."},
+    {"id": "IM-R3", "score": 5, "reason": "Eight files, all named by the design; the only extra edit is the typed test fixture gaining onDuty: [], which the type change forces. 166/16 lines, gates passed."},
+    {"id": "IM-R4", "score": 5, "reason": "Empty id list short-circuits the ANY query, no-slot candidates are dropped, nextFree null when no FREE slot, empty onDuty renders the message; existing query validation unchanged."},
+    {"id": "IM-R5", "score": 5, "reason": "Summary and Changes list match the files and the code read; the collation trade-off of the TS name sort is disclosed."}
+  ],
+  "findings": [],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/slots.ts#L53", "quote": "export function slotStates("}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/slots.ts#L58", "quote": "const state: SlotState = taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE';"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L167", "quote": "const states = slotStates(blocks, slotMinutes, date, appointments, now.getTime(), tz);"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L151", "quote": "async onDuty(weekday: number): Promise<OnDutyCandidate[]>"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L125", "quote": "async occupyingBetweenForDoctors(doctorIds: number[], from: Date, to: Date)"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/appointmentRepo.ts#L129", "quote": "a.doctor_id = ANY($1::int[]) AND a.status <> 'CANCELLED'"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/dashboardService.ts#L111", "quote": "if (states.length === 0) continue;"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L148", "quote": "export interface OnDutyRow {"}, {"ref": "sample-system:api/src/services/dashboardService.ts#L33", "quote": "export interface OnDutyRow {"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L61", "quote": "<h2>On duty today</h2>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L162", "quote": "ORDER BY lower(d.full_name), d.id, b.start_time"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L12", "quote": "onDuty: [],"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L81", "quote": "r.department.status === 'INACTIVE' && ' (Inactive)'"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L79", "quote": "<Link to={`/doctors/${r.doctorId}?date=${data.today}`}>"}]}
+  ],
+  "questions": []
+}

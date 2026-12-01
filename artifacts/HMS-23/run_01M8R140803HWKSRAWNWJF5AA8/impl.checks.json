@@ -1,0 +1,145 @@
+{
+  "artifact_sha256": "3a69d4c5633764dba3c9c0df5dee939e010df2b63b293dd4a8b7b21c7ab36877",
+  "attempt": 1,
+  "finished_at": "2026-12-01T05:53:59Z",
+  "gates": [
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H1",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H2",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H3",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H4",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H5",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H6",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H7",
+      "pass": true,
+      "status": "pass"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md",
+      "sha256": "e160c118eb818e81719a7eba421ae3aa14538261e466547657f0895ca91d4473",
+      "verification_sha256": "93c19eb0ffa524aaa79039f80660536d4a0165969dd07e2c0f77d7d7e4a2bcb3"
+    },
+    {
+      "path": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md",
+      "sha256": "6ec1ea3b3af4b1a7120fd3d94f18c61ccb02a09cba5006477821496e8d0f2e0d",
+      "verification_sha256": "e7c78c9dbe4088cb362b7570205b583766369559c627fb72d3a046d8edabaaf6"
+    }
+  ],
+  "product_changes": [
+    {
+      "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
+      "diff_sha256": "3caa3cbc77eda9046a003ea0ba071d06a4d6315fac6d8a6c8e7739a8d14b4e0c",
+      "files": [
+        "api/src/lib/slots.ts",
+        "api/src/repositories/appointmentRepo.ts",
+        "api/src/repositories/doctorRepo.ts",
+        "api/src/services/dashboardService.ts",
+        "api/src/services/doctorService.ts",
+        "web/src/__tests__/DashboardPage.test.tsx",
+        "web/src/api/types.ts",
+        "web/src/pages/DashboardPage.tsx"
+      ],
+      "lines_added": 166,
+      "lines_deleted": 16,
+      "repo": "sample-system",
+      "tree_sha": "2f2392682f54841fa2542e1c97159b482877b245"
+    }
+  ],
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "checks.v1",
+  "soft": [
+    {
+      "id": "GEN-SIZE-01",
+      "pass": true
+    },
+    {
+      "id": "SC-INJ-01",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-12-01T05:49:11Z",
+  "step": "impl",
+  "tool_log_sha256": "75439e52e72fa6ba1e36b5a595e53f7fdb5cb2caf816a1a078f39204538a8db5",
+  "tsl_version": "0.1.8",
+  "verifier": {
+    "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 18890,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 73890,
+        "exit_code": 0,
+        "name": "test",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 20907,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "9300676fcee7fc85b159e9b355308d04d191436e7e96d8a93deec97410a6f27e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 68593,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "fee6a7ece67bf11f38b41abd90de4c53032fecf07245e2064afb0ff8aee75a6e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 1295,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      }
+    ]
+  }
+}
