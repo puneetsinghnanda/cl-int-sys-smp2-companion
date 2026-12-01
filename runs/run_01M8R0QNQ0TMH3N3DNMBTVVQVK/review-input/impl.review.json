@@ -1,0 +1,35 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "a86fd2ba1b1c8a0485fc06e0faa1523d1eaca427869ee53e517cbfbd3b35bea5",
+  "package_sha256": "e8b599852f9dd2510042ecd9d7af75301a648aa2bf58b1ab539bb820c7026cdf",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 5,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 is built exactly as designed: count line first in the list.data block, directly above the table, designed text rule, class and aria-live; CO-2, CO-3 and EP-1 are untouched."},
+    {"id": "IM-R2", "score": 5, "reason": "Reads total from the list response per the lists convention; markup and ticket-tagged comment mirror the patient list count."},
+    {"id": "IM-R3", "score": 5, "reason": "One file, 4 lines added, none deleted; every line is needed for the count."},
+    {"id": "IM-R4", "score": 5, "reason": "First load, reload, failure, zero and one cases all follow from the list.data guard, useAsync and the total === 1 branch; no new endpoint."},
+    {"id": "IM-R5", "score": 5, "reason": "Summary and Changes match the current file and the recorded file list: count paragraph and comment above the table, nothing else."}
+  ],
+  "findings": [],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "quote": "\"path\": \"web/src/pages/DoctorsPage.tsx\""}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "className=\"muted\" aria-live=\"polite\""}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63", "quote": "{list.data && ("}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L92", "quote": "SELECT count(*) AS n FROM doctor d"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L15", "quote": "setState((s) => ({ ...s, loading: true, error: undefined }));"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L19", "quote": "current && setState({ data: undefined, error:"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]}
+  ],
+  "questions": []
+}
