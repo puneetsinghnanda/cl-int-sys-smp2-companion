@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "the tie case has the alphabetically first doctor with the higher id;",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#summary"
+        },
+        {
+          "quote": "aaa = await newDoctor(app, 'Dr. Test Doctor Aaa', 15,",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L133"
+        },
+        {
+          "quote": "toEqual([[aaa, 12], [zed, 12], [1, 10]])",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L164"
+        },
+        {
+          "quote": "toEqual([[1, 0, null], [2, 0, null]])",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L76"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The artifact says the tie case has the alphabetically first doctor with the higher id, but Aaa is created before Zed (lower id), and the 18:00 tie is One(1)/Two(2). No test fails if ties are broken by id instead of name (REQ-12, S-4 AC2)."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "feedback.v1",
+  "step": "ut"
+}
