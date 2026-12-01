@@ -1,0 +1,61 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "41403dd2a999b24941b6a789ecbac6b1cc0ed3c8d803ce9b64087afc37c5ab6a",
+  "package_sha256": "3ddfc656f3645ac5cd9ba24c428199fc43b48baf9b540e1719a80d2186fa6076",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The diff adds one React text node rendering a numeric total inside the existing list.data fragment; no route, input, log or dependency. No real weakness in the change was missed."},
+    {"id": "SC-R2", "score": 4, "reason": "All ten claims resolve to the stated lines, but the output-encoding and error-path statements rest on impl.md and types.ts rather than on the changed render line in DoctorsPage.tsx."},
+    {"id": "SC-R3", "score": 5, "reason": "Overall risk low with no findings matches the impact of a numeric text count; pre-existing SAST hits are correctly not attributed to this change."},
+    {"id": "SC-R4", "score": 4, "reason": "No findings need fixes; the four pre-existing SAST hits are dismissed as out of scope with no follow-up direction (e.g. pinning actions to a SHA)."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives raised."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The output-encoding and error-leakage checks are not cited to the changed product code; the error-path line has no citation at all, though DoctorsPage.tsx L63-L67 proves both (count is React text inside the list.data fragment).",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/secrev.md#findings", "quote": "Error leakage: no new error path; on failure the count is not rendered and the existing error banner is used."},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}
+      ],
+      "claim_ref": "C4",
+      "suggested_fix": "Cite sample-system:web/src/pages/DoctorsPage.tsx#L63-L67 for the render and the list.data guard in the output-encoding and error-leakage checks."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "Four pre-existing SAST hits (two unpinned GitHub Actions rated HIGH CONFIDENCE, a non-literal RegExp, a log format string) are dismissed as out of scope with no follow-up note or owner.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/secrev.md#findings", "quote": "SAST hits outside the diff (C7, C8, C9), pre-existing and out of scope for HMS-41."},
+        {"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/impl/a1/sast.sarif#L209", "quote": "HIGH CONFIDENCE"}
+      ],
+      "suggested_fix": "Keep them out of HMS-41 scope but list them as pre-existing items with a fix direction (pin actions to a commit SHA, review codes.ts prefix source, use a constant log format) for a follow-up ticket."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/impl.md#L23", "quote": "files: [web/src/pages/DoctorsPage.tsx]"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#claim:C6", "quote": "The doctor list page already reads `list.data.total` for its pagination."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L9", "quote": "total: number;"}, {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/impl/a1/sast.sarif#L78", "quote": "/src/api/src/lib/codes.ts"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/impl/a1/sast.sarif#L107", "quote": "/src/api/src/middleware/errorHandler.ts"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/impl/a1/sast.sarif#L20", "quote": "/src/.github/workflows/ci.yml"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/impl/a1/secrets.sarif#L14", "quote": "\"results\": [],"}]}
+  ],
+  "questions": []
+}
