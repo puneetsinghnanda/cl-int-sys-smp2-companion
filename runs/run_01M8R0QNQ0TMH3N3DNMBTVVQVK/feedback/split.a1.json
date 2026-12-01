@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Given the count reads \"25 doctors\" and the response to a new search has not arrived, when the",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L131"
+        },
+        {
+          "quote": "Given at least one doctor matches, when the list shows, then its search, filters, columns, rows",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L146"
+        },
+        {
+          "quote": "The rest of the doctor list is unchanged.",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-7"
+        },
+        {
+          "quote": "{list.loading && !list.data && <Loading />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L62"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The first-load partition of REQ-7 and REQ-1 is missing: the page shows a loading message before any data, yet no AC sets up a pending first request. A default of 0 that shows \"0 doctors\" while loading, or a lost loading message, passes every successful-load AC."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
+  "schema": "feedback.v1",
+  "step": "split"
+}
