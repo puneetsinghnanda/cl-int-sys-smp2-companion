@@ -1,0 +1,48 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "step": "split",
+  "attempt": 1,
+  "artifact_sha256": "1f38d402c4412bf033b45a421061313542e5bf7db7d2e48c4bb9a003f1fa41c7",
+  "package_sha256": "41824e1ac24f1c0e0e0f0b0cba25503dccc43ecfc47f617b65725f10cacb9354",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
+  },
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "SS-R1", "score": 5, "reason": "All ten known REQs (REQ-1..REQ-10) are traced by S-1..S-4; no assumed or unknown REQs exist in the intent."},
+    {"id": "SS-R2", "score": 4, "reason": "Stories are small and independent; S-1 groups total, singular/plural wording and load/error visibility, which is one user outcome but slightly broad."},
+    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then; S-1 AC1 discriminates total vs rows on page, AC2/AC3 cover 1 and 0, AC4/AC5 cover load and error. S-2 AC3/AC4 give no concrete expected count."},
+    {"id": "SS-R4", "score": 5, "reason": "Values 25, 1 and 0 doctors come from REQ-2/REQ-3; style and aria-live values come from cited PatientsPage.tsx#L54. No invented limits."},
+    {"id": "SS-R5", "score": 5, "reason": "Clear, consistent terms (count, doctor list, patient list); titles are user-facing and body mirrors front matter."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-2 AC3 and AC4 state no concrete data or expected count text (e.g. how many Inactive doctors, which exact text), so the tester must derive the expected value; weaker than the numeric ACs in S-1.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/split.md#item:S-2", "quote": "then the count shows the number of Inactive doctors only, not the number of all doctors"},
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/split.md#item:S-2", "quote": "then the count shows the total of doctors matching both filters together"}
+      ],
+      "suggested_fix": "Give concrete Givens, e.g. 'Given 25 doctors of which 3 are Inactive ... then the count reads 3 doctors'."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/ide-answers.md#a-01", "quote": "answer: Yes, confirm"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91", "quote": "<p className=\"muted\">No doctors match.</p>"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L58", "quote": "<option value=\"INACTIVE\">Inactive</option>"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L21", "quote": "departmentId: params.get('departmentId') ?? ''"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L62", "quote": "{list.loading && !list.data && <Loading />}"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61", "quote": "{list.error && <ErrorBanner message={list.error} />}"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22", "quote": "specializationId: params.get('specializationId') ?? ''"}]}
+  ],
+  "questions": []
+}
