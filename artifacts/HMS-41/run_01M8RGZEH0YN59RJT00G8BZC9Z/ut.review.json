@@ -1,11 +1,164 @@
 {
-  "artifact_sha256": "d103ce90958c4e6eac7b71e774fee55199a267f4ffc0cedaaa3d64e26399ca9d",
-  "attempt": 1,
-  "claims_checked": [],
-  "findings": [],
-  "package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_sha256": "46c40a995301170b7cd7d4feabbbd689b4318ea5813ab46c6a0c5c82a16a80b5",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L366"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script)",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/pages/DoctorsPage.tsx]",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/impl.md#L23"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "PatientsPage match count (LIVE-1)",
+          "ref": "context/generated/test-layout.json#L388"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Yes, confirm",
+          "ref": "runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-live=\"polite\">Loading…</p>",
+          "ref": "sample-system:web/src/components/Loading.tsx#L2"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "page: params.get('page') ?? '1',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L24"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "<MemoryRouter initialEntries={[entry]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L112"
+        },
+        {
+          "quote": "<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L221"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Let renderAt accept the children to render, and reuse it in the patient-comparison test.",
+      "text": "Duplicate setup code: the MemoryRouter with the same future flags is written out three times (renderPage, renderAt, and inline in the REQ-5/REQ-6 test) instead of one shared helper."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "Typecheck and lint pass locally.",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/ut.md#summary"
+        },
+        {
+          "quote": "\"name\": \"lint\",",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/ut.checks.json#L118"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Drop the local result, or point to the verifier's build and lint steps in checks.json.",
+      "text": "The summary says typecheck and lint pass locally. That is self-reported. The verifier has no separate typecheck step, so only the verifier's build and lint results count as evidence."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "New requirements get new IDs and tests.",
+          "ref": "context/test-strategy.md#requirement-ids"
+        },
+        {
+          "quote": "it('HMS-41 REQ-1: on the second page the count is the total over all pages",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L120"
+        }
+      ],
+      "claim_ref": "C3",
+      "id": "F-3",
+      "severity": "minor",
+      "text": "Test naming: the strategy asks for names that start with a PRD requirement ID and says new requirements get new IDs. The new tests start with the ticket key and a ticket-local REQ-n, following the HMS-6 tests rather than a DOC-n ID."
+    }
+  ],
+  "package_sha256": "695e8a3dfaeb8b30957ff0ae51250d07f61ae5b0371c9f9176c6be7afa81e878",
   "questions": [],
-  "recorded_at": "2026-12-01T10:17:08Z",
+  "recorded_at": "2026-12-01T10:22:07Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -13,11 +166,36 @@
     "skill": "review",
     "version": "0.1.8"
   },
-  "rubric_items": [],
-  "rubric_score": null,
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "The one changed path (count paragraph in DoctorsPage) is tested for total over pages, 1/0/many wording, loading, error, every filter, page reset, style/live region and placement. REQ-8/9 are API/db only and explained in U-1.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check rendered text, negatives (no '5 doctors', no '1 doctors'), request params (page=1), DOM order, element identity and focus. The data tells right from wrong.",
+      "score": 5
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Covers pending first load, 500 error, zero matches, singular, second-page total, and page reset on a new search.",
+      "score": 5
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest, jsdom and Testing Library in the existing web/src/__tests__ file, as the strategy says. Minor points: names use ticket-local REQ ids, and the router setup is repeated.",
+      "score": 4
+    },
+    {
+      "id": "UT-R5",
+      "reason": "Gives no coverage figures and defers results to the verifier, which passed the tests and skipped coverage. It does say 'Typecheck and lint pass locally', which is self-reported, not verifier evidence.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.75,
   "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
   "schema": "review.v1",
-  "status": "could_not_review",
-  "status_reason": "not reviewed: gate H3 failed",
+  "status": "ok",
   "step": "ut"
 }
