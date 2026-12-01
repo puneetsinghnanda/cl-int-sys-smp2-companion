@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8R0QNQ0TMH3N3DNMBTVVQVK
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.6.0
 inputs:
   - path: artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md
@@ -41,6 +41,9 @@ known: [S-1, S-2, S-3, S-4]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-3 AC5 now covers the first load: the same loading message as before and no count."
 stories:
   - id: S-1
     title: See the total above the doctor table
@@ -58,12 +61,12 @@ stories:
         text: "Given 25 doctors of which the 25th is Inactive and the status filter is not set, when the list shows, then the Inactive doctor is counted and the count reads \"25 doctors\"."
   - id: S-2
     title: The count follows the search and each filter
-    trace: [REQ-4]
+    trace: [REQ-1, REQ-4]
     acceptance_criteria:
       - id: AC1
         text: "Given the second page of 25 doctors shows \"25 doctors\", when a search that matches 1 doctor is typed, then the count changes to \"1 doctor\"."
       - id: AC2
-        text: "Given 25 doctors of which 12 are in one department, when that department is chosen, then the count changes to \"12 doctors\"."
+        text: "Given 25 doctors, a search matching the 1st to the 12th, so the count reads \"12 doctors\", and a department holding the 12th to the 25th, so only the 12th meets both, when that department is also chosen, then the count changes to \"1 doctor\"."
       - id: AC3
         text: "Given 25 doctors of which none has one specialization, when that specialization is chosen, then the count changes to \"0 doctors\"."
       - id: AC4
@@ -72,16 +75,18 @@ stories:
         text: "Given a search that matches 1 doctor of 25 shows \"1 doctor\", when the search text is cleared, then the count changes back to \"25 doctors\"."
   - id: S-3
     title: The count while loading and after a failure
-    trace: [REQ-10, REQ-11]
+    trace: [REQ-1, REQ-7, REQ-10, REQ-11]
     acceptance_criteria:
       - id: AC1
         text: "Given the count reads \"25 doctors\" and the response to a new search has not arrived, when the page is viewed, then the count still reads \"25 doctors\"."
       - id: AC2
-        text: "Given the response to that new search, with 1 matching doctor, was pending, when it arrives, then \"1 doctor\" replaces the previous count."
+        text: "Given the count reads \"25 doctors\" and the response to a new search with 1 matching doctor is pending, when it arrives, then \"1 doctor\" replaces \"25 doctors\"."
       - id: AC3
         text: "Given the first doctor list request fails, when the page shows, then the error is shown and no count is shown."
       - id: AC4
-        text: "Given the count reads \"25 doctors\", when the request after a filter change fails, then the error is shown and the count \"25 doctors\" is no longer shown."
+        text: "Given the count reads \"25 doctors\", when the request after a filter change fails, then the error is shown and no count is shown."
+      - id: AC5
+        text: "Given the first doctor list request has not been answered, when the page shows, then the loading message is the same as before this change and no count, such as \"0 doctors\", is shown."
   - id: S-4
     title: Same look and announcement, nothing else changed
     trace: [REQ-5, REQ-6, REQ-7, REQ-8, REQ-9]
@@ -113,11 +118,12 @@ Traces: REQ-1, REQ-2, REQ-3
   shows, then the Inactive doctor is counted and the count reads "25 doctors".
 
 ### S-2 The count follows the search and each filter
-Traces: REQ-4
+Traces: REQ-1, REQ-4
 - AC1: Given the second page of 25 doctors shows "25 doctors", when a search that matches 1 doctor is
   typed, then the count changes to "1 doctor".
-- AC2: Given 25 doctors of which 12 are in one department, when that department is chosen, then the
-  count changes to "12 doctors".
+- AC2: Given 25 doctors, a search matching the 1st to the 12th, so the count reads "12 doctors", and a
+  department holding the 12th to the 25th, so only the 12th meets both, when that department is also
+  chosen, then the count changes to "1 doctor".
 - AC3: Given 25 doctors of which none has one specialization, when that specialization is chosen, then
   the count changes to "0 doctors".
 - AC4: Given 25 doctors of which the 25th is Inactive, so 24 are Active, when the status filter is set
@@ -127,15 +133,18 @@ Traces: REQ-4
   then the count changes back to "25 doctors".
 
 ### S-3 The count while loading and after a failure
-Traces: REQ-10, REQ-11
+Traces: REQ-1, REQ-7, REQ-10, REQ-11
 - AC1: Given the count reads "25 doctors" and the response to a new search has not arrived, when the
   page is viewed, then the count still reads "25 doctors".
-- AC2: Given the response to that new search, with 1 matching doctor, was pending, when it arrives,
-  then "1 doctor" replaces the previous count.
+- AC2: Given the count reads "25 doctors" and the response to a new search with 1 matching doctor is
+  pending, when it arrives, then "1 doctor" replaces "25 doctors".
 - AC3: Given the first doctor list request fails, when the page shows, then the error is shown and no
   count is shown.
 - AC4: Given the count reads "25 doctors", when the request after a filter change fails, then the
-  error is shown and the count "25 doctors" is no longer shown.
+  error is shown and no count is shown.
+- AC5: Given the first doctor list request has not been answered, when the page shows, then the loading
+  message is the same as before this change and no count, such as "0 doctors", is shown.
+- Resolves F-1: S-3 AC5 now covers the first load: the same loading message as before and no count.
 
 ### S-4 Same look and announcement, nothing else changed
 Traces: REQ-5, REQ-6, REQ-7, REQ-8, REQ-9
@@ -152,8 +161,8 @@ Traces: REQ-5, REQ-6, REQ-7, REQ-8, REQ-9
 
 ## Known
 - S-1: built only from known requirements REQ-1, REQ-2 and REQ-3.
-- S-2: built only from known requirement REQ-4.
-- S-3: built only from known requirements REQ-10 and REQ-11, both confirmed by the user.
+- S-2: built only from known requirements REQ-1 and REQ-4.
+- S-3: built only from known requirements REQ-1, REQ-7, REQ-10 and REQ-11; the user confirmed REQ-10 and REQ-11.
 - S-4: built only from known requirements REQ-5 to REQ-9.
 
 ## Assumed

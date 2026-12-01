@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "8ab45517a48ba014b2e73b7dc55016590e15e6abb64cd2dfe54fa8b478ec0ecd",
-  "package_sha256": "f34f6079526faca427d774ff0a46c987d32c4d16a267b35bc8dce2476436effa",
+  "attempt": 2,
+  "artifact_sha256": "2921962ec485c095dcaf9637c74b097efac78076513435e86ef69a7363b5ada5",
+  "package_sha256": "5af4a47bd045f2d87ec00381591cd6b22c9f138e7fbd1f9b5a80b1ae30e3b5f8",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,70 +12,57 @@
     "version": "0.1.8",
     "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
   },
-  "rubric_score": 4.05,
+  "rubric_score": 4.45,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All of REQ-1 to REQ-11 are traced by a story and each has at least one criterion."},
-    {"id": "SS-R2", "score": 4, "reason": "S-1 to S-3 each deliver one outcome; S-4 bundles style, announcement, unchanged page and unchanged API and database."},
-    {"id": "SS-R3", "score": 3, "reason": "Page, filter, Inactive and failure cases discriminate well, but the first-load partition is missing and S-3 AC4 allows a different count after a failure."},
-    {"id": "SS-R4", "score": 4, "reason": "25, 20, 1 and 0 come from the intent and 24 is derived inline; 12 doctors in one department has no stated source or derivation."},
-    {"id": "SS-R5", "score": 4, "reason": "Clear, consistent terms; S-3 AC2 depends on AC1, and S-2 AC4 holds two When/Then pairs."}
+    {"id": "SS-R1", "score": 5, "reason": "REQ-1 to REQ-11 are each traced by a story and covered by at least one criterion."},
+    {"id": "SS-R2", "score": 4, "reason": "S-1 to S-3 each hold one outcome; S-4 still bundles style, announcement, unchanged list and unchanged API and database."},
+    {"id": "SS-R3", "score": 4, "reason": "Page 2, Inactive, combined search and filter, first load and failure discriminate well; REQ-11 is only exercised for a search change, not a filter change."},
+    {"id": "SS-R4", "score": 5, "reason": "25, 20, 1 and 0 come from the intent; 12, 24 and the combined 1 are derived inline from the stated data."},
+    {"id": "SS-R5", "score": 4, "reason": "Clear, consistent terms; S-2 AC3 wording is ambiguous and S-2 AC4 holds two When/Then pairs."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "The first-load partition of REQ-7 and REQ-1 is missing: the page shows a loading message before any data, yet no AC sets up a pending first request. A default of 0 that shows \"0 doctors\" while loading, or a lost loading message, passes every successful-load AC.",
+      "severity": "minor",
+      "category": "style",
+      "text": "Prior F-5 remains: S-4 bundles style, screen-reader announcement, unchanged list and unchanged API and database, and its title is not a user-facing outcome.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L131", "quote": "Given the count reads \"25 doctors\" and the response to a new search has not arrived, when the"},
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L146", "quote": "Given at least one doctor matches, when the list shows, then its search, filters, columns, rows"},
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-7", "quote": "The rest of the doctor list is unchanged."},
-        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L62", "quote": "{list.loading && !list.data && <Loading />}"}
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L149", "quote": "S-4 Same look and announcement, nothing else changed"},
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L150", "quote": "Traces: REQ-5, REQ-6, REQ-7, REQ-8, REQ-9"}
       ],
-      "suggested_fix": "Add an AC: given the first doctor list request has not been answered, when the page shows, then the loading message is the same as before this change and no total such as \"0 doctors\" is shown."
+      "suggested_fix": "Split into one story for look and announcement and one for the unchanged list, or retitle S-4 for the user."
     },
     {
       "id": "F-2",
       "severity": "minor",
-      "category": "correctness",
-      "text": "S-3 AC4 only says the count \"25 doctors\" is no longer shown. REQ-10 says no count, so a failed filter request that shows \"0 doctors\" passes this AC; only the first-request AC3 states no count.",
+      "category": "completeness",
+      "text": "REQ-11 keeps the previous count after a search or filter change, but S-3 AC1 and AC2 only set up a pending search. No AC has a pending filter change.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L138", "quote": "error is shown and the count \"25 doctors\" is no longer shown."},
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-10", "quote": "the page shows the error and no count."}
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L137", "quote": "the response to a new search has not arrived"},
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-11", "quote": "While new results load after a search or filter change"}
       ],
-      "suggested_fix": "End S-3 AC4 with: then the error is shown and no count is shown."
+      "suggested_fix": "Make S-3 AC2 a pending filter change, or add an AC for it."
     },
     {
       "id": "F-3",
       "severity": "minor",
-      "category": "completeness",
-      "text": "REQ-1 counts doctors matching the search and filters together, but every S-2 AC applies only one of them. No AC has a search and a filter active at once.",
+      "category": "style",
+      "text": "S-2 AC3 says none of the 25 doctors \"has one specialization\", which can be read as no doctor having exactly one, against claim C6 that a doctor has one specialization.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L119", "quote": "Given 25 doctors of which 12 are in one department, when that department is chosen, then the"},
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-1", "quote": "match the current search and filters"}
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L127", "quote": "Given 25 doctors of which none has one specialization"},
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#claim:C6", "quote": "A doctor has `one specialization` and one department."}
       ],
-      "suggested_fix": "Add one S-2 AC where a search is active and a filter is then chosen, with a total that differs from either alone."
+      "suggested_fix": "Given 25 doctors and a specialization that no doctor has, when that specialization is chosen, then the count changes to \"0 doctors\"."
     },
     {
       "id": "F-4",
       "severity": "minor",
       "category": "style",
-      "text": "S-3 AC2 is not self-contained: its Given refers to \"that new search\" of AC1 and does not state the count shown before the response arrives.",
+      "text": "S-2 AC4 holds two When/Then pairs, so one criterion checks two filter changes.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L133", "quote": "Given the response to that new search, with 1 matching doctor, was pending, when it arrives,"}
+        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L130", "quote": "when it is set to Inactive, then it changes to"}
       ],
-      "suggested_fix": "Given the count reads \"25 doctors\" and the response to a new search with 1 matching doctor is pending, when it arrives, then \"1 doctor\" replaces \"25 doctors\"."
-    },
-    {
-      "id": "F-5",
-      "severity": "minor",
-      "category": "style",
-      "text": "S-4 bundles style, screen-reader announcement, unchanged list and unchanged API and database in one story, and its title is not phrased as a user-facing outcome.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L140", "quote": "S-4 Same look and announcement, nothing else changed"},
-        {"ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/split.md#L141", "quote": "Traces: REQ-5, REQ-6, REQ-7, REQ-8, REQ-9"}
-      ],
-      "suggested_fix": "Split into one story for look and announcement and one for the unchanged list, or retitle S-4 for the user."
+      "suggested_fix": "Split AC4 into one AC for Active and one for Inactive."
     }
   ],
   "claims_checked": [
