@@ -1,0 +1,69 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "f18be653faf1f933e29c97edc813ab04819cae433a327152312f5714debbfbba",
+  "package_sha256": "0b708c81426e73aba6fef05ebb6507701b3d057e25d033816ecb0236584756bb",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 5, "reason": "Single change inside existing DoctorsPage in module web, reusing useAsync, api.doctorsWithToday and the existing GET /api/doctors total; respects the client.ts-only rule. No new parts."},
+    {"id": "DS-R2", "score": 5, "reason": "Every story and AC maps to the change: total over pages, 1/0 wording, absent on load/error (A-01), refetch on filter/search with page reset, muted + aria-live polite, rest untouched."},
+    {"id": "DS-R3", "score": 5, "reason": "No field added or changed; the one field used (total) has name, type, nullability, format and example, and the exact JSX and wording are given so ACs can test it."},
+    {"id": "DS-R4", "score": 4, "reason": "All choices cited and A-01 reused correctly; two citation gaps: C5 type proof sits on client.ts L61 not L60, and the filtered-total semantics of EP-1 rest only on conventions#lists."},
+    {"id": "DS-R5", "score": 5, "reason": "Trade-offs cover inline vs shared component, count during refetch, and no locale grouping, each with a reason."},
+    {"id": "DS-R6", "score": 5, "reason": "Short, consistent ids, clear story mapping and known list."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C5 says doctorsWithToday is typed as a page of DoctorListRow but cites client.ts#L60; the Page<DoctorListRow> type is on line 61, so the cited line does not show the type.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#claim:C5", "quote": "typed as a page of DoctorListRow"},
+        {"ref": "sample-system:web/src/api/client.ts#L61", "quote": "send<Page<DoctorListRow>>"}
+      ],
+      "claim_ref": "C5",
+      "suggested_fix": "Cite sample-system:web/src/api/client.ts#L60-L61."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "EP-1 total format (count matching q, departmentId, specializationId and status over all pages) is known only via conventions#lists, which states the shape, not the filter semantics. It is true per doctorRepo but not cited.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/design.md#item:EP-1", "quote": "count of all doctors matching q, departmentId, specializationId and status, over all pages"},
+        {"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."},
+        {"ref": "sample-system:api/src/repositories/doctorRepo.ts#L92", "quote": "SELECT count(*) AS n FROM doctor d ${clause}"}
+      ],
+      "suggested_fix": "Add sample-system:api/src/repositories/doctorRepo.ts#L84-L92 to EP-1 cites."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L62", "quote": "\"id\": \"module:sample-system:web\","}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L106-L112", "quote": "\"path\": \"api/src/routes/doctors.ts\","}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L60-L61", "quote": "send<Page<DoctorListRow>>"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92", "quote": "total={list.data.total}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63-L65", "quote": "{list.data && ("}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63", "quote": "{list.data && ("}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1 ? '1 patient'"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L9", "quote": "ignores results that arrive after a newer request"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L19", "quote": "current && setState({ data: undefined"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters), params.toString()"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32", "quote": "if (key !== 'page') next.delete('page');"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L21", "quote": "export function PatientsPage() {"}]}
+  ],
+  "questions": []
+}
