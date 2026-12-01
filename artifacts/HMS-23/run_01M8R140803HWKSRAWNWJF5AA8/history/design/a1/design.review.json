@@ -1,0 +1,341 @@
+{
+  "artifact_sha256": "589da1230eb6e88e192c06ef80d2914138922029679f9f00ea0847e695410e8e",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "send<Dashboard>(`/api/dashboard${query({ period })}`)",
+          "ref": "sample-system:web/src/api/client.ts#L49"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface Dashboard {",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L13"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export class DashboardService {",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L29"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface Dashboard {",
+          "ref": "sample-system:web/src/api/types.ts#L138"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function DashboardPage() {",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L17"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "the one slot-state rule shared by the day schedule and the next 7 days",
+          "ref": "sample-system:api/src/services/doctorService.ts#L157"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'",
+          "ref": "sample-system:api/src/services/doctorService.ts#L161"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Slots of one hospital-local day as UTC instants.",
+          "ref": "sample-system:api/src/lib/slots.ts#L38"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "String(Math.floor(m / 60)).padStart(2, '0')",
+          "ref": "sample-system:api/src/lib/slots.ts#L42"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Appointments of one doctor that overlap [from, to), except cancelled ones.",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L113"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "a.status <> 'CANCELLED' AND a.starts_at < $3 AND a.ends_at > $2",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L117"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export class DoctorRepo {",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L74"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "dp.name AS department_name, dp.status AS department_status",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L24"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "phone: r.phone,",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L36"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ORDER BY lower(d.full_name), d.id",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L94"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "today: string;",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L14"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const urlDate = validDay(searchParams.get('date'));",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L30"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.department.status === 'INACTIVE' && ' (Inactive)'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L74"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "dashboard: (period: Period) =>",
+          "ref": "sample-system:web/src/api/client.ts#L49"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "(`HOSPITAL_TZ`, default Asia/Kolkata)",
+          "ref": "context/architecture.md#time-and-slots"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "services hold the rules and",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Add onDuty to GET /api/dashboard (proposed default)",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: nextFree \"HH:MM\" local (proposed default)",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-06"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "returns Active doctors with at least one block on that weekday",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md#components"
+        },
+        {
+          "quote": "who has at least one slot today in the hospital time zone",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#item:REQ-2"
+        },
+        {
+          "quote": "for (let m = from; m + slotMinutes <= to; m += slotMinutes) starts.push(m);",
+          "ref": "sample-system:api/src/lib/slots.ts#L15"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "In CO-5, drop doctors for whom daySlots returns no slot today, and state the rule (on duty = daySlots non-empty) in the Overview.",
+      "text": "On duty means at least one slot today (REQ-2, A-04). CO-3 and the Overview select doctors with a block on the weekday. A block shorter than slotMinutes yields no slots, so such a doctor is listed with 0/0 'Fully booked' instead of omitted (S-1 AC4)."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The doctor page reads the day schedule's date from `?date=`.",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md#claim:C17"
+        },
+        {
+          "quote": "const urlDate = validDay(searchParams.get('date'));",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L30"
+        }
+      ],
+      "claim_ref": "C17",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Cite sample-system:web/src/pages/DoctorDetailPage.tsx#L30 for C17.",
+      "text": "C17 says the doctor page reads ?date=, but it cites L115, a Next 7 days Link that writes ?date=. The read is at L30."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "then `lower(doctorName)` as in the doctor lists",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md#overview"
+        },
+        {
+          "quote": "ORDER BY lower(d.full_name), d.id",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L94"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Name the comparator (e.g. toLowerCase() with < comparison, or ORDER BY in CO-3 SQL then stable sort by free).",
+      "text": "The sort is done in DashboardService after counting, yet it is described as lower(doctorName) 'as in the doctor lists', which is SQL ORDER BY. The JS comparator is not specified, so S-4 AC2 ordering may differ from the doctor list."
+    }
+  ],
+  "package_sha256": "0b98b21b161ac686c3c3c53a65540b0be34c21d55cf8e68ab3a152a2c380a413",
+  "questions": [],
+  "recorded_at": "2026-12-01T05:41:25Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Extends the existing GET /api/dashboard, DashboardService, DoctorRepo, AppointmentRepo and lib/slots. It follows the route/service/repo layering and adds no new infrastructure.",
+      "score": 5
+    },
+    {
+      "id": "DS-R2",
+      "reason": "Every story is mapped to components. But CO-3 selects doctors by block, not by slot, so a block shorter than the slot length lists a doctor who is not on duty (REQ-2, S-1 AC4).",
+      "score": 4
+    },
+    {
+      "id": "DS-R3",
+      "reason": "Every onDuty field has a type, nullability, format and example. The name tie-break comparator (lower() in JS vs SQL collation) and the shape CO-3 returns are not pinned down.",
+      "score": 4
+    },
+    {
+      "id": "DS-R4",
+      "reason": "Choices are cited or decided by A-05/A-06, and the cites were verified in code. C17 cites a Link that writes ?date=, not the line that reads it.",
+      "score": 4
+    },
+    {
+      "id": "DS-R5",
+      "reason": "Trade-offs are stated for the slotStates refactor, the two-query fetch, server-side sort and recomputing on a period change.",
+      "score": 5
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear, consistent and well structured.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.4,
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}

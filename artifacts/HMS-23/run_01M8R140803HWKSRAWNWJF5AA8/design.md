@@ -2,7 +2,7 @@
 schema: design.v1
 run_id: run_01M8R140803HWKSRAWNWJF5AA8
 step: design
-attempt: 1
+attempt: 2
 skill: design@1.10.0
 inputs:
   - path: artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/split.md
@@ -89,6 +89,15 @@ claims:
   - id: C23
     text: "The next free slot is returned as `HH:MM` hospital-local, null when Fully booked."
     cites: ["runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-06"]
+  - id: C24
+    text: "A slot must end inside its block (`m + slotMinutes <= to`), so a block shorter than the slot length yields no slots."
+    cites: ["sample-system:api/src/lib/slots.ts#L15"]
+  - id: C25
+    text: "On duty means an Active doctor with at least one `slot today` in hospital time."
+    cites: ["artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/req.md#item:REQ-2", "runs/run_01M8R140803HWKSRAWNWJF5AA8/ide-answers.md#a-04"]
+resolves:
+  - id: F-1
+    how: "DashboardService keeps only doctors whose daySlots for today is not empty, so a block shorter than the slot length lists no row."
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20, REQ-21]
 known: [CO-1, CO-2, CO-3, CO-4, CO-5, CO-6, CO-7, CO-8, EP-1]
 assumed: []
@@ -173,11 +182,16 @@ The counts must match the doctor's day schedule (REQ-8). So the private slot-sta
 The day schedule, Next 7 days and the dashboard then all call that one helper (CO-2, CO-5).
 Trade-off: a small refactor of tested code, in exchange for one rule that cannot drift.
 
-For each Active doctor with an availability block on today's hospital-local weekday (C20),
-`DashboardService` does three things:
+CO-3 fetches the Active doctors with an availability block on today's hospital-local weekday
+(C20). That is only a candidate list: on duty means at least one slot today (C25), and a block
+shorter than the slot length yields no slots (C24). For each candidate, `DashboardService` does
+three things:
 1. It cuts today into slots with `daySlots` (C8).
 2. It marks each slot with `slotStates`, using the doctor's non-cancelled appointments today (C10).
 3. It counts BOOKED and FREE, and takes the label of the first FREE slot as `nextFree` (C9, A-06).
+
+Resolves F-1: DashboardService keeps only doctors whose daySlots for today is not empty, so a block shorter than the slot length lists no row.
+Trade-off: the filter runs in the service rather than in SQL, because the slot grid is computed in TypeScript.
 
 A slot whose start is at or before now is PAST, so it is never free. The next free slot therefore
 starts strictly after now (C7, REQ-9, REQ-10). A doctor with slots today is listed even when they
@@ -200,9 +214,9 @@ stay the same; this is the trade-off accepted in A-05. Nothing in the existing t
 ## Components
 - CO-1 (changed) `api/src/lib/slots.ts`: export `slotStates(blocks, slotMinutes, date, appointments, now, tz)`. It returns each slot with state FREE, BOOKED or PAST, moved unchanged from `DoctorService` (C6, C7, C8).
 - CO-2 (changed) `DoctorService`: `schedule` and `nextSevenDays` call CO-1; their behaviour is unchanged.
-- CO-3 (changed) `DoctorRepo.onDuty(weekday)`: returns Active doctors with at least one block on that weekday, each with id, full name, department name and status (C13), slot length and blocks. It does not select phone or email (C14).
+- CO-3 (changed) `DoctorRepo.onDuty(weekday)`: returns the candidates, meaning Active doctors with at least one block on that weekday; CO-5 then drops any candidate with no slots today (F-1). Each candidate comes with id, full name, department name and status (C13), slot length and blocks. It does not select phone or email (C14).
 - CO-4 (changed) `AppointmentRepo.occupyingBetweenForDoctors(ids, from, to)`: the filter of `occupyingBetween` (status not CANCELLED, overlapping the window) for a list of doctor ids (C10, C11).
-- CO-5 (changed) `DashboardService.get`: builds `onDuty` with today's bounds in `HOSPITAL_TZ`, `daySlots`, `slotStates`, the counts, `nextFree` and the sort (C3).
+- CO-5 (changed) `DashboardService.get`: builds `onDuty` with today's bounds in `HOSPITAL_TZ`, `daySlots`, `slotStates`, the counts, `nextFree` and the sort (C3). It keeps only candidates whose `daySlots` for today is not empty (C24, C25).
 - CO-6 (changed) api `Dashboard` type: adds `onDuty` and an `OnDutyRow` interface in the same file (C2).
 - CO-7 (changed) web `Dashboard` type: adds the same `onDuty` and `OnDutyRow` (C4).
 - CO-8 (changed) `DashboardPage`, `<h2>On duty today</h2>` below the tiles and above "Next appointments" (C5):

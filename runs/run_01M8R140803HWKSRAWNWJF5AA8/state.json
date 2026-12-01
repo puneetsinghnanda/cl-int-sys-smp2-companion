@@ -9,17 +9,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 1,
+    "attempt": 2,
     "driver": "skill",
     "session_id": "02d0b4d7-6a47-48cc-b53f-be70f7426cbc",
-    "started_at": "2026-12-01T05:39:27Z",
+    "started_at": "2026-12-01T05:43:10Z",
     "step": "design"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-01T05:41:27Z",
+  "heartbeat_at": "2026-12-01T05:44:31Z",
   "owner": "key_01M4ZAT978AW7WH5Y2GHCA6J7Y",
   "owner_pseudonym": "eng-3c51",
   "pack": {
@@ -57,7 +57,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 23,
+  "rev": 28,
   "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -163,7 +163,7 @@
       "attempts": [
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md",
+          "artifact": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/history/design/a1/design.md",
           "artifact_sha256": "589da1230eb6e88e192c06ef80d2914138922029679f9f00ea0847e695410e8e",
           "band": "High",
           "cause": "first",
@@ -199,11 +199,54 @@
           },
           "n": 1,
           "outcome": "RETRY",
-          "record": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.verification.json",
+          "record": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/history/design/a1/design.verification.json",
           "skill": "design@1.10.0",
           "skill_started_at": "2026-12-01T05:35:58Z",
           "started_at": "2026-12-01T05:35:51Z",
           "write_rejects": 8
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.md",
+          "artifact_sha256": "e160c118eb818e81719a7eba421ae3aa14538261e466547657f0895ca91d4473",
+          "band": "High",
+          "cause": "retry_review",
+          "decided_at": "2026-12-01T05:44:30Z",
+          "feedback": "runs/run_01M8R140803HWKSRAWNWJF5AA8/feedback/design.a1.json",
+          "inputs": [
+            {
+              "name": "stories",
+              "sha256": "6ec1ea3b3af4b1a7120fd3d94f18c61ccb02a09cba5006477821496e8d0f2e0d",
+              "step": "split"
+            },
+            {
+              "name": "intent",
+              "sha256": "8f285998d614b1c0f9fb0feebbba801f60fe87cc0781b1abffcd9beb6206c92c",
+              "step": "req"
+            }
+          ],
+          "metrics": {
+            "active_ms": 175000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 1600121,
+              "cache_write": 61935,
+              "calls": 15,
+              "input": 34,
+              "output": 8164,
+              "subagent_calls": 6
+            },
+            "wait_s": 0
+          },
+          "n": 2,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/design.verification.json",
+          "skill": "design@1.10.0",
+          "skill_started_at": "2026-12-01T05:41:45Z",
+          "started_at": "2026-12-01T05:41:35Z"
         }
       ],
       "budget_used": {
@@ -214,7 +257,7 @@
       },
       "id": "design",
       "kind": "skill",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -261,7 +304,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-23",
-  "updated_at": "2026-12-01T05:41:27Z",
+  "updated_at": "2026-12-01T05:44:31Z",
   "workflow": "brownfield-small@1.0.0",
   "workflow_sha256": "7aaa0d7d7375f9a64a0eebe5d8173b8d1e4d63214d650a446e61fdc1b7828c97"
 }
