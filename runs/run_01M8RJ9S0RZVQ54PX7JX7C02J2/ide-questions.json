@@ -1,0 +1,82 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-01T10:28:35Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-12-01T10:28:35Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "List them (proposed default)",
+            "Hide once shift is over",
+            "List, but say \"Finished for today\""
+          ],
+          "text": "Q-01: A doctor can have availability today whose slots have all passed (e.g. a morning-only shift, seen in the afternoon). Should the \"On duty today\" section still list them (free 0, shown as \"Fully booked\")?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "No cap (proposed default)",
+            "Cap at 20 rows",
+            "Cap at 10 rows"
+          ],
+          "text": "Q-02: Should the \"On duty today\" section cap the number of rows?"
+        },
+        {
+          "blocking": true,
+          "id": "REQ-17",
+          "options": [
+            "Yes, confirm",
+            "No, name only"
+          ],
+          "text": "REQ-17: I assumed the department name gets \"(Inactive)\" appended when the department is Inactive, because the doctor page does that (sample-system:web/src/pages/DoctorDetailPage.tsx#L74). Is that right?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_01Jvd1MW9upobDVpbabxzrUg"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-01T10:28:57Z",
+      "answers": [
+        "A-04"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-01T10:28:57Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "Yes, use that (proposed default)",
+            "Only slots still to come"
+          ],
+          "text": "Q-03: \"On duty\" is not in the glossary. Should it be defined as \"an Active doctor with at least one slot today in the hospital time zone, whether or not those slots have passed\"?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "req",
+      "tool_use_id": "toolu_015vZPrqUuGSByPaizyF2pu1"
+    }
+  ],
+  "run_id": "run_01M8RJ9S0RZVQ54PX7JX7C02J2",
+  "schema": "ide-questions.v1"
+}
