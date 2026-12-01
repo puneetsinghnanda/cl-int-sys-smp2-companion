@@ -1,0 +1,147 @@
+{
+  "artifact_sha256": "d103ce90958c4e6eac7b71e774fee55199a267f4ffc0cedaaa3d64e26399ca9d",
+  "attempt": 1,
+  "finished_at": "2026-12-01T10:17:08Z",
+  "gates": [
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H1",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H2",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [
+        "E-H3-02"
+      ],
+      "detail": "test exit 1; log runs/run_01M8RGZEH0YN59RJT00G8BZC9Z/verifier/ut/a1/test.log: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯ | npm error Lifecycle script `test` failed with error: | npm error code 1 | npm error path /cache/w/web | npm error workspace @hms/web@0.1.0 | npm error location /cache/w/web | npm error command failed | npm error command sh -c vitest run",
+      "id": "H3",
+      "pass": false,
+      "status": "fail"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H4",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H5",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H6",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H7",
+      "pass": true,
+      "status": "pass"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/impl.md",
+      "sha256": "cf7b546ab5d9712030ea2d423abdbaff0682aec9c09e02ba0769675ad6886edd",
+      "verification_sha256": "59a248f53b34af3cc59fc0aefeba07f389cbedfdb5f3c389537f64cd39ddb5a6"
+    },
+    {
+      "path": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/split.md",
+      "sha256": "1f38d402c4412bf033b45a421061313542e5bf7db7d2e48c4bb9a003f1fa41c7",
+      "verification_sha256": "b16435ade9c70ef0be0e8c4c13597216d8e4a56eb5922cf190a5c7b2fc077585"
+    }
+  ],
+  "product_changes": [
+    {
+      "base_sha": "b5a8c12f8b8258ad6790b9ff5022b54fe14a7f8e",
+      "diff_sha256": "e842f27a86ca7b814443b366593ed4526c4bbc30fca5b8f4bb4da04e536b5aaa",
+      "files": [
+        "web/src/__tests__/DoctorsPage.test.tsx"
+      ],
+      "lines_added": 191,
+      "lines_deleted": 2,
+      "repo": "sample-system",
+      "tree_sha": "6761bd207ad74083b259c4063c60d9ca986d44cf"
+    }
+  ],
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "schema": "checks.v1",
+  "soft": [
+    {
+      "id": "GEN-SIZE-01",
+      "pass": true
+    },
+    {
+      "id": "SC-INJ-01",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-12-01T10:16:18Z",
+  "step": "ut",
+  "tool_log_sha256": "9a43de7fb66b5471bfe1579a087cdfa4de8f70e98e96ac0d7fe1cd2665dcc699",
+  "tsl_version": "0.1.8",
+  "verifier": {
+    "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 6429,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 15573,
+        "exit_code": 1,
+        "name": "test",
+        "report_sha256": null,
+        "status": "fail"
+      },
+      {
+        "duration_ms": 3641,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "9300676fcee7fc85b159e9b355308d04d191436e7e96d8a93deec97410a6f27e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 17802,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "3a8ea480ffd903f21dda10887c4f6c59132ce266e49c2b5d1c751a2d3a770f1c",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 259,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 279,
+        "exit_code": 78,
+        "name": "coverage",
+        "report_sha256": null,
+        "status": "skip"
+      }
+    ]
+  }
+}
