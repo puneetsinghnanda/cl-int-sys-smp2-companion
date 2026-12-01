@@ -1,0 +1,172 @@
+{
+  "artifact_sha256": "fc8ba707a0793c58cb2d9456f921b68a7e7c266b77b2c9bc338a15169ea2ea64",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Above the doctor table, the page shows the total number of doctors",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L20"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The text is \"1 doctor\" when the total is 1",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L22"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "otherwise \"<total> doctors\"",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L22"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "When a search or filter changes the results, the count shows the new total.",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L24"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "same style and screen-reader announcement",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L25"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "no API or database change is made",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L26"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "shows 20 doctors per page",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L16"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list already shows one (\"12 patients\", LIVE-1).",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L17"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The hospital staff who register patients",
+          "ref": "context/glossary.md#front-desk-staff"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Staff manage doctors, patients and appointments end to end.",
+          "ref": "context/intent-baseline.md#goals"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "When the doctor list request fails, the page shows the error and no count.",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/req.md#item:REQ-10"
+        },
+        {
+          "quote": "The count uses the same style and screen-reader announcement as the count on the patient list.",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ticket.md#L25"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite only runs/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ide-answers.md#a-01 for REQ-10.",
+      "text": "REQ-10 cites ticket line 25 for the failed-request behaviour, but that line covers only style and screen-reader announcement. Only the A-01 answer supports REQ-10."
+    }
+  ],
+  "package_sha256": "6bbedeeae136ba5c2c9ba8ef57f50ce825e3280cfb9495a7d11579b2d70251b3",
+  "questions": [],
+  "recorded_at": "2026-12-01T05:24:55Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All five acceptance criteria map to REQ-1 to REQ-9; REQ-10 and REQ-11 come from user answers; nothing dropped.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "REQs are atomic and nearly all checkable; REQ-7 repeats the ticket and names no element a tester would check.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "REQ-1 to REQ-9 match the cited ticket lines; REQ-10 and REQ-11 are known from recorded user answers. Nothing invented.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "No clash found between the ticket and the baseline goals, constraints or other baseline sections.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Two short confirmations with a real alternative each, both answered; nothing left blocking.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain words, consistent terms; front-desk staff used as in the glossary.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
