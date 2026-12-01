@@ -1,0 +1,178 @@
+{
+  "artifact_sha256": "70ae598fea58aee0d595ab82645c15906ce65fcc9674c7dad5b02cf3e6e09d30",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "requirePermission('dashboard:read')",
+          "ref": "sample-system:api/src/routes/dashboard.ts#L10"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "a.doctor_id = ANY($1::int[])",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L129"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "WHERE d.status = 'ACTIVE' AND b.weekday = $1",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L161"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT d.id, d.full_name, dp.name AS department_name",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L156"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "${SUMMARY_SELECT} WHERE a.doctor_id = ANY($1::int[])",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L129"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \"/src/api/src/lib/codes.ts\"",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/verifier/impl/a1/sast.sarif#L78"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \"/src/api/src/middleware/errorHandler.ts\"",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/verifier/impl/a1/sast.sarif#L107"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \"/src/.github/workflows/ci.yml\"",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/verifier/impl/a1/sast.sarif#L20"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"results\": []",
+          "ref": "runs/run_01M8R140803HWKSRAWNWJF5AA8/verifier/impl/a1/secrets.sarif#L14"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "a.starts_at, a.ends_at, a.status, a.reason, a.cancellation_reason",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L23"
+        },
+        {
+          "quote": "loads patient names of today's appointments that onDuty never uses",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/secrev.md#item:SF-1"
+        }
+      ],
+      "claim_ref": "C6",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Extend SF-1 and C6 to name patient names plus appointment reason and cancellation_reason as the unneeded reads; keep severity minor.",
+      "text": "SF-1 says the reused SUMMARY_SELECT over-reads only patient names, but it also selects a.reason and a.cancellation_reason (visit reasons, potentially medical data), which onDuty never uses. The minimisation case is understated."
+    }
+  ],
+  "package_sha256": "e873dd72debc7b90544a47374c6db69bf9ccedfc00ab2ebcc0568ce48a14ff2e",
+  "questions": [],
+  "recorded_at": "2026-12-01T06:51:45Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "Covers authz, parameter binding, contact-detail exclusion, logging, scans and the over-read via SUMMARY_SELECT; but SF-1 misses that the reused select also loads appointment reason and cancellation_reason.",
+      "score": 4
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Every claim and SF-1 point at the exact changed line (appointmentRepo L129, doctorRepo L156/L161, dashboard route L10) and exact SARIF lines; all verified.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "SF-1 minor is right: the extra columns never reach the response; out-of-scope SAST hits correctly not raised as change findings.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "SF-1 gives a concrete fix: a narrower SELECT of doctor_id, starts_at and ends_at.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false alarms; all four SAST hits are in untouched files, secrets scan is empty.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.65,
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
