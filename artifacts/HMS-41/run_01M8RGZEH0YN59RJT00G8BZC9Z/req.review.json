@@ -1,0 +1,182 @@
+{
+  "artifact_sha256": "0944e480c7827c4d0c6884639b130073d830e5b74c792ee623fd338563d295f2",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-live=\"polite\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data && (",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L51"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "          <table>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api.doctorsWithToday(filters)",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "send<Page<DoctorListRow>>",
+          "ref": "sample-system:web/src/api/client.ts#L61"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "specializationId: params.get('specializationId')",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L22"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The hospital staff who register patients",
+          "ref": "context/glossary.md#front-desk-staff"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The count uses the same `screen-reader announcement` as the count on the patient list.",
+          "ref": "artifacts/HMS-41/run_01M8RGZEH0YN59RJT00G8BZC9Z/req.md#item:REQ-6"
+        },
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add sample-system:web/src/pages/PatientsPage.tsx#L54 to REQ-6 cites, as done for REQ-5.",
+      "text": "REQ-6 (same screen-reader announcement) cites only the ticket, while REQ-5 also cites PatientsPage L54. The aria-live=\"polite\" attribute that defines the announcement is on that line, so REQ-6 lacks the code cite a tester needs."
+    }
+  ],
+  "package_sha256": "efa29508f589282072dd3e950d9cf3340741bd99f56a3470fc132d2349f70874",
+  "questions": [],
+  "recorded_at": "2026-12-01T10:06:37Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All five acceptance criteria map to REQ-1..REQ-9; criterion 2 split into singular/plural, criterion 5 split into list/API/DB. Out of scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Each REQ states one behaviour with a checkable condition; style and announcement are pinned to the patient list code (muted, aria-live polite).",
+      "score": 5
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every known REQ cites the ticket line it comes from; REQ-10, not in the ticket, is based on PatientsPage L51 and confirmed by the user in A-01. Nothing invented.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "No clash between the ticket and the goals/constraints baseline; the ticket's no-API constraint is consistent with the list response already carrying total.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Only one question asked (A-01), on the one gap the ticket left (loading/error state), with real options and answered; no needless blocking questions.",
+      "score": 5
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain wording, consistent use of count/total/doctor list; glossary terms checked.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 5.0,
+  "run_id": "run_01M8RGZEH0YN59RJT00G8BZC9Z",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
