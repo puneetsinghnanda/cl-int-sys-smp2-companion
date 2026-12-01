@@ -1,0 +1,172 @@
+{
+  "artifact_sha256": "3929da6d11ae78d4804f551387493913cada5f4436aaac8962dda222805d072d",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DoctorsPage.test.tsx"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "PatientsPage match count (LIVE-1)",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "DOC-2: lists 20 per page by name, with search and filters",
+          "ref": "context/generated/test-layout.json#test:sample-system:api/test/doctors.test.ts"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "the project has no coverage script",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The page sends one unchanged doctor list request and no other for the count",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ut.md#tests"
+        },
+        {
+          "quote": "filter((url) => url.startsWith('/api/doctors'))",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L324"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Assert the full list of requested URLs (doctors, departments, specializations), or narrow the statement.",
+      "text": "The artifact says the REQ-8 test proves no other request is sent for the count, but the test keeps only URLs starting with /api/doctors, so a count request to any other path would still pass."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "With matching doctors, the search, filters, columns, rows, their order and the page controls are",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ut.md#tests"
+        },
+        {
+          "quote": "within(r).getAllByRole('cell')[1]!.textContent",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L302"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Assert all cells of a row and the option texts of each filter.",
+      "text": "The artifact says rows and filters are shown unchanged (S-4 AC3), but the test reads only the Name cell of each row and only that each filter label exists; the other row cells and the filter options are not compared."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "REQ-2: one match reads \"1 doctor\"",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L167"
+        },
+        {
+          "quote": "HMS-6 REQ-5: a doctor with no appointments today shows 0, still linked",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DoctorsPage.test.tsx"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Prefix each new title with HMS-41.",
+      "text": "Test naming: the new titles start with bare REQ ids, while the existing titles in the same file start with the ticket id (HMS-6 REQ-5); only the describe block names HMS-41, so a title alone does not identify the requirement."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "20 like the real one, so a count of the rows on the page fails.",
+          "ref": "artifacts/HMS-41/run_01M8R0QNQ0TMH3N3DNMBTVVQVK/ut.md#summary"
+        },
+        {
+          "quote": "d.fullName.includes(p.get('q') ?? '')",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L109"
+        },
+        {
+          "quote": "d.full_name ILIKE",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L85"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Say the stub simplifies the search to a name match.",
+      "text": "The summary says the stub filters like the real API, but it matches names case-sensitively and never by code; the real list uses ILIKE or the doctor id."
+    }
+  ],
+  "package_sha256": "57cfaf6d70740918372c783c9ff270ecde53009c2b8d089c010ecf11a6bd77d2",
+  "questions": [],
+  "recorded_at": "2026-12-01T05:46:28Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "The only production change is the count line; singular, plural, zero, paging, search, every filter, loading and failure are each exercised, and the stub total differs from the row count.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check rendered text, DOM order, live-region identity and request URLs; the REQ-7 and REQ-8 tests check less than the artifact says.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Zero and one match, Inactive doctor, second page, combined filters, pending search and filter, first and later failure, and first load are covered.",
+      "score": 5
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest, jsdom and Testing Library in the existing page test file; test names carry bare REQ ids where the same file uses the ticket id prefix.",
+      "score": 4
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No pass counts or coverage figures are stated; results are left to the verifier, which passed tests and skipped coverage.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.6,
+  "run_id": "run_01M8R0QNQ0TMH3N3DNMBTVVQVK",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
