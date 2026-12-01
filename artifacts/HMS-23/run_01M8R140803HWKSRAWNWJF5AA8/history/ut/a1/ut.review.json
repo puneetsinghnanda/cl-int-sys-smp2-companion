@@ -1,0 +1,176 @@
+{
+  "artifact_sha256": "99845c81cf239098f14f7c3da55f84750046bac1687612e5672de862ff292110",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/test/dashboard.test.ts\"",
+          "ref": "context/generated/test-layout.json#test:sample-system:api/test/dashboard.test.ts"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DashboardPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DashboardPage.test.tsx"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const NOW = new Date('2026-10-19T02:30:00Z');",
+          "ref": "sample-system:api/test/helpers.ts#L10"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "slotMinutes: 30, availability: [{ weekday: 1, start: '09:00', end: '10:00' }]",
+          "ref": "sample-system:api/test/helpers.ts#L42"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Without either, database tests are skipped.",
+          "ref": "context/test-strategy.md#database-for-tests"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "the tie case has the alphabetically first doctor with the higher id;",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#summary"
+        },
+        {
+          "quote": "aaa = await newDoctor(app, 'Dr. Test Doctor Aaa', 15,",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L133"
+        },
+        {
+          "quote": "toEqual([[aaa, 12], [zed, 12], [1, 10]])",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L164"
+        },
+        {
+          "quote": "toEqual([[1, 0, null], [2, 0, null]])",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L76"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Create Zed before Aaa (so the alphabetically first tied doctor has the higher id) and correct the summary sentence.",
+      "text": "The artifact says the tie case has the alphabetically first doctor with the higher id, but Aaa is created before Zed (lower id), and the 18:00 tie is One(1)/Two(2). No test fails if ties are broken by id instead of name (REQ-12, S-4 AC2)."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "AC1 to AC4 are covered, including the Cancelled slot and the day-schedule equality.",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#known"
+        },
+        {
+          "quote": "HMS-23 REQ-8: booked and free equal the day schedule for today",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L79"
+        },
+        {
+          "quote": "toMatchObject({ booked: 1, free: 8, nextFree: '10:00' })",
+          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L104"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "In the cancel test, also compare booked and free with /api/doctors/1/slots for today.",
+      "text": "S-2 AC2 asks that after a Cancel the row equals the day schedule; the equality test runs before the cancel and the cancel test only checks fixed numbers, so the combined case the Known section claims is not asserted."
+    }
+  ],
+  "package_sha256": "26f40286f774f31c3af72d4bce711d531d38809e575354ca5fdc5c82788846c6",
+  "questions": [],
+  "recorded_at": "2026-12-01T06:14:11Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every REQ and AC has a test, but the REQ-12 name tie-break is never separated from an id tie-break, and S-2 AC2 equality is not checked after a cancel.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Most assertions use exact toEqual on observable rows and the rendered table; the tie-order assertions cannot tell name order from id order.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Slot starting exactly now, UTC/local day split, short block, empty list, Inactive doctor/department and no-cap are covered; tie-break edge is weak.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest + Supertest on throwaway PostgreSQL with fixed clock, web tests with Testing Library, files in api/test and web/src/__tests__, names start with requirement IDs.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No pass counts or coverage invented; it defers results to the verifier, which shows test pass and coverage skip.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.25,
+  "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}

@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M8R140803HWKSRAWNWJF5AA8
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.5.0
 inputs:
   - path: artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/impl.md
@@ -18,8 +18,8 @@ pack_sha:
 code:
   - repo: sample-system
     base_sha: d777c761d966ca2a88d351a9a8b345bcc892ad91
-    head_sha: 6002b3ea3f3d86423bdc556da47790b0b4f33d77
-    diff_sha256: a8d7382605e5efbe7a4e2ce7dc251caecd17d94efc4fa8ea6665e30cd815fbf3
+    head_sha: 1e6e69ffd083343287a680ddddacb12def433d4c
+    diff_sha256: e5dd4b545293c3533d64e8d5243ca39337de85c29294ab7ae817d780b6ae6820
     files:
       - api/test/dashboard-on-duty.test.ts
       - web/src/__tests__/DashboardPage.test.tsx
@@ -48,6 +48,9 @@ claims:
   - id: C8
     text: "Without PostgreSQL the database tests are skipped (`HMS_TEST_DATABASE_URL`)."
     cites: ["context/test-strategy.md#database-for-tests"]
+resolves:
+  - id: F-1
+    how: "Zed is now created before Aaa, so in the Wednesday tie Aaa has the higher id and a tie broken by id instead of name fails."
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20, REQ-21]
 known: [S-1, S-2, S-3, S-4, S-5, S-6]
 assumed: []
@@ -62,7 +65,7 @@ This step adds 15 API tests in a new `api/test/dashboard-on-duty.test.ts`, using
 The data is built so that wrong code fails:
 - the slot that starts exactly now is tested;
 - "today" is checked at a time when the UTC date is still the day before;
-- the tie case has the alphabetically first doctor with the higher id;
+- the tie case has the alphabetically first doctor with the higher id, and the test asserts that;
 - the free-slot order disagrees with both name order and id order;
 - the no-cap case has eleven doctors;
 - the excluded Inactive doctor has the most free slots.
@@ -86,7 +89,9 @@ The local typecheck and lint pass. The tests themselves have not run yet: tsl ru
 - HMS-23 REQ-21: at 23:00 UTC on Monday, which is 04:30 on Tuesday in Kolkata, only doctor 1 is listed. Doctor 2 works Mondays only (C5). Covers S-1 AC3, S-1 AC1.
 - HMS-23 REQ-15: on Saturday the list is empty. Covers S-1 AC4.
 - HMS-23 REQ-2 (A-04): a doctor whose only block is shorter than the slot length is not listed (design F-1). Covers S-1 AC1.
-- HMS-23 REQ-11/REQ-12: on Wednesday the order is Aaa (12 free), Zed (12 free), then doctor 1 (10 free). This fails both a name-only and an id-only sort. Covers S-4 AC1, S-4 AC2, S-4 AC3.
+- HMS-23 REQ-11/REQ-12: on Wednesday the order is Aaa (12 free), Zed (12 free), then doctor 1 (10 free). Zed is created first, so Aaa has the higher id, and the test asserts this. The data fails a name-only sort, an id-only sort and a tie broken by id. Covers S-4 AC1, S-4 AC2, S-4 AC3.
+
+Resolves F-1: Zed is now created before Aaa, so in the Wednesday tie Aaa has the higher id and a tie broken by id instead of name fails.
 - HMS-23 REQ-20 (A-03): on Thursday all eleven on-duty doctors are listed, one more than the next-10 limit. Covers S-1 AC5.
 
 `web/src/__tests__/DashboardPage.test.tsx`:

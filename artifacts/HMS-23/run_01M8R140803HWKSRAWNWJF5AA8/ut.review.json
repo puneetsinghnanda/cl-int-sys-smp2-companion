@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "99845c81cf239098f14f7c3da55f84750046bac1687612e5672de862ff292110",
-  "attempt": 1,
+  "artifact_sha256": "d676789edc0c6d7d2d70d24c18a5eddf897875c85338866d53092d5ddb1ad572",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -85,31 +85,6 @@
   ],
   "findings": [
     {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "the tie case has the alphabetically first doctor with the higher id;",
-          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#summary"
-        },
-        {
-          "quote": "aaa = await newDoctor(app, 'Dr. Test Doctor Aaa', 15,",
-          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L133"
-        },
-        {
-          "quote": "toEqual([[aaa, 12], [zed, 12], [1, 10]])",
-          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L164"
-        },
-        {
-          "quote": "toEqual([[1, 0, null], [2, 0, null]])",
-          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L76"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Create Zed before Aaa (so the alphabetically first tied doctor has the higher id) and correct the summary sentence.",
-      "text": "The artifact says the tie case has the alphabetically first doctor with the higher id, but Aaa is created before Zed (lower id), and the 18:00 tie is One(1)/Two(2). No test fails if ties are broken by id instead of name (REQ-12, S-4 AC2)."
-    },
-    {
       "category": "completeness",
       "cites": [
         {
@@ -117,8 +92,8 @@
           "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#known"
         },
         {
-          "quote": "HMS-23 REQ-8: booked and free equal the day schedule for today",
-          "ref": "sample-system:api/test/dashboard-on-duty.test.ts#L79"
+          "quote": "the cancelled-slot test cancels the 10:00 appointment instead",
+          "ref": "artifacts/HMS-23/run_01M8R140803HWKSRAWNWJF5AA8/ut.md#unknown"
         },
         {
           "quote": "toMatchObject({ booked: 1, free: 8, nextFree: '10:00' })",
@@ -127,13 +102,13 @@
       ],
       "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "In the cancel test, also compare booked and free with /api/doctors/1/slots for today.",
-      "text": "S-2 AC2 asks that after a Cancel the row equals the day schedule; the equality test runs before the cancel and the cancel test only checks fixed numbers, so the combined case the Known section claims is not asserted."
+      "suggested_fix": "In the cancel test, also compare booked and free with /api/doctors/1/slots for today after the cancel.",
+      "text": "Still open from attempt 1: S-2 AC2 wants the row to equal the day schedule after a Cancel. The equality test runs before the cancel and the cancel test checks only fixed numbers, yet Known claims the combined case. The reply addresses 11:00, not the equality."
     }
   ],
-  "package_sha256": "26f40286f774f31c3af72d4bce711d531d38809e575354ca5fdc5c82788846c6",
+  "package_sha256": "1297246a71a9666e33ea4732a9e98b0611073de2d49a717a9d64766dd229d9e8",
   "questions": [],
-  "recorded_at": "2026-12-01T06:14:11Z",
+  "recorded_at": "2026-12-01T06:48:43Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -144,31 +119,31 @@
   "rubric_items": [
     {
       "id": "UT-R1",
-      "reason": "Every REQ and AC has a test, but the REQ-12 name tie-break is never separated from an id tie-break, and S-2 AC2 equality is not checked after a cancel.",
+      "reason": "Every REQ and AC has a test and the REQ-12 name tie-break is now separated from id order (F-1 resolved); S-2 AC2 equality after a Cancel is still not asserted (F-2).",
       "score": 4
     },
     {
       "id": "UT-R2",
-      "reason": "Most assertions use exact toEqual on observable rows and the rendered table; the tie-order assertions cannot tell name order from id order.",
-      "score": 4
+      "reason": "Exact toEqual on observable rows, an explicit aaa > zed precondition, day-schedule equality and rendered page text; assertions would fail on wrong code.",
+      "score": 5
     },
     {
       "id": "UT-R3",
-      "reason": "Slot starting exactly now, UTC/local day split, short block, empty list, Inactive doctor/department and no-cap are covered; tie-break edge is weak.",
-      "score": 4
+      "reason": "Slot starting exactly now, UTC/local day split, short block, empty list, finished shift, Inactive doctor/department, no-cap and tie order are all covered.",
+      "score": 5
     },
     {
       "id": "UT-R4",
-      "reason": "Vitest + Supertest on throwaway PostgreSQL with fixed clock, web tests with Testing Library, files in api/test and web/src/__tests__, names start with requirement IDs.",
+      "reason": "Vitest + Supertest on throwaway PostgreSQL with fixed clock, skipIf without a database, files in api/test and web/src/__tests__, names start with requirement IDs.",
       "score": 5
     },
     {
       "id": "UT-R5",
-      "reason": "No pass counts or coverage invented; it defers results to the verifier, which shows test pass and coverage skip.",
+      "reason": "No pass counts or coverage invented; results deferred to the verifier, whose checks show test pass and coverage skip.",
       "score": 5
     }
   ],
-  "rubric_score": 4.25,
+  "rubric_score": 4.7,
   "run_id": "run_01M8R140803HWKSRAWNWJF5AA8",
   "schema": "review.v1",
   "status": "ok",
