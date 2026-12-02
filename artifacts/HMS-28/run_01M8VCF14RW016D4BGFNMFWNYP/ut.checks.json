@@ -1,0 +1,147 @@
+{
+  "artifact_sha256": "3db575a58c7560a1fba2a2fe15ddadbd830276c73012b82e4055102926cb36e4",
+  "attempt": 1,
+  "finished_at": "2026-12-02T13:10:10Z",
+  "gates": [
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H1",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H2",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H3",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H4",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H5",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H6",
+      "pass": true,
+      "status": "pass"
+    },
+    {
+      "codes": [],
+      "detail": "",
+      "id": "H7",
+      "pass": true,
+      "status": "pass"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/impl.md",
+      "sha256": "92a9707bb3d3a40a1904824ba1729fdc2daa6e7d5002331661000ad83564e7e4",
+      "verification_sha256": "cd543260e77a2782e6b776e809a993088a745d1937a286227c313897089d5a7f"
+    },
+    {
+      "path": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md",
+      "sha256": "c330b70a6209ff9d414f6a9ae94c1fd7c158cb738586dddda1b8591d07994f6a",
+      "verification_sha256": "3496705a40594fb24527729881de35b5c0a16d649fca7c91b2a0467c0cccb122"
+    }
+  ],
+  "product_changes": [
+    {
+      "base_sha": "ea554e6d56e4beb4506153b650c923c11c3e83c2",
+      "diff_sha256": "ee79a82ca21cfcbbfef877edceeb4f7e178b521d6a4ba7088c70f742f1791ddf",
+      "files": [
+        "api/test/doctors-weekdays.test.ts",
+        "web/src/__tests__/DoctorsPage.test.tsx",
+        "web/src/__tests__/format.test.ts"
+      ],
+      "lines_added": 332,
+      "lines_deleted": 3,
+      "repo": "sample-system",
+      "tree_sha": "0db618b7d85b35618927c2b731923be878fbc5e3"
+    }
+  ],
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "checks.v1",
+  "soft": [
+    {
+      "id": "GEN-SIZE-01",
+      "pass": true
+    },
+    {
+      "id": "SC-INJ-01",
+      "pass": true
+    }
+  ],
+  "started_at": "2026-12-02T13:09:16Z",
+  "step": "ut",
+  "tool_log_sha256": "95589dd2cbb5d097522d64c5ebb1ddf2cbe80c197d0e25911e0b10c818281c4b",
+  "tsl_version": "0.1.8",
+  "verifier": {
+    "image_digest": "sha256:b7bc7f900e06cf20dec76cfbaf7da78e54f08a05f169acc9cba01e3248e1dc4d",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 7551,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 17676,
+        "exit_code": 0,
+        "name": "test",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 3379,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "635032b769cdc13279f2974d235ed8a49c264cadf1d83d69c998efa790bd32a8",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 19253,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "f4d529a446a7c72a95f1bdd3c07df93a444ce815fa0fb74fa020483f3ace6bca",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 286,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 313,
+        "exit_code": 78,
+        "name": "coverage",
+        "report_sha256": null,
+        "status": "skip"
+      }
+    ]
+  }
+}

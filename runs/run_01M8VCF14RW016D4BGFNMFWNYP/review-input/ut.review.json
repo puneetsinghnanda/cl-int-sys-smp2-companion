@@ -1,0 +1,81 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "3db575a58c7560a1fba2a2fe15ddadbd830276c73012b82e4055102926cb36e4",
+  "package_sha256": "896485e134b2549ee42055efbd3d3716c9126f2f6105144d99ba31ccb4bf55ed",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 4, "reason": "Repo filter/weekdays, service validation, weekdayShort and the page column/filter are all tested. Small gaps remain: the page-address update (S-5 AC1) and the name/Today link details (S-7 AC1/AC2) are not asserted."},
+    {"id": "UT-R2", "score": 4, "reason": "Most assertions check exact observable results (ordered names, totals, cell text, request URLs). A few are weaker: the 400 test checks only field keys, and the Today link checks only doctorId=3."},
+    {"id": "UT-R3", "score": 5, "reason": "The tests cover the 400 for Funday/0/8/SATURDAY, an empty weekday, Sunday=7 ordering, duplicate blocks counted once, an empty list, out-of-range weekdayShort, the web error banner, and paging totals 25 vs 50/47."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest+Supertest on a fresh PostgreSQL with a fixed clock, skipIf(!pgAvailable()), web tests with jsdom and Testing Library in the existing files, and test names that start with the requirement IDs, as the strategy says."},
+    {"id": "UT-R5", "score": 5, "reason": "No test counts or coverage are invented. Coverage is explicitly left to the verifier, which skips it. checks.json shows test pass and coverage skip, which matches."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-5 AC1 is mapped to a test that checks only the API request URL and the select value. No test checks that the page address (location search) gains weekday=6 when Saturday is chosen.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/ut.md#tests", "quote": "choosing Saturday from page 2 requests weekday=6 and page=1 and keeps Saturday selected"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-5", "quote": "the page address changes to include the chosen weekday"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L150-L160", "quote": "const url = doctorUrls(fetchMock)[1]!;"}
+      ],
+      "suggested_fix": "Render a location probe (useLocation) in the MemoryRouter and assert that its search contains weekday=6 after the select changes."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The REQ-25 API error test checks the status 400, the field keys and that there are no items. It does not check the error code, and it does not compare against the status=Funday response that S-6 AC1 names as the reference.",
+      "cites": [
+        {"ref": "sample-system:api/test/doctors-weekdays.test.ts#L144-L151", "quote": "expect(Object.keys(res.body.error.fields)).toEqual(['weekday']);"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-6", "quote": "answers with a validation error, the same kind of response a status value of"}
+      ],
+      "suggested_fix": "Assert res.body.error.code is 'VALIDATION', matching the code that ?status=Funday returns."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The web REQ-24 test runs with weekday=6, but S-7 AC1 is for Any day, and the test does not check that the name links to the doctor's page. The Today link check is only toContain doctorId=3, not the from/to today range in S-7 AC2.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L186-L194", "quote": "expect(link.getAttribute('href')).toContain('doctorId=3');"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-7", "quote": "Asha Rao (linking to A's page)"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/ut.md#tests", "quote": "Today still shows 2 and links to doctorId=3. REQ-24; S-7 AC1, S-7 AC2."}
+      ],
+      "suggested_fix": "Assert the name cell link href (/doctors/3) and the full Today href with from=today&to=today. Optionally add an Any-day variant for S-7 AC1."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "Duplicate setup code: renderAt repeats renderPage's fetch stub and MemoryRouter render, and worksOnCell repeats todayCell's row and cell lookup.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24-L40", "quote": "const row = (await screen.findByText(name)).closest('tr')!;"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L87-L115", "quote": "return within(row).getAllByRole('cell')[6]!.textContent;"}
+      ],
+      "suggested_fix": "Have renderPage delegate to renderAt(['/doctors'], () => DATA), and share one rowCells(name) helper."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#database-for-tests", "quote": "Without either, database tests are skipped."}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/test/helpers.ts#L20-L26", "quote": "doctor 1: 15-minute slots, Mon–Fri 09:00–12:00; doctor 2: 30-minute slots, Mon 09:00–10:00"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#test:sample-system:api/test/doctors-today.test.ts", "quote": "HMS-6 REQ-8, REQ-9: keeps 20 per page and the order by name"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DoctorsPage.test.tsx", "quote": "DoctorsPage Today column (HMS-6)"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/impl.md#claim:C11", "quote": "The API takes `weekday=1..7` as the filter (A-05)."}, {"ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/ide-answers.md#a-06", "quote": "weekdays: number[] on list items (proposed default)"}]}
+  ],
+  "questions": []
+}
