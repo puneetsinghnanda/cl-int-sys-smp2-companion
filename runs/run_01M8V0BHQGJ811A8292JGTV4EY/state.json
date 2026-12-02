@@ -21,14 +21,11 @@
     "started_at": "2026-12-02T09:34:11Z",
     "step": "secrev"
   },
-  "cursor": {
-    "attempt": 1,
-    "step": "secrev"
-  },
+  "cursor": null,
   "driver": "mod",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-02T09:36:38Z",
+  "heartbeat_at": "2026-12-02T09:37:20Z",
   "owner": "key_01M4ZAT978AW7WH5Y2GHCA6J7Y",
   "owner_pseudonym": "eng-3c51",
   "pack": {
@@ -64,7 +61,7 @@
     "open_non_blocking": 1,
     "round": 1
   },
-  "rev": 36,
+  "rev": 39,
   "run_id": "run_01M8V0BHQGJ811A8292JGTV4EY",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -250,10 +247,10 @@
         {
           "answers_sha256": null,
           "artifact": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/secrev.md",
-          "artifact_sha256": null,
+          "artifact_sha256": "3548db04fc0f2d2583f868c6bfeb5ba1ade378afef132a0c6900e2dd87c62285",
           "band": null,
           "cause": "first",
-          "decided_at": null,
+          "decided_at": "2026-12-02T09:37:20Z",
           "feedback": null,
           "inputs": [
             {
@@ -262,9 +259,25 @@
               "step": "impl"
             }
           ],
+          "metrics": {
+            "active_ms": 501000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2013973,
+              "cache_write": 178476,
+              "calls": 59,
+              "input": 140,
+              "output": 43864,
+              "subagent_calls": 59
+            },
+            "wait_s": 0
+          },
           "n": 1,
-          "outcome": null,
-          "record": null,
+          "outcome": "RETRY",
+          "record": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/secrev.verification.json",
           "runner": {
             "context": "artifacts",
             "mode": "fork"
@@ -276,7 +289,7 @@
         }
       ],
       "budget_used": {
-        "checks": 0,
+        "checks": 1,
         "review": 0,
         "rework": 0,
         "verifier": 0
@@ -294,7 +307,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-41",
-  "updated_at": "2026-12-02T09:36:38Z",
+  "updated_at": "2026-12-02T09:37:20Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }
