@@ -1,0 +1,178 @@
+{
+  "artifact_sha256": "ed6294b7736ffeeaeaa7c317ad96ce7f51eff617a2cff241ad31c16f3238ed3d",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Today</th>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No doctors match.",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{d.today_count}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<td>{rupees(d.feePaise)}</td>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })",
+          "ref": "sample-system:web/src/lib/format.ts#L11"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekday 1 = Monday",
+          "ref": "context/data-model.md#doctors"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The doctor list API validates the status filter against `RECORD_STATUSES`",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C3"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "at the pinned commit the page has no count line above the list",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C5"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Given the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday and go to page 2",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-4"
+        },
+        {
+          "quote": "Given doctor A has two blocks on Saturday (morning and afternoon) and no other doctor works Saturday",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-2"
+        },
+        {
+          "quote": "at least one `availability block` on that weekday",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-10"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "In S-4 AC3/AC4 give some of the 25 Saturday doctors two Saturday blocks and keep the expected results: 20 distinct doctors on page 1, no page 3, count line \"25 doctors\".",
+      "text": "S-4 paging/count ACs never give a doctor two blocks on the chosen weekday, so a join-based query that counts block rows (total inflated, fewer than 20 distinct doctors per page) passes; S-2 AC4 checks only that the row is listed once."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Given a request to the doctor list API with the Works on value",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-6"
+        },
+        {
+          "quote": "weekday 1 = Monday",
+          "ref": "context/data-model.md#doctors"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add an S-6 AC for an out-of-range weekday (for example 0 and 8, or whatever edges the chosen address encoding has) that expects the same validation error.",
+      "text": "S-6 tests only a non-numeric bad value (\"Funday\"); if the address carries the stored weekday number, the range edges 0 (JS Sunday) and 8 are not covered, so a parse-only check with no range would pass."
+    }
+  ],
+  "package_sha256": "4800565657133021e79f3f2b0f351d02f5278cbfc281d46de9a2d75783c9a4ae",
+  "questions": [],
+  "recorded_at": "2026-12-02T12:52:23Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 26 known REQs are traced by at least one story; REQ-17 and REQ-18 by S-4, REQ-23 by S-3, REQ-24 by S-7, REQ-25/26 by S-6.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "Stories are mostly one outcome each; S-1 and S-7 gather several related REQs but each stays a single observable outcome (the column, the unchanged rest).",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "ACs are Given/When/Then and mostly discriminating (dedupe, Sunday=7 order, name vs creation order, filter partitions), but the paging/count ACs would pass a join-based count that double-counts doctors with two blocks on a day.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "Values come from the intent or code (20 per page, No availability, Any status, No doctors match.) or are derived inline (Rs 1,500.00 from 150000 paise / 100; 2 vs 3 pages).",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Clear, consistent terms (Works on, Any day, weekday short/full names) and front matter matches the body.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}

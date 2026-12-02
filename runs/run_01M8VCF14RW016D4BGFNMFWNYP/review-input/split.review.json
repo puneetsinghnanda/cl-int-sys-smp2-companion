@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "ed6294b7736ffeeaeaa7c317ad96ce7f51eff617a2cff241ad31c16f3238ed3d",
-  "package_sha256": "4800565657133021e79f3f2b0f351d02f5278cbfc281d46de9a2d75783c9a4ae",
+  "attempt": 2,
+  "artifact_sha256": "c330b70a6209ff9d414f6a9ae94c1fd7c158cb738586dddda1b8591d07994f6a",
+  "package_sha256": "2921e240835cf33adec69316b31a914e69ae222bc38665f68bf0bbe5c612e342",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -14,47 +14,146 @@
   },
   "rubric_score": 4.55,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All 26 known REQs are traced by at least one story; REQ-17 and REQ-18 by S-4, REQ-23 by S-3, REQ-24 by S-7, REQ-25/26 by S-6."},
-    {"id": "SS-R2", "score": 4, "reason": "Stories are mostly one outcome each; S-1 and S-7 gather several related REQs but each stays a single observable outcome (the column, the unchanged rest)."},
-    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then and mostly discriminating (dedupe, Sunday=7 order, name vs creation order, filter partitions), but the paging/count ACs would pass a join-based count that double-counts doctors with two blocks on a day."},
-    {"id": "SS-R4", "score": 5, "reason": "Values come from the intent or code (20 per page, No availability, Any status, No doctors match.) or are derived inline (Rs 1,500.00 from 150000 paise / 100; 2 vs 3 pages)."},
-    {"id": "SS-R5", "score": 5, "reason": "Clear, consistent terms (Works on, Any day, weekday short/full names) and front matter matches the body."}
+    {
+      "id": "SS-R1",
+      "score": 5,
+      "reason": "All 26 known REQs are traced: S-1 REQ-1..6,22; S-2 REQ-7..10; S-3 REQ-11..14,23; S-4 REQ-15..18; S-5 REQ-19..21; S-6 REQ-25,26; S-7 REQ-24. No assumed REQs exist."
+    },
+    {
+      "id": "SS-R2",
+      "score": 4,
+      "reason": "Each story has one observable outcome; S-1 (column content, position, inactive) and S-7 (several unchanged behaviours) gather several REQs but stay coherent."
+    },
+    {
+      "id": "SS-R3",
+      "score": 4,
+      "reason": "ACs are Given/When/Then and discriminating (dedupe, Sunday=7 ordering, name vs creation order, no-block doctors kept, two-blocks-per-doctor paging/count now catches row counting). S-6 still checks only a non-weekday word, not out-of-range edges."
+    },
+    {
+      "id": "SS-R4",
+      "score": 5,
+      "reason": "Values come from the intent or code (20 per page, No availability, Any day, No doctors match.) or are derived inline (Rs 1,500.00 from 150000 paise / 100; 2 vs 3 pages; 25 vs 50 vs 45)."
+    },
+    {
+      "id": "SS-R5",
+      "score": 5,
+      "reason": "Clear, consistent terms (Works on, Any day, short vs full weekday names); front matter and body agree."
+    }
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "S-4 paging/count ACs never give a doctor two blocks on the chosen weekday, so a join-based query that counts block rows (total inflated, fewer than 20 distinct doctors per page) passes; S-2 AC4 checks only that the row is listed once.",
-      "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-4", "quote": "Given the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday and go to page 2"},
-        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-2", "quote": "Given doctor A has two blocks on Saturday (morning and afternoon) and no other doctor works Saturday"},
-        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-10", "quote": "at least one `availability block` on that weekday"}
-      ],
-      "suggested_fix": "In S-4 AC3/AC4 give some of the 25 Saturday doctors two Saturday blocks and keep the expected results: 20 distinct doctors on page 1, no page 3, count line \"25 doctors\"."
-    },
-    {
-      "id": "F-2",
       "severity": "minor",
       "category": "completeness",
-      "text": "S-6 tests only a non-numeric bad value (\"Funday\"); if the address carries the stored weekday number, the range edges 0 (JS Sunday) and 8 are not covered, so a parse-only check with no range would pass.",
+      "text": "Previous F-2 not addressed: S-6 tests only the word \"Funday\"; if the address carries the stored weekday number, range edges 0 (JS Sunday) and 8 are untested, so a parse-only check with no range would pass.",
       "cites": [
-        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-6", "quote": "Given a request to the doctor list API with the Works on value"},
-        {"ref": "context/data-model.md#doctors", "quote": "weekday 1 = Monday"}
+        {
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-6",
+          "quote": "Given a request to the doctor list API with the Works on value"
+        },
+        {
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-25",
+          "quote": "A Works on value that is not a weekday gets a validation error from the doctor list API"
+        },
+        {
+          "ref": "context/data-model.md#doctors",
+          "quote": "weekday 1 = Monday"
+        }
       ],
-      "suggested_fix": "Add an S-6 AC for an out-of-range weekday (for example 0 and 8, or whatever edges the chosen address encoding has) that expects the same validation error."
+      "suggested_fix": "Add an S-6 AC for an out-of-range weekday at the edges of the chosen address encoding (for example 0 and 8) that expects the same validation error and no doctors."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74", "quote": "<th scope=\"col\">Today</th>"}]},
-    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32", "quote": "if (key !== 'page') next.delete('page');"}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91", "quote": "No doctors match."}]},
-    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86", "quote": "{d.today_count}"}]},
-    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84", "quote": "<td>{rupees(d.feePaise)}</td>"}]},
-    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"}]},
-    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/data-model.md#doctors", "quote": "weekday 1 = Monday"}]},
-    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C3", "quote": "The doctor list API validates the status filter against `RECORD_STATUSES`"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C5", "quote": "at the pinned commit the page has no count line above the list"}]}
+    {
+      "claim_id": "C1",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74",
+          "quote": "<th scope=\"col\">Today</th>"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32",
+          "quote": "if (key !== 'page') next.delete('page');"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91",
+          "quote": "No doctors match."
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86",
+          "quote": "{d.today_count}"
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84",
+          "quote": "<td>{rupees(d.feePaise)}</td>"
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/lib/format.ts#L11",
+          "quote": "toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })"
+        }
+      ]
+    },
+    {
+      "claim_id": "C7",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "context/data-model.md#doctors",
+          "quote": "weekday 1 = Monday"
+        }
+      ]
+    },
+    {
+      "claim_id": "C8",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C3",
+          "quote": "The doctor list API validates the status filter against `RECORD_STATUSES`"
+        }
+      ]
+    },
+    {
+      "claim_id": "C9",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#claim:C5",
+          "quote": "at the pinned commit the page has no count line above the list"
+        }
+      ]
+    }
   ],
   "questions": []
 }

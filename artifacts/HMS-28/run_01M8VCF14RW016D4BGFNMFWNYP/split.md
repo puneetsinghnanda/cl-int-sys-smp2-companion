@@ -2,7 +2,7 @@
 schema: stories.v1
 run_id: run_01M8VCF14RW016D4BGFNMFWNYP
 step: split
-attempt: 1
+attempt: 2
 skill: story-split@1.7.0
 inputs:
   - path: artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md
@@ -44,6 +44,9 @@ known: [S-1, S-2, S-3, S-4, S-5, S-6, S-7]
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "S-4 AC2 to AC4 give every Saturday doctor two Saturday blocks, so counting block rows instead of doctors fails the page, pager and count checks."
 stories:
   - id: S-1
     title: See on the doctor list which weekdays each doctor works
@@ -94,11 +97,11 @@ stories:
       - id: AC1
         text: "Given doctors \"Zara Khan\", \"Anil Shah\" and \"Meera Iyer\", created in that order, all work Saturday, when staff choose Saturday, then they are listed as Anil Shah, Meera Iyer, Zara Khan."
       - id: AC2
-        text: "Given 25 doctors work Saturday and 20 more work only Monday, with the list at 20 per page (REQ-16), when staff choose Saturday, then the first page lists the 1st to the 20th Saturday doctor by name and no Monday-only doctor."
+        text: "Given 25 doctors work Saturday, each with two Saturday blocks (morning and afternoon), and 20 more work only Monday, with the list at 20 per page (REQ-16), when staff choose Saturday, then the first page lists the 1st to the 20th Saturday doctor by name, each once, and no Monday-only doctor."
       - id: AC3
-        text: "Given the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday and go to page 2, then it lists the 21st to the 25th Saturday doctor by name and the pager offers no page 3 (25 matches at 20 per page give 2 pages; the unfiltered 45 doctors would give 3)."
+        text: "Given the same 25 Saturday doctors with two Saturday blocks each and 20 Monday-only doctors, when staff choose Saturday and go to page 2, then it lists the 21st to the 25th Saturday doctor by name and the pager offers no page 3 (25 matching doctors at 20 per page give 2 pages; counting the 50 Saturday blocks or the unfiltered 45 doctors would give 3)."
       - id: AC4
-        text: "Given the HMS-41 count line is on the doctor list (it is not in the pinned code) and the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday, then the count line reads \"25 doctors\", not \"45 doctors\"."
+        text: "Given the HMS-41 count line is on the doctor list (it is not in the pinned code) and the same 25 Saturday doctors with two Saturday blocks each and 20 Monday-only doctors, when staff choose Saturday, then the count line reads \"25 doctors\", not \"50 doctors\" or \"45 doctors\"."
   - id: S-5
     title: Keep the chosen weekday in the page address
     trace: [REQ-19, REQ-20, REQ-21]
@@ -165,9 +168,11 @@ Traces: REQ-11, REQ-12, REQ-13, REQ-14, REQ-23.
 ### S-4 Keep the weekday-filtered list sorted by name and paged correctly
 Traces: REQ-15, REQ-16, REQ-17, REQ-18.
 - AC1: Given doctors "Zara Khan", "Anil Shah" and "Meera Iyer", created in that order, all work Saturday, when staff choose Saturday, then they are listed as Anil Shah, Meera Iyer, Zara Khan.
-- AC2: Given 25 doctors work Saturday and 20 more work only Monday, with the list at 20 per page (REQ-16), when staff choose Saturday, then the first page lists the 1st to the 20th Saturday doctor by name and no Monday-only doctor.
-- AC3: Given the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday and go to page 2, then it lists the 21st to the 25th Saturday doctor by name and the pager offers no page 3 (25 matches at 20 per page give 2 pages; the unfiltered 45 doctors would give 3).
-- AC4: Given the HMS-41 count line is on the doctor list (it is not in the pinned code, C9) and the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday, then the count line reads "25 doctors", not "45 doctors".
+- AC2: Given 25 doctors work Saturday, each with two Saturday blocks (morning and afternoon), and 20 more work only Monday, with the list at 20 per page (REQ-16), when staff choose Saturday, then the first page lists the 1st to the 20th Saturday doctor by name, each once, and no Monday-only doctor.
+- AC3: Given the same 25 Saturday doctors with two Saturday blocks each and 20 Monday-only doctors, when staff choose Saturday and go to page 2, then it lists the 21st to the 25th Saturday doctor by name and the pager offers no page 3 (25 matching doctors at 20 per page give 2 pages; counting the 50 Saturday blocks or the unfiltered 45 doctors would give 3).
+- AC4: Given the HMS-41 count line is on the doctor list (it is not in the pinned code, C9) and the same 25 Saturday doctors with two Saturday blocks each and 20 Monday-only doctors, when staff choose Saturday, then the count line reads "25 doctors", not "50 doctors" or "45 doctors".
+
+Resolves F-1: S-4 AC2 to AC4 give every Saturday doctor two Saturday blocks, so counting block rows instead of doctors fails the page, pager and count checks.
 
 ### S-5 Keep the chosen weekday in the page address
 Traces: REQ-19, REQ-20, REQ-21.
