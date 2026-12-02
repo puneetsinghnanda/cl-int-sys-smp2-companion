@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Given the same 25 Saturday doctors and 20 Monday-only doctors, when staff choose Saturday and go to page 2",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-4"
+        },
+        {
+          "quote": "Given doctor A has two blocks on Saturday (morning and afternoon) and no other doctor works Saturday",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/split.md#item:S-2"
+        },
+        {
+          "quote": "at least one `availability block` on that weekday",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-10"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "S-4 paging/count ACs never give a doctor two blocks on the chosen weekday, so a join-based query that counts block rows (total inflated, fewer than 20 distinct doctors per page) passes; S-2 AC4 checks only that the row is listed once."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "feedback.v1",
+  "step": "split"
+}
