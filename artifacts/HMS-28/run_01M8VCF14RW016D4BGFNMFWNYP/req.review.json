@@ -1,0 +1,223 @@
+{
+  "artifact_sha256": "ffa4eb8dcb4de0f795761361a82803c200e1b2c57751fd00c948ba5e4a738456",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Today</th>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L74"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const [params, setParams] = useSearchParams();",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const status = f.oneOf('status', RECORD_STATUSES);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L42"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const WEEKDAYS = ['Monday', 'Tuesday'",
+          "ref": "sample-system:web/src/lib/format.ts#L3"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "in hospital local time",
+          "ref": "context/glossary.md#availability-block"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekday 1 = Monday",
+          "ref": "context/data-model.md#doctors"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "shown only on the doctor's own page (DOC-3)",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/ticket.md#L17-L19"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The `page count` reflects the Works on filter.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-17"
+        },
+        {
+          "quote": "20 per page, and the page count reflects the",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/ticket.md#L31"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "State REQ-17 as: the pager's number of pages is computed from the filtered list total (matching doctors / 20, rounded up).",
+      "text": "REQ-17 copies the ticket's 'page count' without saying what it is: the number of pages in the pager or the doctor count. A tester cannot tell which to check, and REQ-18 covers the count line separately."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Where the doctor list shows the HMS-41 count line (not in the pinned code)",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-18"
+        },
+        {
+          "quote": "count above the list (HMS-41) also reflects the Works on filter",
+          "ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/ide-answers.md#a-04"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Record the dependency on HMS-41 as an explicit precondition (or an Out-of-scope note until HMS-41 is on main) so plan and test steps do not expect the count line at the pinned commit.",
+      "text": "REQ-18 is marked known but depends on the HMS-41 count line, which is not in the pinned code, so it cannot be checked at the pinned commit. The A-04 question presented the count line as existing and did not mention it is unmerged."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "The Works on filter combines with the `department` filter.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-12"
+        },
+        {
+          "quote": "both narrow the list together",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-11"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Reword REQ-12..14 as REQ-11 is worded: with both set, only doctors matching the weekday and the department/specialization/status are listed.",
+      "text": "REQ-12, REQ-13 and REQ-14 only say the filter 'combines with' the other filter. Unlike REQ-11, they do not state the check condition (only doctors matching both filters are listed)."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "`going back` to the doctor list shows the same list filtered by the chosen weekday.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-20"
+        },
+        {
+          "quote": "`Inactive doctors` show their weekdays in the Works on column too.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/req.md#item:REQ-22"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Use backticks only for UI labels, URL params and code names (Works on, Any day, No availability, WEEKDAYS).",
+      "text": "Plain ticket phrases are wrapped in code backticks, so they read as code identifiers rather than prose."
+    }
+  ],
+  "package_sha256": "f9af7c51d6d4fc65eba65b4de5b37f352043f6950d5eccacc8dc5d8e5ab1f603",
+  "questions": [],
+  "recorded_at": "2026-12-02T12:48:59Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All seven acceptance criteria map to REQ-1..REQ-24; the code-side gaps (Today column, bad address value) were added as REQ-6, REQ-25, REQ-26; Out of scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Most REQs are split to one behaviour. REQ-17 'page count' is undefined, REQ-12..14 'combines with' gives no check condition, and REQ-18 cannot be tested at the pinned commit.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every REQ cites the ticket line, a context section or an IDE answer (A-01..A-04); nothing invented, and the cited code facts hold.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "The only clash (ticket column list vs the existing Today column) was raised as Q-01 citing both the ticket and the code, and answered in A-01. No baseline conflict found.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Questions are precise with real options and proposed defaults. All four were marked blocking, including two simple confirmations, and A-04 did not say the count line is unmerged.",
+      "score": 4
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Readable and consistent with the glossary; plain ticket phrases are wrapped in code backticks ('going back', 'Inactive doctors', 'unchanged'), which reads as identifiers.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.65,
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
