@@ -57,6 +57,45 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_01D51mzZJfcRVFqVdviiMvr7"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-02T12:56:20Z",
+      "answers": [
+        "A-05",
+        "A-06"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-02T12:55:10Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "weekday=1..7 (proposed default)",
+            "worksOn=1..7",
+            "weekday=MONDAY..SUNDAY"
+          ],
+          "text": "Q-01: The doctor list API (GET /api/doctors) needs a new query parameter for the Works on filter, and the page address uses the same name (as it does for departmentId, specializationId and status). Which name and value format?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "weekdays: number[] on list items (proposed default)",
+            "worksOn: preformatted string",
+            "weekdays on DoctorSummary"
+          ],
+          "text": "Q-02: How should GET /api/doctors return each doctor's working weekdays for the Works on column?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "design",
+      "tool_use_id": "toolu_01LF3iqoB3hzoXnSnRU1cofR"
     }
   ],
   "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",

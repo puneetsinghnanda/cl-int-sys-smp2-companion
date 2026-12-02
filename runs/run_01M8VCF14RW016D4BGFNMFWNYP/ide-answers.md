@@ -46,3 +46,25 @@ entries as the user's own answers.
 - question: REQ-18: I assumed the "N doctors" count above the list (HMS-41) also reflects the Works on filter, because it shows the total of every doctor matching the search and filters. Is that right?
 - options: Yes, confirm | No, leave count unfiltered
 - answer: Yes, confirm
+
+## A-05
+- step: design
+- attempt: 1
+- asked_at: 2026-12-02T12:55:10Z
+- answered_at: 2026-12-02T12:56:20Z
+- answered_by: eng-3fd6
+- tool_use_id: toolu_01LF3iqoB3hzoXnSnRU1cofR
+- question: Q-01: The doctor list API (GET /api/doctors) needs a new query parameter for the Works on filter, and the page address uses the same name (as it does for departmentId, specializationId and status). Which name and value format?
+- options: weekday=1..7 (proposed default) | worksOn=1..7 | weekday=MONDAY..SUNDAY
+- answer: weekday=1..7 (proposed default)
+
+## A-06
+- step: design
+- attempt: 1
+- asked_at: 2026-12-02T12:55:10Z
+- answered_at: 2026-12-02T12:56:20Z
+- answered_by: eng-3fd6
+- tool_use_id: toolu_01LF3iqoB3hzoXnSnRU1cofR
+- question: Q-02: How should GET /api/doctors return each doctor's working weekdays for the Works on column?
+- options: weekdays: number[] on list items (proposed default) | worksOn: preformatted string | weekdays on DoctorSummary
+- answer: weekdays: number[] on list items (proposed default)

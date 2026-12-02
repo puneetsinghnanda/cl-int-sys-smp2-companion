@@ -1,0 +1,83 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "step": "design",
+  "attempt": 1,
+  "artifact_sha256": "78ca8209b9c12b9555c8ab18efa605e0a785c906337dbf634269081b7e2c5697",
+  "package_sha256": "4cd36d6f806f09fdf7b1588a63ffaa38e30ebcd64b404cd524bdc40809169a84",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
+  },
+  "rubric_score": 4.75,
+  "rubric_items": [
+    {"id": "DS-R1", "score": 4, "reason": "Extends the existing GET /api/doctors, DoctorRepo/DoctorService layering, Fields.oneOf, useSearchParams and availability_block with no new infra; small nit: adds weekdayShort next to the existing weekdayName helper without saying so."},
+    {"id": "DS-R2", "score": 5, "reason": "Story coverage maps S-1..S-7 to components; EXISTS keeps one row per doctor for S-2 AC4 and S-4 AC2-AC4, shared WHERE drives total, S-4 AC4 honestly tied to HMS-41 being absent at the pin."},
+    {"id": "DS-R3", "score": 5, "reason": "Both EP-1 fields give name, type, nullability, format and example; empty/absent and invalid weekday behaviour is exact and matches Fields.absent and oneOf; TS types for DoctorFilter and DoctorListItem are stated."},
+    {"id": "DS-R4", "score": 5, "reason": "All 20 claims check out against the product code and context; the parameter and response shape are decided by cited IDE answers A-05 and A-06; no invented infrastructure."},
+    {"id": "DS-R5", "score": 5, "reason": "Trade-off lines given for EXISTS vs JOIN, per-row ARRAY sub-select vs second query, and deriving short names from WEEKDAYS."},
+    {"id": "DS-R6", "score": 5, "reason": "Clear overview, component list, field list and known section are consistent with the front matter."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "DoctorRepo.list and get share the Row type and toSummary_ mapper; the design says list selects weekdays while get is unchanged, but does not say how the list rows are mapped (extra Row field and a list-only mapper).",
+      "cites": [
+        {"ref": "sample-system:api/src/repositories/doctorRepo.ts#L96", "quote": "return { items: rows.map(toSummary_), total };"},
+        {"ref": "sample-system:api/src/repositories/doctorRepo.ts#L101", "quote": "return row ? toSummary_(row) : null;"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/design.md#components", "quote": "`list` adds the EXISTS clause when `weekday` is set and selects `weekdays` per row."}
+      ],
+      "suggested_fix": "State in CO-1 that the list query maps rows with a list-only mapper (toSummary_ plus weekdays) so DoctorRepo.get keeps returning DoctorSummary."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "format.ts already has weekdayName(isoWeekday) built on WEEKDAYS; CO-6 adds weekdayShort without mentioning it, so the two helpers may diverge (e.g. on out-of-range values).",
+      "cites": [
+        {"ref": "sample-system:web/src/lib/format.ts#L5", "quote": "export function weekdayName(isoWeekday: number): string {"},
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/design.md#components", "quote": "new `weekdayShort(isoWeekday)` returning the first three letters of"}
+      ],
+      "suggested_fix": "Define weekdayShort as weekdayName(isoWeekday).slice(0, 3) or note why a separate lookup is used."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The design's questions reuse ids Q-01 and Q-02 already used by the req step (A-01, A-02), so 'A-05 (Q-01)' is ambiguous when read against ide-answers.md.",
+      "cites": [
+        {"ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/design.md#open-questions", "quote": "A-05 (Q-01): Which query parameter and value format does the Works on filter use?"},
+        {"ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/ide-answers.md#a-01", "quote": "Q-01: The ticket lists the doctor list columns as code, name"}
+      ],
+      "suggested_fix": "Refer to the design questions by their answer ids only (A-05, A-06) or give them run-unique question ids."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/data-model.md#doctors", "quote": "`availability_block` rows (weekday 1 = Monday"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/data-model.md#doctors", "quote": "weekday 1 = Monday, local wall-clock times"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L92", "quote": "SELECT count(*) AS n FROM doctor d ${clause}"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L94", "quote": "ORDER BY lower(d.full_name), d.id LIMIT ${p(f.limit)} OFFSET ${p(f.offset)}"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L54", "quote": "export interface DoctorFilter {"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L74", "quote": "export class DoctorRepo {"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L42", "quote": "const status = f.oneOf('status', RECORD_STATUSES);"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/lib/validate.ts#L65", "quote": "return this.fail(name, `must be one of ${values.join(', ')}`);"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L34", "quote": "Promise<Page<DoctorSummary | DoctorListRow>>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L46", "quote": "export interface DoctorListRow extends DoctorSummary {"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/types.ts#L101", "quote": "export interface PatientListItem extends PatientSummary {"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L44", "quote": "export interface DoctorListRow extends DoctorSummary {"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L60", "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L3", "quote": "export const WEEKDAYS = ['Monday', 'Tuesday',"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16", "quote": "const [params, setParams] = useSearchParams();"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/routes/doctors.ts#L16", "quote": "services.doctors.list(req.query, parsePage(req.query.page))"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/doctors", "quote": "\"id\": \"http:GET:/api/doctors\","}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61", "quote": "{list.error && <ErrorBanner message={list.error} />}"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage() {"}]}
+  ],
+  "questions": []
+}
