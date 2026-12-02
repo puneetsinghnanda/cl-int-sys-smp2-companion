@@ -1,0 +1,58 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8V0BHQGJ811A8292JGTV4EY",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "af11f2e1284181526436b3a789908f379dfbc25a44eddd8c1f7d9e25b037fca3",
+  "package_sha256": "6d3b859ec66f3075b2c1b31956293c785a808ba656c7ab8833a7cad821b27daf",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f"
+  },
+  "rubric_score": 4.88,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "All five ticket acceptance criteria map to REQ-1..REQ-9; the shared-component idea is out of scope with a reason."},
+    {"id": "CP-R2", "score": 5, "reason": "Ticket criteria 2, 4 and 5 are split into single-behaviour REQs (singular/plural, style/announcement, unchanged/no API/no DB), each checkable."},
+    {"id": "CP-R3", "score": 5, "reason": "Every known item cites the ticket or product code; verified total in Page type, service L59 and repo count(*) L92. Nothing invented."},
+    {"id": "CP-R4", "score": 5, "reason": "No clash between ticket and baseline: conventions list shape and 20 per page match the ticket; no question needed."},
+    {"id": "CP-R5", "score": 5, "reason": "No questions asked, and none needed: patient count markup and list total are answered by product code."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has at least one AC; CO-1 serves AC-1..AC-10 and CO-2/EP-1 serve AC-11, AC-12 and REQ-8/9."},
+    {"id": "CP-R7", "score": 4, "reason": "AC-1/AC-2 fail a rows-on-page count, AC-3 fails '1 doctors'; AC-9's 'same as before' for filters and pagination is weakly observable."},
+    {"id": "CP-R8", "score": 5, "reason": "Web-only change on existing DoctorsPage, reusing existing GET /api/doctors total via client.ts per architecture."},
+    {"id": "CP-R9", "score": 5, "reason": "The one read field `total` has type number, not nullable, integer-count format and example 25; no new fields."},
+    {"id": "CP-R10", "score": 5, "reason": "Copy-vs-extract and reuse-total choices each have a one-line trade-off."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain wording; glossary term front-desk staff used consistently."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "AC-9 says filters and pagination are 'the same as before the change' without naming the observable values (filter controls, pagination page/total), so a tester must infer what to compare.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/plan.md#L115", "quote": "the pagination are the same as before the change"}
+      ],
+      "suggested_fix": "Name the four filter controls (search, Department, Specialization, Status) and state Pagination still receives page, page_size and total from the list response."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage()"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "aria-live=\"polite\""}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1 ? '1 patient'"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L9", "quote": "total: number;"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L60-L61", "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>"}, {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters)"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L59", "quote": "page, page_size: size, total };"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/doctorRepo.ts#L92", "quote": "SELECT count(*) AS n FROM doctor d ${clause}"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#L106", "quote": "\"id\": \"http:GET:/api/doctors\""}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters), params.toString()"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91", "quote": "No doctors match."}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68-L74", "quote": "<th scope=\"col\">Specialization</th>"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]}
+  ],
+  "questions": []
+}
