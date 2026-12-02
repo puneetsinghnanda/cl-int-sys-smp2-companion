@@ -1,0 +1,73 @@
+{
+  "action": "run_step",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/secrev.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "1/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "conventions",
+      "dependency-graph"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/impl.md",
+        "schema": "change.v1",
+        "sha256": "e6916739225ca665d13928e2a83b835d1c81d4b11d70ddbcbb0fd87d6ba69fb9"
+      },
+      {
+        "name": "conventions",
+        "path": "context/conventions.md",
+        "schema": null,
+        "sha256": "dc53d94ec34eb193eeb06fdd0db19eb86a24c29f7d3c434e7c212d61038ca852"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/open-questions.md#q-01",
+        "id": "Q-01",
+        "question": "While this step ran, the planned edit to web/src/pages/DoctorsPage.tsx appeared on the run branch from another writer (the head moved from f2b2e608 to 84d9a316) before this step's own edit landed. The content matches the plan exactly. Is a second process or session writing to this run branch?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/instructions/secrev.a2.json",
+  "progress": {
+    "index": 4,
+    "total": 5
+  },
+  "retry": {
+    "cause": "retry_checks",
+    "feedback": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/feedback/secrev.a1.json",
+    "seeded_from": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/history/secrev/a1/secrev.md"
+  },
+  "run_id": "run_01M8V0BHQGJ811A8292JGTV4EY",
+  "runner": {
+    "context": "artifacts",
+    "mode": "fork"
+  },
+  "say": "secrev needs a retry: H1 · secrev (4/5): attempt 2 (retry_checks)",
+  "schema": "next-action.v2",
+  "skill": "secure-code-review@1.4.0",
+  "step": "secrev"
+}
