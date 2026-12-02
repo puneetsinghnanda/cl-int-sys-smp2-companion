@@ -1,0 +1,75 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/ut.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "test-strategy",
+      "conventions",
+      "test-layout"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/impl.md",
+        "schema": "change.v1",
+        "sha256": "e6916739225ca665d13928e2a83b835d1c81d4b11d70ddbcbb0fd87d6ba69fb9"
+      },
+      {
+        "name": "plan",
+        "path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/plan.md",
+        "schema": "change-plan.v1",
+        "sha256": "af11f2e1284181526436b3a789908f379dfbc25a44eddd8c1f7d9e25b037fca3"
+      },
+      {
+        "name": "test_strategy",
+        "path": "context/test-strategy.md",
+        "schema": null,
+        "sha256": "f4bbc9d5d63dfc433c9fe466a7aa71a4fad0147baafe1f47db0c06e117ce6cba"
+      },
+      {
+        "name": "test_layout",
+        "path": "context/generated/test-layout.json",
+        "schema": null,
+        "sha256": "c0752ab8543e23547679dbe34f6381f656d36b0eb5506efb2a56f94dcb729cd6"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/open-questions.md#q-01",
+        "id": "Q-01",
+        "question": "While this step ran, the planned edit to web/src/pages/DoctorsPage.tsx appeared on the run branch from another writer (the head moved from f2b2e608 to 84d9a316) before this step's own edit landed. The content matches the plan exactly. Is a second process or session writing to this run branch?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/instructions/ut.a1.json",
+  "progress": {
+    "index": 3,
+    "total": 5
+  },
+  "retry": null,
+  "review": {
+    "package_path": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/ut.review-package.json",
+    "write_to": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/review-input/ut.review.json"
+  },
+  "run_id": "run_01M8V0BHQGJ811A8292JGTV4EY",
+  "say": "ut: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "unit-test@1.6.0",
+  "step": "ut"
+}

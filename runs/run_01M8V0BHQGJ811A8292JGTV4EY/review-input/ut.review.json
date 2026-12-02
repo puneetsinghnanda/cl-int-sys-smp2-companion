@@ -1,0 +1,64 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8V0BHQGJ811A8292JGTV4EY",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "a1d6788c93abd1ab3867c8855a82fa066b9084dff08376dfd4aeed054732a746",
+  "package_sha256": "0ccc2e9772a071458e461110e829507d56436fa1035101b514bb4b073b2b1c79",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "All 11 HMS-41 tests in DoctorsPage.test.tsx cover the new count paragraph: total on both pages, singular/plural, search and filter updates, markup, unchanged list and request. REQ-9 and the api/ diff part of AC-11 are rightly left to the diff (U-1)."},
+    {"id": "UT-R2", "score": 5, "reason": "Assertions check observable output: exact text, row counts, the tag, class and aria-live attribute, DOM order against the table, request URLs and pagination button state. The negative checks (not 20/5 doctors) catch a count taken from the page's rows."},
+    {"id": "UT-R3", "score": 4, "reason": "Tests cover totals of 1 and 0, page 2 with a partial page, a direct ?page=2 load and a 500 on first load. There is no error test after a filter change, but useAsync clears data on error, so the risk is small."},
+    {"id": "UT-R4", "score": 4, "reason": "Tests use Vitest, jsdom and Testing Library in the existing web test file, with per-test fetch stubs. Names start with the ticket ID (HMS-41) and then the REQ ID, as the HMS-6 tests do, not with the requirement ID alone as the strategy says."},
+    {"id": "UT-R5", "score": 5, "reason": "The artifact reports no invented numbers. It leaves test results and coverage to the verifier, and checks.json shows build, test and lint passing with coverage skipped (exit 78), which matches C12."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "style",
+      "text": "C3 says test names start with the requirement ID, but every new test name starts with the ticket ID 'HMS-41' and then the REQ ID. This follows the existing HMS-6 pattern, but it does not literally meet the strategy rule the claim quotes.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L119", "quote": "it('HMS-41 REQ-1, REQ-3 (AC-1): page 1 shows"},
+        {"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}
+      ],
+      "claim_ref": "C3",
+      "suggested_fix": "Change C3 to say names start with the ticket ID followed by the requirement ID, as the existing HMS-6 tests do."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "This step's code[] base_sha (de17548e) is not the impl step's head_sha (84d9a316). The branch moved between the steps, which may be the concurrent-writer issue in open question Q-01 (still unanswered). The artifact does not explain the gap.",
+      "cites": [
+        {"ref": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/ut.md#L34", "quote": "base_sha: de17548e9bb573961ab11cf643fa41d331c07c4c"},
+        {"ref": "artifacts/HMS-41/run_01M8V0BHQGJ811A8292JGTV4EY/impl.md#L40", "quote": "head_sha: 84d9a316a90b2f4c574cf265dac57a9c7ddde67f"},
+        {"ref": "runs/run_01M8V0BHQGJ811A8292JGTV4EY/open-questions.md#q-01", "quote": "Is a second process or session writing to this run branch?"}
+      ],
+      "suggested_fix": "Name the commit(s) between 84d9a316 and de17548e, or note them under U-1 for the review step's full-run diff check."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Web tests use\nVitest with jsdom and Testing Library."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L42", "quote": "describe('DoctorsPage Today column (HMS-6)', () => {"}]},
+    {"claim_id": "C3", "verdict": "unsupported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L147", "quote": "it('HMS-41 REQ-2 edge (AC-3): exactly one match reads \"1 doctor\""}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "query({ ...params, with_today: 'true' })"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L96", "quote": "<p className=\"muted\">No doctors match.</p>"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L79", "quote": "<th scope=\"col\">Today</th>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Pagination.tsx#L11", "quote": "<nav className=\"pagination\" aria-label=\"Pagination\">"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/setup.ts#L6", "quote": "vi.unstubAllGlobals();"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage."}]}
+  ],
+  "questions": []
+}
