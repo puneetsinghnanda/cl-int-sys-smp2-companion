@@ -1,0 +1,222 @@
+{
+  "artifact_sha256": "92a9707bb3d3a40a1904824ba1729fdc2daa6e7d5002331661000ad83564e7e4",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L103"
+        },
+        {
+          "quote": "${LIST_SELECT} ${clause} ORDER BY lower(d.full_name), d.id",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L106"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface DoctorFilter {",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L59"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const status = f.oneOf('status', RECORD_STATUSES);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L45"
+        },
+        {
+          "quote": "const weekday = f.oneOf('weekday', WEEKDAY_VALUES);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L46"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return this.fail(name, `must be one of ${values.join(', ')}`);",
+          "ref": "sample-system:api/src/lib/validate.ts#L65"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface PatientListItem extends PatientSummary {",
+          "ref": "sample-system:api/src/types.ts#L106"
+        },
+        {
+          "quote": "export interface DoctorListItem extends DoctorSummary {",
+          "ref": "sample-system:api/src/types.ts#L46"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export interface DoctorListRow extends DoctorListItem {",
+          "ref": "sample-system:api/src/types.ts#L51"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export const WEEKDAYS = ['Monday', 'Tuesday'",
+          "ref": "sample-system:web/src/lib/format.ts#L3"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const [params, setParams] = useSearchParams();",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L17"
+        },
+        {
+          "quote": "weekday: params.get('weekday') ?? '',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L25"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L34"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "'Status', 'Works on', 'Today'",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L47"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: weekday=1..7 (proposed default)",
+          "ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: weekdays: number[] on list items (proposed default)",
+          "ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/ide-answers.md#a-06"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"availability_block\"",
+          "ref": "context/generated/db-schema.json#table:availability_block"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The page keeps filters in the address with `useSearchParams`.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/impl.md#claim:C8"
+        },
+        {
+          "quote": "Changing any filter drops the page number with `next.delete('page')`",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/impl.md#claim:C9"
+        },
+        {
+          "quote": "const [params, setParams] = useSearchParams();",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L17"
+        },
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L34"
+        }
+      ],
+      "claim_ref": "C8",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite DoctorsPage.tsx#L17 for C8 and #L34 for C9, matching the head line numbers the other code claims use.",
+      "text": "C8 and C9 cite DoctorsPage.tsx L16 and L32, the base-commit lines; at head (which C1-C6 cite) L16 is the function header and useSearchParams is L17, next.delete('page') is L34."
+    }
+  ],
+  "package_sha256": "0f372933a375b49b6d01b17ba5cfb2c2af2ea5d5050a773cc175b4ef093957d6",
+  "questions": [],
+  "recorded_at": "2026-12-02T13:05:56Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 to CO-6 are in the code as designed: EXISTS weekday clause in the shared WHERE, ARRAY weekdays in the list query only, oneOf validation, DoctorListItem/DoctorListRow in api and web, Works on filter and column, weekdayShort. CO-7/CO-8 unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "SQL stays in the repository and validation in the service; invalid weekday is a 400 ValidationError via Fields; list envelope and 20-per-page unchanged; no migration needed.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Seven files, all named by the design or the pinned test; 58 added, 16 deleted. The SELECT split is the smallest way to add weekdays to the list only and leaves get unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "Empty weekday means Any day, other values (incl. repeated params) fail oneOf with fields.weekday; [] shows No availability; EXISTS avoids duplicate rows and overcount; page shows the 400 in ErrorBanner.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary and Changes match the diff file by file, but claims C8 and C9 cite line numbers from the base commit while the other code claims cite the head, so two cited lines do not hold the quoted code.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.9,
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
