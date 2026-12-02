@@ -1,0 +1,224 @@
+{
+  "artifact_sha256": "c9812322a7d353c2494cf1a426d9fa04e37fb78cc39eee0acdaeff03734fb767",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "AND ab.weekday = ${p(f.weekday)})`);",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L100"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const WEEKDAY_VALUES = ['1', '2', '3', '4', '5', '6', '7'] as const;",
+          "ref": "sample-system:api/src/services/doctorService.ts#L17"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const weekday = f.oneOf('weekday', WEEKDAY_VALUES);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L46"
+        },
+        {
+          "quote": "if (!values.includes(v)) return this.fail(name, `must be one of ${values.join(', ')}`);",
+          "ref": "sample-system:api/src/lib/validate.ts#L65"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ARRAY(SELECT DISTINCT ab.weekday FROM availability_block ab WHERE ab.doctor_id = d.id ORDER BY ab.weekday)::int[] AS weekdays",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L33"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "requirePermission('doctors:read'),",
+          "ref": "sample-system:api/src/routes/doctors.ts#L14"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every API request passes through `identify`, which sets the actor; routes call `requirePermission`.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "res.status(err.status).json({ error: { code: err.code, message: err.message, ...err.details } });",
+          "ref": "sample-system:api/src/middleware/errorHandler.ts#L12"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{WEEKDAYS.map((name, i) => <option key={name} value={String(i + 1)}>{name}</option>)}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L64"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekdays: number[];",
+          "ref": "sample-system:api/src/types.ts#L47"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "CONSTRAINT availability_block_no_overlap EXCLUDE USING gist (",
+          "ref": "sample-system:db/migrations/20261016T090100__create_doctors.sql#L30"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Ran 261 rules on 110 files: 4 findings.",
+          "ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/verifier/ut/a1/sast.log#L32"
+        },
+        {
+          "quote": "\"uri\": \"/src/api/src/middleware/errorHandler.ts\"",
+          "ref": "runs/run_01M8VCF14RW016D4BGFNMFWNYP/verifier/ut/a1/sast.sarif#L107"
+        },
+        {
+          "quote": "The SAST and secrets scans from the verifier are attached unchanged by hash.",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/secrev.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add one line per SAST hit stating it is in a file this change did not touch (ci.yml, codes.ts, errorHandler.ts) and so is out of scope, or list it under Findings as pre-existing.",
+      "text": "The attached SAST scan reports 4 findings (ci.yml mutable action tags, codes.ts non-literal RegExp, errorHandler.ts format string), yet the review only attaches it by hash and says no weakness was found, without noting they are pre-existing and outside the 7 changed files."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "known: [REQ-10, REQ-25, REQ-26]",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/secrev.md#known"
+        },
+        {
+          "quote": "REQ-19: the weekday in the page address is passed through the same API validation (C3)",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/secrev.md#known"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add REQ-19 to the front-matter known list.",
+      "text": "Front-matter known lists REQ-10, REQ-25, REQ-26 but the Known section also covers REQ-19, which is in trace; the two lists disagree."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "one message per field, with no SQL or stack",
+          "ref": "artifacts/HMS-28/run_01M8VCF14RW016D4BGFNMFWNYP/secrev.md#claim:C7"
+        },
+        {
+          "quote": "message per field (`ValidationError`), unknown ids 404, conflicts 409.",
+          "ref": "context/conventions.md#errors"
+        },
+        {
+          "quote": "res.status(err.status).json({ error: { code: err.code, message: err.message, ...err.details } });",
+          "ref": "sample-system:api/src/middleware/errorHandler.ts#L12"
+        }
+      ],
+      "claim_ref": "C7",
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Add sample-system:api/src/middleware/errorHandler.ts#L11-L13 to C7's cites.",
+      "text": "C7 says a rejected value answers with no SQL or stack, but the cited conventions#errors only states the error shape; the no-leak part is shown by errorHandler.ts, which C7 does not cite."
+    }
+  ],
+  "package_sha256": "f4dfb05a730d7e05cbd5487cbb4690ca373cd6143237f72288a2c73f20335dd3",
+  "questions": [],
+  "recorded_at": "2026-12-02T13:15:02Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "No real weakness in the change was missed: weekday is bound, whitelisted, route keeps doctors:read. But the 4 SAST hits in the attached scan are not triaged or mentioned.",
+      "score": 4
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Every claim points at the exact product line (doctorRepo L100, L33; doctorService L17, L46; doctors.ts L14; types.ts L47; DoctorsPage L64; migration L30), all verified.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Low overall risk matches the change: one whitelisted query parameter and a read-only field on an existing authorised route; no finding was owed a severity.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No findings needed a fix; the artifact gives no direction for the pre-existing SAST hits it attached, though they lie outside this change.",
+      "score": 4
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false alarms raised.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.5,
+  "run_id": "run_01M8VCF14RW016D4BGFNMFWNYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
