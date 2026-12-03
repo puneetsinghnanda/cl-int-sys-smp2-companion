@@ -1,0 +1,76 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "908b6ffcb60ad50c6b1136461445fbb4d4d44c7501789a59bab0db47a8b63847",
+  "package_sha256": "13088c744ae4d8dc1c18e5fc75819850cbebb4e82ce762f9522248048e957eeb",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "The only changed production code is the count paragraph in DoctorsPage; AC-1 to AC-8 each have a test, plus the failure path. AC-9's diff part is left to H5/review as U-1."},
+    {"id": "UT-R2", "score": 5, "reason": "Assertions check observable output: exact count text, row counts and names, Page X of Y, DOM order, tag/class/aria-live versus the patient count, and the query params sent."},
+    {"id": "UT-R3", "score": 4, "reason": "Totals 0, 1 and 25, page 2, page reset on search, and a 500 failure are covered; the loading state (no count before data) is not tested."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest with jsdom and Testing Library in the existing web/src/__tests__ file; every test name starts with HMS-901 and its REQ ids; invented data, fetch stubbed."},
+    {"id": "UT-R5", "score": 5, "reason": "No test counts or coverage are invented; coverage is declared absent, matching the verifier's skipped coverage step and the strategy gap."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "style",
+      "text": "Duplicate setup: the AC-7 and error-path tests inline their own fetch stub and MemoryRouter render instead of reusing renderAt, and the new block redefines the router future flags already used by renderPage.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L279", "quote": "vi.stubGlobal('fetch', vi.fn(async (url: string) =>"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L99", "quote": "const ROUTER_FUTURE = { v7_startTransition: true, v7_relativeSplatPath: true };"}
+      ],
+      "suggested_fix": "Let renderAt take an optional fetch handler (status/body per path) and reuse it for the error and patient-comparison tests."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "U-1 ends with a question to a human, yet the artifact records questions: [] and says no question is raised; either raise it or phrase U-1 as a statement of who verifies AC-9's diff part.",
+      "cites": [
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/ut.md#unknown", "quote": "Is the review the accepted check for that part?"},
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/ut.md#open-questions", "quote": "None. U-1 is left to the review step, so no question is raised."}
+      ],
+      "suggested_fix": "Drop the trailing question from U-1 and state that tsl H5 and the review cover the diff part of AC-9."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "The ut diff starts from base 6b7586a, not the impl head a6be3d2, and the artifact does not say what the commit in between holds, so the tested tree is not fully traced to the impl change.",
+      "cites": [
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/ut.md#L37", "quote": "base_sha: 6b7586a0fdb35b8b55670c6ebe2445d5ea6e6e65"},
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L31", "quote": "head_sha: a6be3d2004ff857c068f7b79e4acd74f1d039d54"}
+      ],
+      "suggested_fix": "Note in the summary which commit lies between the impl head and the ut base and that it changes no production file."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L66", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32", "quote": "if (key !== 'page') next.delete('page');"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L95", "quote": "{list.data.items.length === 0 && <p className=\"muted\">No doctors match.</p>}"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "send<Page<DoctorListRow>>(`/api/doctors${query({ ...params, with_today: 'true' })}`),"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L51", "quote": "send<{ items: RefEntry[] }>(`/api/${kind}`).then((r) => r.items),"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Pagination.tsx#L16", "quote": "Page {page} of {pages}"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/plan.md#claim:C5", "quote": "Lists answer items, page, page_size and total, `20 per page`."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#L366", "quote": "\"path\": \"web/src/__tests__/DoctorsPage.test.tsx\","}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/setup.ts#L6", "quote": "vi.unstubAllGlobals();"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage."}]}
+  ],
+  "questions": []
+}

@@ -1,5 +1,5 @@
 {
-  "action": "run_step",
+  "action": "run_reviewer",
   "allowed_tools": [
     "Read",
     "Grep",
@@ -55,12 +55,12 @@
     "total": 5
   },
   "retry": null,
-  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
-  "runner": {
-    "context": "artifacts",
-    "mode": "fork"
+  "review": {
+    "package_path": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/ut.review-package.json",
+    "write_to": "runs/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/review-input/ut.review.json"
   },
-  "say": "impl passed (PASS-WITH-FINDINGS, High) · ut (3/5): attempt 1",
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "say": "ut: checks passed, review",
   "schema": "next-action.v2",
   "skill": "unit-test@1.6.0",
   "step": "ut"
