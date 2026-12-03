@@ -1,5 +1,5 @@
 {
-  "action": "run_step",
+  "action": "run_reviewer",
   "allowed_tools": [
     "Read",
     "Grep",
@@ -53,12 +53,12 @@
     "feedback": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/feedback/secrev.a1.json",
     "seeded_from": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/history/secrev/a1/secrev.md"
   },
-  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
-  "runner": {
-    "context": "artifacts",
-    "mode": "fork"
+  "review": {
+    "package_path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.review-package.json",
+    "write_to": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/review-input/secrev.review.json"
   },
-  "say": "secrev needs a retry: review · secrev (4/5): attempt 2 (retry_review)",
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "say": "ut passed (PASS-WITH-FINDINGS, High) · secrev: checks passed, review",
   "schema": "next-action.v2",
   "skill": "secure-code-review@1.4.0",
   "step": "secrev"

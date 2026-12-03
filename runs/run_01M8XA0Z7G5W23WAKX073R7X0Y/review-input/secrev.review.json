@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
   "step": "secrev",
-  "attempt": 1,
-  "artifact_sha256": "9dde4599de84382d69551e3a8912adecd8fe30b4afcb296ef69e7707935c0b0a",
-  "package_sha256": "07b4d630fbebb5414bd848321f000d1352af5ca265dec147fa3452ef2123e926",
+  "attempt": 2,
+  "artifact_sha256": "68737a81781727998d78adb1e1dd2452d4660bc5f4d9bfe659165a36611c3660",
+  "package_sha256": "9d2d8575375f72cad1bddd803a290a0b1003416fb8961cefb462b14a49457526",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,49 +12,42 @@
     "version": "0.1.8",
     "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
   },
-  "rubric_score": 4.5,
+  "rubric_score": 4.3,
   "rubric_items": [
-    {"id": "SC-R1", "score": 4, "reason": "The changed lines (numeric total as escaped JSX inside list.data block) carry no real weakness and none was missed, but the review rests on reading alone with no SAST or secrets scan attached."},
-    {"id": "SC-R2", "score": 5, "reason": "Claims point at the exact product lines (DoctorsPage.tsx L26, L61, L63, L67; types.ts L9; test L16), all verified at head."},
-    {"id": "SC-R3", "score": 5, "reason": "No findings raised and overall risk low; that matches a read-only count paragraph with no route, request, logging or dependency change."},
-    {"id": "SC-R4", "score": 4, "reason": "No findings needed fixes; the Known section gives a clear per-concern rationale, though it gives no direction for getting the missing scans run."},
-    {"id": "SC-R5", "score": 5, "reason": "No false positives raised."}
+    {"id": "SC-R1", "score": 4, "reason": "Changed lines read correctly: numeric total rendered as escaped JSX, no new route, input, logging or dependency. Coverage still limited by the absent SAST/secrets scans, now escalated as U-1/Q-01."},
+    {"id": "SC-R2", "score": 5, "reason": "Every claim points at the exact product line (DoctorsPage.tsx L26, L61, L63, L67; types.ts L9) or the exact check record lines; all verified."},
+    {"id": "SC-R3", "score": 4, "reason": "No findings raised, which matches the code; the scan gap is recorded but marked non-blocking while its default asks for scans before merge."},
+    {"id": "SC-R4", "score": 4, "reason": "Q-01 gives a clear default action (run SAST and secrets scans and attach reports); no code fixes needed."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives; the review raises no findings the code does not support."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "No SAST or secrets scan is attached (scans: []). The artifact says so openly, but the rubric counts a missing scan as a major gap, so the security sign-off rests only on reading the code.",
-      "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md#summary", "quote": "No SAST or secrets scan ran for this change (no scan reports were passed to this step)"}
-      ],
-      "suggested_fix": "Run the SAST and secrets scans on head 4eea4eb for the two changed web files and list them under scans, or record why scans cannot run for this step."
-    },
-    {
-      "id": "F-2",
       "severity": "minor",
-      "category": "traceability",
-      "text": "S-6 cites C1 for 'only two web files changed', but C1 cites a module-map symbol that does not show the changed-file list. The file list is in impl.md code.files.",
+      "category": "consistency",
+      "text": "Prior F-1 is escalated rather than fixed: scans stay empty, and Q-01 is non-blocking while its default says scans must run before merge, so the step can pass with no scan attached and an 'Overall risk: low' verdict.",
       "cites": [
-        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md#known", "quote": "only two web files changed (C1)"},
-        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md#L37", "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]"}
+        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md#open-questions", "quote": "Q-01 (non-blocking, ask the tech lead)"},
+        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md#open-questions", "quote": "Default: run SAST and secrets scans on the branch before merge and attach the reports."},
+        {"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md#summary", "quote": "Overall risk: low."}
       ],
-      "suggested_fix": "Add a claim citing impl.md code.files for the changed-file list and reference it from S-6."
+      "suggested_fix": "Either mark Q-01/U-1 blocking for merge, or state explicitly that the low-risk verdict is conditional on the scans the default requires."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65", "quote": "HMS-41: every doctor that matches the search and filters"}]},
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage() {"}]},
     {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
     {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L9", "quote": "total: number;"}]},
     {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63", "quote": "{list.data && ("}]},
     {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61", "quote": "{list.error && <ErrorBanner message={list.error} />}"}]},
-    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters)"}]},
     {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}]},
     {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details or medical"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L16", "quote": "fullName: 'Test Doctor 001', today_count: 3"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L16", "quote": "fullName: 'Test Doctor 001'"}]},
     {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-01", "quote": "answer: Inline copy in DoctorsPage (proposed default)"}]},
-    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-02", "quote": "answer: No count on error (proposed default)"}]}
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-02", "quote": "answer: No count on error (proposed default)"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.checks.json#L121-L123", "quote": "\"name\": \"sast\","}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.checks.json#L128-L130", "quote": "\"name\": \"secrets\","}]}
   ],
   "questions": []
 }
