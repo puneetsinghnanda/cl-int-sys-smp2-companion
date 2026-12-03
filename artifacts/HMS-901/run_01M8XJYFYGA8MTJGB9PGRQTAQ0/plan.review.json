@@ -1,0 +1,250 @@
+{
+  "artifact_sha256": "35727ed099e329c919fed709c60ebe3132c1248b1dbead95daa315dd0687ddda",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage()",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api.doctorsWithToday(filters)",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "LIVE-1: every patient that matches the search",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L53"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No doctors match.</p>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/doctors.ts\"",
+          "ref": "context/generated/api-inventory.json#L112"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "function renderPage()",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "          <table>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "total === 1 ? '1 doctor' : `${total} doctors`",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/plan.md#overview"
+        },
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Write the expression as list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors` in a fenced code block and say 'one paragraph'.",
+      "text": "Overview snippet uses a bare `total` (not in scope in DoctorsPage; the value is list.data.total), nests backticks so the markdown breaks, and calls the three-line <p> 'one line'."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "Given 25 doctors match no search or filter",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/plan.md#acceptance-criteria"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Reword to 'Given no search or filter is set and 25 doctors exist'.",
+      "text": "AC-1 Given reads awkwardly ('25 doctors match no search or filter'); it means 25 doctors exist and no search or filter is set."
+    }
+  ],
+  "package_sha256": "e906722cb475edffcaa1cf9cdd5787554098f739c75ef71465a257cde5c488e6",
+  "questions": [],
+  "recorded_at": "2026-12-03T09:24:55Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket criteria map to REQ-1..REQ-6; the compound ticket item 5 is split into REQ-5 and REQ-6; the shared component is out of scope with a reason.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ states one behaviour with a checkable condition.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "All REQs known from ticket lines; every product fact (total, count(*) over same WHERE, patient markup, page reset) verified in code at the cited lines.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No clash between ticket and baseline found; none raised, none needed.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "No questions; none are needed since the ticket and the code settle every choice.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC; every AC and REQ is served by CO-1 or CO-2.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1/AC-2 fail under the likely wrong items.length implementation (20 or 5 vs 25); 1 and 0 boundaries covered; page reset covered in AC-6.",
+      "score": 5
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Web-only change in the existing DoctorsPage, reusing the existing total from GET /api/doctors.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "No new or changed field; the existing total field is reused and the markup is stated exactly.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Inline copy vs shared component and reuse of total are each explained in one line.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Clear overall; the Overview snippet has nested backticks and an out-of-scope variable name, and AC-1 says 'match no search or filter'.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.98,
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
