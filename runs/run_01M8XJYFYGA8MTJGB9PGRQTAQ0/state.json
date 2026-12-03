@@ -7,7 +7,7 @@
   "branch": {
     "sample-system": {
       "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
-      "head_sha": null,
+      "head_sha": "6b7586a0fdb35b8b55670c6ebe2445d5ea6e6e65",
       "name": "tsl/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0"
     }
   },
@@ -21,14 +21,11 @@
     "started_at": "2026-12-03T09:30:07Z",
     "step": "impl"
   },
-  "cursor": {
-    "attempt": 1,
-    "step": "impl"
-  },
+  "cursor": null,
   "driver": "mod",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-03T09:34:01Z",
+  "heartbeat_at": "2026-12-03T09:37:01Z",
   "owner": "key_01M4ZAT978AW7WH5Y2GHCA6J7Y",
   "owner_pseudonym": "eng-3c51",
   "pack": {
@@ -64,7 +61,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 13,
+  "rev": 14,
   "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -135,10 +132,10 @@
         {
           "answers_sha256": null,
           "artifact": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md",
-          "artifact_sha256": null,
-          "band": null,
+          "artifact_sha256": "028a5898fa175490e51fcae2eed1de6f980d8f2fb1b84bdc12b9bb041e124c35",
+          "band": "High",
           "cause": "first",
-          "decided_at": null,
+          "decided_at": "2026-12-03T09:36:57Z",
           "feedback": null,
           "inputs": [
             {
@@ -147,9 +144,25 @@
               "step": "plan"
             }
           ],
+          "metrics": {
+            "active_ms": 710000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 1332527,
+              "cache_write": 116996,
+              "calls": 30,
+              "input": 63,
+              "output": 18273,
+              "subagent_calls": 22
+            },
+            "wait_s": 0
+          },
           "n": 1,
-          "outcome": null,
-          "record": null,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.verification.json",
           "runner": {
             "context": "artifacts",
             "mode": "fork"
@@ -167,7 +180,7 @@
       },
       "id": "impl",
       "kind": "skill",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -202,7 +215,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-901",
-  "updated_at": "2026-12-03T09:34:01Z",
+  "updated_at": "2026-12-03T09:37:01Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }

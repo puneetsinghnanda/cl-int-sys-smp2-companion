@@ -1,0 +1,192 @@
+{
+  "artifact_sha256": "028a5898fa175490e51fcae2eed1de6f980d8f2fb1b84bdc12b9bb041e124c35",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage()",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "id: CO-1, name: Doctor list count line",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/plan.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L96"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        },
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No doctors match.</p>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L95"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "function renderPage(data: Page<DoctorListRow> = DATA)",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "added the four-line count paragraph above the `<table>`",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L48"
+        },
+        {
+          "quote": "the three-line markup is copied inline",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L71"
+        },
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65-L68"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Describe it once and the same way in both places, e.g. a comment line plus a three-line paragraph.",
+      "text": "The artifact gives the added markup two different sizes: four lines under Changes and three lines in the trade-off note. The diff adds one comment line plus a three-line paragraph."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "the count re-renders from the new total (C7)",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L57"
+        },
+        {
+          "quote": "describe('DoctorsPage count (HMS-901)'",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L73"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Optionally add a test that changes the department or search and asserts the count shows the new total.",
+      "text": "REQ-3 (the count follows search and filter changes, AC-5/AC-6) is argued from C7 only. None of the three new tests changes a filter and checks that the count updates."
+    }
+  ],
+  "package_sha256": "691a8544a78191f8b96a61a0305961c5bdfcbfc07891443a598b7f1af66f19f7",
+  "questions": [],
+  "recorded_at": "2026-12-03T09:36:53Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 implemented exactly as planned: muted aria-live paragraph before the table inside the list.data block, reading list.data.total with the 1 doctor / N doctors rule; CO-2/EP-1 reused unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Markup and comment style mirror the patient list LIVE-1 count; list total per the lists convention; tests follow the existing file's REQ-tagged naming.",
+      "score": 5
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Only DoctorsPage.tsx (comment plus three-line paragraph) and its test file changed; no api/ or db/ files; renderPage default unchanged.",
+      "score": 5
+    },
+    {
+      "id": "IM-R4",
+      "reason": "No new endpoint; existing error and loading states unchanged; total 0 and total 1 edge cases handled and tested, empty message kept.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary matches the diff, but it calls the change a four-line paragraph in Changes and three-line markup in the trade-off note.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.9,
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
