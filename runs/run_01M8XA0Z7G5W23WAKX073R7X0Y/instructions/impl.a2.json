@@ -1,0 +1,65 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "conventions",
+      "architecture",
+      "module-map"
+    ],
+    "inputs": [
+      {
+        "name": "plan",
+        "path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/plan.md",
+        "schema": "change-plan.v1",
+        "sha256": "32bb7159e5e3c43bb3df46f4c3cfaf1bbe171b709f901e24369c63336edcbe02"
+      },
+      {
+        "name": "conventions",
+        "path": "context/conventions.md",
+        "schema": null,
+        "sha256": "dc53d94ec34eb193eeb06fdd0db19eb86a24c29f7d3c434e7c212d61038ca852"
+      },
+      {
+        "name": "module_map",
+        "path": "context/generated/module-map.json",
+        "schema": null,
+        "sha256": "4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/instructions/impl.a2.json",
+  "progress": {
+    "index": 2,
+    "total": 5
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/feedback/impl.a1.json",
+    "seeded_from": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/history/impl/a1/impl.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.review-package.json",
+    "write_to": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/review-input/impl.review.json"
+  },
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "say": "impl: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "implement@1.6.0",
+  "step": "impl"
+}
