@@ -1,0 +1,65 @@
+{
+  "action": "run_step",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/secrev.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "conventions",
+      "dependency-graph"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md",
+        "schema": "change.v1",
+        "sha256": "01dfca3e144ca41a6152b86b91f7d0c50cda4884dfa17c732f8e02be31963c54"
+      },
+      {
+        "name": "conventions",
+        "path": "context/conventions.md",
+        "schema": null,
+        "sha256": "dc53d94ec34eb193eeb06fdd0db19eb86a24c29f7d3c434e7c212d61038ca852"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/instructions/secrev.a2.json",
+  "progress": {
+    "index": 4,
+    "total": 5
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/feedback/secrev.a1.json",
+    "seeded_from": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/history/secrev/a1/secrev.md"
+  },
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "runner": {
+    "context": "artifacts",
+    "mode": "fork"
+  },
+  "say": "secrev needs a retry: review · secrev (4/5): attempt 2 (retry_review)",
+  "schema": "next-action.v2",
+  "skill": "secure-code-review@1.4.0",
+  "step": "secrev"
+}

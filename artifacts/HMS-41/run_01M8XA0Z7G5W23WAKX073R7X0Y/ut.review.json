@@ -1,0 +1,260 @@
+{
+  "artifact_sha256": "a36f88cb8d635575cf25166e96881c2d156da4999eb204c8aa52d06188fa9abc",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/ut.checks.json#L73"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Web tests use\nVitest with jsdom and Testing Library.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"PatientsPage match count (LIVE-1)\"",
+          "ref": "context/generated/test-layout.json#L388"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-label=\"Search by name or code\"",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L45"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<option value=\"INACTIVE\">Inactive</option>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L58"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data && (",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L63"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (error.message) message = error.message;",
+          "ref": "sample-system:web/src/api/client.ts#L31"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const pages = Math.max(1, Math.ceil(total / pageSize));",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L9"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "vi.unstubAllGlobals();",
+          "ref": "sample-system:web/src/__tests__/setup.ts#L6"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: No count on error (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Inline copy in DoctorsPage (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "expect(await screen.findByText('Test failure 001')).toBeTruthy();",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L174"
+        },
+        {
+          "quote": "<p className=\"error\" role=\"alert\">",
+          "ref": "sample-system:web/src/components/ErrorBanner.tsx#L3"
+        },
+        {
+          "quote": "shows that message in the banner (C8)",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/ut.md#tests"
+        }
+      ],
+      "claim_ref": "C8",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Assert with screen.findByRole('alert') and check that its text is 'Test failure 001'.",
+      "text": "The REQ-9 test checks only that 'Test failure 001' appears somewhere on the page. It never checks that the text is in the ErrorBanner (role=alert), so the artifact's line 'shows that message in the banner' is stronger than the assertion."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "function renderWith(impl: (url: string) => Promise<Response>) {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L79-L86"
+        },
+        {
+          "quote": "vi.stubGlobal('fetch', fetchMock);",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24-L27"
+        },
+        {
+          "quote": "expect(count.className).toBe('muted');",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L144-L145"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Make renderPage take a page or fetch implementation and reuse it. Keep the class and aria-live assertions in one test.",
+      "text": "Duplicate setup code: the HMS-41 helpers respond/renderWith repeat the fetch stub and MemoryRouter render from renderPage. The new REQ-5 test also repeats the class and aria-live assertions from the first HMS-41 test."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "When a search or filter changes the results, the count shows the `new total`.",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/plan.md#item:REQ-4"
+        },
+        {
+          "quote": "fireEvent.change(screen.getByLabelText('Status'), { target: { value: 'INACTIVE' } });",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L152"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Optionally add one test that changes the Department filter and checks that the count updates, or note in the artifact why Status and search are enough.",
+      "text": "REQ-4 says the count follows search and filters, but only the search box and the Status filter are tested. The Department and Specialization filters have no count test, though they go through the same set() and reload path."
+    }
+  ],
+  "package_sha256": "f129a53c30f546c84ffc3fde733a11d5abe3c2cb1682bb33f1ec15411e42b16b",
+  "questions": [],
+  "recorded_at": "2026-12-03T07:04:41Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "The only production change is the count paragraph in DoctorsPage. AC-1 to AC-8 each have a test; AC-9 and AC-10 are diff properties and are honestly recorded as U-1 and U-2.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check rendered text, class, aria-live, DOM order, hrefs and pagination text. One weak spot: the REQ-9 test finds the error text anywhere and does not check that it is inside the role=alert banner.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Covers totals 0, 1 and 25, a full 20-row page against total 25, and a failed 500 request. The REQ-4 filter case covers only Status, not the Department or Specialization filters.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest, jsdom and Testing Library in the existing web __tests__ file. Names start with HMS-41 and REQ ids. Invented test data only, and fetch is stubbed.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "Test and coverage numbers are left to the verifier. checks.json shows build, test and lint passed and coverage skipped, which matches the artifact's statement that no coverage is reported.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
