@@ -1,0 +1,280 @@
+{
+  "artifact_sha256": "32bb7159e5e3c43bb3df46f4c3cfaf1bbe171b709f901e24369c63336edcbe02",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage()",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api.doctorsWithToday(filters)",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "send<Page<DoctorListRow>>(`/api/doctors",
+          "ref": "sample-system:web/src/api/client.ts#L61"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-live=\"polite\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data && (",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L51"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No doctors match.</p>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "web/src/__tests__/DoctorsPage.test.tsx",
+          "ref": "context/generated/module-map.json#L1764"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Inline copy in DoctorsPage (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: No count on error (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "no file under api/ changes and the response of GET /api/doctors is unchanged",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/plan.md#item:AC-9"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Keep AC-9 to the diff check (no file under api/ changes), or name the existing API test that pins the response shape.",
+      "text": "AC-9 says to inspect the diff but also requires that the GET /api/doctors response is unchanged, which a diff cannot show. Its Then mixes a diff check with an unspecified runtime check."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "on all pages, not only the current one",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/ticket.md#L19-L20"
+        },
+        {
+          "quote": "Given the doctor list API answers page 1 with 20 doctor rows",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/plan.md#item:AC-1"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add an AC: on page 2 the API answers 5 rows and total 25, and the line reads \"25 doctors\", not \"5 doctors\".",
+      "text": "REQ-1 says the total shows on all pages, but every AC opens page 1. No criterion checks that page 2 shows the same total (for example 25 with 5 rows)."
+    }
+  ],
+  "package_sha256": "0f39f83fe7a4c8d829431671229e23e60b9b7755be3ddc9a7a8662fd90e80c6d",
+  "questions": [],
+  "recorded_at": "2026-12-03T06:43:38Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket acceptance criteria map to REQ-1..REQ-8; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ states one behaviour with a checkable condition; singular, plural, API and DB constraints are split.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every known item cites the ticket, product code or an IDE answer; REQ-9 and CO-1 cite A-02 and A-01, which match the plan.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No clash with the baseline goals or constraints; the plan is web-only and needs no time zone, currency or data rule.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Two non-blocking engineer questions asked together with real options and defaults; none is answered by the context pack.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has an AC; CO-1 and CO-2 serve every REQ and AC.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1 catches the likeliest wrong case (counting page rows), and AC-2/AC-3 cover 1 and 0. AC-9 is partly not observable from a diff, and no AC checks the count on page 2.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Change sits in the existing DoctorsPage in module web, reusing the total that the existing list response already returns.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field read, total, has a type, nullability, format and example, and it matches the conventions.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Trade-off for the inline copy and for reusing the total is stated on CO-1, CO-2 and EP-1.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain wording; glossary terms front-desk staff and Inactive are used consistently.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.88,
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
