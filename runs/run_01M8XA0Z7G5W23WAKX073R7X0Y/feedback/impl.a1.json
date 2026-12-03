@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "\"line\": 15,",
+          "ref": "context/generated/module-map.json#L2629"
+        },
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L14"
+        },
+        {
+          "quote": "\"lines_deleted\": 3,",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.checks.json#L72"
+        },
+        {
+          "quote": "REQ-6: only a paragraph was inserted; the rest of the page is untouched (C11).",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md#L57"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "DoctorsPage diff removes a line above the component (base symbol starts at line 15, head at 14; doctorsWithToday moved L26 to L25) and checks report 3 deleted lines, yet impl.md says only a paragraph was inserted."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "schema": "feedback.v1",
+  "step": "impl"
+}

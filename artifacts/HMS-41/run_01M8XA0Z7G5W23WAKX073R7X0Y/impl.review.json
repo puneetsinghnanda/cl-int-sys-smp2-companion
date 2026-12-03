@@ -1,0 +1,202 @@
+{
+  "artifact_sha256": "4d30590d9e3d62fb0c05d2e286e1bb1575b7e1299b26c5ba6f94a80a1965cb43",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L14"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L95"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L66"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L60"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Inline copy in DoctorsPage (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: No count on error (proposed default)",
+          "ref": "runs/run_01M8XA0Z7G5W23WAKX073R7X0Y/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "describe('DoctorsPage match count (HMS-41)', () => {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L73"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-label=\"Search by name or code\"",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L44"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No doctors match.</p>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L94"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "\"line\": 15,",
+          "ref": "context/generated/module-map.json#L2629"
+        },
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L14"
+        },
+        {
+          "quote": "\"lines_deleted\": 3,",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.checks.json#L72"
+        },
+        {
+          "quote": "REQ-6: only a paragraph was inserted; the rest of the page is untouched (C11).",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md#L57"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Revert the unrelated deletion in the DoctorsPage header (imports/doc comment) or list and justify each deleted line in Changes.",
+      "text": "DoctorsPage diff removes a line above the component (base symbol starts at line 15, head at 14; doctorsWithToday moved L26 to L25) and checks report 3 deleted lines, yet impl.md says only a paragraph was inserted."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "when the user picks \"Inactive\" in the Status filter and the API answers total 0",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/plan.md#L124"
+        },
+        {
+          "quote": "`HMS-41 REQ-4: the count follows a change of the search text` (AC-4, uses the search box from C10)",
+          "ref": "artifacts/HMS-41/run_01M8XA0Z7G5W23WAKX073R7X0Y/impl.md#L48"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add a test that changes the Status select to INACTIVE with total 0 and expects \"0 doctors\".",
+      "text": "AC-5 (count follows the Status filter, Inactive gives 0 doctors) has no test; only the search-text path (AC-4) is covered for REQ-4."
+    }
+  ],
+  "package_sha256": "58f60cd2c45a9994854d1d226c8607a131813ea6abc7aa1411da29851b0899cf",
+  "questions": [],
+  "recorded_at": "2026-12-03T06:49:12Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "reason": "CO-1 count paragraph is inside list.data block before the table, singular/plural per patient list, no API/db change; CO-2 untouched as planned.",
+      "score": 5
+    },
+    {
+      "id": "IM-R2",
+      "reason": "Mirrors PatientsPage LIVE-1 pattern and test style; ticket-tagged comment and test names. Minor: AC-5 filter path not tested.",
+      "score": 4
+    },
+    {
+      "id": "IM-R3",
+      "reason": "Besides the 4 inserted lines, DoctorsPage lost one line above the component (start moved 15 to 14) and the diff reports 3 deleted lines that the artifact never explains.",
+      "score": 3
+    },
+    {
+      "id": "IM-R4",
+      "reason": "Failed request renders only ErrorBanner, no count (A-02); zero total keeps empty message; tested for REQ-9 and REQ-3/6.",
+      "score": 5
+    },
+    {
+      "id": "IM-R5",
+      "reason": "Summary says only a paragraph was inserted, but the diff deletes 3 lines and shifts DoctorsPage up by one line before the component; that removal is not described.",
+      "score": 3
+    }
+  ],
+  "rubric_score": 4.2,
+  "run_id": "run_01M8XA0Z7G5W23WAKX073R7X0Y",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impl"
+}
