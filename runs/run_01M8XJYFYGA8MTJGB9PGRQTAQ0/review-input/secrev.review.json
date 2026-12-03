@@ -1,0 +1,57 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "84fb05f91c3b7f42f71209cb77f470d10b1550afc9701857d53c8ccb010f26cc",
+  "package_sha256": "8364cb6f6f21a0fb542bf7d634fc0c22c5e2c121f10010588801d2ac046b68a5",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "d63b06a5d4e8455a1b3c07e036cbe2f9edc985cf562181d7b4d5bf0b4240ae50"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The change is a 3-line JSX count paragraph plus tests; no route, query, log or dependency added. No real weakness missed after reading DoctorsPage.tsx and the test file."},
+    {"id": "SC-R2", "score": 5, "reason": "Product-line citations (L26, L61, L67, test L16) land on the exact lines in the current sample-system files."},
+    {"id": "SC-R3", "score": 5, "reason": "No findings and overall risk low is consistent with a read-only escaped numeric display."},
+    {"id": "SC-R4", "score": 4, "reason": "No findings needed fixing; the summary states the SAST gap plainly, but offers no direction on closing it."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives reported."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "Claim C1 says DoctorsPage.tsx is the only product file changed, but the change also modifies the product test file web/src/__tests__/DoctorsPage.test.tsx (the summary mentions the tests, the claim does not).",
+      "cites": [
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L33", "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]"},
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/secrev.md#claim:C1", "quote": "The only product file changed is `web/src/pages/DoctorsPage.tsx`"}
+      ],
+      "claim_ref": "C1",
+      "suggested_fix": "Reword C1: the only non-test product file changed is DoctorsPage.tsx; the other is the test file DoctorsPage.test.tsx; no API, database or manifest file changed."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "No SAST scan ran; only a secrets scan is attached. The summary states this, so it is a note only.",
+      "cites": [
+        {"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/secrev.md#summary", "quote": "No SAST scan ran, so the static-analysis part of this review"}
+      ]
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "unsupported", "cites": [{"ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L33", "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "Every API request passes through `identify`, which sets the actor; routes call `requirePermission`."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61", "quote": "{list.error && <ErrorBanner message={list.error} />}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L16", "quote": "{ ...BASE, id: 1, code: 'D-0001', fullName: 'Test Doctor 001', today_count: 3 },"}]}
+  ],
+  "questions": []
+}

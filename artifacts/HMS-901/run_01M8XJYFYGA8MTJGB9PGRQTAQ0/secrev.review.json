@@ -1,0 +1,160 @@
+{
+  "artifact_sha256": "84fb05f91c3b7f42f71209cb77f470d10b1550afc9701857d53c8ccb010f26cc",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L33"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every API request passes through `identify`, which sets the actor; routes call `requirePermission`.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{ ...BASE, id: 1, code: 'D-0001', fullName: 'Test Doctor 001', today_count: 3 },",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L16"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md#L33"
+        },
+        {
+          "quote": "The only product file changed is `web/src/pages/DoctorsPage.tsx`",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/secrev.md#claim:C1"
+        }
+      ],
+      "claim_ref": "C1",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Reword C1: the only non-test product file changed is DoctorsPage.tsx; the other is the test file DoctorsPage.test.tsx; no API, database or manifest file changed.",
+      "text": "Claim C1 says DoctorsPage.tsx is the only product file changed, but the change also modifies the product test file web/src/__tests__/DoctorsPage.test.tsx (the summary mentions the tests, the claim does not)."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "No SAST scan ran, so the static-analysis part of this review",
+          "ref": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/secrev.md#summary"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "text": "No SAST scan ran; only a secrets scan is attached. The summary states this, so it is a note only."
+    }
+  ],
+  "package_sha256": "8364cb6f6f21a0fb542bf7d634fc0c22c5e2c121f10010588801d2ac046b68a5",
+  "questions": [],
+  "recorded_at": "2026-12-03T09:40:51Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "d63b06a5d4e8455a1b3c07e036cbe2f9edc985cf562181d7b4d5bf0b4240ae50",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The change is a 3-line JSX count paragraph plus tests; no route, query, log or dependency added. No real weakness missed after reading DoctorsPage.tsx and the test file.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Product-line citations (L26, L61, L67, test L16) land on the exact lines in the current sample-system files.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "No findings and overall risk low is consistent with a read-only escaped numeric display.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No findings needed fixing; the summary states the SAST gap plainly, but offers no direction on closing it.",
+      "score": 4
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives reported.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.85,
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}

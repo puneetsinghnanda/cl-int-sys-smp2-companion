@@ -1,0 +1,67 @@
+{
+  "action": "run_step",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/ut.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "test-strategy",
+      "conventions",
+      "test-layout"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/impl.md",
+        "schema": "change.v1",
+        "sha256": "028a5898fa175490e51fcae2eed1de6f980d8f2fb1b84bdc12b9bb041e124c35"
+      },
+      {
+        "name": "plan",
+        "path": "artifacts/HMS-901/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/plan.md",
+        "schema": "change-plan.v1",
+        "sha256": "35727ed099e329c919fed709c60ebe3132c1248b1dbead95daa315dd0687ddda"
+      },
+      {
+        "name": "test_strategy",
+        "path": "context/test-strategy.md",
+        "schema": null,
+        "sha256": "f4bbc9d5d63dfc433c9fe466a7aa71a4fad0147baafe1f47db0c06e117ce6cba"
+      },
+      {
+        "name": "test_layout",
+        "path": "context/generated/test-layout.json",
+        "schema": null,
+        "sha256": "c0752ab8543e23547679dbe34f6381f656d36b0eb5506efb2a56f94dcb729cd6"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M8XJYFYGA8MTJGB9PGRQTAQ0/instructions/ut.a1.json",
+  "progress": {
+    "index": 3,
+    "total": 5
+  },
+  "retry": null,
+  "run_id": "run_01M8XJYFYGA8MTJGB9PGRQTAQ0",
+  "runner": {
+    "context": "artifacts",
+    "mode": "fork"
+  },
+  "say": "impl passed (PASS-WITH-FINDINGS, High) · ut (3/5): attempt 1",
+  "schema": "next-action.v2",
+  "skill": "unit-test@1.6.0",
+  "step": "ut"
+}
