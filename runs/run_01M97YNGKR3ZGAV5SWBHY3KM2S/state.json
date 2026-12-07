@@ -6,11 +6,20 @@
   },
   "branch": {},
   "created_at": "2026-12-07T09:51:55Z",
+  "current_action": {
+    "action": "run_reviewer",
+    "agent_id": null,
+    "attempt": 1,
+    "driver": "skill",
+    "session_id": "65501a96-2d8c-42c9-bb94-fb134e2c6e5d",
+    "started_at": "2026-12-07T09:54:44Z",
+    "step": "plan"
+  },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-07T09:51:55Z",
+  "heartbeat_at": "2026-12-07T09:56:19Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -46,14 +55,47 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 0,
+  "rev": 5,
   "run_id": "run_01M97YNGKR3ZGAV5SWBHY3KM2S",
   "run_loop": "code",
   "schema": "run-state.v1",
   "status": "RUNNING",
   "steps": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md",
+          "artifact_sha256": "809bfe491b857a0b04c36200e552dbc5214c1c9329c03ce64d31940d2a65d345",
+          "band": "High",
+          "cause": "first",
+          "decided_at": "2026-12-07T09:56:19Z",
+          "feedback": null,
+          "inputs": [],
+          "metrics": {
+            "active_ms": 257000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2152710,
+              "cache_write": 155131,
+              "calls": 30,
+              "input": 64,
+              "output": 28072,
+              "subagent_calls": 12
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.verification.json",
+          "skill": "change-plan@1.0.0",
+          "skill_started_at": "2026-12-07T09:52:05Z",
+          "started_at": "2026-12-07T09:52:02Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -62,7 +104,7 @@
       },
       "id": "plan",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -109,7 +151,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-45",
-  "updated_at": "2026-12-07T09:51:55Z",
+  "updated_at": "2026-12-07T09:56:19Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }

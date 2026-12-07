@@ -1,0 +1,243 @@
+{
+  "artifact_sha256": "809bfe491b857a0b04c36200e552dbc5214c1c9329c03ce64d31940d2a65d345",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "total from the list response",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L53"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-live=\"polite\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        },
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L103"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/api/types.ts:Page",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/api/types.ts:Page"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api/src/routes/doctors.ts",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:api/src/repositories/doctorRepo.ts:DoctorRepo",
+          "ref": "context/generated/module-map.json#sym:sample-system:api/src/repositories/doctorRepo.ts:DoctorRepo"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "web/src/__tests__/DoctorsPage.test.tsx",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/__tests__/DoctorsPage.test.tsx:renderPage"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "20 per page",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Every list response carries the number of matching rows across all pages in `total`.",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#claim:C5"
+        },
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        },
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_ref": "C5",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add sample-system:api/src/repositories/doctorRepo.ts#L103 (and doctorService.ts#L64 for the with_today path) to the C5 and EP-1 cites.",
+      "text": "C5 and the EP-1 total format say total counts matching rows across all pages, but conventions#lists only lists the response keys. The behaviour is proven by DoctorRepo's unpaged count(*) query, which the claim does not cite."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "showing the count only once results are loaded",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#out-of-scope"
+        },
+        {
+          "quote": "setState((s) => ({ ...s, loading: true, error: undefined }));",
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L15"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Reword: while new results load, the count keeps the previous total (as on the patient list) until the response arrives; cite useAsync.ts#L15.",
+      "text": "The out-of-scope reason says the count is shown only once results are loaded. But useAsync keeps the previous data while it reloads, so the old total stays on screen during a search or filter refetch. The statement also has no cite."
+    }
+  ],
+  "package_sha256": "c00f20b969ae4feadcaf1e1adce7c9a0f7f9ea199b682e4171d2823b58e5cef2",
+  "questions": [],
+  "recorded_at": "2026-12-07T09:56:19Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket criteria map to REQ-1..REQ-10; style and announcement split into REQ-6/REQ-7; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ states one behaviour with a checkable condition (placement, total source, singular, plural, live update, style, live region, unchanged parts).",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Statuses are backed by ticket lines and product code, but C5 and the EP-1 total format claim 'across all pages' from conventions#lists, which only names the keys; the real evidence is DoctorRepo's count query.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No clash between the ticket and the baseline goals or constraints; a web-only count with no API or DB change fits both.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "No questions asked, and none were needed: the ticket, PatientsPage and the doctor list API settle every point.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC, and CO-1/CO-2/CO-3 together serve every REQ and AC.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1 (25 vs 20) and AC-2 (page 2 holds 5) fail an items.length implementation; AC-3 and AC-4 cover 1 and 0; AC-5/AC-6 cover filter and search changes.",
+      "score": 5
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Built on the existing DoctorsPage, client.ts, the GET /api/doctors total and the existing page test; nothing new added.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field read, total, is given with type integer, not nullable, a format and example 25; no field changes.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "The inline-versus-shared-component choice and the reuse of the existing total both have a one-line reason.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain wording; the glossary term Front-desk staff is used and the missing term Doctor list gets a follow-up definition.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.85,
+  "run_id": "run_01M97YNGKR3ZGAV5SWBHY3KM2S",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
