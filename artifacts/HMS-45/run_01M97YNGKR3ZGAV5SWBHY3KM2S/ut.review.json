@@ -1,0 +1,212 @@
+{
+  "artifact_sha256": "fad616d00604d0dd0aa790ee50c68296c114333f30525233c21e9e58be93b6f4",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "describe('DoctorsPage Today column (HMS-6)', () => {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L42"
+        },
+        {
+          "quote": "sym:sample-system:web/src/__tests__/DoctorsPage.test.tsx:renderPage",
+          "ref": "context/generated/module-map.json#L1759"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Web tests use",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        },
+        {
+          "quote": "HMS-45 REQ-3: exactly one match reads \"1 doctor\", not \"1 doctors\" (AC-3)",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L136"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        },
+        {
+          "quote": "\"name\": \"coverage\",",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/ut.checks.json#L139-L141"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The changed component is the doctor list page `DoctorsPage`, declared in web/src/pages/DoctorsPage.tsx.",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "name: Doctor list API (route, service, repository)",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:CO-2"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No migration: the count comes from the existing list query.",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:CO-3"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "expect(screen.getByText('No doctors match.')).toBeTruthy();",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L142-L146"
+        },
+        {
+          "quote": "the existing empty-list message is still shown below the table",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:AC-4"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Assert table.compareDocumentPosition(message) has DOCUMENT_POSITION_FOLLOWING, as the AC-1 test does for the count.",
+      "text": "AC-4 requires the empty-list message to still be shown below the table, but the AC-4 test only checks the message exists, not its position after the table."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "GET /api/doctors still answers items, page, page_size and total",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:AC-10"
+        },
+        {
+          "quote": "AC-10 and AC-11 cannot be unit-tested, because a test cannot show that a file was not changed.",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/ut.md#unknown"
+        },
+        {
+          "quote": "expect(all.body).toMatchObject({ page: 1, page_size: 20, total: 3 });",
+          "ref": "sample-system:api/test/doctors.test.ts#L47"
+        },
+        {
+          "quote": "test/doctors.test.ts (9 tests | 9 skipped)",
+          "ref": "runs/run_01M97YNGKR3ZGAV5SWBHY3KM2S/verifier/ut/a1/test.log#L34"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State under U-1 that the existing DOC-2 API test pins the response shape but was skipped in this verifier run, so that half of AC-10 rests on the unchanged api/ files.",
+      "text": "AC-10 also requires GET /api/doctors to still answer items, page, page_size and total. The artifact treats AC-10 as a diff check only and does not note that the DOC-2 API test pinning total was skipped by the verifier (no PostgreSQL)."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "is the run's code[] file list, which names only web files, enough evidence for AC-10 and AC-11? Default: yes.",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/ut.md#open-questions"
+        },
+        {
+          "quote": "when the diff is inspected, then no file under db/ changes and no new migration is added",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:AC-11"
+        },
+        {
+          "quote": "web/src/pages/DoctorsPage.tsx",
+          "ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.checks.json#L68"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Drop Q-01 and cite impl.checks.json and ut.checks.json product_changes as the diff evidence for AC-10 and AC-11.",
+      "text": "Q-01 asks whether the code[] file lists are enough evidence for AC-10/AC-11, but the plan defines both as diff inspections and the verifier-recorded product_changes already list only web files; the run records answer it."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "new Response(JSON.stringify(url.startsWith('/api/doctors') ? DATA : { items: [] }), { status: 200 }));",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24-L34"
+        },
+        {
+          "quote": "function renderWith(respond: (url: URL) => Page<DoctorListRow> | Response, initialEntry = '/doctors') {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L98-L114"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Have renderPage call renderWith(() => DATA) so one helper owns the fetch stub and router render.",
+      "text": "The new renderWith helper repeats the fetch stub and MemoryRouter render of the existing renderPage helper instead of generalising it (duplicate setup code)."
+    }
+  ],
+  "package_sha256": "08a00dc368c72d56059fcd717478113937c2eb720fed29a7018404010dd11012",
+  "questions": [],
+  "recorded_at": "2026-12-07T10:04:00Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Ten new tests cover AC-1 to AC-9 of the one changed component (count text, singular/plural, all-pages total, filter and search follow, class, aria-live, unchanged rest) plus a failed-request path.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check rendered text, row counts, DOM order, attributes and the request URL; the AC-4 test does not check the empty message sits below the table.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Covers 0, 1, 25, page 2 with 5 rows, a no-match search from page 2 and a 500 response; the response-shape half of AC-10 is left without executed evidence.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest + Testing Library in the existing web/src/__tests__/DoctorsPage.test.tsx, names start with HMS-45 and REQ ids like earlier HMS tickets; only the test file changed.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No pass counts or coverage invented; defers results to checks.json and states coverage is skipped, which the verifier record confirms (coverage status skip).",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01M97YNGKR3ZGAV5SWBHY3KM2S",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
