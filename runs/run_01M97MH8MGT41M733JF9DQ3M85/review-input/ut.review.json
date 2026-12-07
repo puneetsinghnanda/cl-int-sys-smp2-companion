@@ -1,0 +1,46 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97MH8MGT41M733JF9DQ3M85",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "537e1caab676eeef913739f4b95b3f298c66e1d1dead7b942b9263fb1cfc2a4b",
+  "package_sha256": "7397669d8940afae40e425955ae61e7d4c0d598d23f0c0774dc56bf145a59964",
+  "status": "ok",
+  "reviewer": {"agent": "truminds:reviewer", "skill": "review", "version": "0.1.8", "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"},
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "The added count paragraph is tested for total across pages, position, both wordings, zero, filter change and attributes."},
+    {"id": "UT-R2", "score": 4, "reason": "Assertions check visible text, DOM order and attributes; pagination is checked only for presence."},
+    {"id": "UT-R3", "score": 4, "reason": "Zero, one and page 2 are covered; the failed-load case with no count line is not."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest with Testing Library in the existing web test file; test names start with ticket and requirement IDs."},
+    {"id": "UT-R5", "score": 5, "reason": "No pass counts or coverage are stated; results are left to the verifier."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "No DoctorsPage test checks that a failed list request shows no count line, which the plan states as behaviour of the new paragraph; the artifact does not list this as a gap.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/plan.md#overview", "quote": "so no count shows before the first response or after a failed load"},
+        {"ref": "context/generated/test-layout.json#L391", "quote": "REQ-1: a failed list request shows the error and no count line"}
+      ],
+      "suggested_fix": "Add a test that answers /api/doctors with an error status and asserts the error shows and no \"doctors\" count is rendered."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "AC-6 says pagination behaves as before, but the new test only asserts that a navigation element exists, not its page state or controls.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/plan.md#item:AC-6", "quote": "and the pagination behave as before."},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L65", "quote": "expect(screen.getByRole('navigation')).toBeTruthy();"}
+      ],
+      "suggested_fix": "Also assert the page indicator or previous/next button state on page 2."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library."}]}
+  ],
+  "questions": []
+}
