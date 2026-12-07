@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "(filters, columns, rows, empty message, pagination) is unchanged.",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:REQ-6"
+        },
+        {
+          "quote": "and the pagination below it is unchanged.",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:AC-8"
+        },
+        {
+          "quote": "<Pagination page={list.data.page} pageSize={list.data.page_size} total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-6 lists filters, columns, rows, empty message and pagination as unchanged, but AC-8 only checks column headers and says pagination is 'unchanged' without an observable check; the filter controls and row cells (e.g. Today link) partitions have no criterion."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
