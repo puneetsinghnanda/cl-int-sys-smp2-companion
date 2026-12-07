@@ -1,11 +1,149 @@
 {
-  "artifact_sha256": "8b0ee636440ad0e13497687e060eb9815c5d106b6df88bbf944b1cec3c9b3caa",
-  "attempt": 1,
-  "claims_checked": [],
-  "findings": [],
-  "package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_sha256": "7d6cf4104f6f0b047df60dc22118fdbd9f9d8ba310e7d9f26b379cb754d51f8b",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Web tests use\nVitest with jsdom and Testing Library.",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"test:sample-system:web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L361"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "send<Page<DoctorListRow>>(`/api/doctors${query({ ...params, with_today: 'true' })}`)",
+          "ref": "sample-system:web/src/api/client.ts#L61"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Inline in DoctorsPage (proposed default)",
+          "ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The doctor list page is the component `DoctorsPage`, the only file changed.",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "page: params.get('page') ?? '1',",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L25"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "expect(doctorsPageSource).toContain('doctors`');",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L218"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Assert the full count expression, for example '`${list.data.total} doctors`', or drop the weak third assertion.",
+      "text": "The A-01 inline-markup test is a substring check on the DoctorsPage source. Its third assertion, toContain('doctors`'), passes for any template literal ending in doctors, so it proves little about the count wording."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "tsl records tests and coverage in checks.json when it runs the verifier (H3)",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ut.md#summary"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Remove the (H3) reference from that sentence, or cite the verifier record instead.",
+      "text": "The summary cites H3, the resolved verifier failure, as the source for how tsl records tests and coverage. H3 does not say that, so the citation is misattributed."
+    }
+  ],
+  "package_sha256": "3c19fc8d2abeffcd6f5d02b91da055b19001403ddc3e84db8963ec9ecbc7433b",
   "questions": [],
-  "recorded_at": "2026-12-07T09:06:00Z",
+  "recorded_at": "2026-12-07T09:10:42Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -13,11 +151,36 @@
     "skill": "review",
     "version": "0.1.8"
   },
-  "rubric_items": [],
-  "rubric_score": null,
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "The only changed code, the DoctorsPage count paragraph, is tested for total vs page rows, singular/plural, filter updates, markup, placement and the unchanged table, pagination and request. Every plan AC from AC-1 to AC-12 has a test.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Most assertions check rendered text, DOM position, attributes and request URLs. The A-01 source test only matches substrings, and its 'doctors`' check is weak.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Covers 0 and 1 totals, page 2 with 5 rows, the empty message, the page reset on a filter change and a failed (500) list request with no count line.",
+      "score": 5
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Uses Vitest, jsdom and Testing Library in the existing DoctorsPage.test.tsx. Names start with HMS-44 and REQ ids, the data is invented and there are no network calls.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No coverage number is claimed. Coverage is reported as skipped, which matches the verifier's skip status in checks.json. The test count of 14 matches the file.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.75,
   "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
   "schema": "review.v1",
-  "status": "could_not_review",
-  "status_reason": "not reviewed: gate H3 failed",
+  "status": "ok",
   "step": "ut"
 }

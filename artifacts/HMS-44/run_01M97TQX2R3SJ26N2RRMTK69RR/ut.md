@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M97TQX2R3SJ26N2RRMTK69RR
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.6.0
 inputs:
   - {path: artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/impl.md, sha256: 17dea6ca36f8abc758585a75a455b91bf0c4edb926b9a0ce8bed9b52b4d1a91f}
@@ -13,8 +13,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: 820f0fe4ed1d77a605fdbdad51587a69b797ec3a
-    head_sha: 56dcafefc0ac433a05d6916a074fc752cb5ae5b4
-    diff_sha256: b7d50840ce15e12c1de768a22a0177792825fb2779034f53e17d5f2735a1980c
+    head_sha: 5e402d07173195c75e43da2c78ebc741381dc00d
+    diff_sha256: f710315358ee617f4ef6859e843192aa6cac06ca5f238f946c2b7ce7736c4d12
     files: [web/src/__tests__/DoctorsPage.test.tsx]
 claims:
   - {id: C1, text: "Web tests use Vitest with jsdom and `Testing Library`.", cites: ["context/test-strategy.md#layers"]}
@@ -27,6 +27,9 @@ claims:
   - {id: C8, text: "The count is written `Inline in DoctorsPage`, not as a shared component.", cites: ["runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"]}
   - {id: C9, text: "The change touched only `DoctorsPage`, a web file, so no api/ or db/ file changed.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/impl.md#claim:C1"]}
   - {id: C10, text: "The verifier `skips coverage`, so this run reports no coverage.", cites: ["context/test-strategy.md#gaps"]}
+  - {id: C11, text: "DoctorsPage reads the page as `params.get('page') ?? '1'`, so with no page in the URL the list request still sends page=1.", cites: ["sample-system:web/src/pages/DoctorsPage.tsx#L25"]}
+resolves:
+  - {id: H3, how: "The AC-11 test now expects the last list request to send page=1 instead of no page parameter, because the page defaults a missing page to 1."}
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8]
 assumed: []
@@ -41,6 +44,8 @@ Fourteen tests were added to the existing doctor list test file `web/src/__tests
 The tests stub `fetch` with a small fake list API holding 25 invented doctors (Test Doctor 001 to 025). It filters by search, department, specialization and status, and pages 20 per page with the filtered total (C4), so a count taken from the page rows instead of `total` fails (20 or 5 rows against 25). Doctor 024 is the only Inactive one and doctor 025 the only one in Test Department 002, so every filter case has a distinct expected total. No network call and no real data are used.
 
 The tests cover the normal path (25, 1 and 0 matches), page 2, changes of search and filters, the markup and placement, the unchanged table, empty message, filters and pagination, the unchanged request (C5), and the error path (a failed list request shows the error and no count line). The answer A-01 (C8) has a test that fails if the count markup moves out of DoctorsPage into a shared component: it reads the DoctorsPage source and checks it holds the paragraph markup itself. Trade-off: that test depends on the markup's exact spelling.
+
+Retry of attempt 1 (H3): the verifier failed the AC-11 test because it expected the last list request to carry no page parameter, while DoctorsPage sends page=1 when the URL has none (C11). The test was wrong, not the code. H3: The AC-11 test now expects the last list request to send page=1 instead of no page parameter, because the page defaults a missing page to 1.
 
 Local type-check and lint pass. tsl records tests and coverage in checks.json when it runs the verifier (H3); the verifier skips coverage in this project (C10).
 
@@ -57,7 +62,7 @@ File `sample-system:web/src/__tests__/DoctorsPage.test.tsx`, describe "DoctorsPa
 - Columns stay Code, Name, Specialization, Department, Fee, Status, Today; the row of Test Doctor 003 shows its code, a name link to /doctors/3, specialization, department, fee in rupees, a status badge and a Today count linking to /appointments for that doctor from today to today. REQ-6; AC-8.
 - A search with no match shows "0 doctors" and "No doctors match." right after the table. REQ-6; AC-9.
 - With q, department, specialization, status and page in the URL, the page makes exactly one call, `/api/doctors?q=Test&departmentId=1&specializationId=1&status=ACTIVE&page=2&with_today=true` (C5). REQ-7, REQ-8; AC-10. The other half of AC-10, no api/ or db/ file changed, is shown by the change's file list (C9).
-- On page 2 with search, department and specialization set, choosing Inactive keeps the search text and the three select values, removes page from the URL and from the last list request, and reads "1 doctor". REQ-6; AC-11.
+- On page 2 with search, department and specialization set, choosing Inactive keeps the search text and the three select values, removes page from the URL, makes the last list request with status=INACTIVE and page=1 (not page=2, since a missing page defaults to 1, C11), and reads "1 doctor". REQ-6; AC-11.
 - 25 matches show "Page 1 of 2" (C6) with Previous disabled and Next enabled; Next shows "Page 2 of 2", Test Doctor 021 and still "25 doctors". REQ-6; AC-12.
 - Error path: a failed list request (status 500) shows its message and no "N doctor(s)" line. REQ-1.
 
