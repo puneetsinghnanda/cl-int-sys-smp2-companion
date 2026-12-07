@@ -1,0 +1,47 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "17dea6ca36f8abc758585a75a455b91bf0c4edb926b9a0ce8bed9b52b4d1a91f",
+  "package_sha256": "05230d6c35ea2e1d3268c1c1b0ffea985f04d8edb884e454d73b60a9d6019c59",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.9,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 is implemented as the plan's Overview says: a muted aria-live polite paragraph between the filters and the table, with 1 doctor or <total> doctors from list.data.total. CO-2 and EP-1 are untouched."},
+    {"id": "IM-R2", "score": 5, "reason": "The markup, the comment style and the wording copy the PatientsPage LIVE-1 count exactly. It is inline per A-01 and uses the existing client call. No convention is broken."},
+    {"id": "IM-R3", "score": 5, "reason": "One file, 5 lines added and 0 deleted: one doc-comment line, one JSX comment and the three-line paragraph. No unrelated edits."},
+    {"id": "IM-R4", "score": 5, "reason": "The count renders only inside the list.data block, so the existing error banner and loading states still apply. Totals of 0 and 1 are handled. There is no new endpoint."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff, but it leaves out the added inline JSX comment line above the paragraph."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The summary and the Changes list name the paragraph and the doc-comment line but not the HMS-44 JSX comment added above the paragraph, which is one of the 5 added lines.",
+      "cites": [
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L66", "quote": "{/* HMS-44: every doctor that matches the search and filters, not only this page (total from the list response). */}"},
+        {"ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/impl.md#changes", "quote": "adds the result count paragraph above the table and an HMS-44 line in the doc comment"}
+      ],
+      "suggested_fix": "Mention the inline HMS-44 JSX comment above the paragraph in the Summary and in the Changes entry."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "send<Page<DoctorListRow>>(`/api/doctors${query({ ...params, with_today: 'true' })}`),"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L9", "quote": "total: number;"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01", "quote": "answer: Inline in DoctorsPage (proposed default)"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L96", "quote": "{list.data.items.length === 0 && <p className=\"muted\">No doctors match.</p>}"}]}
+  ],
+  "questions": []
+}
