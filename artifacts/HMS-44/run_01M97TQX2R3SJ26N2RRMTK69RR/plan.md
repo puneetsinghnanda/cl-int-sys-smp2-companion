@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M97TQX2R3SJ26N2RRMTK69RR
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.0.0
 inputs:
   - {path: artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md, sha256: 42a9b663985fb15ebe6723ec17922a7acbd2bc1b591d3398b4305667beacff5c}
@@ -50,11 +50,13 @@ acceptance_criteria:
   - {id: AC-5, reqs: [REQ-4], text: "Given the list shows \"25 doctors\" on page 2, when staff select a department that matches exactly one doctor, then the text changes to \"1 doctor\" (the total of the new results, not the previous one).", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L24"]}
   - {id: AC-6, reqs: [REQ-4], text: "Given the list shows \"25 doctors\", when staff type a search that matches no doctor, then the text changes to \"0 doctors\".", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L24"]}
   - {id: AC-7, reqs: [REQ-5], text: "Given the doctor list has loaded, when the count is inspected, then it is a paragraph with class \"muted\" and aria-live=\"polite\" placed between the filters and the table, matching the patient list count.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L25", "sample-system:web/src/pages/PatientsPage.tsx#L54", "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"]}
-  - {id: AC-8, reqs: [REQ-6], text: "Given doctors match the search, when the list loads, then the table keeps the columns Code, Name, Specialization, Department, Fee, Status and Today, and the pagination below it is unchanged.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26", "sample-system:web/src/pages/DoctorsPage.tsx#L68-L74"]}
+  - {id: AC-8, reqs: [REQ-6], text: "Given doctors match the search, when the list loads, then the table keeps the columns Code, Name, Specialization, Department, Fee, Status and Today in that order, and each row still shows the doctor's code, a name link to /doctors/<id>, specialization, department, fee in rupees, a status badge and a Today count linking to /appointments filtered by that doctor with from and to set to today.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26", "sample-system:web/src/pages/DoctorsPage.tsx#L68-L74", "sample-system:web/src/pages/DoctorsPage.tsx#L80-L86"]}
   - {id: AC-9, reqs: [REQ-6], text: "Given no doctor matches the search, when the list loads, then the message \"No doctors match.\" is still shown below the table.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26", "sample-system:web/src/pages/DoctorsPage.tsx#L91"]}
   - {id: AC-10, reqs: [REQ-7, REQ-8], text: "Given the change is complete, when its diff is inspected, then no file under api/ or db/ changes and the page still calls GET /api/doctors with the same query parameters as before.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26"]}
+  - {id: AC-11, reqs: [REQ-6], text: "Given staff are on page 2 of the doctor list, when they choose Inactive in the Status filter, then the search box \"Search by name or code\" and the Department, Specialization and Status selects are still shown with their current values, and the page parameter is dropped so the list returns to page 1.", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26", "sample-system:web/src/pages/DoctorsPage.tsx#L32", "sample-system:web/src/pages/DoctorsPage.tsx#L45-L59"]}
+  - {id: AC-12, reqs: [REQ-6], text: "Given 25 doctors match and the list shows 20 doctors per page (so the 21st to the 25th doctor fall on page 2), when staff open page 1, then the pagination below the table reads \"Page 1 of 2\" with Previous disabled and Next enabled, and selecting Next shows \"Page 2 of 2\".", cites: ["artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L16", "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/ticket.md#L26", "sample-system:web/src/components/Pagination.tsx#L12-L19"]}
 components:
-  - {id: CO-1, name: DoctorsPage result count, module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9], trade_off: "Inline copy of the patient list markup keeps the patient list untouched at the cost of a few duplicated lines (per A-01).", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"]}
+  - {id: CO-1, name: DoctorsPage result count, module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-11, AC-12], trade_off: "Inline copy of the patient list markup keeps the patient list untouched at the cost of a few duplicated lines (per A-01).", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"]}
   - {id: CO-2, name: Doctor list endpoint and repository, module: "module:sample-system:api", change: existing, serves: [REQ-1, REQ-7, REQ-8, AC-10], trade_off: "Reusing the existing filtered total avoids any API or database change; the count is only as fresh as the last list fetch.", cites: ["context/generated/api-inventory.json#http:GET:/api/doctors", "sample-system:api/src/repositories/doctorRepo.ts#L92"]}
 endpoints:
   - id: EP-1
@@ -67,6 +69,8 @@ endpoints:
     fields:
       - {name: total, type: number, nullable: false, format: "integer count of doctors matching the filters, across all pages", example: 25, status: known}
     cites: ["context/generated/api-inventory.json#http:GET:/api/doctors", "sample-system:web/src/api/types.ts#L9"]
+resolves:
+  - {id: F-1, how: "AC-8 now checks every row cell including the Today link, AC-11 checks the filter controls and AC-12 checks the pagination text and buttons."}
 answers:
   - {id: A-01, kind: question, about: Q-01, answer: "Inline in DoctorsPage (proposed default)", decides: [REQ-5, AC-7, CO-1, C11]}
 ---
@@ -119,15 +123,20 @@ Glossary follow-ups: none; "Front-desk staff" is in the glossary.
 - AC-5 (REQ-4): Given the list shows "25 doctors" on page 2, when staff select a department that matches exactly one doctor, then the text changes to "1 doctor" (the total of the new results, not the previous one).
 - AC-6 (REQ-4): Given the list shows "25 doctors", when staff type a search that matches no doctor, then the text changes to "0 doctors".
 - AC-7 (REQ-5): Given the doctor list has loaded, when the count is inspected, then it is a paragraph with class "muted" and aria-live="polite" placed between the filters and the table, matching the patient list count.
-- AC-8 (REQ-6): Given doctors match the search, when the list loads, then the table keeps the columns Code, Name, Specialization, Department, Fee, Status and Today, and the pagination below it is unchanged.
+- AC-8 (REQ-6): Given doctors match the search, when the list loads, then the table keeps the columns Code, Name, Specialization, Department, Fee, Status and Today in that order, and each row still shows the doctor's code, a name link to /doctors/<id>, specialization, department, fee in rupees, a status badge and a Today count linking to /appointments filtered by that doctor with from and to set to today.
 - AC-9 (REQ-6): Given no doctor matches the search, when the list loads, then the message "No doctors match." is still shown below the table.
 - AC-10 (REQ-7, REQ-8): Given the change is complete, when its diff is inspected, then no file under api/ or db/ changes and the page still calls GET /api/doctors with the same query parameters as before.
+- AC-11 (REQ-6): Given staff are on page 2 of the doctor list, when they choose Inactive in the Status filter, then the search box "Search by name or code" and the Department, Specialization and Status selects are still shown with their current values, and the page parameter is dropped so the list returns to page 1.
+- AC-12 (REQ-6): Given 25 doctors match and the list shows 20 doctors per page (so the 21st to the 25th doctor fall on page 2), when staff open page 1, then the pagination below the table reads "Page 1 of 2" with Previous disabled and Next enabled, and selecting Next shows "Page 2 of 2".
+
+Resolved review findings:
+- F-1: AC-8 now checks every row cell including the Today link, AC-11 checks the filter controls and AC-12 checks the pagination text and buttons.
 
 ## Overview
 The plan adds one paragraph to `DoctorsPage`, between the filter form and the table, inside the block that renders once list data has arrived. It mirrors the patient list exactly: `<p className="muted" aria-live="polite">` showing "1 doctor" when `list.data.total === 1`, otherwise `${list.data.total} doctors` (C7, C8). The total comes from the existing `GET /api/doctors` response that the page already fetches through `web/src/api/client.ts` (C2, C10). It counts every doctor that matches the filters, not only the current page (C3, C4). The page already re-fetches whenever the search params change, so the count follows searches and filters without new state (C6). Trade-off: copying the markup inline keeps the patient list untouched but duplicates a few lines (A-01). Reusing the existing total means no API or database change; the count is only as fresh as the last list fetch.
 
 ## Components
-- CO-1 DoctorsPage result count (module:sample-system:web), changed. Serves REQ-1 to REQ-6 and AC-1 to AC-9.
+- CO-1 DoctorsPage result count (module:sample-system:web), changed. Serves REQ-1 to REQ-6, AC-1 to AC-9, AC-11 and AC-12.
 - CO-2 Doctor list endpoint and repository (module:sample-system:api), existing. Serves REQ-1, REQ-7, REQ-8 and AC-10.
 
 Endpoints:

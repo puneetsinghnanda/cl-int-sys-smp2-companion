@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "97e6d529d04fffdd7b39079102412ffd0bc6d0157c8a79fd0fd17896a05fcfbe",
-  "attempt": 1,
+  "artifact_sha256": "78ac5fa812b5faef60918ef25a88a6efceca912f0689e43625741042ffa7768b",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -123,32 +123,10 @@
       "verdict": "supported"
     }
   ],
-  "findings": [
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "(filters, columns, rows, empty message, pagination) is unchanged.",
-          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:REQ-6"
-        },
-        {
-          "quote": "and the pagination below it is unchanged.",
-          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:AC-8"
-        },
-        {
-          "quote": "<Pagination page={list.data.page} pageSize={list.data.page_size} total={list.data.total}",
-          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Extend AC-8 (or add an AC) to check the four filter controls, one row's cell values including the Today link, and the Pagination props (page, page_size 20, total) exactly.",
-      "text": "REQ-6 lists filters, columns, rows, empty message and pagination as unchanged, but AC-8 only checks column headers and says pagination is 'unchanged' without an observable check; the filter controls and row cells (e.g. Today link) partitions have no criterion."
-    }
-  ],
-  "package_sha256": "f206f007cbf0632bf5db7beaa63916c9b4e2927cfb0cb5381b6beaf58d5e2800",
+  "findings": [],
+  "package_sha256": "3187fc6155a0602295c3a24d372859f18e20c526b44c7c2430ee49ad0534f7b0",
   "questions": [],
-  "recorded_at": "2026-12-07T08:49:43Z",
+  "recorded_at": "2026-12-07T08:53:36Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -159,42 +137,42 @@
   "rubric_items": [
     {
       "id": "CP-R1",
-      "reason": "All five ticket criteria map to REQ-1..REQ-8; number formatting and a shared component are out of scope with reasons.",
+      "reason": "All five ticket acceptance criteria map to REQ-1..REQ-8; shared component and number formatting are out of scope with reasons.",
       "score": 5
     },
     {
       "id": "CP-R2",
-      "reason": "REQs are atomic and checkable; REQ-5 bundles style, announcement and inline placement, but these come from one ticket ask plus A-01.",
+      "reason": "REQs are atomic and checkable; REQ-5 bundles style, announcement and inline placement, though from one ticket ask plus A-01.",
       "score": 4
     },
     {
       "id": "CP-R3",
-      "reason": "Every known item cites the ticket, product code lines or A-01; all claims verified against code.",
+      "reason": "Every known item cites ticket lines, product code verified at the cited lines, or A-01; nothing invented.",
       "score": 5
     },
     {
       "id": "CP-R4",
-      "reason": "No clash with the baseline goals or constraints; none needed raising.",
+      "reason": "No clash with baseline goals or constraints found; none needed raising.",
       "score": 5
     },
     {
       "id": "CP-R5",
-      "reason": "One real design question (inline vs shared) routed to an engineer with options; answered in A-01.",
+      "reason": "Single real design question (inline vs shared) routed to an engineer with real options, answered in A-01.",
       "score": 5
     },
     {
       "id": "CP-R6",
-      "reason": "Every REQ has a criterion and every AC is served by CO-1 or CO-2/EP-1.",
+      "reason": "Every REQ has a criterion; every AC is served by CO-1 or CO-2/EP-1, including new AC-11 and AC-12.",
       "score": 5
     },
     {
       "id": "CP-R7",
-      "reason": "AC-1/AC-2/AC-3 discriminate page-count and singular mistakes well; AC-8 leaves filters and row cells of REQ-6 unchecked and 'pagination unchanged' vague.",
-      "score": 4
+      "reason": "AC-1/2/3/5 discriminate page-count, singular and stale-total mistakes; F-1 resolved: AC-8, AC-11, AC-12 now check row cells, filters and pagination observably, matching code.",
+      "score": 5
     },
     {
       "id": "CP-R8",
-      "reason": "Web-only change to the existing DoctorsPage using the existing total via client.ts.",
+      "reason": "Web-only change to existing DoctorsPage reusing the existing total via client.ts.",
       "score": 5
     },
     {
@@ -204,7 +182,7 @@
     },
     {
       "id": "CP-R10",
-      "reason": "Inline copy and reuse of the existing total both carry a one-line trade-off.",
+      "reason": "Inline copy and reuse of the existing total each carry a one-line trade-off.",
       "score": 5
     },
     {
@@ -213,7 +191,7 @@
       "score": 5
     }
   ],
-  "rubric_score": 4.78,
+  "rubric_score": 4.9,
   "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
   "schema": "review.v1",
   "status": "ok",

@@ -1,0 +1,221 @@
+{
+  "artifact_sha256": "97e6d529d04fffdd7b39079102412ffd0bc6d0157c8a79fd0fd17896a05fcfbe",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/doctors.ts\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total: number;",
+          "ref": "sample-system:web/src/api/types.ts#L9"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "page, page_size: size, total };",
+          "ref": "sample-system:api/src/services/doctorService.ts#L59"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api.doctorsWithToday(filters), params.toString()",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Inline in DoctorsPage (proposed default)",
+          "ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No doctors match.",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "(filters, columns, rows, empty message, pagination) is unchanged.",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:REQ-6"
+        },
+        {
+          "quote": "and the pagination below it is unchanged.",
+          "ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/plan.md#item:AC-8"
+        },
+        {
+          "quote": "<Pagination page={list.data.page} pageSize={list.data.page_size} total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Extend AC-8 (or add an AC) to check the four filter controls, one row's cell values including the Today link, and the Pagination props (page, page_size 20, total) exactly.",
+      "text": "REQ-6 lists filters, columns, rows, empty message and pagination as unchanged, but AC-8 only checks column headers and says pagination is 'unchanged' without an observable check; the filter controls and row cells (e.g. Today link) partitions have no criterion."
+    }
+  ],
+  "package_sha256": "f206f007cbf0632bf5db7beaa63916c9b4e2927cfb0cb5381b6beaf58d5e2800",
+  "questions": [],
+  "recorded_at": "2026-12-07T08:49:43Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket criteria map to REQ-1..REQ-8; number formatting and a shared component are out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "REQs are atomic and checkable; REQ-5 bundles style, announcement and inline placement, but these come from one ticket ask plus A-01.",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every known item cites the ticket, product code lines or A-01; all claims verified against code.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No clash with the baseline goals or constraints; none needed raising.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "One real design question (inline vs shared) routed to an engineer with options; answered in A-01.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has a criterion and every AC is served by CO-1 or CO-2/EP-1.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1/AC-2/AC-3 discriminate page-count and singular mistakes well; AC-8 leaves filters and row cells of REQ-6 unchecked and 'pagination unchanged' vague.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Web-only change to the existing DoctorsPage using the existing total via client.ts.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field read, total, has type, nullability, format and example; no new fields.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Inline copy and reuse of the existing total both carry a one-line trade-off.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain, consistent wording; glossary term Front-desk staff checked.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.78,
+  "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
