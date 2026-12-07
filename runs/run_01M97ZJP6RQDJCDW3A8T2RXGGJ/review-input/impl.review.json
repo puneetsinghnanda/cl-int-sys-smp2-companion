@@ -1,0 +1,40 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "7198047b398b4d9d6851b648bf56908daf70bcdef74a89f641b12726d698a876",
+  "package_sha256": "1d4514d816351c664242d0ef0add030f615c8c32d46a382e4700c6baa54e056d",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 5.0,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 is implemented exactly as planned: an inline muted aria-live=polite paragraph before the table, '1 doctor' or '<total> doctors' from list.data.total. CO-2 and CO-3 stay untouched as designed."},
+    {"id": "IM-R2", "score": 5, "reason": "The markup copies the patient list pattern line for line, including the ticket-tagged JSX comment. It reads total from the { items, page, page_size, total } list shape, and the TSX matches the neighbouring code."},
+    {"id": "IM-R3", "score": 5, "reason": "One file changed (web/src/pages/DoctorsPage.tsx) with a 4-line addition. No API, db or test files changed, well inside limits."},
+    {"id": "IM-R4", "score": 5, "reason": "The count renders only inside the list.data branch, so the existing ErrorBanner and Loading handling cover error and load states. Total 0 gives '0 doctors' and the empty message stays. No new endpoint."},
+    {"id": "IM-R5", "score": 5, "reason": "The summary and the Changes section match the code at head: the paragraph placement, class, aria-live, ternary text and HMS-46 comment are all as described, and the only file listed is DoctorsPage.tsx."}
+  ],
+  "findings": [],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters)"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "api.doctorsWithToday(filters), params.toString()"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "send<Page<DoctorListRow>>"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L96", "quote": "total={list.data.total}"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1 ? '1 patient'"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L95", "quote": "<p className=\"muted\">No doctors match.</p>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#item:CO-1", "quote": "Add the count paragraph inline in `DoctorsPage`, copying the patient list markup"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01", "quote": "answer: Plan on main as written (proposed default)"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#claim:C8", "quote": "The doctor list endpoint is implemented in `api/src/routes/doctors.ts`."}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#module:sample-system:web", "quote": "\"path\": \"web/package.json\","}]}
+  ],
+  "questions": []
+}
