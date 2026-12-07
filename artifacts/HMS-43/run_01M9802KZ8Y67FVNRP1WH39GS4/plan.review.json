@@ -1,0 +1,208 @@
+{
+  "artifact_sha256": "09ce43cecf866eb99e95e16b5abd8024e7dd5df2c2d219e6a40d9b9244b71aa4",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"PatientsPage\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"/patients\"",
+          "ref": "context/generated/api-inventory.json#ui:/patients"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/patients"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/PatientsPage.test.tsx\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/__tests__/PatientsPage.test.tsx:renderWith"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "the next list request carries no q and no page parameter",
+          "ref": "artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/plan.md#item:AC-6"
+        },
+        {
+          "quote": "page: params.get('page') ?? '1'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L24"
+        },
+        {
+          "quote": "if (v !== undefined && v !== '') q.set(k, String(v));",
+          "ref": "sample-system:web/src/api/client.ts#L42"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Reword AC-6: the URL has no q and no page parameter and the next list request carries no q and page=1 (first page).",
+      "text": "AC-6 requires the next list request to carry no page parameter, but PatientsPage defaults page to '1' and query() only drops undefined or empty values, so a correct Clear search still sends page=1; the criterion fails under the right implementation."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "The columns, rows, count wording, empty message and pagination of the patient list behave as before.",
+          "ref": "artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/plan.md#item:REQ-10"
+        },
+        {
+          "quote": "the count reads \"1 patient\" as before",
+          "ref": "artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/plan.md#item:AC-14"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "Add criteria for the unchanged partitions: plural count with Clear search shown, 'No patients match.' for a zero-result search, and pagination still moving pages while q is kept.",
+      "text": "REQ-10 names columns, rows, count wording, empty message and pagination as unchanged, but AC-14/AC-15 only cover the Next appointment cell and the '1 patient' wording; pagination, the plural count and 'No patients match.' have no criterion."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "with the doctor name, beside the new control",
+          "ref": "artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/plan.md#item:AC-15"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Drop 'beside the new control' from AC-15.",
+      "text": "AC-15's Then says the Next appointment cell links 'beside the new control', but the cell is in the table and the control is in the count line; the clause is untestable noise."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "rendered inside the count line",
+          "ref": "artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/plan.md#overview"
+        },
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Render the button as a sibling of the count paragraph, still only when list.data is present (keeps A-03).",
+      "text": "The design renders the button inside the count line, which is an aria-live region, so screen readers would announce 'Clear search' with every count update; placing it next to (not inside) the paragraph avoids this."
+    }
+  ],
+  "package_sha256": "bc5b239d555967dabe0df160a3cbe9ea9707162aff28fa66b18b92575bfebd94",
+  "questions": [],
+  "recorded_at": "2026-12-07T11:21:00Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket asks map to REQ-1..REQ-11; the link-vs-button wording is handled by A-02 with a mismatch; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Most REQs are atomic; REQ-7 (clear text and page, keep Status) and REQ-10 (columns, rows, count wording, empty message, pagination) bundle several behaviours.",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every REQ cites the ticket or an IDE answer; code facts (uncontrolled input, helper dropping page) match the product code; no invented infrastructure.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The only clash (ticket says link, design uses button) was asked as Q-02 and recorded as a mismatch citing ticket#L19.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Four questions drafted together, real options, proposed defaults, each answered once in the IDE; none repeat facts the context answers.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC and every REQ and AC is served by CO-1 or CO-2.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "Most ACs discriminate well (AC-7, AC-8, AC-9/10), but AC-6 asserts no page parameter, which the correct implementation still sends, and REQ-10 partitions (pagination, empty message) have no criterion.",
+      "score": 3
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Change stays in PatientsPage, reuses the set helper, client.ts and the existing button.link pattern; no new modules.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "No new or changed API fields; the control element, type, class and accessible name are fully stated.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Ref vs controlled input and count-line placement both have a stated reason and accepted cost.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain and readable; AC-15 ends with a confusing 'beside the new control' clause about a table cell.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.64,
+  "run_id": "run_01M9802KZ8Y67FVNRP1WH39GS4",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
