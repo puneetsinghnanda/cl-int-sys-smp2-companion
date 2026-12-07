@@ -1,0 +1,61 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-07T09:28:34Z",
+      "answers": [
+        "A-01"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-12-07T09:28:26Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "ASK-1",
+          "options": [
+            "Stop; I'll upgrade tsl",
+            "Try the plan step anyway",
+            "Cancel HMS-43"
+          ],
+          "text": "HMS-43 started with the same versions that blocked HMS-42: tsl 0.1.8 and change-plan@1.0.0. In HMS-42, every write of the plan failed the format check (H1 \"unknown schema change-plan.v1\"), and no edit could fix it. Your AI-Skill-Library source folder does have schemas/change-plan.v1.json, but the installed tsl is still 0.1.8. What should I do with HMS-43?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "run",
+      "tool_use_id": "toolu_01JCxd8vJQihHSXRpWu3J5nT"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-07T10:04:43Z",
+      "answers": [
+        "A-02"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-07T10:03:55Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Search text only (proposed default)",
+            "Search and Status filter"
+          ],
+          "text": "Q-01: HMS-43 says \"Clear search\" should show \"the full patient list\" (ticket L22). The patient list also has a Status filter (Active/Inactive). Should Clear search reset only the search text, or the Status filter too?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "plan",
+      "tool_use_id": "toolu_01BK56dPuKMjhuZMD3mWbFo4"
+    }
+  ],
+  "run_id": "run_01M97X9Q80R9PB2KXWRAAMSCCE",
+  "schema": "ide-questions.v1"
+}
