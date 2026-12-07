@@ -1,0 +1,56 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97MH8MGT41M733JF9DQ3M85",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "ab23be1fef7fdec8ba19c8dd9fe372b41a9469bc3fe9bc2ce0cf8c186894c936",
+  "package_sha256": "04dac59f489740575881ce7f4f929f6ad165d643066d39c892501b482055efd1",
+  "status": "ok",
+  "reviewer": {"agent": "truminds:reviewer", "skill": "review", "version": "0.1.8", "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f"},
+  "rubric_score": 4.78,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask maps to REQ-1 to REQ-6."},
+    {"id": "CP-R2", "score": 4, "reason": "REQs are atomic; REQ-5 'rest of the list is unchanged' is broad."},
+    {"id": "CP-R3", "score": 5, "reason": "Statuses cite the ticket; code claims match the product files."},
+    {"id": "CP-R4", "score": 5, "reason": "No clash found between the ticket and the baseline."},
+    {"id": "CP-R5", "score": 5, "reason": "No question was needed; the ticket and code settle the change."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has a criterion and CO-1 serves all REQs and criteria."},
+    {"id": "CP-R7", "score": 4, "reason": "AC-1 to AC-4 discriminate well; AC-6 'behave as before' is loose and omits filters and row links."},
+    {"id": "CP-R8", "score": 5, "reason": "Uses the existing page and response total; no new parts."},
+    {"id": "CP-R9", "score": 5, "reason": "No new or changed field or endpoint; the exact text and element are stated."},
+    {"id": "CP-R10", "score": 5, "reason": "The inline-copy choice has a reason."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain and consistent."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "AC-6 checks only column names and pagination 'as before'. It states no observable result for search, filters or row links, so REQ-5 (rest of the list unchanged) is only partly testable.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/plan.md#acceptance-criteria", "quote": "and Today and the pagination behave as before."},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86", "quote": "<td><Link to={`/appointments${query({ doctorId: d.id, from: today, to: today })}`}>{d.today_count}</Link></td>"}
+      ],
+      "suggested_fix": "Say that the existing DoctorsPage tests pass unchanged, or name the expected search, filter, row-link and pagination results."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The Out of scope entries give no reason.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/plan.md#out-of-scope", "quote": "- Changes to the patient list."}
+      ],
+      "suggested_fix": "Add a short reason to each entry, for example that the ticket asks only for the doctor list."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "send<Page<DoctorListRow>>("}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92", "quote": "total={list.data.total}"}]}
+  ],
+  "questions": []
+}
