@@ -1,0 +1,67 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "30a2f483c239331722ea95379e7c457c94d9ba643bc68c3139c6c8f963a3610a",
+  "package_sha256": "bdf1fe12ea2c019b6e4e80db1b7786b600c914e1b81e725ece47fa77576da391",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "The only changed path, the count paragraph in DoctorsPage.tsx, is tested for AC-1 to AC-11 plus a failed request. AC-12 and the diff half of AC-11 cannot be unit-tested and are stated as U-1."},
+    {"id": "UT-R2", "score": 5, "reason": "Assertions check what the user sees: exact count text, absence of '20 doctors'/'5 doctors'/'1 doctors', row counts, tag/class/aria-live, sibling order, same element after update, request paths."},
+    {"id": "UT-R3", "score": 4, "reason": "Covers 0, 1, page 2, empty list and a 500 error. Request count is checked after a search change only, not after a filter change."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest, jsdom and Testing Library in the existing web/src/__tests__/DoctorsPage.test.tsx. Names follow the file's 'HMS-6 REQ-n' pattern as 'HMS-46 REQ-n'."},
+    {"id": "UT-R5", "score": 5, "reason": "The artifact reports no test counts or coverage and leaves them to the verifier. checks.json shows build, test and lint passed and coverage skipped, which matches the artifact."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "style",
+      "text": "The error-path test repeats the fetch stub and MemoryRouter render that renderAt already provides, so setup code is duplicated in the new block.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L262-L269", "quote": "vi.stubGlobal('fetch', vi.fn(async (url: string) => (url.startsWith('/api/doctors')"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L119-L121", "quote": "function renderAt(entry = '/doctors', pages: 'doctors' | 'both' = 'doctors') {"}
+      ],
+      "suggested_fix": "Let renderAt take an optional respond override (or status), and use it in the error test instead of a second render block."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "AC-11 asks for one GET /api/doctors per search or filter change. The request-count test only drives a search change. No test counts requests after a filter change, though AC-5 changes the department.",
+      "cites": [
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#item:AC-11", "quote": "one per search or filter change, no new request for the count"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L249-L259", "quote": "fireEvent.change(screen.getByLabelText('Search by name or code'), { target: { value: 'D-0007' } });"},
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ut.md#tests", "quote": "One more after a search change."}
+      ],
+      "suggested_fix": "In the AC-11 test, also change the Department select and expect a third /api/doctors call and no new path."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L66", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "query({ ...params, with_today: 'true' })"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Pagination.tsx#L16", "quote": "Page {page} of {pages}"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L95", "quote": "<p className=\"muted\">No doctors match.</p>"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/DoctorsPage.test.tsx", "quote": "DoctorsPage Today column (HMS-6)"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx", "quote": "PatientsPage match count (LIVE-1)"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/setup.ts#L6", "quote": "vi.unstubAllGlobals();"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script)"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/impl.md#L22", "quote": "- web/src/pages/DoctorsPage.tsx"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01", "quote": "answer: Plan on main as written (proposed default)"}]}
+  ],
+  "questions": []
+}
