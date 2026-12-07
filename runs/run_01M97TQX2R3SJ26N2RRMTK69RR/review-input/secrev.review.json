@@ -1,0 +1,60 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97TQX2R3SJ26N2RRMTK69RR",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "98a6cf7f6b5c38a72a8a89ac9d52663a5d74a4dd9cb59b045285de5d1dc8768f",
+  "package_sha256": "e0de5e6e3ee4811f1b6bea461d59837f1c6469e5d87c266a727673534a77da6f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.85,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The diff is a single JSX text paragraph rendering a numeric total; there is no new route, input, HTML sink, log or dependency, so reporting no weaknesses is correct."},
+    {"id": "SC-R2", "score": 5, "reason": "Claims cite exact lines (DoctorsPage.tsx L27, L62, L68; PatientsPage.tsx L54; sast.log L30; secrets.sarif L8), and the baseline SAST hits are located by file and line, matching sast.sarif."},
+    {"id": "SC-R3", "score": 5, "reason": "Overall risk low with no findings matches a read-only count rendered as escaped text. Excluding baseline SAST hits in unchanged files is a correct scope call."},
+    {"id": "SC-R4", "score": 4, "reason": "No in-scope fixes are needed. The four baseline SAST hits are listed but get no direction or follow-up, not even a note to track them elsewhere."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives are raised; the review does not report the unrelated baseline hits against this change."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "C9 says the gitleaks scan is clean, but the SARIF lists an empty rule set and notes 195 rules dropped. The review does not say whether rules actually ran, so the clean result is accepted without a check.",
+      "cites": [
+        {"ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/verifier/impl/a1/secrets.sarif#L11", "quote": "\"rules\": []"},
+        {"ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/verifier/impl/a1/secrets.sarif#L16", "quote": "\"truminds_rules_dropped\": 195"}
+      ],
+      "claim_ref": "C9",
+      "suggested_fix": "State that the dropped count is rule metadata trimmed by the wrapper, not rules skipped at scan time, or cite the gitleaks run log showing the rules ran."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The four baseline SAST hits (mutable action tags, non-literal regexp, unsafe format string) are left out of scope with no pointer to where they are tracked.",
+      "cites": [
+        {"ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/secrev.md#findings", "quote": "They come from the baseline and are not part of this diff, so they are not raised here (C8)."}
+      ],
+      "suggested_fix": "Add one line noting that the baseline hits should be tracked in a separate backlog item."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-44/run_01M97TQX2R3SJ26N2RRMTK69RR/impl.md#L17", "quote": "files: [web/src/pages/DoctorsPage.tsx]"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "never request bodies, contact details"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L62", "quote": "{list.error && <ErrorBanner message={list.error} />}"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/verifier/impl/a1/sast.log#L30", "quote": "Ran 261 rules on 110 files: 4 findings."}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M97TQX2R3SJ26N2RRMTK69RR/verifier/impl/a1/secrets.sarif#L14", "quote": "\"results\": []"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]}
+  ],
+  "questions": []
+}
