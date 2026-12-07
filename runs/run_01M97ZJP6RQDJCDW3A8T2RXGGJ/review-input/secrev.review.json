@@ -1,0 +1,49 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "19d4d6bbd21822c53edfbd384e40218181e30736a3bf66609e4ca690a28704e9",
+  "package_sha256": "ea00680c669e6338eee5be3c7a190d85dc96ae520f1dc9aae004ae008434babb",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The 4-line change renders a numeric total as a JSX text child from an existing call; no route, input, logging or dependency added. No real weakness is missed."},
+    {"id": "SC-R2", "score": 4, "reason": "Claims C1-C3 sit on the exact DoctorsPage lines (L26, L65, L67). Two Known items lean on loosely related claims (S-3 on C9, S-4 on C1/C5)."},
+    {"id": "SC-R3", "score": 5, "reason": "Overall risk low with no findings matches a display-only count; nothing is under- or over-rated."},
+    {"id": "SC-R4", "score": 5, "reason": "No weakness found, so no fix is owed; the S-1 to S-6 checklist states clearly why each area needs no action."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives: findings list is empty and the scans (sast, secrets) are attached with hashes matching the impl verifier."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "S-3 (output encoding) cites C9, the React version pin, as support; the version pin does not prove encoding. C2 alone carries it, and S-4 cites C1/C5 for the unchanged error banner instead of the ErrorBanner line.",
+      "cites": [
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/secrev.md#known", "quote": "the count is a number rendered as a JSX text child, with no raw HTML injection (C2, C9)."},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61", "quote": "{list.error && <ErrorBanner message={list.error} />}"}
+      ],
+      "suggested_fix": "Drop C9 from S-3, and for S-4 add a claim citing DoctorsPage.tsx#L61 (existing ErrorBanner)."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65", "quote": "HMS-46: every doctor that matches the search and filters, not only this page"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/impl.md#claim:C12", "quote": "The doctor list endpoint lives in `api/src/routes/doctors.ts`, which this change does not touch."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/generated/dependency-graph.json#dep:sample-system:web/package.json:react", "quote": "\"locked\": \"18.3.1\""}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01", "quote": "answer: Plan on main as written (proposed default)"}]}
+  ],
+  "questions": []
+}

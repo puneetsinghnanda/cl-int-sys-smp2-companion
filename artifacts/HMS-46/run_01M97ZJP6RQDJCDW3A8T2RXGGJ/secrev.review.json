@@ -1,0 +1,167 @@
+{
+  "artifact_sha256": "19d4d6bbd21822c53edfbd384e40218181e30736a3bf66609e4ca690a28704e9",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "HMS-46: every doctor that matches the search and filters, not only this page",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L65"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The doctor list endpoint lives in `api/src/routes/doctors.ts`, which this change does not touch.",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/impl.md#claim:C12"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "routes call `requirePermission`",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"locked\": \"18.3.1\"",
+          "ref": "context/generated/dependency-graph.json#dep:sample-system:web/package.json:react"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Plan on main as written (proposed default)",
+          "ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the count is a number rendered as a JSX text child, with no raw HTML injection (C2, C9).",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/secrev.md#known"
+        },
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L61"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Drop C9 from S-3, and for S-4 add a claim citing DoctorsPage.tsx#L61 (existing ErrorBanner).",
+      "text": "S-3 (output encoding) cites C9, the React version pin, as support; the version pin does not prove encoding. C2 alone carries it, and S-4 cites C1/C5 for the unchanged error banner instead of the ErrorBanner line."
+    }
+  ],
+  "package_sha256": "ea00680c669e6338eee5be3c7a190d85dc96ae520f1dc9aae004ae008434babb",
+  "questions": [],
+  "recorded_at": "2026-12-07T10:18:25Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The 4-line change renders a numeric total as a JSX text child from an existing call; no route, input, logging or dependency added. No real weakness is missed.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Claims C1-C3 sit on the exact DoctorsPage lines (L26, L65, L67). Two Known items lean on loosely related claims (S-3 on C9, S-4 on C1/C5).",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Overall risk low with no findings matches a display-only count; nothing is under- or over-rated.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No weakness found, so no fix is owed; the S-1 to S-6 checklist states clearly why each area needs no action.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives: findings list is empty and the scans (sast, secrets) are attached with hashes matching the impl verifier.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
