@@ -1,0 +1,87 @@
+{
+  "artifact_sha256": "b5001e1b390a0235b5c8967bcde1cf6b25b88d2db0d3b787ee5b36fa75ef24c0",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The count is rendered in `DoctorsPage`",
+          "ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "the page shows only an aggregate count, no personal data.",
+          "ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/secrev.md#known"
+        },
+        {
+          "quote": "<td><Link to={`/doctors/${d.id}`}>{d.fullName}</Link></td>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L85"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Say that the change adds only an aggregate count and exposes no new personal data.",
+      "text": "The Known entry says the page shows only an aggregate count and no personal data, but the page also lists doctor names and codes. Only the added element is a bare count."
+    }
+  ],
+  "package_sha256": "384574d13f912ec251a2df5890d41858251d99b2a56d275801195c3f6b0040f7",
+  "questions": [],
+  "recorded_at": "2026-12-07T07:34:58Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The change renders a numeric total as React text; no weakness, new route, input or secret was found in the changed file.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "No findings to locate; claims are cited, but the summary's statements about the code cite no product line.",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Low risk with no findings matches the impact of the change.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No weakness needs a fix.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false alarms are raised.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M97MH8MGT41M733JF9DQ3M85",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97MH8MGT41M733JF9DQ3M85",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "b5001e1b390a0235b5c8967bcde1cf6b25b88d2db0d3b787ee5b36fa75ef24c0",
+  "package_sha256": "384574d13f912ec251a2df5890d41858251d99b2a56d275801195c3f6b0040f7",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "The change renders a numeric total as React text; no weakness, new route, input or secret was found in the changed file."},
+    {"id": "SC-R2", "score": 4, "reason": "No findings to locate; claims are cited, but the summary's statements about the code cite no product line."},
+    {"id": "SC-R3", "score": 5, "reason": "Low risk with no findings matches the impact of the change."},
+    {"id": "SC-R4", "score": 5, "reason": "No weakness needs a fix."},
+    {"id": "SC-R5", "score": 5, "reason": "No false alarms are raised."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The Known entry says the page shows only an aggregate count and no personal data, but the page also lists doctor names and codes. Only the added element is a bare count.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/secrev.md#known", "quote": "the page shows only an aggregate count, no personal data."},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L85", "quote": "<td><Link to={`/doctors/${d.id}`}>{d.fullName}</Link></td>"}
+      ],
+      "suggested_fix": "Say that the change adds only an aggregate count and exposes no new personal data."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M97MH8MGT41M733JF9DQ3M85/impl.md#claim:C1", "quote": "The count is rendered in `DoctorsPage`"}]}
+  ],
+  "questions": []
+}
