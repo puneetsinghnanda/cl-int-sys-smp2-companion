@@ -1,0 +1,58 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97YNGKR3ZGAV5SWBHY3KM2S",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "88a11bf77965569b9cf1e18886b324dd79f83999f3bf0ec418b502be555124dd",
+  "package_sha256": "cbc51462110b76e6c95173d277af74b472cfc26111cf9a4e6267f326955549bc",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.45,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 4, "reason": "The diff is one escaped JSX text node reading a numeric total with no new request, route or input; no real weakness was missed. Docked because the 4 SAST hits in the attached report go unmentioned."},
+    {"id": "SC-R2", "score": 4, "reason": "C2 and C6 point at the exact lines L68 and L67. C1 cites an impl claim that names the component but not the one-file fact."},
+    {"id": "SC-R3", "score": 5, "reason": "Low risk with no findings fits a read-only count paragraph that adds no route, query, logging or unescaped output."},
+    {"id": "SC-R4", "score": 5, "reason": "No weakness in the change needs a fix, and the verdict says plainly why each risk area is not touched."},
+    {"id": "SC-R5", "score": 5, "reason": "No false positives raised."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The summary says the SAST report is attached, but it never says that report holds 4 blocking findings. All 4 are in pre-existing files outside the diff (ci.yml, codes.ts, errorHandler.ts), so a reader may take the scan as clean.",
+      "cites": [
+        {"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/secrev.md#summary", "quote": "The SAST and secrets reports from the verifier are attached by hash."},
+        {"ref": "runs/run_01M97YNGKR3ZGAV5SWBHY3KM2S/verifier/impl/a1/sast.log#L23", "quote": "Findings: 4 (4 blocking)"},
+        {"ref": "runs/run_01M97YNGKR3ZGAV5SWBHY3KM2S/verifier/impl/a1/sast.sarif#L104", "quote": "\"uri\": \"api/src/middleware/errorHandler.ts\""}
+      ],
+      "suggested_fix": "Add a line naming the report path (verifier/impl/a1/sast.sarif) and saying its 4 findings are pre-existing and outside web/src/pages/DoctorsPage.tsx, so they do not count against this change."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C1 says the change touches one production file, but its cite (impl.md#claim:C1) only names the changed component. The one-file fact is in impl.md's code files list.",
+      "cites": [
+        {"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.md#claim:C1", "quote": "The changed component is the doctor list page `DoctorsPage`"},
+        {"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.md#L21", "quote": "files: [\"web/src/pages/DoctorsPage.tsx\"]"}
+      ],
+      "claim_ref": "C1",
+      "suggested_fix": "Cite impl.md#code (the files list) for C1 instead of impl.md#claim:C1."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.md#L21", "quote": "files: [\"web/src/pages/DoctorsPage.tsx\"]"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "Every API request passes through `identify`, which sets the actor"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]}
+  ],
+  "questions": []
+}
