@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9802KZ8Y67FVNRP1WH39GS4
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.0.0
 inputs:
 - path: artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md
@@ -19,6 +19,11 @@ inputs:
   sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9
 pack_sha:
   sample-system: 7681f87749883d71abb4011d118366ca1242e1cc
+resolves:
+- id: F-1
+  how: "AC-6 now expects the default page=1 and no q, so a correct Clear search passes while a kept page=2 fails."
+- id: F-2
+  how: "Added AC-17 to AC-19 for the columns, the plural count, the empty message and pagination under REQ-10."
 claims:
 - id: C1
   text: "The patient list page is the `PatientsPage` component in the web module."
@@ -137,8 +142,8 @@ acceptance_criteria:
   cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L22"]
 - id: AC-6
   reqs: [REQ-4]
-  text: 'Given the search box contains "Test Patient" and the user is on the second page of results, when the user selects "Clear search", then the next list request carries no q and no page parameter and the list shows the first page.'
-  cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L22-L23"]
+  text: 'Given the search box contains "Test Patient" and the user is on the second page of results (page=2), when the user selects "Clear search", then the URL has no q and no page parameter, the next list request carries no q and page=1 (the page default), and the list shows the first page.'
+  cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L22-L23", "sample-system:web/src/pages/PatientsPage.tsx#L24"]
 - id: AC-7
   reqs: [REQ-5]
   text: 'Given the count line shows the filtered total of a search for "Test Patient", when the user selects "Clear search" and the unfiltered response arrives with a larger total, then the count line shows that larger total and not the filtered one.'
@@ -179,12 +184,24 @@ acceptance_criteria:
   reqs: [REQ-11]
   text: 'Given the change is complete, when its diff is reviewed, then no file under api/ or db/ changes and the patient list request still uses only the q, status and page parameters.'
   cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L25"]
+- id: AC-17
+  reqs: [REQ-10]
+  text: 'Given an empty search box and a list response whose total is larger than the rows on this page, when the list loads, then the headers Code, Name, Age, Gender, Phone, Status and Next appointment show as before and the count reads the response total in the plural form "<total> patients".'
+  cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L25", "sample-system:web/src/pages/PatientsPage.tsx#L55"]
+- id: AC-18
+  reqs: [REQ-10]
+  text: 'Given the search box contains "Zzz" and the list response has no items and a total of zero, when the list loads, then the count reads "0 patients", the message "No patients match." is shown, and the "Clear search" control is shown.'
+  cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L25", "sample-system:web/src/pages/PatientsPage.tsx#L89"]
+- id: AC-19
+  reqs: [REQ-10]
+  text: 'Given an empty search box and a list response whose total spans more than one page, when the user selects the next page in the pagination, then the next list request carries page=2, the search box stays empty and no "Clear search" control is shown.'
+  cites: ["artifacts/HMS-43/run_01M9802KZ8Y67FVNRP1WH39GS4/ticket.md#L25", "sample-system:web/src/pages/PatientsPage.tsx#L90"]
 components:
 - id: CO-1
   name: PatientsPage Clear search control
   module: module:sample-system:web
   change: changed
-  serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15]
+  serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-17, AC-18, AC-19]
   trade_off: "Keeps the change inside PatientsPage and reuses the existing button.link pattern; the uncontrolled search input needs a ref to reset its value and take focus, instead of a wider switch to a controlled input."
   cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage", "runs/run_01M9802KZ8Y67FVNRP1WH39GS4/ide-answers.md#a-01", "runs/run_01M9802KZ8Y67FVNRP1WH39GS4/ide-answers.md#a-02", "runs/run_01M9802KZ8Y67FVNRP1WH39GS4/ide-answers.md#a-03", "runs/run_01M9802KZ8Y67FVNRP1WH39GS4/ide-answers.md#a-04"]
 - id: CO-2
@@ -231,7 +248,7 @@ answers:
 # Change plan: HMS-43
 
 ## Summary
-HMS-43 asks for a one-step way for front-desk staff to clear the search on the patient list: a "Clear search" control next to the patient count that empties the search box, returns to the full list from the first page, updates the count and puts keyboard focus back in the search box. The change is front-end only, in `PatientsPage`, with no API or database change. The main risk is that the search input is uncontrolled, so clearing the URL alone would leave the old text on screen; the design resets the input through a ref. A second risk is regressions in the existing count and next-appointment behaviour, which the existing page tests and two partition criteria cover.
+HMS-43 asks for a one-step way for front-desk staff to clear the search on the patient list: a "Clear search" control next to the patient count that empties the search box, returns to the full list from the first page, updates the count and puts keyboard focus back in the search box. The change is front-end only, in `PatientsPage`, with no API or database change. The main risk is that the search input is uncontrolled, so clearing the URL alone would leave the old text on screen; the design resets the input through a ref. A second risk is regressions in the existing columns, count wording, empty message and pagination, which the existing page tests and the REQ-10 criteria cover.
 
 ## Requirements
 - REQ-1 Show Clear search when the search box has text (known): when the search box contains any text, including only spaces, Clear search shows next to the patient count.
@@ -288,7 +305,7 @@ Glossary follow-ups:
 - AC-3 (REQ-2): Given the patient list has loaded with an empty search box, when the page shows the count line, then no "Clear search" control is shown.
 - AC-4 (REQ-2): Given the search box contains "Test Patient" and "Clear search" is shown, when the user deletes the text by hand until the box is empty, then the "Clear search" control is no longer shown.
 - AC-5 (REQ-3): Given the search box contains "Test Patient", when the user selects "Clear search", then the search box value is empty on screen and the URL has no q parameter.
-- AC-6 (REQ-4): Given the search box contains "Test Patient" and the user is on the second page of results, when the user selects "Clear search", then the next list request carries no q and no page parameter and the list shows the first page.
+- AC-6 (REQ-4): Given the search box contains "Test Patient" and the user is on the second page of results (page=2), when the user selects "Clear search", then the URL has no q and no page parameter, the next list request carries no q and page=1 (the page default), and the list shows the first page.
 - AC-7 (REQ-5): Given the count line shows the filtered total of a search for "Test Patient", when the user selects "Clear search" and the unfiltered response arrives with a larger total, then the count line shows that larger total and not the filtered one.
 - AC-8 (REQ-6): Given the search box contains "Test Patient" and focus is on the "Clear search" control, when the user activates it with the keyboard, then keyboard focus is on the search box.
 - AC-9 (REQ-7): Given Status is set to Inactive and the search box contains "Test Patient", when the user selects "Clear search", then Status still shows Inactive and the next list request carries status=INACTIVE and no q.
@@ -299,14 +316,21 @@ Glossary follow-ups:
 - AC-14 (REQ-10): Given an empty search box and one patient without an upcoming appointment, when the list loads, then the row shows "-" in Next appointment and the count reads "1 patient" as before.
 - AC-15 (REQ-10): Given the search box contains "Test Patient" and a matching patient has an upcoming appointment, when the list loads, then the Next appointment cell still links to that appointment with the doctor name, beside the new control.
 - AC-16 (REQ-11): Given the change is complete, when its diff is reviewed, then no file under api/ or db/ changes and the patient list request still uses only the q, status and page parameters.
+- AC-17 (REQ-10): Given an empty search box and a list response whose total is larger than the rows on this page, when the list loads, then the headers Code, Name, Age, Gender, Phone, Status and Next appointment show as before and the count reads the response total in the plural form "<total> patients".
+- AC-18 (REQ-10): Given the search box contains "Zzz" and the list response has no items and a total of zero, when the list loads, then the count reads "0 patients", the message "No patients match." is shown, and the "Clear search" control is shown.
+- AC-19 (REQ-10): Given an empty search box and a list response whose total spans more than one page, when the user selects the next page in the pagination, then the next list request carries page=2, the search box stays empty and no "Clear search" control is shown.
+
+Resolves:
+- F-1: AC-6 now expects the default page=1 and no q, so a correct Clear search passes while a kept page=2 fails.
+- F-2: Added AC-17 to AC-19 for the columns, the plural count, the empty message and pagination under REQ-10.
 
 ## Overview
-The change lives entirely in `PatientsPage` (web module, route `/patients`). The search text is held in the `q` URL parameter, and the page's helper that sets a filter already drops `page` when another key changes. Clear search removes `q` (and so `page`) while keeping `status` (A-01). That makes the existing list effect re-fetch through `web/src/api/client.ts`, and the count line shows the new `total` (C4, C5). The search input is uncontrolled today, so the implementation keeps a ref to it: on Clear search it sets the input's value to empty and calls `focus()` on it (REQ-3, REQ-6). The control is a `button type="button" className="link"` rendered inside the count line, so it is visible only when the list has data (A-02, A-03). It shows whenever the URL `q` is non-empty, spaces included (A-04).
+The change lives entirely in `PatientsPage` (web module, route `/patients`). The search text is held in the `q` URL parameter, and the page's helper that sets a filter already drops `page` when another key changes. Clear search removes `q` (and so `page`) while keeping `status` (A-01). With no `page` in the URL the page falls back to its default first page, so the existing list effect re-fetches through `web/src/api/client.ts` with page=1, and the count line shows the new `total` (C4, C5). The search input is uncontrolled today, so the implementation keeps a ref to it: on Clear search it sets the input's value to empty and calls `focus()` on it (REQ-3, REQ-6). The control is a `button type="button" className="link"` rendered inside the count line, so it is visible only when the list has data (A-02, A-03). It shows whenever the URL `q` is non-empty, spaces included (A-04).
 
 Trade-offs: a ref plus the existing URL state is a smaller, lower-risk change than converting the input to a controlled one, but implement must reset the DOM value explicitly. Putting the control in the count line means staff cannot clear a search from the error state (accepted in A-03).
 
 ## Components
-- CO-1 PatientsPage Clear search control — changed (module:sample-system:web). Serves REQ-1 to REQ-10 and AC-1 to AC-15.
+- CO-1 PatientsPage Clear search control — changed (module:sample-system:web). Serves REQ-1 to REQ-10 and AC-1 to AC-15 and AC-17 to AC-19.
 - CO-2 Patient list API — existing (module:sample-system:api). Serves REQ-11 and AC-16.
 
 Endpoints:
