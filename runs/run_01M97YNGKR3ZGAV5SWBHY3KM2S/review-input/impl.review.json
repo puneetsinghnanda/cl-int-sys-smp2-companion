@@ -1,0 +1,49 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97YNGKR3ZGAV5SWBHY3KM2S",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "c351f499c9dc4f2f44cb4b1e40d1508a6114863eb4da49a1d2e5ad71d9c05e2f",
+  "package_sha256": "15d5153780a94f3fe8396536495711bcf301955c13bf9cfd559a899ed64e990b",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.9,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 is implemented inline in DoctorsPage as planned: muted paragraph, aria-live polite, '1 doctor' / '<total> doctors' from list.data.total, placed above the table. CO-2 and CO-3 are left existing."},
+    {"id": "IM-R2", "score": 5, "reason": "Mirrors the PatientsPage count line for line. It reads total from the Page<T> list response per the lists convention, and the doc comment follows the existing ticket-tag pattern (DOC-2, HMS-6)."},
+    {"id": "IM-R3", "score": 5, "reason": "One file changed with 5 lines added and 0 deleted. No api/ or db/ files were touched and the patient list was not modified."},
+    {"id": "IM-R4", "score": 5, "reason": "The count renders only inside the list.data branch, so the existing error banner and loading paths stay intact. Total 0 renders '0 doctors' and total 1 renders the singular. No new endpoint."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff except that it names only a paragraph and a doc-comment line. The diff also adds an inline JSX comment above the paragraph (5 lines total)."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "The summary says the diff adds only the paragraph and one comment line (the doc comment). The diff also adds an inline JSX comment above the count paragraph, so the summary does not match the diff line for line.",
+      "cites": [
+        {"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/impl.md#known", "quote": "the diff adds only the paragraph and a comment line"},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L66", "quote": "HMS-45: every doctor that matches the search and filters, not only this page"},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L14", "quote": "HMS-45: the total above the table counts every matching doctor on all pages"}
+      ],
+      "suggested_fix": "Name both added comment lines (doc comment and inline JSX comment) in the Summary, Changes and REQ-8 entries."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "quote": "\"path\": \"web/src/pages/DoctorsPage.tsx\""}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:CO-1", "quote": "Add the count inline in DoctorsPage, mirroring the patient list"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "list.data.total === 1 ? '1 patient'"}, {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:CO-2", "quote": "CO-2 Doctor list API (route, service, repository), module api — existing"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-45/run_01M97YNGKR3ZGAV5SWBHY3KM2S/plan.md#item:CO-3", "quote": "CO-3 Database schema, module db — existing"}]}
+  ],
+  "questions": []
+}
