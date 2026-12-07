@@ -1,0 +1,78 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "e2f90935d78b1dbfdf9fe2e09c0dd64b4d8cbeec232cebfef7374229e5cf2c3f",
+  "package_sha256": "95d72370177a5575a92b0bd9b9de551576cbd565cd967504684df7319dd46904",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f"
+  },
+  "rubric_score": 4.66,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "All five ticket acceptance criteria map to REQ-1..REQ-9; HMS-45 reconciliation, patient count and number grouping are out of scope with reasons."},
+    {"id": "CP-R2", "score": 5, "reason": "Each REQ states one behaviour (singular, plural, refresh, style, announcement, no API, no DB) with a checkable condition."},
+    {"id": "CP-R3", "score": 4, "reason": "Statuses are cited to ticket lines, PatientsPage L54-55 and A-01; one design fact (list reloads on every search/filter change) is stated without a cite."},
+    {"id": "CP-R4", "score": 5, "reason": "No baseline clash; the overlap with the HMS-45 branch was raised as Q-01 and decided by A-01, and the merge risk is stated in the summary."},
+    {"id": "CP-R5", "score": 5, "reason": "One question, asked once, with real options (plan on main vs pause as duplicate), answered by the engineer."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has at least one AC; every AC and REQ is served by CO-1, CO-2 or CO-3."},
+    {"id": "CP-R7", "score": 4, "reason": "AC-1/AC-2 catch the rows-on-page mistake and AC-3 the '1 doctors' mistake; AC-6 relies on an unstated 25-doctor fixture in its Given."},
+    {"id": "CP-R8", "score": 5, "reason": "Change sits in the existing web module DoctorsPage, reuses the list total and client.ts, matches the patient list markup."},
+    {"id": "CP-R9", "score": 4, "reason": "The only field, total, has name, type integer, not nullable, example 25; its format is a description rather than a format."},
+    {"id": "CP-R10", "score": 5, "reason": "Inline markup vs shared component, reuse of total vs count endpoint, and no DB change each carry a one-line reason."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; glossary gap for 'Doctor list' is proposed as a follow-up."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "Overview asserts the page reloads the list on every search or filter change (basis of REQ-4 needing no new code) without citing the code that proves it.",
+      "cites": [
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#overview", "quote": "Because the page reloads the list whenever the search or a filter changes, the count follows the results without new code."},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27", "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());"}
+      ],
+      "suggested_fix": "Cite sample-system:web/src/pages/DoctorsPage.tsx#L27 (useAsync keyed on params) next to the sentence."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "AC-6 expects the text to change back to \"25 doctors\" but its Given never states that 25 doctors match an empty search, so the expected value rests on an unstated fixture.",
+      "cites": [
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#acceptance-criteria", "quote": "AC-6 (REQ-4): Given a search that no doctor matches shows \"0 doctors\", when staff clear the search box, then the text changes back to \"25 doctors\"."}
+      ],
+      "suggested_fix": "Start AC-6 with 'Given 25 doctors match an empty search and no filters, and a search that no doctor matches shows \"0 doctors\"'."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "AC-9 expects the pagination text \"Page 1 of 2\"; the page count is derived inline, but the label format comes from the Pagination component, which the criterion does not cite.",
+      "cites": [
+        {"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#acceptance-criteria", "quote": "the pagination (\"Page 1 of 2\", as 25 at 20 doctors per page fills two pages)"},
+        {"ref": "sample-system:web/src/components/Pagination.tsx#L16", "quote": "Page {page} of {pages}"}
+      ],
+      "suggested_fix": "Add sample-system:web/src/components/Pagination.tsx#L16 to AC-9 cites."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage", "quote": "\"name\": \"DoctorsPage\","}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L60", "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/doctors", "quote": "\"path\": \"api/src/routes/doctors.ts\","}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01", "quote": "- answer: Plan on main as written (proposed default)"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ticket.md#L17", "quote": "list already shows one (\"12 patients\", LIVE-1)."}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#module:sample-system:web", "quote": "\"path\": \"web/package.json\","}]}
+  ],
+  "questions": []
+}

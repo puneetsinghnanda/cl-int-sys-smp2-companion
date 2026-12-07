@@ -1,0 +1,247 @@
+{
+  "artifact_sha256": "e2f90935d78b1dbfdf9fe2e09c0dd64b4d8cbeec232cebfef7374229e5cf2c3f",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"DoctorsPage\",",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorsPage.tsx:DoctorsPage"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>",
+          "ref": "sample-system:web/src/api/client.ts#L60"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/doctors.ts\",",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "- answer: Plan on main as written (proposed default)",
+          "ref": "runs/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list already shows one (\"12 patients\", LIVE-1).",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/ticket.md#L17"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/package.json\",",
+          "ref": "context/generated/module-map.json#module:sample-system:web"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Because the page reloads the list whenever the search or a filter changes, the count follows the results without new code.",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#overview"
+        },
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite sample-system:web/src/pages/DoctorsPage.tsx#L27 (useAsync keyed on params) next to the sentence.",
+      "text": "Overview asserts the page reloads the list on every search or filter change (basis of REQ-4 needing no new code) without citing the code that proves it."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "AC-6 (REQ-4): Given a search that no doctor matches shows \"0 doctors\", when staff clear the search box, then the text changes back to \"25 doctors\".",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#acceptance-criteria"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Start AC-6 with 'Given 25 doctors match an empty search and no filters, and a search that no doctor matches shows \"0 doctors\"'.",
+      "text": "AC-6 expects the text to change back to \"25 doctors\" but its Given never states that 25 doctors match an empty search, so the expected value rests on an unstated fixture."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the pagination (\"Page 1 of 2\", as 25 at 20 doctors per page fills two pages)",
+          "ref": "artifacts/HMS-46/run_01M97ZJP6RQDJCDW3A8T2RXGGJ/plan.md#acceptance-criteria"
+        },
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Add sample-system:web/src/components/Pagination.tsx#L16 to AC-9 cites.",
+      "text": "AC-9 expects the pagination text \"Page 1 of 2\"; the page count is derived inline, but the label format comes from the Pagination component, which the criterion does not cite."
+    }
+  ],
+  "package_sha256": "95d72370177a5575a92b0bd9b9de551576cbd565cd967504684df7319dd46904",
+  "questions": [],
+  "recorded_at": "2026-12-07T10:13:37Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket acceptance criteria map to REQ-1..REQ-9; HMS-45 reconciliation, patient count and number grouping are out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ states one behaviour (singular, plural, refresh, style, announcement, no API, no DB) with a checkable condition.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Statuses are cited to ticket lines, PatientsPage L54-55 and A-01; one design fact (list reloads on every search/filter change) is stated without a cite.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No baseline clash; the overlap with the HMS-45 branch was raised as Q-01 and decided by A-01, and the merge risk is stated in the summary.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "One question, asked once, with real options (plan on main vs pause as duplicate), answered by the engineer.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC; every AC and REQ is served by CO-1, CO-2 or CO-3.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1/AC-2 catch the rows-on-page mistake and AC-3 the '1 doctors' mistake; AC-6 relies on an unstated 25-doctor fixture in its Given.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Change sits in the existing web module DoctorsPage, reuses the list total and client.ts, matches the patient list markup.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field, total, has name, type integer, not nullable, example 25; its format is a description rather than a format.",
+      "score": 4
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Inline markup vs shared component, reuse of total vs count endpoint, and no DB change each carry a one-line reason.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain, consistent wording; glossary gap for 'Doctor list' is proposed as a follow-up.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.66,
+  "run_id": "run_01M97ZJP6RQDJCDW3A8T2RXGGJ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
