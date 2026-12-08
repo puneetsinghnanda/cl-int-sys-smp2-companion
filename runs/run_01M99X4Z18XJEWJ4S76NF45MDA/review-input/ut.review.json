@@ -1,0 +1,62 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "2f98c14a84a41595d82dcf6c0851520974027e36c055acc02c809a90c4fdcdcd",
+  "package_sha256": "e01dd8350879f3e6a6e94c53640008421acf1ee02d24080b6156165a89bdfe42",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "Each of AC-1 to AC-14 has a named test covering every changed path in PatientsPage (show/hide, clear q and page, keep status, empty box, focus). AC-15/16 are file-list facts, reasonably left to U-1."},
+    {"id": "UT-R2", "score": 5, "reason": "Assertions check observable results: exact count-line text, request params (q, page, status), address, select value, focus target and rows that tell search vs full-list responses apart."},
+    {"id": "UT-R3", "score": 4, "reason": "Covers spaces-only q, zero matches, the Status-kept branch and a failed 500 reload. Only one error path is tested, and the Enter case relies on a manual click (TP-1)."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest + jsdom + Testing Library in the existing web/src/__tests__/PatientsPage.test.tsx, with each test name starting with HMS-43 REQ-n, as the strategy asks."},
+    {"id": "UT-R5", "score": 5, "reason": "No invented numbers. It says coverage is skipped, which matches the verifier's coverage step status skip in checks.json, and it defers test results to the verifier."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "U-1 asks the tech lead a question while questions: [] and the Open questions section says none. The question is already answered by the code[] file lists: impl changed only web/src/pages/PatientsPage.tsx and ut changed only the test file.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ut.md#unknown", "quote": "Question for the tech lead: is the file-list evidence enough for AC-15 and AC-16?"},
+        {"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ut.md#open-questions", "quote": "No open questions."},
+        {"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#L32", "quote": "files: [web/src/pages/PatientsPage.tsx]"}
+      ],
+      "suggested_fix": "Drop the question from U-1 and state AC-15/AC-16 as evidenced by the impl and ut code[] file lists (no api/ or db/ files)."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "style",
+      "text": "The REQ-3 error test repeats the fetch stub and MemoryRouter render setup instead of reusing renderAt, because renderAt can only return 200 responses.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L316-L320", "quote": "<MemoryRouter initialEntries={['/patients?q=Test']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"},
+        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L139-L142", "quote": "<MemoryRouter initialEntries={[entry]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"}
+      ],
+      "suggested_fix": "Let renderAt accept a fetch implementation or status, and reuse it in the error test."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/test-layout.json#L377", "quote": "\"id\": \"test:sample-system:web/src/__tests__/PatientsPage.test.tsx\""}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "at least one test whose name starts with its ID"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script)"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#claim:C3", "quote": "CO-1 clears only q through the page's `existing parameter helper`, which also drops page."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#claim:C4", "quote": "The control shows while the box holds any text, `spaces included`."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-01", "quote": "answer: Keep Status (proposed default)"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-02", "quote": "answer: Show it (proposed default)"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#claim:C6", "quote": "After clearing, `keyboard focus` moves to the search box."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#claim:C2", "quote": "The only changed file is `web/src/pages/PatientsPage.tsx`."}]}
+  ],
+  "questions": []
+}
