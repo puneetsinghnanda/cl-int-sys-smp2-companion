@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "349694e15aaaca8451b6b08b41ebf72ac5a635ddf5a297e1ad3bcb72c746d0a7",
-  "attempt": 1,
+  "artifact_sha256": "5b62605a521e4e65baf597ee64d99d543dac1d3d12a02eb623843800461f0609",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -78,44 +78,40 @@
       "category": "traceability",
       "cites": [
         {
-          "quote": "its columns are Code, Name, Age, Gender, Phone, Status and Next appointment in that order",
-          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L130"
+          "quote": "styled as a link, the pattern the app already uses for inline actions",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L144"
         },
         {
-          "quote": "keyboard focus is on the search box labelled 'Search by name, code or phone'",
-          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L128"
-        },
-        {
-          "quote": "then 'No patients match.' shows, the count reads '0 patients'",
-          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L132"
-        },
-        {
-          "quote": "The rest of the patient list is unchanged, and no API or database change is made.",
-          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"
+          "quote": "<button type=\"button\" className=\"link\"",
+          "ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L39"
         }
       ],
       "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add a product-code cite at the pinned SHA (sample-system:web/src/pages/PatientsPage.tsx#L<n>) to each AC for the label, the table header and the empty message, or describe the values as current values without quoting them.",
-      "text": "AC-9, AC-11 and AC-13 assert exact UI strings (the search box label, seven column names, 'No patients match.') that are not in the ticket, baseline or answers. Each AC cites only the ticket, so the values are not traceable."
+      "severity": "minor",
+      "suggested_fix": "Cite an existing use at the pinned SHA, for example the link-styled reset button in web/src/pages/AppointmentsPage.tsx, and list F-2 under resolves.",
+      "text": "Previous F-2 is not resolved: the trade-off still says a link-styled button is the pattern the app already uses for inline actions, with no cite, and resolves lists only F-1."
     },
     {
       "category": "traceability",
       "cites": [
         {
-          "quote": "styled as a link, the pattern the app already uses for inline actions",
-          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L140"
+          "quote": "Because the search input is uncontrolled, the control also empties the input's value directly and then focuses it.",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L142"
+        },
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L31"
         }
       ],
       "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "Cite an existing use, for example the link-styled reset button on the appointments page, at the pinned SHA.",
-      "text": "The trade-off says a link-styled button is 'the pattern the app already uses for inline actions' but cites nothing to show it."
+      "suggested_fix": "Add product-code cites at the pinned SHA for the input's defaultValue and the set helper's page delete to CO-1.",
+      "text": "The design states as fact that the search input is uncontrolled and that the parameter helper drops page, but cites no product line for either; CO-1 cites only the module-map symbol."
     }
   ],
-  "package_sha256": "c4b70f751cae87cf33bbb4d41c74226b3bac4853dec79dbecec49ec4861f7202",
+  "package_sha256": "3b8d6df0fdacb903d33200fb04ee0580d57cf64a7ef658fb20f76092549828a6",
   "questions": [],
-  "recorded_at": "2026-12-08T04:12:53Z",
+  "recorded_at": "2026-12-08T04:16:40Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -126,17 +122,17 @@
   "rubric_items": [
     {
       "id": "CP-R1",
-      "reason": "Every ticket AC (L19-L25) maps to REQ-1..REQ-9; the user-story line and other lists are under Out of scope with reasons.",
+      "reason": "Every ticket AC (L19-L25) maps to REQ-1..REQ-9; the user story line and other lists are under Out of scope with reasons.",
       "score": 5
     },
     {
       "id": "CP-R2",
-      "reason": "REQs are checkable; REQ-4 joins first-page reset and Status retention in one statement, otherwise atomic.",
+      "reason": "REQs are checkable; REQ-4 joins the first-page reset and Status retention in one statement, otherwise atomic.",
       "score": 4
     },
     {
       "id": "CP-R3",
-      "reason": "Statuses are backed by ticket lines and A-01/A-02, but the button-pattern trade-off and several AC UI strings rest on product code with no cite.",
+      "reason": "Statuses rest on ticket lines and A-01/A-02, but design facts about product code (link-button pattern, uncontrolled input) are still stated with no cite.",
       "score": 4
     },
     {
@@ -146,32 +142,32 @@
     },
     {
       "id": "CP-R5",
-      "reason": "Two questions asked together, each with a proposed default and a real alternative, both answered.",
+      "reason": "Two questions asked together with proposed defaults and real alternatives, both answered; no open questions left.",
       "score": 5
     },
     {
       "id": "CP-R6",
-      "reason": "Every REQ has ACs, and every REQ and AC is served by CO-1, CO-2 or CO-3.",
+      "reason": "Every REQ has at least one AC, and every REQ and AC is served by CO-1, CO-2 or CO-3.",
       "score": 5
     },
     {
       "id": "CP-R7",
-      "reason": "ACs are Given/When/Then and discriminating (uncontrolled input, page reset, Status kept), but AC-9/AC-11/AC-13 use exact strings with no cited source.",
-      "score": 4
+      "reason": "F-1 fixed: AC-8, AC-9, AC-11 to AC-13 compare with the page before the change; ACs cover page reset, Status kept, spaces, one vs many, zero results.",
+      "score": 5
     },
     {
       "id": "CP-R8",
-      "reason": "Change limited to the existing PatientsPage in module web, reusing the existing set helper and the /api/patients total.",
+      "reason": "Change limited to the existing PatientsPage in module web, reusing the existing parameter helper and the /api/patients total.",
       "score": 5
     },
     {
       "id": "CP-R9",
-      "reason": "No new or changed fields; EP-1 is reused as is and the request parameters (q, status, page) are stated in the ACs.",
+      "reason": "No new or changed fields; EP-1 reused as is and the request parameters (q, status, page) are stated in the ACs.",
       "score": 5
     },
     {
       "id": "CP-R10",
-      "reason": "Trade-offs are given for the button element, keeping Status and showing the control for whitespace-only text.",
+      "reason": "Trade-offs given for the button element, keeping Status and showing the control for whitespace-only text.",
       "score": 5
     },
     {
@@ -180,7 +176,7 @@
       "score": 5
     }
   ],
-  "rubric_score": 4.6,
+  "rubric_score": 4.75,
   "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
   "schema": "review.v1",
   "status": "ok",

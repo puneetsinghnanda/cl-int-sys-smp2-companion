@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M99X4Z18XJEWJ4S76NF45MDA
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.0.0
 inputs:
   - {path: artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md, sha256: 221f6fdabf54d7f5ee09728eaea2673875414a904bd2f614ca1521880af1e378}
@@ -12,6 +12,8 @@ inputs:
   - {path: context/generated/module-map.json, sha256: 4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b}
   - {path: context/generated/api-inventory.json, sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9}
 pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
+resolves:
+  - {id: F-1, how: "AC-8, AC-9, AC-11, AC-12 and AC-13 now compare UI text with the page before the change instead of quoting exact strings."}
 claims:
   - {id: C1, text: "The patient list page is the `PatientsPage` component.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"]}
   - {id: C2, text: "The page lives in `web/src/pages/PatientsPage.tsx`, inside the web module.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"]}
@@ -39,7 +41,7 @@ questions: []
 glossary:
   - {term: "Front-desk staff", found: true}
   - {term: "Clear search", found: false, definition: "A link-styled button on the patient list that empties the search box, returns the list to its first page and puts keyboard focus back in the search box."}
-  - {term: "Patient count", found: false, definition: "The line above the patient table that reads '1 patient' or '<total> patients', where total is every patient matching the current search and Status filter, not only the shown page."}
+  - {term: "Patient count", found: false, definition: "The line above the patient table that states how many patients match the current search and Status filter, counting every page, not only the shown one."}
 acceptance_criteria:
   - {id: AC-1, reqs: [REQ-1], text: "Given the patient list has loaded and the search box holds text that matches at least one patient, when the page renders, then a 'Clear search' control shows in the patient count line, right after the count text.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L19-L20"]}
   - {id: AC-2, reqs: [REQ-1], text: "Given the search box holds only spaces, when the list has loaded, then the 'Clear search' control shows.", cites: ["runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-02"]}
@@ -48,12 +50,12 @@ acceptance_criteria:
   - {id: AC-5, reqs: [REQ-3], text: "Given the search box holds text and the list shows its second page, when the user selects 'Clear search', then the search box value is empty and the address no longer carries a q parameter.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L22", "sample-system:web/src/pages/PatientsPage.tsx#L24"]}
   - {id: AC-6, reqs: [REQ-4], text: "Given the search box holds text, no Status filter is set and the list shows its second page, when the user selects 'Clear search', then the next list request carries no search text and page 1 (the page always sends page, defaulting to 1), and the first page of all patients shows.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L22-L23", "sample-system:web/src/pages/PatientsPage.tsx#L24"]}
   - {id: AC-7, reqs: [REQ-4], text: "Given the search box holds text, Status is set to Inactive and the list shows its second page, when the user selects 'Clear search', then the next list request carries status INACTIVE, no search text and page 1, and the Status select still reads Inactive.", cites: ["runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-01", "sample-system:web/src/pages/PatientsPage.tsx#L24"]}
-  - {id: AC-8, reqs: [REQ-5], text: "Given the search matches exactly one patient so the count reads '1 patient', and the full list holds more patients, when the user selects 'Clear search', then the count reads '<total> patients' with total taken from the new list response.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L23", "context/conventions.md#lists"]}
-  - {id: AC-9, reqs: [REQ-6], text: "Given the user selects 'Clear search' with a pointer, when the click is handled, then keyboard focus is on the search box labelled 'Search by name, code or phone'.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L24"]}
+  - {id: AC-8, reqs: [REQ-5], text: "Given the search matches fewer patients than the full list holds, when the user selects 'Clear search', then the count shows the total from the new list response, worded as the page worded that total before the change.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L23", "context/conventions.md#lists"]}
+  - {id: AC-9, reqs: [REQ-6], text: "Given the user selects 'Clear search' with a pointer, when the click is handled, then keyboard focus is on the patient search box.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L24"]}
   - {id: AC-10, reqs: [REQ-6], text: "Given keyboard focus is on the 'Clear search' control, when the user presses Enter, then the search box is empty and keyboard focus is on the search box.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L24"]}
-  - {id: AC-11, reqs: [REQ-7], text: "Given the list is shown with and without search text, when the table renders, then its columns are Code, Name, Age, Gender, Phone, Status and Next appointment in that order in both cases.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
-  - {id: AC-12, reqs: [REQ-7], text: "Given no search text and the list holds exactly one patient, when the list loads, then the count reads '1 patient' with no 'Clear search' control; with more patients it reads '<total> patients'.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
-  - {id: AC-13, reqs: [REQ-7], text: "Given the search text matches no patient, when the list loads, then 'No patients match.' shows, the count reads '0 patients' and the 'Clear search' control shows.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
+  - {id: AC-11, reqs: [REQ-7], text: "Given the list is shown with and without search text, when the table renders, then its column headers and their order are the same as before the change in both cases.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
+  - {id: AC-12, reqs: [REQ-7], text: "Given no search text, when the list loads with exactly one patient and again with more than one, then the count wording matches the page before the change in both cases and no 'Clear search' control shows.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
+  - {id: AC-13, reqs: [REQ-7], text: "Given the search text matches no patient, when the list loads, then the page shows the same empty-list message as before the change, the count shows a total of zero and the 'Clear search' control shows.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
   - {id: AC-14, reqs: [REQ-7], text: "Given the search was cleared and the full list holds more than one page, when the user selects the next page in the pagination control, then the second page of all patients shows, the count stays the same and the address carries no q.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
   - {id: AC-15, reqs: [REQ-8], text: "Given the HMS-43 change, when its changed files are listed, then none is under api/ and the GET /api/patients request and response keep their current fields.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25", "context/generated/api-inventory.json#http:GET:/api/patients"]}
   - {id: AC-16, reqs: [REQ-9], text: "Given the HMS-43 change, when its changed files are listed, then none is under db/ and no migration file is added.", cites: ["artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"]}
@@ -71,6 +73,8 @@ answers:
 
 ## Summary
 HMS-43 asks for a "Clear search" link on the patient list. It shows while the search box holds text, and selecting it empties the box, shows the list from its first page, updates the count and puts keyboard focus back in the search box. The change is limited to the web page `PatientsPage` (C1, C2), with no API or database change. The main risks: the search input is uncontrolled, so emptying the URL parameter alone may leave the old text in the box; clearing could drop the Status filter or keep a stale page number; and the "unchanged" parts of the list (columns, count wording, empty message, pagination) could change by accident.
+
+Resolves F-1: AC-8, AC-9, AC-11, AC-12 and AC-13 now compare UI text with the page before the change instead of quoting exact strings.
 
 ## Requirements
 - REQ-1 Show Clear search while the box has text (known): when the patient search box holds any text, spaces included, a Clear search link shows next to the patient count.
@@ -109,7 +113,7 @@ Answered in the IDE:
 
 Glossary follow-ups:
 - Clear search: a link-styled button on the patient list that empties the search box, returns the list to its first page and puts keyboard focus back in the search box.
-- Patient count: the line above the patient table that reads "1 patient" or "<total> patients", where total is every patient matching the current search and Status filter, not only the shown page.
+- Patient count: the line above the patient table that states how many patients match the current search and Status filter, counting every page, not only the shown one.
 
 ## Out of scope
 - The user story line (L13-L14) is a goal, not a separate behaviour; REQ-1 to REQ-6 cover it.
@@ -124,18 +128,18 @@ Glossary follow-ups:
 - AC-5 (REQ-3): Given the search box holds text and the list shows its second page, when the user selects 'Clear search', then the search box value is empty and the address no longer carries a q parameter.
 - AC-6 (REQ-4): Given the search box holds text, no Status filter is set and the list shows its second page, when the user selects 'Clear search', then the next list request carries no search text and page 1 (the page always sends page, defaulting to 1), and the first page of all patients shows.
 - AC-7 (REQ-4): Given the search box holds text, Status is set to Inactive and the list shows its second page, when the user selects 'Clear search', then the next list request carries status INACTIVE, no search text and page 1, and the Status select still reads Inactive.
-- AC-8 (REQ-5): Given the search matches exactly one patient so the count reads '1 patient', and the full list holds more patients, when the user selects 'Clear search', then the count reads '<total> patients' with total taken from the new list response.
-- AC-9 (REQ-6): Given the user selects 'Clear search' with a pointer, when the click is handled, then keyboard focus is on the search box labelled 'Search by name, code or phone'.
+- AC-8 (REQ-5): Given the search matches fewer patients than the full list holds, when the user selects 'Clear search', then the count shows the total from the new list response, worded as the page worded that total before the change.
+- AC-9 (REQ-6): Given the user selects 'Clear search' with a pointer, when the click is handled, then keyboard focus is on the patient search box.
 - AC-10 (REQ-6): Given keyboard focus is on the 'Clear search' control, when the user presses Enter, then the search box is empty and keyboard focus is on the search box.
-- AC-11 (REQ-7): Given the list is shown with and without search text, when the table renders, then its columns are Code, Name, Age, Gender, Phone, Status and Next appointment in that order in both cases.
-- AC-12 (REQ-7): Given no search text and the list holds exactly one patient, when the list loads, then the count reads '1 patient' with no 'Clear search' control; with more patients it reads '<total> patients'.
-- AC-13 (REQ-7): Given the search text matches no patient, when the list loads, then 'No patients match.' shows, the count reads '0 patients' and the 'Clear search' control shows.
+- AC-11 (REQ-7): Given the list is shown with and without search text, when the table renders, then its column headers and their order are the same as before the change in both cases.
+- AC-12 (REQ-7): Given no search text, when the list loads with exactly one patient and again with more than one, then the count wording matches the page before the change in both cases and no 'Clear search' control shows.
+- AC-13 (REQ-7): Given the search text matches no patient, when the list loads, then the page shows the same empty-list message as before the change, the count shows a total of zero and the 'Clear search' control shows.
 - AC-14 (REQ-7): Given the search was cleared and the full list holds more than one page, when the user selects the next page in the pagination control, then the second page of all patients shows, the count stays the same and the address carries no q.
 - AC-15 (REQ-8): Given the HMS-43 change, when its changed files are listed, then none is under api/ and the GET /api/patients request and response keep their current fields.
 - AC-16 (REQ-9): Given the HMS-43 change, when its changed files are listed, then none is under db/ and no migration file is added.
 
 ## Overview
-The change sits in one web component: `PatientsPage` in `web/src/pages/PatientsPage.tsx` (C1, C2). Next to the patient count it renders a "Clear search" control whenever the q search parameter holds any text. Selecting it clears q through the page's existing parameter helper, which also drops the page parameter, so the list reloads from page 1 and keeps Status (A-01). Because the search input is uncontrolled, the control also empties the input's value directly and then focuses it. The count needs no new data: the list response already carries `total` (C6) from the existing `/api/patients` route (C3, C4), reached through `web/src/api/client.ts` (C5). Tests go next to the existing ones in `web/src/__tests__/PatientsPage.test.tsx` (C7).
+The change sits in one web component: `PatientsPage` in `web/src/pages/PatientsPage.tsx` (C1, C2). Next to the patient count it renders a "Clear search" control whenever the q search parameter holds any text. Selecting it clears q through the page's existing parameter helper, which also drops the page parameter, so the list reloads from page 1 and keeps Status (A-01). Because the search input is uncontrolled, the control also empties the input's value directly and then focuses it. The count needs no new data: the list response already carries `total` (C6) from the existing `/api/patients` route (C3, C4), reached through `web/src/api/client.ts` (C5). Tests go next to the existing ones in `web/src/__tests__/PatientsPage.test.tsx` (C7). The "unchanged" criteria (AC-8, AC-11 to AC-13) compare with the page as it is before the change, so a test can assert them against the existing strings without this plan restating them.
 Trade-offs:
 - The control is a `<button type="button">` styled as a link, the pattern the app already uses for inline actions. It looks like the link the ticket asks for, and it is announced as an action and works with Enter.
 - Status is kept rather than reset, per A-01. The page then shows every patient only when no Status filter is set.

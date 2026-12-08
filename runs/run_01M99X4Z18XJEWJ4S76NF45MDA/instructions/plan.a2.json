@@ -1,0 +1,88 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "AskUserQuestion"
+  ],
+  "artifact_path": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "intent-baseline#goals",
+      "intent-baseline#constraints",
+      "glossary",
+      "architecture",
+      "conventions",
+      "module-map",
+      "api-inventory"
+    ],
+    "inputs": [
+      {
+        "name": "ticket",
+        "path": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md",
+        "schema": "ticket-snapshot.v1",
+        "sha256": "221f6fdabf54d7f5ee09728eaea2673875414a904bd2f614ca1521880af1e378"
+      },
+      {
+        "name": "intent_baseline",
+        "path": "context/intent-baseline.md",
+        "schema": null,
+        "sha256": "9bfd821aeb2fb9524863e346707e049e4fcfb949a6e55b90223a79194946a215"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "430a90e14c50f969f7f757089c61cf254eb21596ed6e60abb8bf59286822b9ff"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a"
+      },
+      {
+        "name": "module_map",
+        "path": "context/generated/module-map.json",
+        "schema": null,
+        "sha256": "4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b"
+      },
+      {
+        "name": "api_inventory",
+        "path": "context/generated/api-inventory.json",
+        "schema": null,
+        "sha256": "ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/instructions/plan.a2.json",
+  "progress": {
+    "index": 1,
+    "total": 5
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/feedback/plan.a1.json",
+    "seeded_from": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/history/plan/a1/plan.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.review-package.json",
+    "write_to": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/review-input/plan.review.json"
+  },
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "say": "plan: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "change-plan@1.0.0",
+  "step": "plan"
+}
