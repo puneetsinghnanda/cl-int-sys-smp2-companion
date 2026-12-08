@@ -1,0 +1,158 @@
+{
+  "artifact_sha256": "5c3176cb5f89588e092d81d7ffca5bc756ff3e9c9a1b9a413a71848f3180521d",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/pages/PatientsPage.tsx]",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#L32"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "searchRef.current.focus();",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L36-L42"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<button type=\"button\" className=\"link\" onClick={clearSearch}>Clear search</button>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L69"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const q = new URLSearchParams();",
+          "ref": "sample-system:web/src/api/client.ts#L41"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#L160"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every API request passes through `identify`, which sets the actor",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.error && <ErrorBanner message={list.error} />}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L59"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "only empties q through the existing helper",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/secrev.md#claim:C2"
+        },
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L31"
+        }
+      ],
+      "claim_ref": "C2",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Reword C2 to say the helper removes q and page and keeps status, to match impl.md C3.",
+      "text": "C2 says clearSearch 'only empties q' through the helper. The helper also deletes page whenever the key is not page, so the claim understates the state change. This is wording only and has no security impact."
+    }
+  ],
+  "package_sha256": "022ce88eb93320c916ec836d3bd914b79c969ec551b2562cc89b95386ce7704d",
+  "questions": [],
+  "recorded_at": "2026-12-08T04:46:02Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The diff only adds a ref, a clearSearch handler and a static JSX button. It adds no route, input path, raw HTML, logging or dependency. The secrets SARIF is empty and no SAST hit names PatientsPage, so 'no findings' holds.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Each claim cites the exact product line (L36-L42, L69, L59, client.ts L41) or the matching context heading. Every cite checked out.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Calling the overall risk low fits a client-only UI change that adds no new data flow.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "There are no findings, so nothing needs a fix. One claim slightly undersells what the helper does (it also drops page).",
+      "score": 4
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives. The artifact correctly treats out-of-scope SAST hits as not applying to the diff.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.85,
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
