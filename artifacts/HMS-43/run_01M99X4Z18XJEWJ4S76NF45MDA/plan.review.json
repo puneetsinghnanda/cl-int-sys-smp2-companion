@@ -1,0 +1,188 @@
+{
+  "artifact_sha256": "349694e15aaaca8451b6b08b41ebf72ac5a635ddf5a297e1ad3bcb72c746d0a7",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"name\": \"PatientsPage\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/pages/PatientsPage.tsx\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"/api/patients\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/patients"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/patients"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/PatientsPage.test.tsx\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/__tests__/PatientsPage.test.tsx:renderWith"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "its columns are Code, Name, Age, Gender, Phone, Status and Next appointment in that order",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L130"
+        },
+        {
+          "quote": "keyboard focus is on the search box labelled 'Search by name, code or phone'",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L128"
+        },
+        {
+          "quote": "then 'No patients match.' shows, the count reads '0 patients'",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L132"
+        },
+        {
+          "quote": "The rest of the patient list is unchanged, and no API or database change is made.",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add a product-code cite at the pinned SHA (sample-system:web/src/pages/PatientsPage.tsx#L<n>) to each AC for the label, the table header and the empty message, or describe the values as current values without quoting them.",
+      "text": "AC-9, AC-11 and AC-13 assert exact UI strings (the search box label, seven column names, 'No patients match.') that are not in the ticket, baseline or answers. Each AC cites only the ticket, so the values are not traceable."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "styled as a link, the pattern the app already uses for inline actions",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L140"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Cite an existing use, for example the link-styled reset button on the appointments page, at the pinned SHA.",
+      "text": "The trade-off says a link-styled button is 'the pattern the app already uses for inline actions' but cites nothing to show it."
+    }
+  ],
+  "package_sha256": "c4b70f751cae87cf33bbb4d41c74226b3bac4853dec79dbecec49ec4861f7202",
+  "questions": [],
+  "recorded_at": "2026-12-08T04:12:53Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "Every ticket AC (L19-L25) maps to REQ-1..REQ-9; the user-story line and other lists are under Out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "REQs are checkable; REQ-4 joins first-page reset and Status retention in one statement, otherwise atomic.",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Statuses are backed by ticket lines and A-01/A-02, but the button-pattern trade-off and several AC UI strings rest on product code with no cite.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The full-list vs Status filter clash was asked (Q-01) and recorded as a mismatch citing ticket L22-L23.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Two questions asked together, each with a proposed default and a real alternative, both answered.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has ACs, and every REQ and AC is served by CO-1, CO-2 or CO-3.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "ACs are Given/When/Then and discriminating (uncontrolled input, page reset, Status kept), but AC-9/AC-11/AC-13 use exact strings with no cited source.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Change limited to the existing PatientsPage in module web, reusing the existing set helper and the /api/patients total.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "No new or changed fields; EP-1 is reused as is and the request parameters (q, status, page) are stated in the ACs.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Trade-offs are given for the button element, keeping Status and showing the control for whitespace-only text.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain and consistent; new terms Clear search and Patient count are defined.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.6,
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}

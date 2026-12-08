@@ -15,14 +15,11 @@
     "started_at": "2026-12-08T04:10:48Z",
     "step": "plan"
   },
-  "cursor": {
-    "attempt": 1,
-    "step": "plan"
-  },
-  "driver": "mod",
+  "cursor": null,
+  "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-08T04:11:33Z",
+  "heartbeat_at": "2026-12-08T04:12:54Z",
   "owner": "key_01M4Z5DDZ8324GN4PB350G4J9Q",
   "owner_pseudonym": "eng-dbe4",
   "pack": {
@@ -58,7 +55,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 6,
+  "rev": 8,
   "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -83,15 +80,31 @@
         {
           "answers_sha256": null,
           "artifact": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md",
-          "artifact_sha256": null,
-          "band": null,
+          "artifact_sha256": "349694e15aaaca8451b6b08b41ebf72ac5a635ddf5a297e1ad3bcb72c746d0a7",
+          "band": "High",
           "cause": "first",
-          "decided_at": null,
+          "decided_at": "2026-12-08T04:12:54Z",
           "feedback": null,
           "inputs": [],
+          "metrics": {
+            "active_ms": 476000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2231216,
+              "cache_write": 116036,
+              "calls": 33,
+              "input": 74,
+              "output": 38240,
+              "subagent_calls": 10
+            },
+            "wait_s": 39
+          },
           "n": 1,
-          "outcome": null,
-          "record": null,
+          "outcome": "RETRY",
+          "record": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.verification.json",
           "skill": "change-plan@1.0.0",
           "skill_started_at": "2026-12-08T04:04:28Z",
           "started_at": "2026-12-08T04:04:19Z",
@@ -100,7 +113,7 @@
       ],
       "budget_used": {
         "checks": 0,
-        "review": 0,
+        "review": 1,
         "rework": 0,
         "verifier": 0
       },
@@ -153,7 +166,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-43",
-  "updated_at": "2026-12-08T04:11:33Z",
+  "updated_at": "2026-12-08T04:12:54Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }

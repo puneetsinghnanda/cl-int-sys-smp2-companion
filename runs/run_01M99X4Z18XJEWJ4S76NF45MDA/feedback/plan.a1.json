@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "its columns are Code, Name, Age, Gender, Phone, Status and Next appointment in that order",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L130"
+        },
+        {
+          "quote": "keyboard focus is on the search box labelled 'Search by name, code or phone'",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L128"
+        },
+        {
+          "quote": "then 'No patients match.' shows, the count reads '0 patients'",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#L132"
+        },
+        {
+          "quote": "The rest of the patient list is unchanged, and no API or database change is made.",
+          "ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/ticket.md#L25"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "AC-9, AC-11 and AC-13 assert exact UI strings (the search box label, seven column names, 'No patients match.') that are not in the ticket, baseline or answers. Each AC cites only the ticket, so the values are not traceable."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
