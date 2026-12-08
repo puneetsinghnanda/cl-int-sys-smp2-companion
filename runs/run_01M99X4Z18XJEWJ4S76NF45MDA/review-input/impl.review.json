@@ -1,0 +1,39 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "1f24c40df8165ebd884c75a63705d2cdb27f733a05bdf48d31521ed62e3e73fc",
+  "package_sha256": "c7f599d30da2355429058ad7a3d1faef2caa7dd05a3b1e022b6b2b99442fd2c9",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.9,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 is built as planned: the button shows when q is truthy, it clears q and page through the existing set helper, keeps status, empties the uncontrolled input through a ref and focuses it. CO-2 and CO-3 are untouched."},
+    {"id": "IM-R2", "score": 5, "reason": "Reuses the button className=\"link\" inline-action pattern and the page's param helper. The comment follows the ticket-tagged style. Build, lint, SAST and secrets checks pass."},
+    {"id": "IM-R3", "score": 5, "reason": "One file, 17 lines added and 1 deleted. Only the ref, the handler, the input ref and the conditional button were added. No api/ or db/ files changed."},
+    {"id": "IM-R4", "score": 5, "reason": "Null-guards the ref before resetting and focusing it. Space-only q is handled per A-02. Page is dropped and status kept per A-01. Hiding the control while there is no data or an error leaves the existing error/loading paths as they were."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff. Two small problems: it says the plan names no test, though the plan says where tests go, and C2's cite does not prove the single-file claim."}
+  ],
+  "findings": [
+    {"id": "F-1", "severity": "minor", "category": "consistency", "text": "The Changes section says the plan names no regression test, but the plan's Overview says tests go next to the existing PatientsPage tests. Deferring tests to the unit-test step is fine, but the reason given misstates the plan.", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#changes", "quote": "The plan names no regression test"}, {"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#overview", "quote": "Tests go next to the existing ones in `web/src/__tests__/PatientsPage.test.tsx` (C7)"}], "suggested_fix": "Say that tests are left to the unit-test step, per the plan's test location, instead of saying the plan names no test."},
+    {"id": "F-2", "severity": "minor", "category": "traceability", "text": "C2 (only one file changed) cites the PatientsPage module-map symbol. That symbol proves where the component lives, not that no other file changed. The diff record (code.files) is what supports it.", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.md#claim:C2", "quote": "The only changed file is `web/src/pages/PatientsPage.tsx`."}], "claim_ref": "C2", "suggested_fix": "Back C2 with the change record (code.files / checks product_changes), or reword it so it only claims the file location."}
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#claim:C1", "quote": "The patient list page is the `PatientsPage` component."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/impl.checks.json#L67-L69", "quote": "\"web/src/pages/PatientsPage.tsx\""}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#item:CO-1", "quote": "Clear only q through the page's existing parameter helper, which also drops page"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#item:REQ-1", "quote": "When the patient search box holds any text, spaces included"}, {"ref": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-02", "quote": "answer: Show it (proposed default)"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#item:REQ-4", "quote": "a Status filter that is set stays set"}, {"ref": "runs/run_01M99X4Z18XJEWJ4S76NF45MDA/ide-answers.md#a-01", "quote": "answer: Keep Status (proposed default)"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#item:REQ-6", "quote": "After the search is cleared, `keyboard focus` moves to the search box."}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L39", "quote": "<button type=\"button\" className=\"link\""}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md#claim:C7", "quote": "Existing page tests live in `web/src/__tests__/PatientsPage.test.tsx`."}]}
+  ],
+  "questions": []
+}
