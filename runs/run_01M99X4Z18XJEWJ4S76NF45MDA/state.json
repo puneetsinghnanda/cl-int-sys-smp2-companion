@@ -2,15 +2,27 @@
   "active_session": {
     "host_hash": "h_c14537ff",
     "session_id": "d0af3df8-3067-4598-b8c2-75a3eb991ab9",
-    "since": "2026-12-08T04:03:53Z"
+    "since": "2026-12-08T04:11:33Z"
   },
   "branch": {},
   "created_at": "2026-12-08T04:03:53Z",
-  "cursor": null,
+  "current_action": {
+    "action": "run_reviewer",
+    "agent_id": null,
+    "attempt": 1,
+    "driver": "mod",
+    "session_id": "d0af3df8-3067-4598-b8c2-75a3eb991ab9",
+    "started_at": "2026-12-08T04:10:48Z",
+    "step": "plan"
+  },
+  "cursor": {
+    "attempt": 1,
+    "step": "plan"
+  },
   "driver": "mod",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-08T04:03:53Z",
+  "heartbeat_at": "2026-12-08T04:11:33Z",
   "owner": "key_01M4Z5DDZ8324GN4PB350G4J9Q",
   "owner_pseudonym": "eng-dbe4",
   "pack": {
@@ -46,7 +58,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 0,
+  "rev": 6,
   "run_id": "run_01M99X4Z18XJEWJ4S76NF45MDA",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -67,7 +79,25 @@
   },
   "steps": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-43/run_01M99X4Z18XJEWJ4S76NF45MDA/plan.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "first",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [],
+          "n": 1,
+          "outcome": null,
+          "record": null,
+          "skill": "change-plan@1.0.0",
+          "skill_started_at": "2026-12-08T04:04:28Z",
+          "started_at": "2026-12-08T04:04:19Z",
+          "write_rejects": 1
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -76,7 +106,7 @@
       },
       "id": "plan",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -123,7 +153,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-43",
-  "updated_at": "2026-12-08T04:03:53Z",
+  "updated_at": "2026-12-08T04:11:33Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }
