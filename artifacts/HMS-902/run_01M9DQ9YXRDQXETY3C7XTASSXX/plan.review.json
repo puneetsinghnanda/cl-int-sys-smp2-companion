@@ -1,0 +1,233 @@
+{
+  "artifact_sha256": "6d97049ab88e66527dedbad1581d9f1bce385a07a602ed345ddddacb5c1feeaa",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L15"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L55"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "total={list.data.total}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L92"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>",
+          "ref": "sample-system:web/src/api/client.ts#L60"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "SELECT count(*) AS n FROM doctor d ${clause}",
+          "ref": "sample-system:api/src/repositories/doctorRepo.ts#L92"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "today_count: counts.get(d.id) ?? 0 })), page, page_size: size, total };",
+          "ref": "sample-system:api/src/services/doctorService.ts#L59"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"http:GET:/api/doctors\",",
+          "ref": "context/generated/api-inventory.json#L106"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L26"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page.",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "function renderPage() {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No doctors match.</p>",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L91"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "CO-3 Doctor list API (module:sample-system:api, existing): serves REQ-1, REQ-8, REQ-9, AC-1, AC-10, AC-11.",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/plan.md#components"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "State that REQ-9/AC-11 is a diff-level constraint checked on the whole change, or drop REQ-9 and AC-11 from CO-3 serves and note the reason.",
+      "text": "REQ-9 and AC-11 (no database change) are listed as served by CO-3, the existing API component. No component in the plan touches db/, so the link is nominal."
+    }
+  ],
+  "package_sha256": "d74238aa3edf446e4ba8f93354d382555f227c56e8bd42528e48303b770becd6",
+  "questions": [],
+  "recorded_at": "2026-12-09T15:52:30Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All five ticket criteria are covered; criterion 4 is split into REQ-5/REQ-6 and criterion 5 into REQ-7/8/9. Out of scope entries have reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ describes one behaviour and has a checkable condition. The compound ticket lines were split correctly.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every known item cites the ticket or product code lines, and I verified them (PatientsPage L54-55, doctorRepo L92, doctorService L59). Nothing is invented.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "I found no clash between the ticket and the baseline goals or constraints. None is needed.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "The plan asks no questions, and the pack and code do answer every fact. No ide-answers or open-questions records exist for the run.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ and AC is served, but REQ-9/AC-11 (no database change) is mapped to the API component CO-3, which is a weak link.",
+      "score": 4
+    },
+    {
+      "id": "CP-R7",
+      "reason": "AC-1 (page 2 of 25) catches a page-row count, and AC-2/AC-3 test the singular and 0. Regression partitions AC-7..9 hold; useAsync clears data on error, so AC-9 holds.",
+      "score": 5
+    },
+    {
+      "id": "CP-R8",
+      "reason": "The change reuses the existing DoctorsPage, client call, API total and test helper, with no new parts.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field read, total, is stated with type, nullability, format and example.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Each component and the endpoint have a one-line trade-off, including why the markup is copied rather than shared.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "The wording is plain, and Doctor list is added as a glossary follow-up.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.85,
+  "run_id": "run_01M9DQ9YXRDQXETY3C7XTASSXX",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
