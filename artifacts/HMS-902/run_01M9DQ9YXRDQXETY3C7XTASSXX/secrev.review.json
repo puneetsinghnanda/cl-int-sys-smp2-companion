@@ -1,0 +1,192 @@
+{
+  "artifact_sha256": "9fa5eed342727ab3ed78280897d99cfce17da862a3e7c12ae023fa6357d36e50",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/impl.md#L17"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67"
+        },
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L54"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data && (",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L64"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const list = useAsync(() => api.doctorsWithToday(filters), params.toString());",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "routes call `requirePermission`",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \".github/workflows/ci.yml\"",
+          "ref": "runs/run_01M9DQ9YXRDQXETY3C7XTASSXX/verifier/impl/a1/sast.sarif#L20"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \"api/src/lib/codes.ts\"",
+          "ref": "runs/run_01M9DQ9YXRDQXETY3C7XTASSXX/verifier/impl/a1/sast.sarif#L76"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"uri\": \"api/src/middleware/errorHandler.ts\"",
+          "ref": "runs/run_01M9DQ9YXRDQXETY3C7XTASSXX/verifier/impl/a1/sast.sarif#L104"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"results\": [],",
+          "ref": "runs/run_01M9DQ9YXRDQXETY3C7XTASSXX/verifier/impl/a1/secrets.sarif#L14"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The SAST report's three hits are all in files outside this change",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/secrev.md#summary"
+        },
+        {
+          "quote": "\"text\": \"      - uses: actions/setup-node@v4\"",
+          "ref": "runs/run_01M9DQ9YXRDQXETY3C7XTASSXX/verifier/impl/a1/sast.sarif#L54"
+        }
+      ],
+      "claim_ref": "C9",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Say 'four hits in three files outside this change' and cite both ci.yml results (sast.sarif L20 and L48) in C9.",
+      "text": "The summary says the SAST report has three hits, but sast.sarif holds four results: two in .github/workflows/ci.yml (lines 27 and 28), one in codes.ts and one in errorHandler.ts. Three files, four hits."
+    }
+  ],
+  "package_sha256": "38d1651c53f03b5494e334f7b96c30b7580d201de8772abdb7475d8cb39bdaca",
+  "questions": [],
+  "recorded_at": "2026-12-09T16:10:42Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "The change is one escaped numeric text paragraph inside the existing data block plus tests; no new route, input, logging or dependency. No real weakness on changed lines was missed.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Claims cite exact product lines (DoctorsPage.tsx L27, L64, L67-68) and scan lines; the SAST summary says three hits while the report holds four results, and C9 cites only one of the two ci.yml hits.",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Overall risk low and no findings match the impact of a read-only display change; leaving pre-existing out-of-diff SAST hits unraised is appropriate.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No findings needed fixes; each security area S-1 to S-7 is closed with a clear reason and claim reference.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives raised; out-of-scope SAST hits are explicitly kept out of findings.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M9DQ9YXRDQXETY3C7XTASSXX",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
