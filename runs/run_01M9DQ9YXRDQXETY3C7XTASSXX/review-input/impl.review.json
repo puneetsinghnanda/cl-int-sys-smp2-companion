@@ -1,0 +1,65 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9DQ9YXRDQXETY3C7XTASSXX",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "3eb948f32f6befb09224d9c2394bfe7fa8991006e579e9b6f8fe337f6d7b3407",
+  "package_sha256": "32a2edbcdf1a7a9b2b75246442dfef6147f0cbda852fc5c029e84edaeadc189a",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.6,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 4, "reason": "CO-1 count paragraph matches the plan exactly and CO-3 is untouched. CO-2 adds a new renderWith helper with its own fetch stub, where the plan said to reuse renderPage. The deviation is small and has a reason (it needs replies in sequence)."},
+    {"id": "IM-R2", "score": 5, "reason": "Markup, class, aria-live and the JSX comment copy the patient list (PatientsPage L53-L55). Test names follow the HMS-6 ticket/REQ pattern. The page reads the list total per the Lists convention."},
+    {"id": "IM-R3", "score": 5, "reason": "Two files changed, both named in the plan (the page and its test file). No api/ or db/ files. The page change is about 5 lines plus one doc-comment line."},
+    {"id": "IM-R4", "score": 5, "reason": "The count sits inside the list.data block, so on an error only the existing ErrorBanner shows. A test covers the error case (500) and the empty case (0 doctors, empty message, pagination)."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff, but claim C11 says the new tests extend renderPage when they use a new renderWith helper. Claims C7 and C8 cite pre-change line numbers while C5 and C9 cite post-change ones."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "Claim C11 says the new tests extend the renderPage helper, and plan CO-2 said to reuse its stubbed fetch. The new describe block instead defines its own renderWith helper with a separate fetch stub. Only todayCell is reused.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L76", "quote": "function renderWith(replies: Reply[], initialEntry = '/doctors') {"},
+        {"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/plan.md#item:CO-2", "quote": "Extend the existing test file and its renderPage helper rather than add a new file, so the stubbed fetch is reused."},
+        {"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/impl.md#claim:C11", "quote": "with the `renderPage` helper, which the new tests extend"}
+      ],
+      "claim_ref": "C11",
+      "suggested_fix": "Reword C11 and the CO-2 summary: the new tests sit in the existing file and add a renderWith helper, because they need responses in sequence and error responses."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C7 and C8 cite pre-change lines L26 and L32. After the added doc-comment line, the useAsync key is at L27 and next.delete('page') is at L33. C5 and C9 cite post-change lines, so the line numbering is mixed.",
+      "cites": [
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27", "quote": "api.doctorsWithToday(filters), params.toString()"},
+        {"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L33", "quote": "if (key !== 'page') next.delete('page');"},
+        {"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/impl.md#claim:C7", "quote": "sample-system:web/src/pages/DoctorsPage.tsx#L26"}
+      ],
+      "suggested_fix": "Cite C7 at DoctorsPage.tsx#L27 and C8 at #L33 so that every line cite refers to the head revision."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/plan.md#item:CO-1", "quote": "id: CO-1, name: DoctorsPage count line"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L54", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L68", "quote": "{list.data.total === 1 ? '1 doctor' : `${list.data.total} doctors`}"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L97", "quote": "total={list.data.total}"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L60", "quote": "doctorsWithToday: (params: Record<string, string | number | undefined>) =>"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L27", "quote": "api.doctorsWithToday(filters), params.toString()"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L33", "quote": "if (key !== 'page') next.delete('page');"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L96", "quote": "<p className=\"muted\">No doctors match.</p>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`, 20 per page."}]},
+    {"claim_id": "C11", "verdict": "unsupported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L76", "quote": "function renderWith(replies: Reply[], initialEntry = '/doctors') {"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L43", "quote": "HMS-6 REQ-1, REQ-11: adds a Today column after the existing columns"}]}
+  ],
+  "questions": []
+}
