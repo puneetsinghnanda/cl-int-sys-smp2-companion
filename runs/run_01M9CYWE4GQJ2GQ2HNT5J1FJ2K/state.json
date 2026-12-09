@@ -6,11 +6,20 @@
   },
   "branch": {},
   "created_at": "2026-12-09T08:31:54Z",
+  "current_action": {
+    "action": "run_step",
+    "agent_id": null,
+    "attempt": 1,
+    "driver": "skill",
+    "session_id": "smoke-smoke-1796805113",
+    "started_at": "2026-12-09T08:31:58Z",
+    "step": "req"
+  },
   "cursor": null,
   "driver": "skill",
-  "end_reason": null,
+  "end_reason": "cancelled",
   "gates": [],
-  "heartbeat_at": "2026-12-09T08:31:54Z",
+  "heartbeat_at": "2026-12-09T08:31:58Z",
   "owner": "key_01M9CYCGC0YP8B2H9MT8RX70G6",
   "owner_pseudonym": "eng-3878",
   "pack": {
@@ -51,14 +60,30 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 0,
+  "rev": 3,
   "run_id": "run_01M9CYWE4GQJ2GQ2HNT5J1FJ2K",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "COMPLETED",
   "steps": [
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/SMOKE-1796805113/run_01M9CYWE4GQJ2GQ2HNT5J1FJ2K/req.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "first",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [],
+          "n": 1,
+          "outcome": null,
+          "record": null,
+          "skill": "requirement-review@1.6.0",
+          "started_at": "2026-12-09T08:31:58Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -67,7 +92,7 @@
       },
       "id": "req",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -174,7 +199,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "SMOKE-1796805113",
-  "updated_at": "2026-12-09T08:31:54Z",
+  "updated_at": "2026-12-09T08:31:58Z",
   "workflow": "brownfield-change@1.4.0",
   "workflow_sha256": "011298d42df9771479921561f7f55942ba9e46a8b85839b2d0bb1e8c2002bc97"
 }
