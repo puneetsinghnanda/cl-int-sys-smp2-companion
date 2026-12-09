@@ -1,0 +1,60 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9DQ9YXRDQXETY3C7XTASSXX",
+  "step": "ut",
+  "attempt": 2,
+  "artifact_sha256": "bf6cc81a85597f60597f91fc79e3f665325c82e7490439c44a0ec9858830207d",
+  "package_sha256": "893881c1436c7e724c966cd6a01974a3647e79a7e3821ba88c05441d1f632fb7",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.75,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "Every runtime AC-1 to AC-10 path of the count line is tested; the new tests add the 21st-25th doctor page and the search half of REQ-4. REQ-9/AC-11 is a diff fact, honestly left to H5."},
+    {"id": "UT-R2", "score": 4, "reason": "Assertions check rendered text, row count, pagination text and request URLs; one new assertion ('0 doctor' absent) adds nothing beyond the existing exact-match '0 doctors' test."},
+    {"id": "UT-R3", "score": 5, "reason": "Error path (500 response, no count), empty result, singular, total vs rows on page 2, and page-parameter clearing on both filter and search changes are covered."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest + jsdom + Testing Library in the existing web/src/__tests__/DoctorsPage.test.tsx, names carry ticket and REQ ids like the neighbouring HMS-6 tests; only the test file changed."},
+    {"id": "UT-R5", "score": 5, "reason": "No test counts or coverage stated; defers to verifier checks.json, which records coverage skipped (exit 78) and the web run passing 45 tests."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "U-1 embeds a question for the tech lead while questions is [] and Open questions says None; the plan already answers it, since AC-11 is defined as a diff inspection, which the H5 diff check performs.",
+      "cites": [
+        {"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/ut.md#unknown", "quote": "Question for the tech lead: is the diff check enough evidence for AC-11?"},
+        {"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/plan.md#item:AC-11", "quote": "when the diff is inspected, then it adds or changes no file under db/."}
+      ],
+      "suggested_fix": "Drop the question from U-1 and state that AC-11 is met by the diff check per the plan's own AC-11 wording."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The new REQ-3 edge test largely repeats the existing total-0 test: findByText('0 doctors') already matches the full text exactly, so the added queryByText('0 doctor') null check cannot fail independently; only the q= request check is new.",
+      "cites": [
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L109-L111", "quote": "expect(await screen.findByText('0 doctors')).toBeTruthy();"},
+        {"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L176", "quote": "expect(screen.queryByText('0 doctor')).toBeNull();"}
+      ],
+      "suggested_fix": "Merge the search-text request check into the existing empty-result test, or describe the new test as covering the search request rather than the plural wording."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16", "quote": "export function DoctorsPage() {"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L73", "quote": "describe('DoctorsPage match count (HMS-902)', () => {"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24-L27", "quote": "vi.stubGlobal('fetch', fetchMock);"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67", "quote": "<p className=\"muted\" aria-live=\"polite\">"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L33", "quote": "if (key !== 'page') next.delete('page');"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Pagination.tsx#L16", "quote": "Page {page} of {pages}"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/client.ts#L61", "quote": "with_today: 'true'"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage."}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/impl.md#L17", "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]"}]}
+  ],
+  "questions": []
+}

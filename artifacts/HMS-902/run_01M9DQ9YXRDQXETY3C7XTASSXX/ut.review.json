@@ -1,0 +1,184 @@
+{
+  "artifact_sha256": "bf6cc81a85597f60597f91fc79e3f665325c82e7490439c44a0ec9858830207d",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorsPage() {",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "describe('DoctorsPage match count (HMS-902)', () => {",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L73"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "vi.stubGlobal('fetch', fetchMock);",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L24-L27"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\" aria-live=\"polite\">",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L67"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/DoctorsPage.tsx#L33"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "with_today: 'true'",
+          "ref": "sample-system:web/src/api/client.ts#L61"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script), so no run reports coverage.",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "files: [web/src/__tests__/DoctorsPage.test.tsx, web/src/pages/DoctorsPage.tsx]",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/impl.md#L17"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "Question for the tech lead: is the diff check enough evidence for AC-11?",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/ut.md#unknown"
+        },
+        {
+          "quote": "when the diff is inspected, then it adds or changes no file under db/.",
+          "ref": "artifacts/HMS-902/run_01M9DQ9YXRDQXETY3C7XTASSXX/plan.md#item:AC-11"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Drop the question from U-1 and state that AC-11 is met by the diff check per the plan's own AC-11 wording.",
+      "text": "U-1 embeds a question for the tech lead while questions is [] and Open questions says None; the plan already answers it, since AC-11 is defined as a diff inspection, which the H5 diff check performs."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "expect(await screen.findByText('0 doctors')).toBeTruthy();",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L109-L111"
+        },
+        {
+          "quote": "expect(screen.queryByText('0 doctor')).toBeNull();",
+          "ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L176"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Merge the search-text request check into the existing empty-result test, or describe the new test as covering the search request rather than the plural wording.",
+      "text": "The new REQ-3 edge test largely repeats the existing total-0 test: findByText('0 doctors') already matches the full text exactly, so the added queryByText('0 doctor') null check cannot fail independently; only the q= request check is new."
+    }
+  ],
+  "package_sha256": "893881c1436c7e724c966cd6a01974a3647e79a7e3821ba88c05441d1f632fb7",
+  "questions": [],
+  "recorded_at": "2026-12-09T16:14:39Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every runtime AC-1 to AC-10 path of the count line is tested; the new tests add the 21st-25th doctor page and the search half of REQ-4. REQ-9/AC-11 is a diff fact, honestly left to H5.",
+      "score": 5
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Assertions check rendered text, row count, pagination text and request URLs; one new assertion ('0 doctor' absent) adds nothing beyond the existing exact-match '0 doctors' test.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Error path (500 response, no count), empty result, singular, total vs rows on page 2, and page-parameter clearing on both filter and search changes are covered.",
+      "score": 5
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest + jsdom + Testing Library in the existing web/src/__tests__/DoctorsPage.test.tsx, names carry ticket and REQ ids like the neighbouring HMS-6 tests; only the test file changed.",
+      "score": 5
+    },
+    {
+      "id": "UT-R5",
+      "reason": "No test counts or coverage stated; defers to verifier checks.json, which records coverage skipped (exit 78) and the web run passing 45 tests.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.75,
+  "run_id": "run_01M9DQ9YXRDQXETY3C7XTASSXX",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
