@@ -1,0 +1,98 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "de033962cafd1360420f4d1d819ea4955070b8d585dd4fbf711fac1b1c76befb",
+  "package_sha256": "454b955585371d948d17c7545dfccbd58b5540c73ce06741a54d1606b9ca7cfe",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f"
+  },
+  "rubric_score": 4.55,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask maps to REQ-1..REQ-18; the design canvas is out of scope with a reason."},
+    {"id": "CP-R2", "score": 4, "reason": "Mostly atomic; REQ-8 and REQ-12 bundle several checks but each part is testable."},
+    {"id": "CP-R3", "score": 4, "reason": "Claims all check out and IDE answers are cited, but keeping the blue focus ring against 'teal as the only accent' was decided without asking."},
+    {"id": "CP-R4", "score": 4, "reason": "Link, Inactive, numeric and Settings conflicts were asked and answered; the focus-ring and danger-colour clash with the one-accent rule was not raised."},
+    {"id": "CP-R5", "score": 5, "reason": "Four questions asked together with real options and defaults, plus one assumption check; none repeated."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has an AC and every AC and REQ is served by a component."},
+    {"id": "CP-R7", "score": 4, "reason": "Criteria are Given/When/Then with boundaries (767/768 px, exact-path Dashboard), but AC-15 skips the patients filter row and AC-2 conflicts with the danger button."},
+    {"id": "CP-R8", "score": 5, "reason": "Built on the existing styles.css, NavBar, Layout and StatusBadge in the web module; no new parts."},
+    {"id": "CP-R9", "score": 5, "reason": "No endpoint or data field changes; CSS class and token changes are named."},
+    {"id": "CP-R10", "score": 5, "reason": "Each component has a one-line trade-off, and the overview explains the key choices."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; new terms are listed as glossary follow-ups."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "correctness",
+      "text": "The plan keeps the blue focus ring (#1a73e8) as an exception to the ticket's 'teal as the only accent' rule. It puts this under Out of scope as a decided fact, without asking or getting an IDE answer.",
+      "cites": [
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#out-of-scope", "quote": "Changing the focus ring colour (`--focus`): it is an accessibility affordance, not an accent, so it stays."},
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26", "quote": "the existing teal as the only accent"},
+        {"ref": "sample-system:web/src/styles.css#L12", "quote": "--focus: #1a73e8;"}
+      ],
+      "suggested_fix": "Ask the user whether the focus ring keeps its own colour or uses the teal accent, then cite the answer."
+    },
+    {
+      "id": "F-2",
+      "severity": "major",
+      "category": "correctness",
+      "text": "AC-2 requires every button to take its colour from the single accent token. The existing danger button (Delete) uses --danger red, so a correct implementation that keeps it red fails AC-2. The plan neither excludes it nor asks about it.",
+      "cites": [
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-2", "quote": "then each takes its colour from the single accent token"},
+        {"ref": "sample-system:web/src/styles.css#L43", "quote": "button.danger { background: var(--danger); border-color: var(--danger); }"}
+      ],
+      "suggested_fix": "Restrict AC-2 to non-danger buttons, or ask whether danger red stays as a semantic colour."
+    },
+    {
+      "id": "F-3",
+      "severity": "major",
+      "category": "completeness",
+      "text": "AC-15 checks the 40 px control height on the doctors and appointments filter rows and the dashboard select. It leaves out the patients filter row (search input and status select), so one part of REQ-14 is never tested.",
+      "cites": [
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-15", "quote": "the dashboard Period select, when they render, then every control is 40 px tall"},
+        {"ref": "sample-system:web/src/pages/PatientsPage.tsx#L40", "quote": "<form className=\"filters\" role=\"search\""},
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L37", "quote": "Filter rows use one control height (40 px)"}
+      ],
+      "suggested_fix": "Add the patients filter row (search input and status select) to AC-15."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L17", "quote": "plain CSS in web/src/styles.css"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L1-L12", "quote": "--surface: #ffffff;"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L7", "quote": "--accent: #0b6e6e;"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L27-L30", "quote": ".nav a.active, .nav a:hover { opacity: 1; text-decoration: underline; }"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L76", "quote": ".badge-active, .badge-scheduled { background: #e3f4f4; color: #0b5e5e; }"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L80", "quote": ".badge-inactive { background: #eceff3; color: #4a525c; }"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L81", "quote": ".badge-warning { background: var(--warning-bg); color: #8a4b00; }"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L67", "quote": "th { background: #eef1f4; font-weight: 600; }"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L12", "quote": "--focus: #1a73e8;"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L59", "quote": ".filters { display: flex;"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/NavBar.tsx#L3", "quote": "export function NavBar() {"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/NavBar.tsx#L8-L12", "quote": "<NavLink to=\"/settings\">Departments &amp; specializations</NavLink>"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Layout.tsx#L4-L10", "quote": "export function Layout() {"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/StatusBadge.tsx#L6", "quote": "className={`badge badge-${status.toLowerCase()}`}"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86", "quote": "{d.today_count}</Link>"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorsPage.test.tsx#L59", "quote": "getByRole('link')"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84", "quote": "<td>{rupees(d.feePaise)}</td>"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L74", "quote": "<td>{p.age}</td>"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L83", "quote": ") : '-'}"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L34", "quote": "expect(cell.textContent).toBe('-');"}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/SettingsPage.tsx#L61", "quote": "<td>{e.doctorCount}</td>"}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L119", "quote": "<td>{n.booked}</td>"}]},
+    {"claim_id": "C23", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/AppointmentTable.tsx#L37", "quote": "{a.doctor.fullName}</Link>"}]},
+    {"claim_id": "C24", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L36", "quote": "<input type=\"date\" value={filters.from ?? ''}"}]},
+    {"claim_id": "C25", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#L72", "quote": "\"name\": \"web\","}]},
+    {"claim_id": "C26", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C27", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L41", "quote": "placeholder=\"Search name, P-000001 or phone\""}]}
+  ],
+  "questions": [
+    {"id": "Q-1", "text": "The ticket makes teal the only accent. Should the blue focus ring (--focus) and the red danger colour (Delete button, errors) stay as semantic exceptions, or move to teal-based tokens?", "ask_role": "product_owner", "blocking": false, "finding_ref": "F-1"}
+  ]
+}

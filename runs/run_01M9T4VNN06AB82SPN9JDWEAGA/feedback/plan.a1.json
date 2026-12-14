@@ -1,0 +1,69 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Changing the focus ring colour (`--focus`): it is an accessibility affordance, not an accent, so it stays.",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#out-of-scope"
+        },
+        {
+          "quote": "the existing teal as the only accent",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26"
+        },
+        {
+          "quote": "--focus: #1a73e8;",
+          "ref": "sample-system:web/src/styles.css#L12"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The plan keeps the blue focus ring (#1a73e8) as an exception to the ticket's 'teal as the only accent' rule. It puts this under Out of scope as a decided fact, without asking or getting an IDE answer."
+    },
+    {
+      "cites": [
+        {
+          "quote": "then each takes its colour from the single accent token",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-2"
+        },
+        {
+          "quote": "button.danger { background: var(--danger); border-color: var(--danger); }",
+          "ref": "sample-system:web/src/styles.css#L43"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "AC-2 requires every button to take its colour from the single accent token. The existing danger button (Delete) uses --danger red, so a correct implementation that keeps it red fails AC-2. The plan neither excludes it nor asks about it."
+    },
+    {
+      "cites": [
+        {
+          "quote": "the dashboard Period select, when they render, then every control is 40 px tall",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-15"
+        },
+        {
+          "quote": "<form className=\"filters\" role=\"search\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L40"
+        },
+        {
+          "quote": "Filter rows use one control height (40 px)",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L37"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "text": "AC-15 checks the 40 px control height on the doctors and appointments filter rows and the dashboard select. It leaves out the patients filter row (search input and status select), so one part of REQ-14 is never tested."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
