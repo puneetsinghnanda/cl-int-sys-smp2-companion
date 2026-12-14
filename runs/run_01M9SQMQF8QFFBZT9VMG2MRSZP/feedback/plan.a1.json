@@ -1,0 +1,49 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "The seven tiles keep their labels, counts and links as today",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:REQ-18"
+        },
+        {
+          "quote": "then the Cancelled tile shows 2 and links to",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-14"
+        },
+        {
+          "quote": "status: 'COMPLETED', from: data.period.from, to: data.period.to",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L48"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-18 keeps all seven tiles' labels, counts and links unchanged, but AC-14 checks only the Cancelled and No-shows tiles. The Completed, Upcoming and Total doctors tile labels and links have no criterion (AC-10 checks only the Completed count)."
+    },
+    {
+      "cites": [
+        {
+          "quote": "with the same rows as before the change",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-15"
+        },
+        {
+          "quote": "next: [],",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L11"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "AC-15 is an unchanged-behaviour criterion that only says 'the same rows as before the change'. Its Given names no concrete appointment, and the existing fixture has an empty next list, so no row is checked."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2"
+  ],
+  "run_id": "run_01M9SQMQF8QFFBZT9VMG2MRSZP",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
