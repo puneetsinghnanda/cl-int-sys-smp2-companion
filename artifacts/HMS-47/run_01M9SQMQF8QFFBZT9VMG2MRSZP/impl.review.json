@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "d834e624a3613c2e243197fd770f97fe8683853fc07af7355d3df1ff17963657",
-  "attempt": 1,
+  "artifact_sha256": "d29f42c40220fca23334d93e27656c1268595d58cb8594b218f17419344a9f77",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -165,32 +165,6 @@
   ],
   "findings": [
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "files: [demo.md, web/src/pages/DashboardPage.tsx, web/src/styles.css]",
-          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L21"
-        },
-        {
-          "quote": "when a reviewer lists the changed files, then they are only web/src/pages/DashboardPage.tsx",
-          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-13"
-        },
-        {
-          "quote": "blocking: false",
-          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L77"
-        },
-        {
-          "quote": "# Running the Hospital Management demo locally",
-          "ref": "sample-system:demo.md#L1"
-        }
-      ],
-      "claim_ref": "C15",
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Take demo.md out of the run branch diff (its proposed default) and re-record files and diff_sha256. Otherwise make Q-01 blocking, since AC-13 depends on the answer.",
-      "text": "The change's file list includes demo.md, an unrelated local-setup guide, but AC-13 allows only DashboardPage.tsx, styles.css and the Dashboard test. Q-01 is marked non-blocking, yet unless demo.md is removed AC-13 cannot pass."
-    },
-    {
       "category": "consistency",
       "cites": [
         {
@@ -198,14 +172,19 @@
           "ref": "sample-system:web/src/pages/DashboardPage.tsx#L46"
         },
         {
-          "quote": "PERIODS.find((p) => p.value === data.period.name)?.label ?? ''",
+          "quote": "periodLabel={PERIODS.find((p) => p.value === data.period.name)?.label ?? ''}",
           "ref": "sample-system:web/src/pages/DashboardPage.tsx#L62"
+        },
+        {
+          "quote": "The trade-off: the heading switches when the data arrives, at the same moment as the tile counts.",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L95"
         }
       ],
       "claim_ref": "C4",
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "text": "The ring heading takes its label from data.period.name, but the Completed/Cancelled tiles take theirs from the select state. While a new period loads, the tiles show the new label and the ring heading still shows the old one. This is documented as a trade-off."
+      "suggested_fix": "State in the trade-off that the tile labels follow the select at once while the ring heading follows the data.",
+      "text": "Still open from a1: the ring heading takes its label from data.period.name, but the Completed/Cancelled tile labels come from the select state, so while a new period loads the two labels differ. The trade-off text names only the tile counts, not the tile labels."
     },
     {
       "category": "style",
@@ -220,15 +199,15 @@
         }
       ],
       "claim_ref": "C10",
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Use background: var(--border); for .outcomes-ring-empty.",
-      "text": "The empty ring hard-codes #d5dae1 instead of the existing --border variable, which the artifact itself names as the source (C10)."
+      "text": "Still open from a1: the empty ring hard-codes #d5dae1 instead of the existing --border variable, which the artifact itself names as the source (C10)."
     }
   ],
-  "package_sha256": "4e958dc4af60c128bab0cf8afe72a442d55b7fae972f97835656e244f452940b",
+  "package_sha256": "ca6bd68c926c9ce9b4a69e47c48dd2b35efc18bdf6f3eaf3a457328a3cfb7504",
   "questions": [],
-  "recorded_at": "2026-12-14T07:53:48Z",
+  "recorded_at": "2026-12-14T07:55:56Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -239,27 +218,27 @@
   "rubric_items": [
     {
       "id": "IM-R1",
-      "reason": "CO-1 to CO-3 are implemented as designed: placement, half-up percents, exact-share conic gradient, empty branch, role=img on ring+centre, plain legend. CO-4 is left to the ut step. Small gap: the heading label source differs from the tiles' label source.",
+      "reason": "CO-1 to CO-3 match the plan: placement, half-up percents, exact-share conic gradient, empty branch, role=img on ring+centre, plain legend. CO-4 is left to the unit-test step. Small gap: the ring heading takes its label from a different source than the tiles.",
       "score": 4
     },
     {
       "id": "IM-R2",
-      "reason": "Follows local patterns (local component beside Tile, PERIODS lookup, existing badge colours, strict TS). The empty ring hard-codes #d5dae1 instead of the existing var(--border).",
+      "reason": "Follows local patterns: a local component beside Tile, the PERIODS lookup, the existing badge colours, strict TS. The empty ring still hard-codes #d5dae1 instead of var(--border).",
       "score": 4
     },
     {
       "id": "IM-R3",
-      "reason": "The DashboardPage.tsx and styles.css edits are tight, but the change's file list includes demo.md, which is unrelated and outside REQ-17/AC-13. The artifact flags it but does not remove it.",
+      "reason": "The DashboardPage.tsx and styles.css edits are tight. demo.md is still in the run branch diff (same diff_sha256 as a1), outside REQ-17/AC-13. It is now escalated as blocking Q-01 but not yet removed.",
       "score": 3
     },
     {
       "id": "IM-R4",
-      "reason": "Total 0 is guarded (no divide by zero) and gets a grey ring, 'No outcomes yet' and zero name. Completed 0 with other counts stays on the normal branch (AC-9). Loading and error handling reuse the page's existing paths.",
+      "reason": "Total 0 is guarded (no divide by zero) and gets a grey ring, 'No outcomes yet' and the zero name. Completed 0 with other counts stays on the normal branch (AC-9). Loading and error handling reuse the page's existing paths.",
       "score": 5
     },
     {
       "id": "IM-R5",
-      "reason": "Summary and Changes match the code line for line: the CSSProperties import, the custom properties, the outcomes-ring-empty class, the legend outside role=img. demo.md is disclosed.",
+      "reason": "Summary and Changes match the diff: the CSSProperties import, the inline custom properties, the outcomes-ring-empty class, the legend outside role=img. demo.md is disclosed with blocking U-1/Q-01.",
       "score": 5
     }
   ],

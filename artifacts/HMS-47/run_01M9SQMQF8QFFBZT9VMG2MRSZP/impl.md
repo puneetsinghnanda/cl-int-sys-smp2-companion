@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M9SQMQF8QFFBZT9VMG2MRSZP
 step: impl
-attempt: 1
+attempt: 2
 skill: implement@1.6.0
 inputs:
   - path: artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md
@@ -13,6 +13,9 @@ inputs:
     sha256: 4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b
 pack_sha:
   sample-system: 7681f87749883d71abb4011d118366ca1242e1cc
+resolves:
+  - id: F-1
+    how: 'Q-01 and U-1 are now blocking, so the run stops for the tech lead to take demo.md off the run branch before AC-13 is checked.'
 code:
   - repo: sample-system
     base_sha: 7681f87749883d71abb4011d118366ca1242e1cc
@@ -71,13 +74,13 @@ claims:
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20]
 assumed: []
-unknown: [{id: U-1, blocking: false}]
+unknown: [{id: U-1, blocking: true}]
 questions:
   - id: Q-01
-    blocking: false
+    blocking: true
     ask: tech lead
     text: 'The run branch diff contains demo.md, which this change did not write and the plan does not allow (REQ-17, AC-13). Remove it from the run branch before the pull request?'
-    why: 'AC-13 requires the changed files to be only DashboardPage.tsx, styles.css and the Dashboard test; demo.md would ship an unrelated local setup guide in the PR.'
+    why: 'AC-13 requires the changed files to be only DashboardPage.tsx, styles.css and the Dashboard test, so AC-13 cannot pass while demo.md is on the run branch. This step cannot remove it: demo.md is not a path the plan names, and taking it off the branch is a git change for the engineer.'
     evidence: ['sample-system:demo.md#L1', 'artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:REQ-17', 'artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-13']
     options: ['Remove demo.md from the run branch before the PR (proposed default)', 'Keep demo.md in this PR']
     default: 'Remove demo.md from the run branch before the PR (proposed default)'
@@ -104,7 +107,7 @@ summary: 'Adds the Appointment outcomes section to the Dashboard: a CSS-only con
 ## Changes
 - web/src/pages/DashboardPage.tsx: CO-1 (renders the section) and CO-2 (the new `OutcomesRing` component; imports the `CSSProperties` type).
 - web/src/styles.css: CO-3 (outcomes ring, centre, legend and swatch rules).
-- demo.md: not written by this step and not part of the plan; see U-1 and Q-01 (C15, C16).
+- demo.md: not written by this step and not part of the plan. It must come off the run branch before AC-13 can pass; see U-1 and Q-01 (C15, C16).
 
 ## Known
 - REQ-1, REQ-2: the heading with the period label sits between the tiles and "Next appointments" (C1, C3, C4).
@@ -122,7 +125,10 @@ summary: 'Adds the Appointment outcomes section to the Dashboard: a CSS-only con
 None. The plan leaves the ring dimensions to this step, and no criterion depends on them.
 
 ## Unknown
-- U-1 (non-blocking): the run branch diff includes demo.md (C15), which the plan does not allow (C16). Should it be removed from the run branch before the PR? See Q-01.
+- U-1 (blocking): the run branch diff includes demo.md (C15), which the plan does not allow (C16). Should it be removed from the run branch before the PR? See Q-01.
+
+Resolved review findings:
+- F-1: Q-01 and U-1 are now blocking, so the run stops for the tech lead to take demo.md off the run branch before AC-13 is checked.
 
 ## Open questions
-- Q-01 (non-blocking, tech lead): the run branch diff contains demo.md, which this change did not write and the plan does not allow (REQ-17, AC-13). Remove it from the run branch before the pull request? Proposed default: remove demo.md from the run branch before the PR.
+- Q-01 (blocking, tech lead; answers U-1): the run branch diff contains demo.md, which this change did not write and the plan does not allow (REQ-17, AC-13). Remove it from the run branch before the pull request? Proposed default: remove demo.md from the run branch before the PR.
