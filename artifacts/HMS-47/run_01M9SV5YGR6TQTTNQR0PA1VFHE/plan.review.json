@@ -1,0 +1,419 @@
+{
+  "artifact_sha256": "954659db8f580f4cc2e1b7f0e1fc57cfbd24d1cd1062e3045a728cdf49851a0f",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DashboardPage() {",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L17"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const PERIODS: Array<{ value: Period; label: string }> = [",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L10"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{ value: '7d', label: 'Last 7 days' }",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L12"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "PERIODS.find((p) => p.value === period)?.label",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L46"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-completed { background: #e6f4ea; color: #1e6b34; }",
+          "ref": "sample-system:web/src/styles.css#L77"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-cancelled { background: #fde8e7; color: #9b1c13; }",
+          "ref": "sample-system:web/src/styles.css#L78"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-no_show { background: #f1e8fd; color: #5b2b9b; }",
+          "ref": "sample-system:web/src/styles.css#L79"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "--border: #d5dae1;",
+          "ref": "sample-system:web/src/styles.css#L6"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "completed: number; cancelled: number; noShows: number",
+          "ref": "sample-system:web/src/api/types.ts#L141"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api/src/routes/dashboard.ts",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/dashboard"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<div className=\"tiles\">",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L40"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "After the tiles the Dashboard shows the heading `Next appointments`.",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#claim:C12"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The next appointments are listed by `AppointmentTable`",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#claim:C13"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/pages/DashboardPage.tsx:Tile",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/DashboardPage.tsx:Tile"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "expect(tile.textContent).toBe('4No-shows');",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L37"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "toBe('/appointments?status=CANCELLED&from=2026-10-19&to=2026-10-19')",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L24"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "screen.findByRole('link', { name: /Cancelled/ })",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L22"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "value={data.totals.completed}",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L47"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "label=\"No-shows\"",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L56"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "useAsync(() => api.dashboard(period), period)",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L19"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Today, Last 7 days or Last 30 days",
+          "ref": "context/glossary.md#period"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The period for DSH-5 and DSH-6 is Today, Last 7 days or Last 30 days.",
+          "ref": "sample-system:docs/PRD.md#L175"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "toBe('0No-shows')",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L66"
+        }
+      ],
+      "claim_id": "C24",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Ring and centre only (proposed default)",
+          "ref": "runs/run_01M9SV5YGR6TQTTNQR0PA1VFHE/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C25",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "describe('DashboardPage (PRD §4.4)'",
+          "ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L14"
+        }
+      ],
+      "claim_id": "C26",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<p className=\"muted\">No appointments.</p>",
+          "ref": "sample-system:web/src/components/AppointmentTable.tsx#L15"
+        }
+      ],
+      "claim_id": "C27",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link to={`/appointments/${a.id}`}>{a.code}</Link>",
+          "ref": "sample-system:web/src/components/AppointmentTable.tsx#L31"
+        }
+      ],
+      "claim_id": "C28",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The label comes from the PERIODS list (C2).",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#overview"
+        },
+        {
+          "quote": "setState((s) => ({ ...s, loading: true, error: undefined }));",
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L15"
+        },
+        {
+          "quote": "PERIODS.find((p) => p.value === period)?.label",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L46"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "State that the outcomes label is looked up from data.period.name so it always matches the counts, and add a criterion with a pending 7d fetch where the heading and accessible name still say Today.",
+      "text": "The plan does not say which key picks the period label. useAsync keeps the old data while reloading, so a label taken from the period state (as the tiles do) gives a heading/aria name for the new period with the old counts. AC-10 only checks the final state."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "\"60%\" in large text",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#item:AC-3"
+        },
+        {
+          "quote": "no criterion tests them",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#out-of-scope"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Make AC-3 observable (e.g. the rate is in its own element styled larger than the word completed) or drop large from the criterion and leave size to Out of scope.",
+      "text": "AC-3 asserts the rate shows in large text, while Out of scope says the centre font size has no input and no criterion tests it; large is not observable as written."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "whose Doctor and Patient cells link the names to their pages",
+          "ref": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/plan.md#item:AC-15"
+        },
+        {
+          "quote": "<td>{dateTime(a.startsAt, timeZone)}</td>",
+          "ref": "sample-system:web/src/components/AppointmentTable.tsx#L34"
+        },
+        {
+          "quote": "with time, doctor and patient name",
+          "ref": "sample-system:docs/PRD.md#L169"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Give the row a doctor id, patient id and start instant, and state the exact /doctors/<id>, /patients/<id> hrefs and the When cell text.",
+      "text": "AC-15 (unchanged Next appointments row) checks the code, doctor, patient and status cells but not the When/time cell, and gives no concrete doctor/patient hrefs, though DSH-4 lists time, doctor and patient."
+    }
+  ],
+  "package_sha256": "ffc6d2dd3601eb4a71e04183d54607d61646679adfc4ae25e28e74e80f3b8330",
+  "questions": [],
+  "recorded_at": "2026-12-14T08:43:27Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All ten ticket acceptance points map to REQ-1..REQ-20; DSH-7 mislabel, sizes and hover are in Out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Mostly atomic and checkable; REQ-14 (role, name, legend placement) and REQ-17 (file list plus no API/DB change) bundle two behaviours each.",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every REQ cites the ticket lines or an IDE answer (A-01..A-04); product facts cite product lines; no invented infrastructure.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "No ticket/baseline clash; the DSH-7 naming slip is checked against the PRD (C23) and recorded as having no effect.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Two real questions and two assumption confirmations, asked once with real options, all answered; nothing left blocking.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC and every REQ and AC is served by CO-1..CO-4; regression partitions are listed explicitly.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "Strong boundaries (1/8 half-up, all-zero, completed=0); but AC-10 cannot catch a stale period label during reload, AC-3 says large text untestably, AC-15 skips the time cell.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Builds on DashboardPage, the local Tile pattern, existing badge colours and the border variable; reuses the existing dashboard response.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "Response fields read are fully typed with format and example; the new local component's inputs, especially where the period label comes from, are not pinned down.",
+      "score": 4
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Each component and the endpoint carries a one-line trade-off; inline boundaries and local component trade-offs are explained.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain language, glossary terms used consistently, new terms Ring chart and Completion rate flagged as follow-ups.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.71,
+  "run_id": "run_01M9SV5YGR6TQTTNQR0PA1VFHE",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
