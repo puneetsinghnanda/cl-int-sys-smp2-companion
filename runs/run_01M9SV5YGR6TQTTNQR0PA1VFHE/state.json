@@ -1,25 +1,35 @@
 {
   "active_session": {
+    "ended_at": "2026-12-14T10:36:03Z",
     "host_hash": "h_2203e682",
     "session_id": "2d8443d8-d442-4683-ba12-9c6a1bf62265",
     "since": "2026-12-14T08:37:19Z"
   },
-  "branch": {},
+  "branch": {
+    "sample-system": {
+      "base_sha": "7681f87749883d71abb4011d118366ca1242e1cc",
+      "head_sha": null,
+      "name": "tsl/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE"
+    }
+  },
   "created_at": "2026-12-14T08:37:19Z",
   "current_action": {
-    "action": "run_reviewer",
+    "action": "run_step",
     "agent_id": null,
     "attempt": 1,
     "driver": "skill",
     "session_id": "2d8443d8-d442-4683-ba12-9c6a1bf62265",
-    "started_at": "2026-12-14T08:40:53Z",
-    "step": "plan"
+    "started_at": "2026-12-14T08:43:30Z",
+    "step": "impl"
   },
-  "cursor": null,
+  "cursor": {
+    "attempt": 1,
+    "step": "impl"
+  },
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-14T08:43:27Z",
+  "heartbeat_at": "2026-12-14T10:36:03Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -55,7 +65,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 5,
+  "rev": 8,
   "run_id": "run_01M9SV5YGR6TQTTNQR0PA1VFHE",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -107,7 +117,29 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-47/run_01M9SV5YGR6TQTTNQR0PA1VFHE/impl.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "first",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "plan",
+              "sha256": "954659db8f580f4cc2e1b7f0e1fc57cfbd24d1cd1062e3045a728cdf49851a0f",
+              "step": "plan"
+            }
+          ],
+          "n": 1,
+          "outcome": null,
+          "record": null,
+          "skill": "implement@1.6.0",
+          "started_at": "2026-12-14T08:43:30Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -116,7 +148,7 @@
       },
       "id": "impl",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -151,7 +183,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-47",
-  "updated_at": "2026-12-14T08:43:27Z",
+  "updated_at": "2026-12-14T10:36:03Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "63edf6cb1a66c69a182e3409c95f0f2db73644fb22e36b0e239732401f53872e"
 }
