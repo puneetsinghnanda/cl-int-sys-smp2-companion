@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9SQMQF8QFFBZT9VMG2MRSZP
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.1.0
 inputs:
   - path: artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md
@@ -21,6 +21,11 @@ inputs:
     sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9
 pack_sha:
   sample-system: 7681f87749883d71abb4011d118366ca1242e1cc
+resolves:
+  - id: F-1
+    how: 'AC-18, AC-19 and AC-20 now check the label, count and link of every other tile, for Today and for Last 7 days.'
+  - id: F-2
+    how: 'AC-15 now names one concrete appointment row and AC-21 covers the empty next list.'
 claims:
   - id: C1
     text: 'The Dashboard page is the React component `DashboardPage` in web/src/pages/DashboardPage.tsx.'
@@ -97,6 +102,12 @@ claims:
   - id: C25
     text: 'The ring and its centre carry role="img"; the legend stays outside it (`Ring and centre only`).'
     cites: ['runs/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ide-answers.md#a-02']
+  - id: C27
+    text: 'With an empty next list the appointment table shows `No appointments.` instead of a table.'
+    cites: ['sample-system:web/src/components/AppointmentTable.tsx#L15']
+  - id: C28
+    text: 'Each next-appointment row links its code to the appointment page `/appointments/${a.id}`.'
+    cites: ['sample-system:web/src/components/AppointmentTable.tsx#L31']
   - id: C26
     text: 'The four existing Dashboard tests live in one `describe` block for PRD 4.4.'
     cites: ['sample-system:web/src/__tests__/DashboardPage.test.tsx#L14']
@@ -218,7 +229,7 @@ requirements:
     type: non-functional
     status: known
     statement: 'The `Next appointments` heading and its appointment table stay as today, now after the outcomes section.'
-    cites: ['artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L46-L47', 'sample-system:web/src/pages/DashboardPage.tsx#L61-L62']
+    cites: ['artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L46-L47', 'sample-system:web/src/pages/DashboardPage.tsx#L61-L62', 'sample-system:web/src/components/AppointmentTable.tsx#L15', 'sample-system:web/src/components/AppointmentTable.tsx#L28-L46']
   - id: REQ-20
     title: Existing Dashboard tests pass unchanged
     type: non-functional
@@ -299,8 +310,8 @@ acceptance_criteria:
     cites: ['sample-system:web/src/__tests__/DashboardPage.test.tsx#L24', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L37-L38', 'sample-system:web/src/pages/DashboardPage.tsx#L50-L59']
   - id: AC-15
     reqs: [REQ-19]
-    text: 'Given the dashboard response lists upcoming appointments in next, when the Dashboard loads, then the "Next appointments" heading and the appointment table built from that list are shown after the outcomes section, with the same rows as before the change.'
-    cites: ['sample-system:web/src/pages/DashboardPage.tsx#L61-L62', 'artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L46-L47']
+    text: 'Given the dashboard response lists one Scheduled appointment in next with id 1 and code A-000001, when the Dashboard loads, then after the outcomes section the "Next appointments" table shows one row whose Appointment cell links A-000001 to /appointments/1, whose Doctor and Patient cells link the names to their pages, and whose Status cell shows the status badge, as before the change.'
+    cites: ['sample-system:web/src/pages/DashboardPage.tsx#L61-L62', 'sample-system:web/src/components/AppointmentTable.tsx#L28-L46', 'sample-system:docs/PRD.md#L121', 'artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L46-L47']
   - id: AC-16
     reqs: [REQ-20]
     text: 'Given the four existing tests in web/src/__tests__/DashboardPage.test.tsx, when the web test suite runs after the change, then all four pass without any edit to them.'
@@ -309,12 +320,28 @@ acceptance_criteria:
     reqs: [REQ-13, REQ-4]
     text: 'Given Today has 9 completed, 2 cancelled, 4 no-shows and Last 7 days has 4 completed, 9 cancelled, 2 no-shows, when the user changes the period to Last 7 days, then the ring is redrawn as Completed for the first 4/15, Cancelled for the next 9/15 and No-shows for the last 2/15.'
     cites: ['artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L40-L41', 'artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ticket.md#L27-L28']
+  - id: AC-18
+    reqs: [REQ-18]
+    text: 'Given the period Today (today 2026-10-19) with 200 patients, 12 doctors, 31 appointments today and 140 upcoming, when the Dashboard loads, then the tiles show Total patients 200 linking to /patients?status=ACTIVE, Total doctors 12 linking to /doctors?status=ACTIVE, Appointments today 31 linking to /appointments?from=2026-10-19&to=2026-10-19 and Upcoming appointments 140 linking to /appointments?status=SCHEDULED&from=2026-10-19.'
+    cites: ['sample-system:web/src/pages/DashboardPage.tsx#L41-L44', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L10', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L26']
+  - id: AC-19
+    reqs: [REQ-18]
+    text: 'Given the period Today (today 2026-10-19) with 9 completed, when the Dashboard loads, then the Completed tile is labelled "Completed (Today)", shows 9 and links to /appointments?status=COMPLETED&from=2026-10-19&to=2026-10-19, as before the change.'
+    cites: ['sample-system:web/src/pages/DashboardPage.tsx#L45-L49', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L9-L10']
+  - id: AC-20
+    reqs: [REQ-18]
+    text: 'Given the Last 7 days period runs from 2026-10-13 to 2026-10-19, when the user changes the period to Last 7 days, then the tiles are labelled "Completed (Last 7 days)" and "Cancelled (Last 7 days)", link to the COMPLETED and CANCELLED lists with from=2026-10-13&to=2026-10-19, and the No-shows tile links to /appointments?status=NO_SHOW&from=2026-10-13&to=2026-10-19.'
+    cites: ['sample-system:web/src/pages/DashboardPage.tsx#L45-L59', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L42', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L55']
+  - id: AC-21
+    reqs: [REQ-19]
+    text: 'Given the dashboard response has an empty next list, when the Dashboard loads, then under the "Next appointments" heading the page shows "No appointments." and no table, as before the change.'
+    cites: ['sample-system:web/src/components/AppointmentTable.tsx#L15', 'sample-system:web/src/__tests__/DashboardPage.test.tsx#L11', 'sample-system:web/src/pages/DashboardPage.tsx#L61-L62']
 components:
   - id: CO-1
     name: DashboardPage
     module: module:sample-system:web
     change: changed
-    serves: [REQ-1, REQ-2, REQ-9, REQ-13, REQ-17, REQ-18, REQ-19, AC-1, AC-6, AC-10, AC-13, AC-14, AC-15]
+    serves: [REQ-1, REQ-2, REQ-9, REQ-13, REQ-17, REQ-18, REQ-19, AC-1, AC-6, AC-10, AC-13, AC-14, AC-15, AC-18, AC-19, AC-20, AC-21]
     trade_off: 'Render the outcomes section from the same data object as the tiles, between the tiles div and the Next appointments heading, so both redraw together; no second fetch.'
     cites: ['context/generated/module-map.json#sym:sample-system:web/src/pages/DashboardPage.tsx:DashboardPage', 'sample-system:web/src/pages/DashboardPage.tsx#L40', 'sample-system:web/src/pages/DashboardPage.tsx#L61']
   - id: CO-2
@@ -449,9 +476,13 @@ Glossary follow-ups:
 - AC-12 (REQ-16): Given the change is complete, when a reviewer compares web/package.json and the lock file with the base, then no dependency is added and the ring is drawn by rules in web/src/styles.css with no chart library import in DashboardPage.tsx.
 - AC-13 (REQ-17): Given the change is complete, when a reviewer lists the changed files, then they are only web/src/pages/DashboardPage.tsx, web/src/styles.css and web/src/__tests__/DashboardPage.test.tsx, with no file under api/ or db/.
 - AC-14 (REQ-18): Given the period Today (today 2026-10-19) with 2 cancelled and 4 no-shows, when the Dashboard loads, then the Cancelled tile shows 2 and links to /appointments?status=CANCELLED&from=2026-10-19&to=2026-10-19, and the No-shows tile text is exactly "4No-shows" and links to /appointments?status=NO_SHOW&from=2026-10-19&to=2026-10-19, as before the change.
-- AC-15 (REQ-19): Given the dashboard response lists upcoming appointments in next, when the Dashboard loads, then the "Next appointments" heading and the appointment table built from that list are shown after the outcomes section, with the same rows as before the change.
+- AC-15 (REQ-19): Given the dashboard response lists one Scheduled appointment in next with id 1 and code A-000001, when the Dashboard loads, then after the outcomes section the "Next appointments" table shows one row whose Appointment cell links A-000001 to /appointments/1, whose Doctor and Patient cells link the names to their pages, and whose Status cell shows the status badge, as before the change.
 - AC-16 (REQ-20): Given the four existing tests in web/src/__tests__/DashboardPage.test.tsx, when the web test suite runs after the change, then all four pass without any edit to them.
 - AC-17 (REQ-13, REQ-4): Given Today has 9 completed, 2 cancelled, 4 no-shows and Last 7 days has 4 completed, 9 cancelled, 2 no-shows, when the user changes the period to Last 7 days, then the ring is redrawn as Completed for the first 4/15, Cancelled for the next 9/15 and No-shows for the last 2/15.
+- AC-18 (REQ-18): Given the period Today (today 2026-10-19) with 200 patients, 12 doctors, 31 appointments today and 140 upcoming, when the Dashboard loads, then the tiles show Total patients 200 linking to /patients?status=ACTIVE, Total doctors 12 linking to /doctors?status=ACTIVE, Appointments today 31 linking to /appointments?from=2026-10-19&to=2026-10-19 and Upcoming appointments 140 linking to /appointments?status=SCHEDULED&from=2026-10-19.
+- AC-19 (REQ-18): Given the period Today (today 2026-10-19) with 9 completed, when the Dashboard loads, then the Completed tile is labelled "Completed (Today)", shows 9 and links to /appointments?status=COMPLETED&from=2026-10-19&to=2026-10-19, as before the change.
+- AC-20 (REQ-18): Given the Last 7 days period runs from 2026-10-13 to 2026-10-19, when the user changes the period to Last 7 days, then the tiles are labelled "Completed (Last 7 days)" and "Cancelled (Last 7 days)", link to the COMPLETED and CANCELLED lists with from=2026-10-13&to=2026-10-19, and the No-shows tile links to /appointments?status=NO_SHOW&from=2026-10-13&to=2026-10-19.
+- AC-21 (REQ-19): Given the dashboard response has an empty next list, when the Dashboard loads, then under the "Next appointments" heading the page shows "No appointments." and no table, as before the change.
 
 ## Overview
 DashboardPage (CO-1) renders a new outcomes section between the tiles container (C11) and the "Next appointments" heading (C12). It uses the same data object that feeds the tiles (C19, C21), so a period change redraws the tiles and the ring in the same render, with no second request (C18).
@@ -468,8 +499,21 @@ Trade-offs:
 
 The empty period is a separate branch: a grey ring, "No outcomes yet", 0 (0%) legend lines and the zero-pattern name. Completed = 0 with other counts above 0 stays on the normal branch (AC-9).
 
+Regression partitions:
+- REQ-18 (tiles):
+  - the four tiles without a period: AC-18;
+  - the period tiles for Today: AC-14, AC-19;
+  - the period tiles after a change to Last 7 days: AC-20.
+- REQ-19 (Next appointments):
+  - with an upcoming appointment, a table row: AC-15, C28;
+  - with none, "No appointments.": AC-21, C27.
+
+Resolved review findings:
+- F-1: AC-18, AC-19 and AC-20 now check the label, count and link of every other tile, for Today and for Last 7 days.
+- F-2: AC-15 now names one concrete appointment row and AC-21 covers the empty next list.
+
 ## Components
-- CO-1 DashboardPage (module:sample-system:web), changed: serves REQ-1, REQ-2, REQ-9, REQ-13, REQ-17, REQ-18, REQ-19, AC-1, AC-6, AC-10, AC-13, AC-14, AC-15.
+- CO-1 DashboardPage (module:sample-system:web), changed: serves REQ-1, REQ-2, REQ-9, REQ-13, REQ-17, REQ-18, REQ-19, AC-1, AC-6, AC-10, AC-13, AC-14, AC-15, AC-18, AC-19, AC-20, AC-21.
 - CO-2 Outcomes ring, a local component in DashboardPage.tsx (module:sample-system:web), new: serves REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-10, REQ-11, REQ-12, REQ-14, REQ-15, AC-2, AC-3, AC-4, AC-5, AC-7, AC-8, AC-9, AC-11, AC-17.
 - CO-3 Ring and legend styles in web/src/styles.css (module:sample-system:web), changed: serves REQ-3, REQ-5, REQ-10, REQ-16, AC-2, AC-7, AC-12.
 - CO-4 Dashboard tests (module:sample-system:web), changed: serves REQ-20, AC-16.
