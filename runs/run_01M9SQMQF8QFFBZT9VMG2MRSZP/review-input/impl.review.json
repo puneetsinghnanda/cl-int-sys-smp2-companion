@@ -1,0 +1,269 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9SQMQF8QFFBZT9VMG2MRSZP",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "d834e624a3613c2e243197fd770f97fe8683853fc07af7355d3df1ff17963657",
+  "package_sha256": "4e958dc4af60c128bab0cf8afe72a442d55b7fae972f97835656e244f452940b",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.1,
+  "rubric_items": [
+    {
+      "id": "IM-R1",
+      "score": 4,
+      "reason": "CO-1 to CO-3 are implemented as designed: placement, half-up percents, exact-share conic gradient, empty branch, role=img on ring+centre, plain legend. CO-4 is left to the ut step. Small gap: the heading label source differs from the tiles' label source."
+    },
+    {
+      "id": "IM-R2",
+      "score": 4,
+      "reason": "Follows local patterns (local component beside Tile, PERIODS lookup, existing badge colours, strict TS). The empty ring hard-codes #d5dae1 instead of the existing var(--border)."
+    },
+    {
+      "id": "IM-R3",
+      "score": 3,
+      "reason": "The DashboardPage.tsx and styles.css edits are tight, but the change's file list includes demo.md, which is unrelated and outside REQ-17/AC-13. The artifact flags it but does not remove it."
+    },
+    {
+      "id": "IM-R4",
+      "score": 5,
+      "reason": "Total 0 is guarded (no divide by zero) and gets a grey ring, 'No outcomes yet' and zero name. Completed 0 with other counts stays on the normal branch (AC-9). Loading and error handling reuse the page's existing paths."
+    },
+    {
+      "id": "IM-R5",
+      "score": 5,
+      "reason": "Summary and Changes match the code line for line: the CSSProperties import, the custom properties, the outcomes-ring-empty class, the legend outside role=img. demo.md is disclosed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "The change's file list includes demo.md, an unrelated local-setup guide, but AC-13 allows only DashboardPage.tsx, styles.css and the Dashboard test. Q-01 is marked non-blocking, yet unless demo.md is removed AC-13 cannot pass.",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L21",
+          "quote": "files: [demo.md, web/src/pages/DashboardPage.tsx, web/src/styles.css]"
+        },
+        {
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-13",
+          "quote": "when a reviewer lists the changed files, then they are only web/src/pages/DashboardPage.tsx"
+        },
+        {
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L77",
+          "quote": "blocking: false"
+        },
+        {
+          "ref": "sample-system:demo.md#L1",
+          "quote": "# Running the Hospital Management demo locally"
+        }
+      ],
+      "claim_ref": "C15",
+      "suggested_fix": "Take demo.md out of the run branch diff (its proposed default) and re-record files and diff_sha256. Otherwise make Q-01 blocking, since AC-13 depends on the answer."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "The ring heading takes its label from data.period.name, but the Completed/Cancelled tiles take theirs from the select state. While a new period loads, the tiles show the new label and the ring heading still shows the old one. This is documented as a trade-off.",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L46",
+          "quote": "label={`Completed (${PERIODS.find((p) => p.value === period)?.label})`}"
+        },
+        {
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L62",
+          "quote": "PERIODS.find((p) => p.value === data.period.name)?.label ?? ''"
+        }
+      ],
+      "claim_ref": "C4"
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "style",
+      "text": "The empty ring hard-codes #d5dae1 instead of the existing --border variable, which the artifact itself names as the source (C10).",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L97",
+          "quote": ".outcomes-ring-empty { background: #d5dae1; }"
+        },
+        {
+          "ref": "sample-system:web/src/styles.css#L6",
+          "quote": "--border: #d5dae1;"
+        }
+      ],
+      "claim_ref": "C10",
+      "suggested_fix": "Use background: var(--border); for .outcomes-ring-empty."
+    }
+  ],
+  "claims_checked": [
+    {
+      "claim_id": "C1",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L61",
+          "quote": "<OutcomesRing"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L79",
+          "quote": "function OutcomesRing({"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L10",
+          "quote": "const PERIODS: Array<{ value: Period; label: string }> = ["
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/api/types.ts#L140",
+          "quote": "period: { name: Period; from: string; to: string };"
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L15",
+          "quote": "setState((s) => ({ ...s, loading: true, error: undefined }));"
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/api/types.ts#L141",
+          "quote": "completed: number; cancelled: number; noShows: number"
+        }
+      ]
+    },
+    {
+      "claim_id": "C7",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L77",
+          "quote": ".badge-completed { background: #e6f4ea; color: #1e6b34; }"
+        }
+      ]
+    },
+    {
+      "claim_id": "C8",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L78",
+          "quote": ".badge-cancelled { background: #fde8e7; color: #9b1c13; }"
+        }
+      ]
+    },
+    {
+      "claim_id": "C9",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L79",
+          "quote": ".badge-no_show { background: #f1e8fd; color: #5b2b9b; }"
+        }
+      ]
+    },
+    {
+      "claim_id": "C10",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L6",
+          "quote": "--border: #d5dae1;"
+        }
+      ]
+    },
+    {
+      "claim_id": "C11",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L3",
+          "quote": "--surface: #ffffff;"
+        }
+      ]
+    },
+    {
+      "claim_id": "C12",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:web/src/styles.css#L90",
+          "quote": ".tile-value { font-size: 2rem; font-weight: 700; color: var(--accent); }"
+        }
+      ]
+    },
+    {
+      "claim_id": "C13",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "runs/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ide-answers.md#a-02",
+          "quote": "answer: Ring and centre only (proposed default)"
+        }
+      ]
+    },
+    {
+      "claim_id": "C14",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "runs/run_01M9SQMQF8QFFBZT9VMG2MRSZP/ide-answers.md#a-01",
+          "quote": "answer: Same pattern, zeros (proposed default)"
+        }
+      ]
+    },
+    {
+      "claim_id": "C15",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "sample-system:demo.md#L1",
+          "quote": "# Running the Hospital Management demo locally"
+        }
+      ]
+    },
+    {
+      "claim_id": "C16",
+      "verdict": "supported",
+      "cites": [
+        {
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:REQ-17",
+          "quote": "and web/src/styles.css change, plus the Dashboard test"
+        }
+      ]
+    }
+  ],
+  "questions": []
+}

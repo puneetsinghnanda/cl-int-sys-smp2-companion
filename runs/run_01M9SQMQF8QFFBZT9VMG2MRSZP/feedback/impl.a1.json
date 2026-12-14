@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "files: [demo.md, web/src/pages/DashboardPage.tsx, web/src/styles.css]",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L21"
+        },
+        {
+          "quote": "when a reviewer lists the changed files, then they are only web/src/pages/DashboardPage.tsx",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/plan.md#item:AC-13"
+        },
+        {
+          "quote": "blocking: false",
+          "ref": "artifacts/HMS-47/run_01M9SQMQF8QFFBZT9VMG2MRSZP/impl.md#L77"
+        },
+        {
+          "quote": "# Running the Hospital Management demo locally",
+          "ref": "sample-system:demo.md#L1"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The change's file list includes demo.md, an unrelated local-setup guide, but AC-13 allows only DashboardPage.tsx, styles.css and the Dashboard test. Q-01 is marked non-blocking, yet unless demo.md is removed AC-13 cannot pass."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9SQMQF8QFFBZT9VMG2MRSZP",
+  "schema": "feedback.v1",
+  "step": "impl"
+}
