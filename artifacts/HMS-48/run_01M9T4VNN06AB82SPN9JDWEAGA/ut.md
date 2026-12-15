@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M9T4VNN06AB82SPN9JDWEAGA
 step: ut
-attempt: 3
+attempt: 4
 skill: unit-test@1.6.0
 inputs:
   - {path: artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md, sha256: eed5d4d832874279a9201e94382f5bc2aab2ec14d9cf42b8e5fa1689bee3a2ba}
@@ -13,8 +13,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: 83aa2f8cba938315b398d5b395033a2430a9c929
-    head_sha: 9fac13bf84f36441ff5845f38ce33dce93a45122
-    diff_sha256: 10eecb52c73f8b2ec4fdceb5fec3a5e466156313250948ee00541bcdb4ff65cb
+    head_sha: f92b9702d00aaa35ce0b88898d5978248df30a47
+    diff_sha256: a4e90f39ac0f81e4e7c2ee2da7dcb6f255d5c5f598e8a19efd8a12b1cbad0988
     files:
       - web/src/__tests__/DoctorDetailPage.test.tsx
       - web/src/__tests__/DoctorsPage.test.tsx
@@ -23,7 +23,7 @@ code:
       - web/src/__tests__/SettingsPage.test.tsx
       - web/src/__tests__/styles.test.ts
 resolves:
-  - {id: H3, how: "styles.test.ts now reads styles.css from disk by a path under the working directory, because Vitest empties CSS imports and import.meta.url is not a file URL under jsdom."}
+  - {id: F-1, how: "The misleading rule-order test is replaced by a check that a flagged row uses the warning token, a todo for the hover case, and an Unknown item reporting that hover overrides the flagged colour."}
 claims:
   - {id: C1, text: "Web tests use `Vitest with jsdom` and Testing Library.", cites: ["context/test-strategy.md#layers"]}
   - {id: C2, text: "Every test name starts with its requirement ID, as the strategy asks (`starts with its ID`).", cites: ["context/test-strategy.md#requirement-ids"]}
@@ -39,12 +39,15 @@ claims:
   - {id: C12, text: "The token check reads raw colour values only inside `:root` (`Yes, confirm`).", cites: ["runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-05"]}
   - {id: C13, text: "The focus ring stays blue (`Keep blue focus ring`), so a test pins `--focus`.", cites: ["runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-06"]}
   - {id: C14, text: "Danger, error and warning colours stay (`No, they stay`), so a test pins them.", cites: ["runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-07"]}
+  - {id: C15, text: "The row hover rule is `tbody tr:hover td`, specificity (0,1,3).", cites: ["sample-system:web/src/styles.css#L128"]}
+  - {id: C16, text: "The flagged row rule is `tr.flagged td`, specificity (0,1,2), so hover outranks it.", cites: ["sample-system:web/src/styles.css#L129"]}
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-18]
 assumed: [AS-1]
 unknown:
   - {id: U-1, blocking: false}
   - {id: U-2, blocking: false}
+  - {id: U-3, blocking: false}
 questions: []
 ---
 # Unit tests: HMS-48
@@ -58,8 +61,10 @@ These tests cover the HMS-48 restyle in the web workspace, using Vitest with jsd
 
 Test results and coverage are not in this artifact. tsl records them in checks.json when it runs the verifier (H3). Coverage stays empty because the project has no coverage script (C3).
 
-Verifier failure resolved:
-- H3: styles.test.ts now reads styles.css from disk by a path under the working directory, because Vitest empties CSS imports and import.meta.url is not a file URL under jsdom. Attempt 1 imported the CSS with `?raw` and got an empty string; attempt 2 built a URL from `import.meta.url`, which `readFileSync` refused under jsdom. Both were faults in the test file, not in the code. In attempt 1 the other 8 web test files passed.
+Review finding resolved:
+- F-1: The misleading rule-order test is replaced by a check that a flagged row uses the warning token, a todo for the hover case, and an Unknown item reporting that hover overrides the flagged colour. The reviewer was right: `tbody tr:hover td` (C15) outranks `tr.flagged td` (C16) whatever their order. The bug is in the stylesheet, which this step does not change (U-3).
+
+Earlier verifier failures (attempts 1 and 2): styles.test.ts now reads styles.css from disk by a path under the working directory. Attempt 1 imported the CSS with `?raw` and got an empty string; attempt 2 built a URL from `import.meta.url`, which `readFileSync` refused under jsdom. Both were faults in the test file, not in the code. In attempt 1 the other 8 web test files passed.
 
 ## Tests
 `web/src/__tests__/styles.test.ts` (new):
@@ -74,7 +79,8 @@ Verifier failure resolved:
 - REQ-6 (AC-6): the current link has a tinted background and no underline.
 - REQ-7 (AC-7): the shell has two columns, and the `max-width: 767px` media query switches it to one, so the sidebar stacks above the content.
 - REQ-9 (AC-9): header labels are muted, rows have a border-token divider and a hover background.
-- REQ-9 edge (AC-9): the flagged-row rule comes after the hover rule, so a flagged row keeps its warning colour.
+- REQ-9 edge (AC-9): a flagged row that is not hovered uses the warning background token, and the hover rule does not use it.
+- REQ-9 edge (AC-9), todo: a hovered flagged row keeps its warning colour. This is a known gap, not a passing test (U-3).
 - REQ-10 (AC-10): `.num` is right-aligned with tabular digits.
 - REQ-12 (AC-13): every badge has a dot drawn before its label.
 - REQ-12 (AC-13), one case each for Scheduled, Active, Completed, Cancelled, No-show and Inactive: text contrast is at least 4.5:1 and the text hue is within 20° of the tint.
@@ -123,5 +129,7 @@ Verifier failure resolved:
 - U-1 (non-blocking): AC-17 and AC-18 (REQ-16, REQ-17) concern the diff itself: no change under `api/` or `db/`, the routes and API client unchanged, and package files byte-identical. A unit test cannot check a diff. The changed-file list in the change artifact shows only web files, and the verifier compares the branch diff. Does the tech lead want a separate diff check?
 - U-2 (non-blocking): AC-19 asks that the whole web suite passes. Only the verifier run (H3) can show that; this step does not run tests.
 
+- U-3 (non-blocking, code bug found by the review): the new hover rule `tbody tr:hover td` (C15) has higher specificity than `tr.flagged td` (C16). On the doctor page, a flagged appointment row (outside availability) loses its amber tint while the pointer is over it. The row's "Outside availability" badge stays, so no information is lost. Before this change there was no hover rule, so the tint always showed. Suggested fix in `web/src/styles.css`: raise the flagged rule to `tbody tr.flagged td`, or add `tbody tr.flagged:hover td`. Should the implement step make that fix?
+
 ## Open questions
-None. U-1 and U-2 are notes for the tech lead and do not block.
+None. U-1, U-2 and U-3 are notes for the tech lead and do not block.

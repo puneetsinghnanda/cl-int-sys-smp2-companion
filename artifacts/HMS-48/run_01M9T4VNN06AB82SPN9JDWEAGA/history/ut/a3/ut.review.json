@@ -1,0 +1,288 @@
+{
+  "artifact_sha256": "a4c38b890a5093aa492dca91daf40a8a1f1b6466e95a6fd5da879404be9cbf76",
+  "attempt": 3,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "it('HMS-48 edge: the stylesheet was read, not an empty CSS stub', () => {",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L15"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script)",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/PatientsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L382"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DoctorsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L366"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"web/src/__tests__/DoctorDetailPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L340"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "All web styling lives in one plain CSS file, `web/src/styles.css`",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Keep, style as quiet (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Amber warning hue (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: All numeric columns (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-03"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Yes, include Settings (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-04"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "styles.css has no raw colour values outside the :root token block",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Keep blue focus ring (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-06"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: No, they stay (proposed default)",
+          "ref": "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-07"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "tbody tr:hover td { background: var(--surface-muted); }",
+          "ref": "sample-system:web/src/styles.css#L128"
+        },
+        {
+          "quote": "tr.flagged td { background: var(--warning-bg); }",
+          "ref": "sample-system:web/src/styles.css#L129"
+        },
+        {
+          "quote": "expect(css.indexOf('tr.flagged td')).toBeGreaterThan(css.indexOf('tbody tr:hover td'));",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L163"
+        },
+        {
+          "quote": "the flagged-row rule comes after the hover rule, so a flagged row keeps its warning colour",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ut.md#tests"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Drop or rewrite the order-only assertion. Record that the flagged row loses its warning colour on hover as a defect for impl (for example, the selector needs `tbody tr.flagged td` or a :not(.flagged) hover). Do not fix the CSS in this step.",
+      "text": "The REQ-9 edge test says a flagged row keeps its warning colour because its rule comes later. But `tbody tr:hover td` has specificity (0,1,3) and `tr.flagged td` has (0,1,2), so hover wins whatever the order. The test passes while the behaviour it describes fails."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "it('HMS-48 edge: the stylesheet was read, not an empty CSS stub', () => {",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L15"
+        },
+        {
+          "quote": "REQ-4 edge (AC-4): the stylesheet was actually read",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ut.md#tests"
+        }
+      ],
+      "claim_ref": "C2",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Rename the test to start with 'HMS-48 REQ-4 edge (AC-4):' so it matches the artifact and C2.",
+      "text": "C2 says every test name starts with its requirement ID. The stylesheet guard test is named 'HMS-48 edge:' with no REQ ID, though the artifact lists it as 'REQ-4 edge (AC-4)'."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "it('REQ-5 (AC-5): holds exactly the five links in the same order, names unchanged'",
+          "ref": "sample-system:web/src/__tests__/NavBar.test.tsx#L17"
+        },
+        {
+          "quote": "it('REQ-1, REQ-5: shows every match from total, not only the rows on this page'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L106"
+        },
+        {
+          "quote": "it('HMS-48 REQ-9, REQ-10 (AC-9, AC-10): the Settings table is a plain shared table",
+          "ref": "sample-system:web/src/__tests__/SettingsPage.test.tsx#L22"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Prefix every new HMS-48 test name with 'HMS-48 REQ-n' so it can be traced without ambiguity.",
+      "text": "The test-name prefixes are mixed. styles.test.ts and NavBar.test.tsx use bare 'REQ-n', while the page tests use 'HMS-48 REQ-n'. Bare REQ-1 and REQ-5 collide with the older LIVE-1 tests in PatientsPage.test.tsx."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "if (d === 0) return 0;",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L61"
+        },
+        {
+          "quote": "expect(hueGap(fg, bg)).toBeLessThanOrEqual(20);",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L199"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Skip the hue check for achromatic pairs, or require both colours to be grey (low saturation) when the tint is grey.",
+      "text": "The badge hue check gives every grey colour hue 0 (d === 0), so the Active pair passes trivially. Grey text on a red tint (hue near 0) would also pass the same-hue check."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "the Today count and the Doctor and Patient name cells are still links with the same targets and look as before the change",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-8"
+        },
+        {
+          "quote": "REQ-8 (AC-8): Name links to `/doctors/1`, Code is plain text and Today is still a link (C8).",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ut.md#tests"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Add an AppointmentTable test that the code, Doctor and Patient cells keep their links, and a DoctorsPage test of the full placeholder in the .filters row.",
+      "text": "AC-8 covers the appointment code and the Doctor/Patient name links in appointment tables, and AC-16 covers the doctors placeholder 'Search name or D-0001'. No test checks either in rendered markup. Only the doctors list links and the patients placeholder are tested."
+    }
+  ],
+  "package_sha256": "b281b87173801bac6e22c97be121db1672eb0b5b388cb0778472d9d8481b7406",
+  "questions": [],
+  "recorded_at": "2026-12-15T06:01:34Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every changed file (styles.css, NavBar, Layout, four pages) has tests. Gaps: the AC-8 appointment-table links and the doctors search placeholder are not checked in rendered markup.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Most assertions check real classes, links and CSS declarations. The flagged-row test checks source order but hover wins on specificity, and the hue check passes trivially for grey.",
+      "score": 3
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Edge cases cover an empty stylesheet stub, zero counts, Not available days, the exact-path Dashboard match and a pale contrast pair. No endpoint changed, so no API error path is needed.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest with jsdom and Testing Library in web/src/__tests__, as the strategy says. Small deviation: one test name has no requirement ID, and the prefixes are mixed.",
+      "score": 4
+    },
+    {
+      "id": "UT-R5",
+      "reason": "The artifact gives no pass counts or coverage. It leaves the results to checks.json, which shows the test step passed and coverage skipped.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 3.85,
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}
