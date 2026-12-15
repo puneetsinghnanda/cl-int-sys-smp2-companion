@@ -9,17 +9,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 1,
     "driver": "skill",
     "session_id": "dac8bba9-24b1-4d0c-9f70-bd9c0a8476a3",
-    "started_at": "2026-12-15T11:45:34Z",
-    "step": "split"
+    "started_at": "2026-12-15T11:49:05Z",
+    "step": "impact"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-15T11:46:34Z",
+  "heartbeat_at": "2026-12-15T11:50:26Z",
   "owner": "key_01M9CYCGC0YP8B2H9MT8RX70G6",
   "owner_pseudonym": "eng-3878",
   "pack": {
@@ -60,7 +60,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 25,
+  "rev": 30,
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -234,7 +234,46 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.md",
+          "artifact_sha256": "3094b726c53c53f725637971e934e4637c394a0844274a9b9ddd020a86598c47",
+          "band": "Medium",
+          "cause": "first",
+          "decided_at": "2026-12-15T11:50:26Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "intent",
+              "sha256": "912c5c35a8e07ffdf690cae25256fa22da706bfa610dd430d668f667e4f16749",
+              "step": "req"
+            }
+          ],
+          "metrics": {
+            "active_ms": 144000,
+            "models": [
+              "claude-sonnet-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2066421,
+              "cache_write": 75641,
+              "calls": 16,
+              "input": 34,
+              "output": 17385,
+              "subagent_calls": 8
+            },
+            "wait_s": 85
+          },
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.verification.json",
+          "skill": "impact-analysis@1.6.0",
+          "skill_started_at": "2026-12-15T11:46:40Z",
+          "started_at": "2026-12-15T11:46:37Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -243,7 +282,7 @@
       },
       "id": "impact",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -326,7 +365,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-47",
-  "updated_at": "2026-12-15T11:46:34Z",
+  "updated_at": "2026-12-15T11:50:26Z",
   "workflow": "brownfield-change@1.4.0",
   "workflow_sha256": "ae385a6dbd3926e6ad22b805768f954537b6d28267adb3bac5a9723ca1cf5f11"
 }

@@ -1,0 +1,82 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "AskUserQuestion"
+  ],
+  "artifact_path": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "data-model",
+      "module-map",
+      "api-inventory",
+      "db-schema"
+    ],
+    "inputs": [
+      {
+        "name": "intent",
+        "path": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md",
+        "schema": "intent.v1",
+        "sha256": "912c5c35a8e07ffdf690cae25256fa22da706bfa610dd430d668f667e4f16749"
+      },
+      {
+        "name": "module_map",
+        "path": "context/generated/module-map.json",
+        "schema": null,
+        "sha256": "4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b"
+      },
+      {
+        "name": "api_inventory",
+        "path": "context/generated/api-inventory.json",
+        "schema": null,
+        "sha256": "ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9"
+      },
+      {
+        "name": "db_schema",
+        "path": "context/generated/db-schema.json",
+        "schema": null,
+        "sha256": "e2a9d2990f6618ea5d55994a16c6264b0186b851cc3216014b812c4a4b98908a"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "9faab093d10933a46f6473b25c80728f8745e597100e650cd2537bbafb2b595a"
+      },
+      {
+        "name": "data_model",
+        "path": "context/data-model.md",
+        "schema": null,
+        "sha256": "2386ae151d54a73cdbe4fd9e0b69f8e8539c2870f5e52c12e5ed0191cfa95e55"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/instructions/impact.a1.json",
+  "progress": {
+    "index": 3,
+    "total": 10
+  },
+  "retry": null,
+  "review": {
+    "package_path": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.review-package.json",
+    "write_to": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/review-input/impact.review.json"
+  },
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "say": "impact: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "impact-analysis@1.6.0",
+  "step": "impact"
+}

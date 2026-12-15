@@ -1,0 +1,225 @@
+{
+  "artifact_sha256": "3094b726c53c53f725637971e934e4637c394a0844274a9b9ddd020a86598c47",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorDetailPage() {",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L25"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "schedule: (id: number | string, date: string)",
+          "ref": "sample-system:web/src/api/client.ts#L68"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "private slotStates(blocks: AvailabilityBlock[]",
+          "ref": "sample-system:api/src/services/doctorService.ts#L158"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"http:GET:/api/doctors/:id/slots\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id/slots"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "new AppointmentRepo(this.db).occupyingBetween(id, start, end)",
+          "ref": "sample-system:api/src/services/doctorService.ts#L149"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "weekly\navailability_block",
+          "ref": "context/data-model.md#doctors"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Status is SCHEDULED,",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "...doctor, availability, upcoming, outsideAvailability",
+          "ref": "sample-system:api/src/services/doctorService.ts#L77"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "doctor.status === 'INACTIVE'",
+          "ref": "sample-system:api/src/services/doctorService.ts#L75"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:web\"",
+          "ref": "context/generated/module-map.json#module:sample-system:web"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:api\"",
+          "ref": "context/generated/module-map.json#module:sample-system:api"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Go on with the pack (proposed default)",
+          "ref": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Its tests change too (REQ-16).",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.md#impacted-modules"
+        },
+        {
+          "quote": "title: Any new endpoint has a test naming its requirement ID",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-16"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Trace the web test change to the calendar REQs (e.g. REQ-1 to REQ-12) and say REQ-16 is not triggered because A-06 adds no endpoint.",
+      "text": "The web test change is traced to REQ-16, which only covers tests for a new API endpoint. A-06 chose no new endpoint, so REQ-16 does not require the web test change."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "\"id\": \"ui:/doctors/:id\"",
+          "ref": "context/generated/api-inventory.json#ui:/doctors/:id"
+        },
+        {
+          "quote": "\"id\": \"ui:/appointments/new\"",
+          "ref": "context/generated/api-inventory.json#ui:/appointments/new"
+        },
+        {
+          "quote": "The doctor page (`DoctorDetailPage`) gains the Week calendar",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.md#impacted-modules"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add the ui: ids to the impact, with ui:/doctors/:id as changed and the booking and appointment pages as existing link targets.",
+      "text": "The changed page route ui:/doctors/:id is a generated fact but is not listed. The link targets ui:/appointments/new and ui:/appointments/:id, which the cells use (REQ-9, REQ-10), are not listed either. Only the web module is named."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "The calendar calls it once per day of the shown week (A-06).",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/impact.md#impacted-modules"
+        },
+        {
+          "quote": "async schedule(id: number, date: string): Promise<DaySchedule> {",
+          "ref": "sample-system:api/src/services/doctorService.ts#L143"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Add one risk line on the seven calls per view (load, loading state, and a PAST/FREE boundary that can differ between calls).",
+      "text": "Calling the slots endpoint once per day adds seven requests per week view, on top of the day schedule's own call. Each call runs its own doctor and availability reads and takes its own now. The impact names none of this as an indirect effect."
+    }
+  ],
+  "package_sha256": "33aabbe37f61f4b4a36f16dc30ba4235887b2213d5f3ed8e774378df093e5cab",
+  "questions": [],
+  "recorded_at": "2026-12-15T11:50:26Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "1c16cd27e7c3beacc436eae3ab37bc18685db04f8917a3a01a10df97fedb5457",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IA-R1",
+      "reason": "Modules, both doctor routes and the three tables are listed with REQ traces. The changed doctor page route (ui:/doctors/:id) and its link targets are not listed as elements.",
+      "score": 4
+    },
+    {
+      "id": "IA-R2",
+      "reason": "All module, http and table ids exist in the generated facts and are cited. Claims C1-C12 check out against the code and context. The REQ-16 trace for the web tests is wrong.",
+      "score": 4
+    },
+    {
+      "id": "IA-R3",
+      "reason": "Readers of the three tables and the shared slotStates rule are covered. The cost of seven slots calls per view and the per-call clock are not discussed.",
+      "score": 3
+    },
+    {
+      "id": "IA-R4",
+      "reason": "The two open points are settled by A-05 and A-06, which are cited. Known, assumed and unknown are consistent, and no guess is stated as fact.",
+      "score": 5
+    },
+    {
+      "id": "IA-R5",
+      "reason": "Short, readable, with a REQ trace on each line. The impacts are not ordered by risk, but the Summary names the main risks.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 3.95,
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impact"
+}
