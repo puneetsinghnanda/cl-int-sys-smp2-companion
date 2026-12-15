@@ -1,0 +1,46 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "e7209552aa1294253867cb47e05600bedba38e44cd0545d681f1ddfaf731a178",
+  "package_sha256": "c6d88c6ab5e7efac0462cb9f70c9b62b77607b980f4093b45ecb69648cd1a6b4",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 4.65,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 4, "reason": "SF-1 is real (the `in` check at ErrorSummary L24 matches inherited keys). No injection, route, storage or logging was missed. C4 says more than the code shows: keys with no Field appear only in the summary."},
+    {"id": "SC-R2", "score": 5, "reason": "SF-1 points at the exact line, ErrorSummary.tsx#L24. The five SAST hits named match the files in the impl a2 sast.sarif."},
+    {"id": "SC-R3", "score": 5, "reason": "Minor fits SF-1: at worst a summary entry is dropped, and the error still shows under its field. No data is exposed."},
+    {"id": "SC-R4", "score": 5, "reason": "Clear fix: replace `in` with an own-property check such as Object.hasOwn."},
+    {"id": "SC-R5", "score": 5, "reason": "The pre-existing SAST hits are left out of the findings and named for the backlog. No false positives."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "C4 says every summary message is already shown under its field. ErrorSummary also lists API keys with no label, for example allergies, which renders as a ListInput with no error prop. Those messages appear only in the summary. This is not a security gap, but the claim is overstated.",
+      "cites": [
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/secrev.md#claim:C4", "quote": "the new summary shows those same messages, already shown under each field"},
+        {"ref": "sample-system:web/src/components/ErrorSummary.tsx#L24", "quote": "...Object.keys(errors).filter((k) => !(k in labels))"},
+        {"ref": "sample-system:web/src/pages/PatientFormPage.tsx#L172", "quote": "<ListInput label=\"Allergies\" items={form.allergies}"}
+      ],
+      "claim_ref": "C4",
+      "suggested_fix": "Reword C4: the summary shows the API's own field messages, and some (keys with no Field) appear only there. Keep the conclusion that no new data is exposed."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.md#claim:C15", "quote": "All changed files are in the `web` module."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "routes call `requirePermission`"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C4", "verdict": "unsupported", "cites": [{"ref": "sample-system:web/src/components/ErrorSummary.tsx#L24", "quote": "...Object.keys(errors).filter((k) => !(k in labels))"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies"}]}
+  ],
+  "questions": []
+}
