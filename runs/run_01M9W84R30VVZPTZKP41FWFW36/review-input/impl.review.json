@@ -1,0 +1,90 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "b6fcbef7c6ee2aaa23a8d0066a3019beea14d3c7ed4c55c8f26d5a2a5738218f",
+  "package_sha256": "43e30d77bc4841c2a7d8c84d57eabf3e8818138919a747494e65e8ef09b3f471",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.0,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 4, "reason": "CO-1..CO-8 are all in the code. Small gaps: Loading has no block variant as CO-7 describes, and the availability error cannot be reached from the summary."},
+    {"id": "IM-R2", "score": 4, "reason": "Uses the API error shape with fields per conventions#errors, the existing en-IN locale and HMS-48 tokens. Minor deviation: some literal px values in new CSS."},
+    {"id": "IM-R3", "score": 5, "reason": "All 15 files are in web and each maps to a plan component; no route, API client, API, db or package file touched."},
+    {"id": "IM-R4", "score": 3, "reason": "API field vs non-field errors are split correctly, but the summary links to field-availability, which no element carries, and a Picker with a chosen value has no input to focus."},
+    {"id": "IM-R5", "score": 4, "reason": "Summary matches the diff file by file; the claim that every CSS value uses existing tokens is not exact."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "correctness",
+      "text": "DoctorFormPage lists 'availability' in the summary labels and the API returns field errors under that key, but AvailabilityEditor has no id field-availability, so the summary link for it goes nowhere (REQ-9).",
+      "cites": [
+        {"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L16", "quote": "availability: 'Weekly availability'"},
+        {"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L157", "quote": "error={fields.availability} />"},
+        {"ref": "sample-system:web/src/components/AvailabilityEditor.tsx#L14", "quote": "<fieldset className=\"availability\">"},
+        {"ref": "sample-system:api/src/services/doctorService.ts#L213", "quote": "if (problem) throw fieldError('availability', problem);"}
+      ],
+      "suggested_fix": "Give the availability fieldset (or a wrapper) id={fieldId('availability')} with tabIndex={-1}, as done for the startsAt fieldset in BookAppointmentPage."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "CO-7 designs Loading with a rows or block variant; the code has one five-bar variant for lists, detail and form pages, with no block variant.",
+      "cites": [
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-7", "quote": "One component with a rows or block variant"},
+        {"ref": "sample-system:web/src/components/Loading.tsx#L10", "quote": "{[0, 1, 2, 3, 4].map((i) => ("}
+      ],
+      "suggested_fix": "Add a block variant for detail and form pages, or state in the artifact that one rows-style skeleton serves both."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The summary says every CSS value uses the existing tokens, but the new rules use literal values such as 3px borders, 24px targets and a 220px max height.",
+      "cites": [
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.md#summary", "quote": "Every value uses the existing tokens, so the HMS-48 stylesheet tests still hold."},
+        {"ref": "sample-system:web/src/styles.css#L178", "quote": "border-width: 3px; font-weight: 700;"},
+        {"ref": "sample-system:web/src/styles.css#L183", "quote": "max-height: 220px"}
+      ],
+      "suggested_fix": "Reword to say colours and spacing use existing tokens and name the literal sizes."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "Picker renders the input with the summary id only when no value is chosen, so an API field error on doctorId or patientId after a choice gives a summary link with no target.",
+      "cites": [
+        {"ref": "sample-system:web/src/components/Picker.tsx#L27", "quote": "{value !== undefined && selectedLabel ? ("},
+        {"ref": "sample-system:web/src/components/Picker.tsx#L36", "quote": "<input id={id} type=\"search\" className=\"picker-search\""}
+      ],
+      "suggested_fix": "Put the id on the fieldset (tabIndex -1) or on the Change button when a value is chosen."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L44", "quote": "<h2 id=\"tiles-all-time\">All time</h2>"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Field.tsx#L17", "quote": "const id = fixedId ?? autoId;"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Picker.tsx#L40", "quote": "className=\"picker-option\""}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/SlotPicker.tsx#L21", "quote": "s.state === 'BOOKED' ? 'Booked' : s.state === 'PAST' ? 'Past' : undefined"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Loading.tsx#L9", "quote": "<span className=\"sr-only\" aria-live=\"polite\">Loading…</span>"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L16", "quote": "return n.toLocaleString('en-IN');"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/BookAppointmentPage.tsx#L75", "quote": "<ErrorSummary errors={fields} labels={LABELS} />"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientFormPage.tsx#L156", "quote": "<legend>Emergency contact</legend>"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L141", "quote": "<legend>Practice</legend>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L48", "quote": "countOf(list.data.total, 'appointment')"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "countOf(list.data.total, 'patient')"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L135", "quote": "countOf(d.outsideAvailability.length, 'appointment')"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-3", "quote": "ErrorSummary (new, web/src/components/ErrorSummary.tsx)"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "context/conventions.md#errors", "quote": "API errors are JSON `{ \"error\": { \"code\", \"message\", \"fields\"? } }`."}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.checks.json#L69", "quote": "web/src/components/ErrorSummary.tsx"}]}
+  ],
+  "questions": []
+}

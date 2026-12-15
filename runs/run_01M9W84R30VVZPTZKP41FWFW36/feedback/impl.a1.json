@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "availability: 'Weekly availability'",
+          "ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L16"
+        },
+        {
+          "quote": "error={fields.availability} />",
+          "ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L157"
+        },
+        {
+          "quote": "<fieldset className=\"availability\">",
+          "ref": "sample-system:web/src/components/AvailabilityEditor.tsx#L14"
+        },
+        {
+          "quote": "if (problem) throw fieldError('availability', problem);",
+          "ref": "sample-system:api/src/services/doctorService.ts#L213"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "DoctorFormPage lists 'availability' in the summary labels and the API returns field errors under that key, but AvailabilityEditor has no id field-availability, so the summary link for it goes nowhere (REQ-9)."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "schema": "feedback.v1",
+  "step": "impl"
+}
