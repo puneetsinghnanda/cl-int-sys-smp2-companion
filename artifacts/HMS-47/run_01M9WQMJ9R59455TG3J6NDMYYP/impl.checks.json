@@ -1,7 +1,7 @@
 {
   "artifact_sha256": "c8240230578b5a1bcd6183f9814bc50118bc4c6d06683f5455dd784b21f9e090",
   "attempt": 1,
-  "finished_at": "2026-12-15T12:05:11Z",
+  "finished_at": "2026-12-15T12:08:21Z",
   "gates": [
     {
       "codes": [],
@@ -19,10 +19,10 @@
     },
     {
       "codes": [],
-      "detail": "verifier not run yet",
+      "detail": "",
       "id": "H3",
-      "pass": false,
-      "status": "pending"
+      "pass": true,
+      "status": "pass"
     },
     {
       "codes": [],
@@ -101,9 +101,49 @@
       "pass": true
     }
   ],
-  "started_at": "2026-12-15T12:05:11Z",
+  "started_at": "2026-12-15T12:07:05Z",
   "step": "impl",
-  "tool_log_sha256": "3bfc41cf9ed27bf0235313b5b77f00ec59012f3f999c29345d2191925fcbc938",
+  "tool_log_sha256": "579e0be2108820fef3df2ce4873d21b634e0c0193a392b1de04f5a9cb2eee2b2",
   "tsl_version": "0.1.8",
-  "verifier": null
+  "verifier": {
+    "image_digest": "sha256:46441d67858fb008007234db95ed5bf410910ddc386f33a9356957ea9220ab9f",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 4859,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 5288,
+        "exit_code": 0,
+        "name": "test",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 1848,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "cb0947b397ec5ad5190e77ad63fa860bd0f62253bd11e35dd7402c7317d1671e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 19714,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "a0a3350a1e22049c34d17588b1aae2c95817dddfe699432d00de45fdd7f6c731",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 458,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      }
+    ]
+  }
 }
