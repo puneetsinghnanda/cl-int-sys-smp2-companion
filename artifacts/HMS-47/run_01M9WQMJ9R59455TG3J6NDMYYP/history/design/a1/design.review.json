@@ -1,0 +1,300 @@
+{
+  "artifact_sha256": "0fd7d1732e5cb32905262ecd3b17b8ef507b382eb43d83bd774c1914844ffcde",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function DoctorDetailPage()",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L25"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "urlDate ?? todayIn(timeZone)",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L31"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "api.schedule(id, date)",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L38"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "state: 'FREE' | 'BOOKED' | 'PAST'",
+          "ref": "sample-system:api/src/services/doctorService.ts#L20"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "&start=${encodeURIComponent(s.start)}",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L175"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "/appointments/${s.appointment.id}",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L171"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ignores results that arrive after a newer request",
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L9"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function todayIn(timeZone: string",
+          "ref": "sample-system:web/src/lib/format.ts#L32"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "import { AppointmentTable } from '../components/AppointmentTable';",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L4"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "HMS-7 REQ-1: shows",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L38"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "/api/doctors/:id/slots",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id/slots"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "/appointments/new",
+          "ref": "context/generated/api-inventory.json#ui:/appointments/new"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "/appointments/:id",
+          "ref": "context/generated/api-inventory.json#ui:/appointments/:id"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "d.status === 'ACTIVE'",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L61"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "module:sample-system:web",
+          "ref": "context/generated/module-map.json#module:sample-system:web"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "/api/doctors/${id}/slots",
+          "ref": "sample-system:web/src/api/client.ts#L68"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "renders the grid from seven day schedules",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
+        },
+        {
+          "quote": "passes the selected date and a way to change it",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Give CO-1 props and CO-3 function signatures with types and formats, for example YYYY-MM-DD string in and out and the Monday-first week. Say where the patient name comes from (the slot's appointment summary).",
+      "text": "Interfaces of the new parts are not specified: WeekCalendar props, the week-date helper names, parameter and return types and formats, and the 'way to change' the selected date are all unstated, so the ACs and implement cannot test them exactly."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Rows are the union of the slot times returned for the seven days, in time order",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
+        },
+        {
+          "quote": "start: string; end: string; label: string",
+          "ref": "sample-system:api/src/services/doctorService.ts#L20"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "State the row key (the slot's local label HH:mm or the start converted to the hospital zone) and the sort rule, and say how a cell is looked up per day and row.",
+      "text": "Rows are 'the union of the slot times' but the key is not defined. A slot carries a UTC ISO start plus a local label; comparing the ISO start across days never matches, so the key must be the local time or label. The design does not say which."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "if (urlDate) setDate(urlDate);",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L34"
+        },
+        {
+          "quote": "one source of truth and no way for the two to disagree",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "suggested_fix": "Specify whether the week controls update state, the ?date= address, or both. Cover a header link to a date equal to the unchanged urlDate after a week move.",
+      "text": "The page's selected date is local state seeded from the address and re-synced only when urlDate changes. Week controls change state but header links change the address, so they can disagree. This conflicts with 'one source of truth', and the design does not say which one the controls change."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "one call per day of the shown week",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
+        },
+        {
+          "quote": "export function useAsync<T>(load: () => Promise<T>, key: string)",
+          "ref": "sample-system:web/src/hooks/useAsync.ts#L10"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Add a line on a single useAsync keyed by doctor and week start using Promise.all, the error behaviour, and that the Day schedule request is left unchanged.",
+      "text": "Loading seven day schedules is not designed. useAsync takes one key and one load, so the design should say whether it is one hook with Promise.all, and how loading, partial failure and the duplicate fetch of the selected day behave."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "answers: []",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#answers"
+        },
+        {
+          "quote": "Reuse the existing slots endpoint (proposed default)",
+          "ref": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/ide-answers.md#a-06"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Cite runs/.../ide-answers.md#a-02, #a-03, #a-04 and #a-06 in the Overview and the Open questions section.",
+      "text": "IDE answers A-02, A-03, A-04 and A-06 are named only in prose. The front matter has answers: [] and no cite uses the ide-answers path#anchor, so these choices are not linked to the user's answers."
+    }
+  ],
+  "package_sha256": "f6cce46cf7a61e4417f664d8e74a93c50cdd3166faa711a54bc9c3d659510aff",
+  "questions": [],
+  "recorded_at": "2026-12-15T11:52:56Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Built on existing web module, slots endpoint, client method and slot rule; new parts (WeekCalendar, date helpers) are justified. No API or data change.",
+      "score": 4
+    },
+    {
+      "id": "DS-R2",
+      "reason": "All eight stories are mapped to components and the existing endpoint, but only as a blanket 'S-1 to S-8 served by CO-1 to CO-6'; row keying and date-state edge cases are left open.",
+      "score": 4
+    },
+    {
+      "id": "DS-R3",
+      "reason": "No component props, helper signatures, row-key type/format or data-loading shape; the 'way to change' the date is vague. EP-1 correctly needs no fields.",
+      "score": 2
+    },
+    {
+      "id": "DS-R4",
+      "reason": "All 16 claims check out against product code and inventory; Assumed is empty. IDE answers are named in prose only, with no path#anchor cites.",
+      "score": 4
+    },
+    {
+      "id": "DS-R5",
+      "reason": "Four trade-offs are explained (seven calls, derived week, string date math, union rows). No trade-off for placing fetching in the calendar versus the page.",
+      "score": 4
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear, short and consistent IDs; the Known section is generic.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 3.6,
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}

@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "0fd7d1732e5cb32905262ecd3b17b8ef507b382eb43d83bd774c1914844ffcde",
-  "attempt": 1,
+  "artifact_sha256": "02190f4d5f47984e6410c2f4edf3e42be1564ffada027752b5067c87c128b2c8",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -77,6 +77,10 @@
         {
           "quote": "export function todayIn(timeZone: string",
           "ref": "sample-system:web/src/lib/format.ts#L32"
+        },
+        {
+          "quote": "export const WEEKDAYS = ['Monday'",
+          "ref": "sample-system:web/src/lib/format.ts#L3"
         }
       ],
       "claim_id": "C8",
@@ -161,6 +165,26 @@
       ],
       "claim_id": "C16",
       "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (urlDate) setDate(urlDate);",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L34"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const label = `${String(Math.floor(m / 60)).padStart(2, '0')}",
+          "ref": "sample-system:api/src/lib/slots.ts#L42"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
     }
   ],
   "findings": [
@@ -168,69 +192,36 @@
       "category": "completeness",
       "cites": [
         {
-          "quote": "renders the grid from seven day schedules",
+          "quote": "called once per day of the shown week.",
           "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
-        },
-        {
-          "quote": "passes the selected date and a way to change it",
-          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Give CO-1 props and CO-3 function signatures with types and formats, for example YYYY-MM-DD string in and out and the Monday-first week. Say where the patient name comes from (the slot's appointment summary).",
-      "text": "Interfaces of the new parts are not specified: WeekCalendar props, the week-date helper names, parameter and return types and formats, and the 'way to change' the selected date are all unstated, so the ACs and implement cannot test them exactly."
-    },
-    {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "Rows are the union of the slot times returned for the seven days, in time order",
-          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
-        },
-        {
-          "quote": "start: string; end: string; label: string",
-          "ref": "sample-system:api/src/services/doctorService.ts#L20"
-        }
-      ],
-      "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "State the row key (the slot's local label HH:mm or the start converted to the hospital zone) and the sort rule, and say how a cell is looked up per day and row.",
-      "text": "Rows are 'the union of the slot times' but the key is not defined. A slot carries a UTC ISO start plus a local label; comparing the ISO start across days never matches, so the key must be the local time or label. The design does not say which."
-    },
-    {
-      "category": "consistency",
-      "cites": [
-        {
-          "quote": "if (urlDate) setDate(urlDate);",
-          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L34"
-        },
-        {
-          "quote": "one source of truth and no way for the two to disagree",
-          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
-        }
-      ],
-      "id": "F-3",
-      "severity": "major",
-      "suggested_fix": "Specify whether the week controls update state, the ?date= address, or both. Cover a header link to a date equal to the unchanged urlDate after a week move.",
-      "text": "The page's selected date is local state seeded from the address and re-synced only when urlDate changes. Week controls change state but header links change the address, so they can disagree. This conflicts with 'one source of truth', and the design does not say which one the controls change."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "one call per day of the shown week",
-          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
         },
         {
           "quote": "export function useAsync<T>(load: () => Promise<T>, key: string)",
           "ref": "sample-system:web/src/hooks/useAsync.ts#L10"
         }
       ],
-      "id": "F-4",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Add a line on a single useAsync keyed by doctor and week start using Promise.all, the error behaviour, and that the Day schedule request is left unchanged.",
-      "text": "Loading seven day schedules is not designed. useAsync takes one key and one load, so the design should say whether it is one hook with Promise.all, and how loading, partial failure and the duplicate fetch of the selected day behave."
+      "suggested_fix": "Add a line: WeekCalendar runs one useAsync keyed doctorId:weekStart, loading the seven days with Promise.all. Say what is shown while loading and on error, and that the Day schedule request is not touched.",
+      "text": "Loading of the seven day schedules is still undesigned (earlier F-4 unresolved and absent from resolves). It does not say who fetches, whether it is one useAsync with Promise.all, what happens on partial failure, or that the Day schedule request stays unchanged."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Each cell is addressed by day (YYYY-MM-DD) and slot label (HH:MM).",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
+        },
+        {
+          "quote": "{s.appointment.patient.fullName} ({s.appointment.code})",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L172"
+        }
+      ],
+      "claim_ref": "C4",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State cell content per state: Booked shows s.appointment.patient.fullName and links to the appointment, Free shows a booking link, Past shows plain Past text, and an empty cell shows no link.",
+      "text": "What each cell shows is not specified. S-2 AC1 needs Booked with the patient's name, but the design never says the name comes from the slot's appointment summary, nor gives the Free, Past and empty cell text, so tests cannot assert it exactly."
     },
     {
       "category": "traceability",
@@ -244,15 +235,33 @@
           "ref": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/ide-answers.md#a-06"
         }
       ],
-      "id": "F-5",
+      "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Cite runs/.../ide-answers.md#a-02, #a-03, #a-04 and #a-06 in the Overview and the Open questions section.",
-      "text": "IDE answers A-02, A-03, A-04 and A-06 are named only in prose. The front matter has answers: [] and no cite uses the ide-answers path#anchor, so these choices are not linked to the user's answers."
+      "suggested_fix": "Cite runs/run_01M9WQMJ9R59455TG3J6NDMYYP/ide-answers.md#a-02, #a-03, #a-04 and #a-06 on the claims or components they decide.",
+      "text": "Earlier F-5 is unresolved. IDE answers A-02, A-03, A-04 and A-06 appear in prose only. The front matter has answers: [] and no cite uses an ide-answers path#anchor, so the choices are not linked to the user's answers."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Each slot carries a local time text in `label`",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#claim:C18"
+        },
+        {
+          "quote": "const label = `${String(Math.floor(m / 60)).padStart(2, '0')}",
+          "ref": "sample-system:api/src/lib/slots.ts#L42"
+        }
+      ],
+      "claim_ref": "C18",
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Change the C18 cite to sample-system:api/src/lib/slots.ts#L42.",
+      "text": "Claim C18 cites slots.ts#L41, but the label is built on line 42. Line 41 only builds the UTC start, so the cited line does not show the HH:MM label the row key relies on."
     }
   ],
-  "package_sha256": "f6cce46cf7a61e4417f664d8e74a93c50cdd3166faa711a54bc9c3d659510aff",
+  "package_sha256": "e72f7a462e941d97c59f38e10883ae254abe902959f8604a8efde435ff2e7998",
   "questions": [],
-  "recorded_at": "2026-12-15T11:52:56Z",
+  "recorded_at": "2026-12-15T11:55:03Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -263,36 +272,36 @@
   "rubric_items": [
     {
       "id": "DS-R1",
-      "reason": "Built on existing web module, slots endpoint, client method and slot rule; new parts (WeekCalendar, date helpers) are justified. No API or data change.",
-      "score": 4
+      "reason": "Built on existing web module, slots endpoint, client method and server slot rule. Only WeekCalendar and the date helpers are new, each with a stated reason. No API or data change.",
+      "score": 5
     },
     {
       "id": "DS-R2",
-      "reason": "All eight stories are mapped to components and the existing endpoint, but only as a blanket 'S-1 to S-8 served by CO-1 to CO-6'; row keying and date-state edge cases are left open.",
+      "reason": "All eight stories map to components and EP-1. Cell content (patient name for Booked, S-2 AC1) is not stated, so one criterion is served only by implication.",
       "score": 4
     },
     {
       "id": "DS-R3",
-      "reason": "No component props, helper signatures, row-key type/format or data-loading shape; the 'way to change' the date is vague. EP-1 correctly needs no fields.",
-      "score": 2
+      "reason": "Props, helper signatures, formats and the row key are now exact (F-1, F-2, F-3 fixed). Cell content and the data-loading shape of the seven calls are still unspecified.",
+      "score": 4
     },
     {
       "id": "DS-R4",
-      "reason": "All 16 claims check out against product code and inventory; Assumed is empty. IDE answers are named in prose only, with no path#anchor cites.",
+      "reason": "All 18 claims check against product code; Assumed is empty. IDE answers A-02, A-03, A-04 and A-06 are named in prose only, with no ide-answers path#anchor cite.",
       "score": 4
     },
     {
       "id": "DS-R5",
-      "reason": "Four trade-offs are explained (seven calls, derived week, string date math, union rows). No trade-off for placing fetching in the calendar versus the page.",
+      "reason": "Five choices carry reasons and costs. The duplicate fetch of the selected day and the fetch-in-calendar placement are not weighed.",
       "score": 4
     },
     {
       "id": "DS-R6",
-      "reason": "Clear, short and consistent IDs; the Known section is generic.",
-      "score": 4
+      "reason": "Clear, consistent IDs, and a Resolved section that maps each earlier finding to its fix.",
+      "score": 5
     }
   ],
-  "rubric_score": 3.6,
+  "rubric_score": 4.3,
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
   "schema": "review.v1",
   "status": "ok",
