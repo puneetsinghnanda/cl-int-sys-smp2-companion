@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "964b6cca399a4ed9f3675c7fe8bd7baa1b2c99254caa3eb5755ca410e0f39849",
-  "attempt": 1,
+  "artifact_sha256": "eed5d4d832874279a9201e94382f5bc2aab2ec14d9cf42b8e5fa1689bee3a2ba",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -36,7 +36,7 @@
       "cites": [
         {
           "quote": "th { background: var(--surface); color: var(--muted);",
-          "ref": "sample-system:web/src/styles.css#L126"
+          "ref": "sample-system:web/src/styles.css#L127"
         }
       ],
       "claim_id": "C4",
@@ -46,7 +46,7 @@
       "cites": [
         {
           "quote": ".badge-active { background: var(--neutral-tint); color: var(--neutral-strong); }",
-          "ref": "sample-system:web/src/styles.css#L141"
+          "ref": "sample-system:web/src/styles.css#L142"
         }
       ],
       "claim_id": "C5",
@@ -56,7 +56,7 @@
       "cites": [
         {
           "quote": ".badge-inactive, .badge-warning { background: var(--warning-bg);",
-          "ref": "sample-system:web/src/styles.css#L145"
+          "ref": "sample-system:web/src/styles.css#L146"
         }
       ],
       "claim_id": "C6",
@@ -175,8 +175,8 @@
     {
       "cites": [
         {
-          "quote": ".filters input, .filters select, .page-head select { height: var(--control-h); padding: 0 var(--sp-3); }",
-          "ref": "sample-system:web/src/styles.css#L109"
+          "quote": ".filters select, .page-head select, .filters input[type='date'] {",
+          "ref": "sample-system:web/src/styles.css#L111"
         }
       ],
       "claim_id": "C18",
@@ -206,7 +206,7 @@
       "cites": [
         {
           "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
-          "ref": "context/architecture.md#components"
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#claim:C26"
         }
       ],
       "claim_id": "C21",
@@ -215,8 +215,8 @@
     {
       "cites": [
         {
-          "quote": "Filter rows use one control height of 40 px.",
-          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:REQ-14"
+          "quote": "--control-h: 40px;",
+          "ref": "sample-system:web/src/styles.css#L17"
         }
       ],
       "claim_id": "C22",
@@ -225,65 +225,43 @@
   ],
   "findings": [
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "selects and date inputs use the shared border, radius and a CSS-drawn chevron instead of the browser default look",
-          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-16"
-        },
-        {
-          "quote": ".filters input[type='date'] { cursor: pointer; }",
-          "ref": "sample-system:web/src/styles.css#L116"
-        },
-        {
-          "quote": "Selects get a CSS-drawn chevron",
-          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#summary"
-        }
-      ],
-      "claim_ref": "C18",
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Style .filters input[type='date'] like the selects (padding-right, a token-coloured chevron or a styled ::-webkit-calendar-picker-indicator), or record in the summary that date inputs keep the native picker.",
-      "text": "AC-16 asks for date inputs to use a CSS-drawn chevron instead of the browser default look. The diff only adds cursor:pointer to date inputs; the appearance reset and chevron are on selects only, so date inputs keep the native look."
-    },
-    {
       "category": "correctness",
       "cites": [
         {
           "quote": "tbody tr:hover td { background: var(--surface-muted); }",
-          "ref": "sample-system:web/src/styles.css#L127"
+          "ref": "sample-system:web/src/styles.css#L128"
         },
         {
           "quote": "tr.flagged td { background: var(--warning-bg); }",
-          "ref": "sample-system:web/src/styles.css#L128"
+          "ref": "sample-system:web/src/styles.css#L129"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Add tbody tr.flagged:hover td with a warning-tinted hover, or exclude flagged rows from the generic hover.",
-      "text": "The new row hover rule (tbody tr:hover td) has higher specificity than tr.flagged td. On hover, an outside-availability row on the doctor page loses its warning tint and looks like any other row."
+      "suggested_fix": "Add tbody tr.flagged:hover td with a warning-based hover, or exclude flagged rows from the generic hover rule.",
+      "text": "Prior F-2 still open: tbody tr:hover td (specificity 0,1,3) outranks tr.flagged td (0,1,2), so on hover an outside-availability row on the doctor page loses its warning tint. Attempt 2 does not address or mention it."
     },
     {
       "category": "correctness",
       "cites": [
         {
           "quote": ".badge-inactive, .badge-warning { background: var(--warning-bg); color: var(--warning-strong); }",
-          "ref": "sample-system:web/src/styles.css#L145"
+          "ref": "sample-system:web/src/styles.css#L146"
         },
         {
           "quote": "<span className=\"badge badge-warning\">Outside availability</span>",
           "ref": "sample-system:web/src/components/AppointmentTable.tsx#L32"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Give the badge a slightly stronger warning tint token or a border-token outline so it stays visible on a flagged row.",
-      "text": "The Outside availability badge (badge-warning) now uses the same --warning-bg as the flagged row it sits in, so its tinted background disappears and only the text and dot remain. This weakens REQ-12's tinted-badge look in that row."
+      "text": "Prior F-3 still open: the Outside availability badge (badge-warning) uses the same --warning-bg as the flagged row it sits in, so its tinted pill disappears and only text and dot remain."
     }
   ],
-  "package_sha256": "62a7a303e23ca650c92e858f9c43c61f7106d00d001be56a36e490c7fa36dccd",
+  "package_sha256": "855eb4e4f4811f428d4868df84f8a8f2a6cba1c27a40d0149df9bf274461319b",
   "questions": [],
-  "recorded_at": "2026-12-15T05:42:12Z",
+  "recorded_at": "2026-12-15T05:46:56Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -294,31 +272,31 @@
   "rubric_items": [
     {
       "id": "IM-R1",
-      "reason": "CO-1 to CO-10 are all present in the diff (tokens, sidebar, Layout grid, num cells, em dash, badges, 40 px filters). One small gap: date inputs get no CSS-drawn chevron or styled look, which AC-16 asks for.",
-      "score": 4
+      "reason": "CO-1 to CO-10 are all in the diff. Prior F-1 is fixed: date inputs now share the select rule (appearance reset, chevron, padding) and the native picker icon is hidden, which meets AC-16.",
+      "score": 5
     },
     {
       "id": "IM-R2",
-      "reason": "The context conventions cover the API, errors, lists and DB. None of them is touched, and the web change keeps the existing patterns (NavLink, className, plain CSS, no inline colours).",
+      "reason": "The context conventions cover API, errors, lists, DB and logging; none is touched. The web change keeps the existing patterns: NavLink, className, plain CSS, no inline colours, colour literals only in :root.",
       "score": 5
     },
     {
       "id": "IM-R3",
-      "reason": "Eight files, all named by plan components CO-1 to CO-10. No API, route, manifest or asset change, and AppointmentTable and StatusBadge are untouched as planned.",
+      "reason": "Eight files, each named by a plan component (CO-1 to CO-10). No API, route, manifest or asset change; StatusBadge and AppointmentTable untouched as planned.",
       "score": 5
     },
     {
       "id": "IM-R4",
-      "reason": "Narrow-screen stacking, aria-hidden icons and the empty-cell fallback are handled. Edge: the row hover rule outranks the flagged-row warning tint, and the warning badge blends into a flagged row.",
+      "reason": "Narrow-screen stacking, aria-hidden icons, empty-cell fallback and the date picker fallback (AS-5) are handled. Prior F-2 and F-3 are still open: hover overrides the flagged-row tint and the warning badge blends into a flagged row.",
       "score": 4
     },
     {
       "id": "IM-R5",
-      "reason": "The summary and change list match the files and the code. It says the filter controls are styled, but date inputs only get height, border and cursor; the chevron applies to selects alone.",
-      "score": 4
+      "reason": "Summary and change list match the files and code line for line, including the date-input fix, the test title and assertion change, and the num cells and headers.",
+      "score": 5
     }
   ],
-  "rubric_score": 4.4,
+  "rubric_score": 4.8,
   "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
   "schema": "review.v1",
   "status": "ok",

@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M9T4VNN06AB82SPN9JDWEAGA
 step: impl
-attempt: 1
+attempt: 2
 skill: implement@1.6.0
 inputs:
   - {path: artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md, sha256: 3675e5140a10ee9c47fdd07743c7da2e5319934f50c75ec9e2f93f9c852d0857}
@@ -12,8 +12,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: 7681f87749883d71abb4011d118366ca1242e1cc
-    head_sha: de2d314a3eecfba782b2a509a4612c5f1dc832ce
-    diff_sha256: 434cce64a12e8bac82d15fa07300f5b66ca02500c139953640da52a5e28538a7
+    head_sha: 6683a7d6f7f92e20b099240f13ec78c57a6627ef
+    diff_sha256: 9f4940b6df225fbb3434b9e6da798810de8d255b61d837cb00cc5afa0c7e5398
     files:
       - web/src/__tests__/PatientsPage.test.tsx
       - web/src/components/Layout.tsx
@@ -23,6 +23,8 @@ code:
       - web/src/pages/PatientsPage.tsx
       - web/src/pages/SettingsPage.tsx
       - web/src/styles.css
+resolves:
+  - {id: F-1, how: "Date inputs in filter rows now share the select rule: appearance reset, shared border and radius, and the CSS-drawn chevron, with the native picker icon hidden but still clickable."}
 claims:
   - {id: C1, text: "All web styling lives in one plain CSS file, `web/src/styles.css`, so the token set, sidebar, table, badge and filter styles are all written there.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#claim:C1"]}
   - {id: C2, text: "The accent token keeps the existing teal `#0b6e6e`.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#claim:C3"]}
@@ -48,10 +50,10 @@ claims:
   - {id: C22, text: "The filter control height is `40 px`.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:REQ-14"]}
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18]
-assumed: [AS-1, AS-2, AS-3, AS-4]
+assumed: [AS-1, AS-2, AS-3, AS-4, AS-5]
 unknown: []
 questions: []
-summary: "HMS-48 restyle: styles.css now holds the full token set (font, 5 sizes, 4/8 px spacing, 8 px radius, all colours) and every rule uses tokens; NavBar becomes a left sidebar with inline SVG icons inside a Layout grid that stacks below 768 px; tables get muted headers, hover and a num class for numeric cells; badges share one dotted style with Active neutral and Inactive amber; filter controls are 40 px with styled selects. One test assertion follows the em dash."
+summary: "HMS-48 restyle: styles.css now holds the full token set (font, 5 sizes, 4/8 px spacing, 8 px radius, all colours) and every rule uses tokens; NavBar becomes a left sidebar with inline SVG icons inside a Layout grid that stacks below 768 px; tables get muted headers, hover and a num class for numeric cells; badges share one dotted style with Active neutral and Inactive amber; filter controls are 40 px with styled selects and date inputs. One test assertion follows the em dash."
 ---
 # Change: HMS-48
 
@@ -63,9 +65,12 @@ The change follows the approved plan, almost entirely in `web/src/styles.css` (C
 - **Sidebar (REQ-5, REQ-6, REQ-7, CO-2, CO-3).** `NavBar` (C8) keeps the same five links in order (C9), each with an inline SVG icon marked `aria-hidden`, so accessible names are unchanged. `Layout` (C10) wraps it and `main` in a `.shell` grid; below 768 px the grid becomes one column and the sidebar stacks above the content. The current link gets the accent tint instead of an underline.
 - **Tables (REQ-8, REQ-9, REQ-10, REQ-11, CO-5 to CO-8).** Headers use the muted token, rows have a border-token divider and a hover background, in every table including Settings (A-04). A `num` class right-aligns with tabular digits the Fee and Today (C11, C12), Age (C13), Doctors (C16), Booked and Free (C17) cells and headers (A-03). The patients list's empty Next appointment cell shows a muted "—" instead of `'-'` (C14). All existing links keep their targets and look (C12, C20, A-01).
 - **Badges (REQ-12, REQ-13, CO-4).** One badge style with a tinted background, same-hue text and a CSS `::before` dot; `StatusBadge` is untouched. The shared Active/Scheduled rule is split (C5): Active is neutral grey, Scheduled stays teal, Inactive uses the amber warning look (C6, A-02).
-- **Filters (REQ-14, REQ-15).** Controls in `.filters` (C7), including the date inputs (C18), and the dashboard Period select (C19) are 40 px tall (C22). Selects get a CSS-drawn chevron, and the search input is wide enough for its full placeholder.
+- **Filters (REQ-14, REQ-15).** Controls in `.filters` (C7), including the date inputs (C18), and the dashboard Period select (C19) are 40 px tall (C22). Selects and date inputs get a CSS-drawn chevron instead of the browser look, and the search input is wide enough for its full placeholder.
 - **No behaviour or dependency change (REQ-16, REQ-17, CO-11).** No route, API client (C21), data, package or asset file changed.
 - **Tests (REQ-18, CO-10).** Only the patients assertion `toBe('-')` (C15) changes, to the em dash.
+
+Review findings resolved:
+- F-1: Date inputs in filter rows now share the select rule: appearance reset, shared border and radius, and the CSS-drawn chevron, with the native picker icon hidden but still clickable.
 
 ## Changes
 - `web/src/styles.css`: CO-1. Token set, sidebar shell, tables, `num` class, badges, filter controls; every colour moved into `:root`.
@@ -85,6 +90,8 @@ The change follows the approved plan, almost entirely in `web/src/styles.css` (C
 - AS-2: placeholders must be `not cut off` (plan.md#item:REQ-15). The plain-text filter search inputs get a 20rem width (capped at 100%), so "Search name, P-000001 or phone" fits. Trade-off: a fixed width rather than a measured one.
 - AS-3: each link has an `inline SVG icon` (plan.md#item:REQ-5). I hand-drew simple 24×24 stroke icons (grid, calendar, person, cross, building) and made the sidebar 240 px wide. Trade-off: generic shapes, no icon pack.
 - AS-4: badges need contrast of at least `4.5:1` (ticket.md#L34-L35). The badge text and tint pairs reuse the existing colour values, which work out to about 5.9:1 or higher by the WCAG formula. Trade-off: no automated contrast test was added; the plan names none.
+
+- AS-5: the hidden picker icon uses `::-webkit-calendar-picker-indicator`, which Chromium and Safari support; Firefox has no such element and opens its picker on click anyway. Basis: `CSS-drawn chevron` (plan.md#item:AC-16). Trade-off: a vendor-prefixed selector instead of a JavaScript date picker, which would need a library (REQ-17).
 
 ## Unknown
 None.
