@@ -1,0 +1,61 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "renders the grid from seven day schedules",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
+        },
+        {
+          "quote": "passes the selected date and a way to change it",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "Interfaces of the new parts are not specified: WeekCalendar props, the week-date helper names, parameter and return types and formats, and the 'way to change' the selected date are all unstated, so the ACs and implement cannot test them exactly."
+    },
+    {
+      "cites": [
+        {
+          "quote": "Rows are the union of the slot times returned for the seven days, in time order",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
+        },
+        {
+          "quote": "start: string; end: string; label: string",
+          "ref": "sample-system:api/src/services/doctorService.ts#L20"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "Rows are 'the union of the slot times' but the key is not defined. A slot carries a UTC ISO start plus a local label; comparing the ISO start across days never matches, so the key must be the local time or label. The design does not say which."
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (urlDate) setDate(urlDate);",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L34"
+        },
+        {
+          "quote": "one source of truth and no way for the two to disagree",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#overview"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "text": "The page's selected date is local state seeded from the address and re-synced only when urlDate changes. Week controls change state but header links change the address, so they can disagree. This conflicts with 'one source of truth', and the design does not say which one the controls change."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "schema": "feedback.v1",
+  "step": "design"
+}
