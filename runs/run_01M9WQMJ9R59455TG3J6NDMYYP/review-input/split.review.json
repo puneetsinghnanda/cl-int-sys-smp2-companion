@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "02e5bbf4acbd47ee34dd2f6ab43150b5985ca479667b876ecced1df2f0be4dfe",
-  "package_sha256": "fc3b0e5e7d59968510228fe6632bed1f8124ed22030fb6be88e6b9993fee4434",
+  "attempt": 2,
+  "artifact_sha256": "9c2b77dcf77a68647859201bc68f7044b0a3d08a1c4e9d5cd746921f39294ede",
+  "package_sha256": "60235c51f576a21a2e0aee04d861f7c219c977b84bec75ca1a9671616a635c87",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,71 +12,74 @@
     "version": "0.1.8",
     "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
   },
-  "rubric_score": 4.2,
+  "rubric_score": 4.45,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All 18 REQs (REQ-1 to REQ-18) are traced by at least one story; no assumed or unknown items exist."},
-    {"id": "SS-R2", "score": 4, "reason": "Mostly one outcome per story. S-1 mixes layout, placement, row derivation and unavailable cells; S-7 bundles three constraints."},
-    {"id": "SS-R3", "score": 3, "reason": "Good Given/When/Then and a real time-zone case (S-3 AC3). No AC covers a Cancelled appointment, so a Cancelled-as-Booked implementation passes. Sunday as selected date is not tested."},
-    {"id": "SS-R4", "score": 5, "reason": "Dates carry inline derivations (weekdays stated, UTC+05:30 offset shown). No invented limits."},
-    {"id": "SS-R5", "score": 4, "reason": "Terms are consistent (Booked, Free, Past, selected date). S-7 title is a technical statement and S-2 does not name a time zone for the current time."}
+    {"id": "SS-R1", "score": 5, "reason": "All 18 REQs are traced by at least one story; nothing is assumed or unknown. S-8 now covers the Cancelled case under REQ-3 and REQ-4."},
+    {"id": "SS-R2", "score": 4, "reason": "Mostly one outcome per story. S-1 still mixes layout, placement, row derivation and unavailable cells, and S-7 bundles three constraints."},
+    {"id": "SS-R3", "score": 4, "reason": "Good Given/When/Then, the Asia/Kolkata case with its UTC instant, the exact-start boundary, and S-8 closes the Cancelled gap. Sunday as selected date and No-show are not tested, and S-2 current times have no zone."},
+    {"id": "SS-R4", "score": 5, "reason": "Dates carry inline weekday derivations and the UTC+05:30 offset is shown. No invented limits."},
+    {"id": "SS-R5", "score": 4, "reason": "Terms are consistent (Booked, Free, Past, selected date). S-7 title is still a technical statement and S-2/S-8 times name no zone."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "S-2 has no AC for a Cancelled appointment, whose slot becomes free again. An implementation that shows any appointment as Booked passes every S-2 AC, because the ACs use only Scheduled and Completed.",
-      "cites": [
-        {"ref": "context/glossary.md#cancelled", "quote": "its slot becomes free again"},
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-2", "quote": "Given a future slot with a Scheduled appointment, when the week is shown, then its cell shows Booked with the patient's name."}
-      ],
-      "suggested_fix": "Add an S-2 AC: a future slot whose only appointment is Cancelled shows Free; a passed slot whose only appointment is Cancelled shows Past."
-    },
-    {
-      "id": "F-2",
       "severity": "minor",
       "category": "completeness",
-      "text": "S-3 selects the week from a Tuesday and a Wednesday only. A Sunday selected date belongs to the Monday-based week that ends on it, and a week built from getDay() or a Sunday start would show the wrong week. No AC checks this.",
+      "text": "Previous F-2 still open. S-3 selects the week from a Tuesday and a Wednesday only. A Sunday selected date has no AC, so a week built from a Sunday start or getDay() passes every S-3 AC.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-3", "quote": "Given today is Tuesday 2026-12-15 (2026-12-15 is a Tuesday) and the page has no date in its address"},
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-2", "quote": "the week that contains the selected date"}
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-3", "quote": "Given today is Tuesday 2026-12-15 (2026-12-15 is a Tuesday)"},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-2", "quote": "The calendar shows the week that contains the selected date"}
       ],
       "claim_ref": "C2",
       "suggested_fix": "Add an S-3 AC with the page address selecting Sunday 2026-12-20 that expects Monday 2026-12-14 to Sunday 2026-12-20."
     },
     {
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "category": "correctness",
-      "text": "S-2 AC3 to AC5 give the current time as 09:10 or 09:00 without a zone. The requirement fixes the hospital time zone, so an implementation comparing in UTC is not ruled out. The ACs could state the instant in Asia/Kolkata and its UTC equivalent.",
+      "text": "Previous F-3 still open. S-2 and S-8 give the current time as 09:10 or 09:00 with no zone, so an implementation comparing in UTC is not ruled out. S-3 AC3 shows how to state the instant.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-2", "quote": "Given the current time is 09:10 and the 09:00 slot has no appointment, when the week is shown, then that cell shows Past."},
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-1", "quote": "seven day columns, Monday to Sunday in the hospital time zone"}
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-2", "quote": "Given the current time is 09:10 and the 09:00 slot has no appointment"},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-1", "quote": "Monday to Sunday in the hospital time zone"}
       ],
-      "suggested_fix": "State the current time as hospital local time with its UTC instant, as S-3 AC3 does."
+      "suggested_fix": "State the current time as Asia/Kolkata local time with its UTC instant in S-2 AC3, AC4 and S-8 AC1, AC3."
     },
     {
-      "id": "F-4",
+      "id": "F-3",
       "severity": "minor",
       "category": "style",
-      "text": "S-7 title describes an implementation constraint, not an outcome a user sees.",
+      "text": "Previous F-4 still open. S-7 title describes an implementation constraint, not an outcome staff see. The attempt-2 resolves list does not mention it.",
       "cites": [
         {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-7", "quote": "title: The calendar reuses the slot logic and adds no data store"}
       ],
       "suggested_fix": "Reword so the title says what staff get, for example that the calendar shows the same slot states as the day schedule."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-8 covers Completed and Cancelled only. A No-show appointment (a closed past appointment) has no AC, though the day schedule counts every non-cancelled appointment as Booked.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/split.md#item:S-8", "quote": "the 09:00 slot holds a Completed appointment"},
+        {"ref": "context/glossary.md#no-show", "quote": "A past appointment the patient did not attend"},
+        {"ref": "sample-system:api/src/services/doctorService.ts#L21", "quote": "Every non-cancelled appointment of the day"}
+      ],
+      "suggested_fix": "Add an S-8 AC: a passed 09:00 slot holding a No-show appointment shows Booked with the patient's name."
     }
   ],
   "claims_checked": [
-    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-1", "quote": "seven day columns, Monday to Sunday in the hospital time zone"}]},
-    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-2", "quote": "the current week when none is selected"}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-4", "quote": "an empty slot whose start has passed shows Past"}]},
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-1", "quote": "Monday to Sunday in the hospital time zone"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-2", "quote": "with no selected date it opens on the current week"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-4", "quote": "A slot with no appointment whose start has passed shows as Past"}]},
     {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L161", "quote": "s.start.getTime() <= now ? 'PAST' : 'FREE'"}]},
-    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-7", "quote": "This week sets it to today"}]},
-    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-18", "quote": "every distinct slot start time of any day of the shown week"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-7", "quote": "week sets it to today, so the Day schedule shows the same date as the week"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-18", "quote": "The rows are every distinct slot start time the doctor has on any day"}]},
     {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata"}]},
-    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-9", "quote": "opens the booking page with doctor, date and start time chosen"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-12", "quote": "no Week calendar for an Inactive doctor"}]},
-    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "test whose name starts with its ID"}]}
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-9", "quote": "opens the existing booking page with that doctor,"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-12", "quote": "An Inactive doctor shows no Week calendar section."}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "test whose name starts with its ID"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/glossary.md#cancelled", "quote": "its slot becomes free again"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L21", "quote": "Every non-cancelled appointment of the day"}]}
   ],
   "questions": []
 }
