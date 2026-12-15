@@ -1,0 +1,41 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "how rows are built when blocks start at different times are left to design",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#out-of-scope"
+        },
+        {
+          "quote": "one row per slot time",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/ticket.md#L17"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "How rows are built when availability blocks start at different times is put under Out of scope as 'left to design'. The ticket asks for one row per slot time and for unavailable cells (AC1, AC3), so this is an open requirement, not an exclusion."
+    },
+    {
+      "cites": [
+        {
+          "quote": "The calendar needs no new data store; any new API endpoint reuses the slot logic",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-14"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "REQ-14 is compound. It states two conditions: no new data store, and any new endpoint reuses the slot logic. A tester cannot give one pass or fail for it."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2"
+  ],
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "schema": "feedback.v1",
+  "step": "req"
+}
