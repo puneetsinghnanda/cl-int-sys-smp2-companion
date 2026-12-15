@@ -1,5 +1,5 @@
 {
-  "action": "run_step",
+  "action": "fix",
   "allowed_tools": [
     "Read",
     "Grep",
@@ -57,6 +57,23 @@
       }
     ]
   },
+  "fix": [
+    {
+      "detail": "denied Write recorded in the tool log",
+      "id": "H7",
+      "kind": "gate"
+    },
+    {
+      "detail": "tool mcp__ccd_turn__wrap_up not permitted for skill implement",
+      "id": "H7",
+      "kind": "gate"
+    },
+    {
+      "detail": "denied mcp__terminal__read_terminal recorded in the tool log",
+      "id": "H7",
+      "kind": "gate"
+    }
+  ],
   "instruction_path": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/instructions/impl.a1.json",
   "progress": {
     "index": 6,
@@ -64,7 +81,7 @@
   },
   "retry": null,
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
-  "say": "threat passed (PASS-WITH-FINDINGS, High) · impl (6/10): attempt 1",
+  "say": "impl: self-check found 3 item(s) to fix",
   "schema": "next-action.v2",
   "skill": "implement@1.5.0",
   "step": "impl"
