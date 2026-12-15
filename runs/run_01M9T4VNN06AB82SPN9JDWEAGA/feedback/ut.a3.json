@@ -1,0 +1,37 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "tbody tr:hover td { background: var(--surface-muted); }",
+          "ref": "sample-system:web/src/styles.css#L128"
+        },
+        {
+          "quote": "tr.flagged td { background: var(--warning-bg); }",
+          "ref": "sample-system:web/src/styles.css#L129"
+        },
+        {
+          "quote": "expect(css.indexOf('tr.flagged td')).toBeGreaterThan(css.indexOf('tbody tr:hover td'));",
+          "ref": "sample-system:web/src/__tests__/styles.test.ts#L163"
+        },
+        {
+          "quote": "the flagged-row rule comes after the hover rule, so a flagged row keeps its warning colour",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ut.md#tests"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The REQ-9 edge test says a flagged row keeps its warning colour because its rule comes later. But `tbody tr:hover td` has specificity (0,1,3) and `tr.flagged td` has (0,1,2), so hover wins whatever the order. The test passes while the behaviour it describes fails."
+    }
+  ],
+  "from_attempt": 3,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "schema": "feedback.v1",
+  "step": "ut"
+}

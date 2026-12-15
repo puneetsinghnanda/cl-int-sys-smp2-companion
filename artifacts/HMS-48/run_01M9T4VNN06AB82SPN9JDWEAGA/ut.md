@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M9T4VNN06AB82SPN9JDWEAGA
 step: ut
-attempt: 2
+attempt: 3
 skill: unit-test@1.6.0
 inputs:
   - {path: artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md, sha256: eed5d4d832874279a9201e94382f5bc2aab2ec14d9cf42b8e5fa1689bee3a2ba}
@@ -13,8 +13,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: 83aa2f8cba938315b398d5b395033a2430a9c929
-    head_sha: 5831130a31148661dcb2292473584ccb7058566d
-    diff_sha256: 696550f1c6a23d133f808def23d014173fe7dab3099b75c511d7b3ea1156c097
+    head_sha: 9fac13bf84f36441ff5845f38ce33dce93a45122
+    diff_sha256: 10eecb52c73f8b2ec4fdceb5fec3a5e466156313250948ee00541bcdb4ff65cb
     files:
       - web/src/__tests__/DoctorDetailPage.test.tsx
       - web/src/__tests__/DoctorsPage.test.tsx
@@ -23,7 +23,7 @@ code:
       - web/src/__tests__/SettingsPage.test.tsx
       - web/src/__tests__/styles.test.ts
 resolves:
-  - {id: H3, how: "styles.test.ts now reads styles.css from disk, because Vitest replaced the ?raw CSS import with an empty string and every stylesheet check failed."}
+  - {id: H3, how: "styles.test.ts now reads styles.css from disk by a path under the working directory, because Vitest empties CSS imports and import.meta.url is not a file URL under jsdom."}
 claims:
   - {id: C1, text: "Web tests use `Vitest with jsdom` and Testing Library.", cites: ["context/test-strategy.md#layers"]}
   - {id: C2, text: "Every test name starts with its requirement ID, as the strategy asks (`starts with its ID`).", cites: ["context/test-strategy.md#requirement-ids"]}
@@ -59,7 +59,7 @@ These tests cover the HMS-48 restyle in the web workspace, using Vitest with jsd
 Test results and coverage are not in this artifact. tsl records them in checks.json when it runs the verifier (H3). Coverage stays empty because the project has no coverage script (C3).
 
 Verifier failure resolved:
-- H3: styles.test.ts now reads styles.css from disk, because Vitest replaced the ?raw CSS import with an empty string and every stylesheet check failed. That was a fault in the test, not the code. The other 8 web test files passed in that run.
+- H3: styles.test.ts now reads styles.css from disk by a path under the working directory, because Vitest empties CSS imports and import.meta.url is not a file URL under jsdom. Attempt 1 imported the CSS with `?raw` and got an empty string; attempt 2 built a URL from `import.meta.url`, which `readFileSync` refused under jsdom. Both were faults in the test file, not in the code. In attempt 1 the other 8 web test files passed.
 
 ## Tests
 `web/src/__tests__/styles.test.ts` (new):
