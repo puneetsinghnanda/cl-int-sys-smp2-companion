@@ -1,0 +1,58 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "step": "ut",
+  "attempt": 1,
+  "artifact_sha256": "0b6e91079c8ef3a0cc85bfafc5d12562780b4f47bd7cef8e1155a877ac04c45c",
+  "package_sha256": "b7f95437803cb9603aa22f9b0e8d619dc2359d92d4d843f2f88260d33a4fc576",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
+  },
+  "rubric_score": 4.4,
+  "rubric_items": [
+    {"id": "UT-R1", "score": 5, "reason": "Every changed component (dashboard, styles, ErrorSummary/Field, three forms, Picker, SlotPicker, Loading, format and its callers) has tests mapped to AC-1..AC-24 and AC-27; AC-25/26 are diff checks, raised as U-1."},
+    {"id": "UT-R2", "score": 4, "reason": "Assertions check observable text, roles, focus, aria and hrefs; the AC-17 detail/form tests reuse the list-row helper and do not assert a block skeleton specifically."},
+    {"id": "UT-R3", "score": 4, "reason": "Error paths (empty submit, API 400 field error, 409 banner, availability error) and edges (999/1000, plurals, no selection, below 1280 px) are covered; layout-dependent ACs rely on stylesheet text checks."},
+    {"id": "UT-R4", "score": 4, "reason": "Vitest, jsdom and Testing Library in web/src/__tests__ as the strategy says; one updated test name still starts with DSH-1..6 rather than the HMS-49 ID the artifact claims for all names."},
+    {"id": "UT-R5", "score": 5, "reason": "No pass counts or coverage figures invented; results are left to checks.json and coverage absence matches the verifier skip."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "The summary says every test name starts with HMS-49 REQ-n, but the updated dashboard test keeps its DSH-1..6 prefix and only appends the HMS-49 tag at the end.",
+      "cites": [
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ut.md#summary", "quote": "every name starts with `HMS-49 REQ-n` (C2)"},
+        {"ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L78", "quote": "DSH-1..6 tiles show the counts and DSH-8 each links to the list it counts (HMS-49 REQ-3 short labels)"}
+      ],
+      "claim_ref": "C2",
+      "suggested_fix": "Reword the summary to say new tests start with HMS-49 REQ-n and the existing DSH-1..6 test keeps its PRD ID with an HMS-49 tag."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "AC-17 asks for a skeleton block on detail and form pages, but those tests reuse expectSkeleton, which asserts .skeleton-row elements, so block versus row is not distinguished.",
+      "cites": [
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-17", "quote": "then it shows a skeleton block"},
+        {"ref": "sample-system:web/src/__tests__/HMS49States.test.tsx#L27", "quote": "expect(container.querySelectorAll('.skeleton-row').length).toBeGreaterThan(0);"},
+        {"ref": "sample-system:web/src/__tests__/HMS49States.test.tsx#L44", "quote": "the doctor page shows a skeleton block while it loads"}
+      ],
+      "suggested_fix": "Either assert the block variant the Loading component renders on detail/form pages, or note in ut.md that one shared skeleton serves rows and blocks (impl CO-7)."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#gaps", "quote": "The verifier skips coverage (the project has no coverage script)"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-27", "quote": "the Patients tile reads '1,47,700'"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-20", "quote": "then the count reads '1,47,700 patients'"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.md#claim:C15", "quote": "All changed files are in the `web` module."}]}
+  ],
+  "questions": []
+}

@@ -7,7 +7,7 @@
   "branch": {
     "sample-system": {
       "base_sha": "cc7a2b7f50aeaecca17f2c9889365eda88bbcabf",
-      "head_sha": "b77120933ba3b2b4dd7d46a0fc755c765b199d85",
+      "head_sha": "47e816bcf9a43c769eaedacbcff645e6f1e2ed92",
       "name": "tsl/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36"
     }
   },
@@ -15,17 +15,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 1,
     "driver": "skill",
     "session_id": "2ba1dde2-fad6-4b27-a4de-337ceda6e848",
-    "started_at": "2026-12-15T07:53:22Z",
-    "step": "impl"
+    "started_at": "2026-12-15T08:03:10Z",
+    "step": "ut"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-15T07:54:59Z",
+  "heartbeat_at": "2026-12-15T08:05:00Z",
   "owner": "key_01M4ZAT978AW7WH5Y2GHCA6J7Y",
   "owner_pseudonym": "eng-3c51",
   "pack": {
@@ -61,7 +61,7 @@
     "open_non_blocking": 1,
     "round": 1
   },
-  "rev": 33,
+  "rev": 40,
   "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -237,7 +237,51 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ut.md",
+          "artifact_sha256": "0b6e91079c8ef3a0cc85bfafc5d12562780b4f47bd7cef8e1155a877ac04c45c",
+          "band": "Medium",
+          "cause": "first",
+          "decided_at": "2026-12-15T08:04:59Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "da21d7c13ef0d4903c422f6ed747b5d5bafb7d8dead5af4d55be8aa8094fb992",
+              "step": "impl"
+            },
+            {
+              "name": "plan",
+              "sha256": "4985db95495f34cc935f3dd384ade1942903b392bfc0fbe3aef3cc840b76f297",
+              "step": "plan"
+            }
+          ],
+          "metrics": {
+            "active_ms": 590000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 6546195,
+              "cache_write": 127445,
+              "calls": 31,
+              "input": 66,
+              "output": 32642,
+              "subagent_calls": 10
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "PASS-WITH-FINDINGS",
+          "record": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ut.verification.json",
+          "skill": "unit-test@1.6.0",
+          "skill_started_at": "2026-12-15T07:55:23Z",
+          "started_at": "2026-12-15T07:55:09Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -246,7 +290,7 @@
       },
       "id": "ut",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "DONE"
     },
     {
       "attempts": [],
@@ -269,7 +313,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-49",
-  "updated_at": "2026-12-15T07:54:59Z",
+  "updated_at": "2026-12-15T08:05:00Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "f21eda4dcffb81dbeede4a03ea3dccc0c8ec9c3ba46917a8d950f26305f6bc32"
 }
