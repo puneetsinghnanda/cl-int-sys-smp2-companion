@@ -1,0 +1,102 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "5ecf0f9cb1efda7e64c55d6af2efed7aec81185e25f707cd7307c78659cfda59",
+  "package_sha256": "20d19ad844baa6fd7903f06742136fbf3c30cbc327830e89c046799ed5e0adbe",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "3f4e4f8ad87442c97e84c90dd9a04077f807265b66197d3db202feeee24ea98f"
+  },
+  "rubric_score": 4.4,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask (groups, one row, muted zero, forms, summary, pickers, slots, skeletons, counts, a11y, no-change constraints) maps to a REQ; the canvas is out of scope with a reason."},
+    {"id": "CP-R2", "score": 4, "reason": "Mostly atomic; REQ-7 and REQ-12 bundle several forms or states but each part is checkable."},
+    {"id": "CP-R3", "score": 5, "reason": "Every choice is cited to the ticket or an IDE answer A-01..A-07; the A-01 mismatch is recorded; pack drift is disclosed with implement must confirm."},
+    {"id": "CP-R4", "score": 5, "reason": "The Today heading vs Period selector clash was raised as Q-01 and answered; no baseline clash left silent."},
+    {"id": "CP-R5", "score": 5, "reason": "Seven questions drafted with real options and defaults, routed to the engineer, all answered."},
+    {"id": "CP-R6", "score": 4, "reason": "Chain is mostly full, but REQ-16 is not linked to the dashboard component that renders counts, and REQ-15 is served by a format helper that does not render the message."},
+    {"id": "CP-R7", "score": 3, "reason": "Good discriminating criteria (en-IN lakh, 7d link), but dashboard counts, every-screen focus ring and 24 px target checks are narrower than their REQs and would pass partial fixes."},
+    {"id": "CP-R8", "score": 5, "reason": "All components sit on existing web module files; one new ErrorSummary component reuses the existing fields map."},
+    {"id": "CP-R9", "score": 4, "reason": "No endpoints change; the new count helper and ErrorSummary props are described but without signatures."},
+    {"id": "CP-R10", "score": 5, "reason": "Each component carries a one-line trade-off."},
+    {"id": "CP-R11", "score": 4, "reason": "Clear; AC-25 wording is ambiguous."}
+  ],
+  "findings": [
+    {"id": "F-1", "severity": "major", "category": "completeness",
+     "text": "REQ-16 (thousands separators) is not applied to the dashboard tile values, which render the raw number; CO-1 does not serve REQ-16 and AC-1 uses values under 1,000, so an unformatted dashboard passes.",
+     "cites": [
+       {"ref": "sample-system:web/src/pages/DashboardPage.tsx#L72", "quote": "<span className=\"tile-value\">{value}</span>"},
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-1", "quote": "serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, AC-1, AC-2, AC-3, AC-4, AC-5]"},
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L36", "quote": "Counts are written with thousands separators and correct plurals"}
+     ],
+     "suggested_fix": "Add REQ-16 to CO-1 and a criterion such as: given patients 147700, the Patients tile reads 1,47,700."},
+    {"id": "F-2", "severity": "major", "category": "completeness",
+     "text": "REQ-19 and REQ-20 cover every focusable element and every target, but AC-23 checks only the book page and AC-24 only Change and a slot; fixing only those would pass while tiles, table links and sidebar links stay unchecked.",
+     "cites": [
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:REQ-20", "quote": "Every interactive target is at least `24 px` in each direction."},
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-24", "quote": "Given the picker's 'Change' button and a slot button, when measured"},
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-23", "quote": "Given the book page, when the user tabs through it"}
+     ],
+     "suggested_fix": "Add focus ring and target size checks for the dashboard tiles, list table links and sidebar nav, or state the selector-level CSS rule the criteria assert."},
+    {"id": "F-3", "severity": "minor", "category": "consistency",
+     "text": "The doctor form's AvailabilityEditor is not placed in any A-05 section, and AC-7 is silent on it, so implement must guess where it goes.",
+     "cites": [
+       {"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L139", "quote": "<AvailabilityEditor blocks={form.availability}"},
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-7", "quote": "'Practice' (Consultation fee, Slot length, Status)"}
+     ],
+     "suggested_fix": "State where availability sits (for example under Practice or its own section) and include it in AC-7."},
+    {"id": "F-4", "severity": "minor", "category": "traceability",
+     "text": "REQ-15 (empty list message) and AC-18 are served by CO-8, the count formatting helper, which does not render empty messages; the list pages own them.",
+     "cites": [
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-8", "quote": "serves: [REQ-15, REQ-16, REQ-17, AC-18, AC-19, AC-20, AC-21]"},
+       {"ref": "sample-system:web/src/pages/PatientsPage.tsx#L89", "quote": "No patients match."}
+     ]},
+    {"id": "F-5", "severity": "minor", "category": "traceability",
+     "text": "AC-10 is about the patient form but cites the book form line; the patient form's own setFields(err.fields) is at PatientFormPage.tsx#L82.",
+     "cites": [
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-10", "quote": "sample-system:web/src/pages/BookAppointmentPage.tsx#L59"},
+       {"ref": "sample-system:web/src/pages/PatientFormPage.tsx#L82", "quote": "if (err instanceof ApiError) setFields(err.fields);"}
+     ]},
+    {"id": "F-6", "severity": "minor", "category": "style",
+     "text": "AC-25 reads as if web/src/api/client.ts must change: 'no route ..., no file under api/ or db/, and web/src/api/client.ts changed'.",
+     "cites": [
+       {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-25", "quote": "no file under api/ or db/, and web/src/api/client.ts changed"}
+     ],
+     "suggested_fix": "Write: none of the routes in App.tsx, files under api/ or db/, or web/src/api/client.ts changed."}
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L12", "quote": "{ value: '7d', label: 'Last 7 days' }"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L41", "quote": "<Tile label=\"Total patients\""}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/BookAppointmentPage.tsx#L48", "quote": "startsAt: 'Choose a free slot'"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/BookAppointmentPage.tsx#L59", "quote": "if (err instanceof ApiError) setFields(err.fields);"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Picker.tsx#L38", "quote": "<button type=\"button\" className=\"link\""}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Loading.tsx#L2", "quote": "aria-live=\"polite\">Loading…</p>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/AppointmentsPage.tsx#L48", "quote": "{list.data.total} appointment(s)"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L135", "quote": "appointment(s) fall outside the current availability"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L55", "quote": "{list.data.total === 1 ? '1 patient' : `${list.data.total} patients`}"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L11", "quote": "toLocaleString('en-IN'"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientFormPage.tsx#L138", "quote": "<h2>Medical history</h2>"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L177", "quote": "<span className=\"muted\">Past</span>"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L89", "quote": "<p className=\"muted\">No patients match.</p>"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DashboardPage.test.tsx#L25", "quote": "screen.getByRole('link', { name: /Total patients/ })"}]},
+    {"claim_id": "C22", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C23", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C24", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C25", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C26", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C27", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C28", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C29", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C30", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C31", "verdict": "not-checked", "cites": []}
+  ],
+  "questions": [
+    {"id": "Q-1", "text": "A-05 sets the doctor form sections Profile, Contact and Practice but does not place the availability editor. Should it go under Practice, or in its own Availability section?", "ask_role": "engineer", "blocking": false, "finding_ref": "F-3"}
+  ]
+}

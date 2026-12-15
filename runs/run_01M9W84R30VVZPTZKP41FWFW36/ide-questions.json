@@ -1,0 +1,111 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-15T07:13:22Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-12-15T07:05:58Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Follow the period (default)",
+            "Always \"Today\"",
+            "\"Today\" + period group"
+          ],
+          "text": "Q-01: The ticket groups appointments, completed, cancelled and no-shows under \"Today\". Today, completed, cancelled and no-shows follow a Period selector (Today / Last 7 days / Last 30 days) and \"Appointments today\" is always today (DashboardPage.tsx#L10-L14, #L43-L59). The ticket forbids behaviour changes. What should the second group's heading say?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "Short labels (default)",
+            "Keep current labels"
+          ],
+          "text": "Q-02: With group headings, what should the dashboard tile labels say? Today they read \"Total patients\", \"Appointments today\", \"Completed (Today)\" and so on (DashboardPage.tsx#L41-L59). Existing tests find the tiles by those names."
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "Indian en-IN (default)",
+            "International"
+          ],
+          "text": "Q-03: Counts get thousands separators. The app already formats rupees with en-IN (format.ts#L11), which groups in lakhs: 1,47,700. International grouping gives 147,700. Both print 1,477. Which grouping should counts use?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-04",
+          "options": [
+            "Text + shape (default)",
+            "Shape only"
+          ],
+          "text": "Q-04: Time slots must not show their state by colour alone. Today, booked slots are struck through and past slots are only faded (styles.css#L161-L162), and the doctor page writes \"Past\" as text (DoctorDetailPage.tsx#L177). How should the states be marked?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "plan",
+      "tool_use_id": "toolu_01FCDajdBhJohAjTGUjYy1Hw"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-15T07:14:49Z",
+      "answers": [
+        "A-05",
+        "A-06",
+        "A-07"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-15T07:13:31Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-05",
+          "options": [
+            "Proposed set (default)",
+            "Fewer sections"
+          ],
+          "text": "Q-05: Forms need fields grouped under section headings. Only the patient form has one today, \"Medical history\" (PatientFormPage.tsx#L138). Which sections should the three forms use?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-06",
+          "options": [
+            "Skeleton block (default)",
+            "Lists only"
+          ],
+          "text": "Q-06: The ticket asks for skeleton rows while a list loads. Detail and form pages also show \"Loading…\" today (DoctorDetailPage.tsx#L50, PatientFormPage.tsx#L96). What should they show while loading?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-07",
+          "options": [
+            "Both (default)",
+            "Browser checks only"
+          ],
+          "text": "Q-07: Should the error summary at the top of a form list only errors found in the browser, or also the field errors the API returns on a 400? Today the API's field errors already show under each field (BookAppointmentPage.tsx#L59)."
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "plan",
+      "tool_use_id": "toolu_01EhpKvJr3f93eAKLfdhfXbc"
+    }
+  ],
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "schema": "ide-questions.v1"
+}

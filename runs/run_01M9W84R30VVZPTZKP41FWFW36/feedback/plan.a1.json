@@ -1,0 +1,53 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "<span className=\"tile-value\">{value}</span>",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L72"
+        },
+        {
+          "quote": "serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, AC-1, AC-2, AC-3, AC-4, AC-5]",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-1"
+        },
+        {
+          "quote": "Counts are written with thousands separators and correct plurals",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L36"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-16 (thousands separators) is not applied to the dashboard tile values, which render the raw number; CO-1 does not serve REQ-16 and AC-1 uses values under 1,000, so an unformatted dashboard passes."
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every interactive target is at least `24 px` in each direction.",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:REQ-20"
+        },
+        {
+          "quote": "Given the picker's 'Change' button and a slot button, when measured",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-24"
+        },
+        {
+          "quote": "Given the book page, when the user tabs through it",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-23"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "REQ-19 and REQ-20 cover every focusable element and every target, but AC-23 checks only the book page and AC-24 only Change and a slot; fixing only those would pass while tiles, table links and sidebar links stay unchecked."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2"
+  ],
+  "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
