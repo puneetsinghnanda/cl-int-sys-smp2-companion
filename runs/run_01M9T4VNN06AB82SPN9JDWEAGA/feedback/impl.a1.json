@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "selects and date inputs use the shared border, radius and a CSS-drawn chevron instead of the browser default look",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-16"
+        },
+        {
+          "quote": ".filters input[type='date'] { cursor: pointer; }",
+          "ref": "sample-system:web/src/styles.css#L116"
+        },
+        {
+          "quote": "Selects get a CSS-drawn chevron",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "AC-16 asks for date inputs to use a CSS-drawn chevron instead of the browser default look. The diff only adds cursor:pointer to date inputs; the appearance reset and chevron are on selects only, so date inputs keep the native look."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "schema": "feedback.v1",
+  "step": "impl"
+}

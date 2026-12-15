@@ -1,0 +1,85 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "step": "impl",
+  "attempt": 1,
+  "artifact_sha256": "964b6cca399a4ed9f3675c7fe8bd7baa1b2c99254caa3eb5755ca410e0f39849",
+  "package_sha256": "62a7a303e23ca650c92e858f9c43c61f7106d00d001be56a36e490c7fa36dccd",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
+  },
+  "rubric_score": 4.4,
+  "rubric_items": [
+    {"id": "IM-R1", "score": 4, "reason": "CO-1 to CO-10 are all present in the diff (tokens, sidebar, Layout grid, num cells, em dash, badges, 40 px filters). One small gap: date inputs get no CSS-drawn chevron or styled look, which AC-16 asks for."},
+    {"id": "IM-R2", "score": 5, "reason": "The context conventions cover the API, errors, lists and DB. None of them is touched, and the web change keeps the existing patterns (NavLink, className, plain CSS, no inline colours)."},
+    {"id": "IM-R3", "score": 5, "reason": "Eight files, all named by plan components CO-1 to CO-10. No API, route, manifest or asset change, and AppointmentTable and StatusBadge are untouched as planned."},
+    {"id": "IM-R4", "score": 4, "reason": "Narrow-screen stacking, aria-hidden icons and the empty-cell fallback are handled. Edge: the row hover rule outranks the flagged-row warning tint, and the warning badge blends into a flagged row."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary and change list match the files and the code. It says the filter controls are styled, but date inputs only get height, border and cursor; the chevron applies to selects alone."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "AC-16 asks for date inputs to use a CSS-drawn chevron instead of the browser default look. The diff only adds cursor:pointer to date inputs; the appearance reset and chevron are on selects only, so date inputs keep the native look.",
+      "cites": [
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:AC-16", "quote": "selects and date inputs use the shared border, radius and a CSS-drawn chevron instead of the browser default look"},
+        {"ref": "sample-system:web/src/styles.css#L116", "quote": ".filters input[type='date'] { cursor: pointer; }"},
+        {"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#summary", "quote": "Selects get a CSS-drawn chevron"}
+      ],
+      "claim_ref": "C18",
+      "suggested_fix": "Style .filters input[type='date'] like the selects (padding-right, a token-coloured chevron or a styled ::-webkit-calendar-picker-indicator), or record in the summary that date inputs keep the native picker."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The new row hover rule (tbody tr:hover td) has higher specificity than tr.flagged td. On hover, an outside-availability row on the doctor page loses its warning tint and looks like any other row.",
+      "cites": [
+        {"ref": "sample-system:web/src/styles.css#L127", "quote": "tbody tr:hover td { background: var(--surface-muted); }"},
+        {"ref": "sample-system:web/src/styles.css#L128", "quote": "tr.flagged td { background: var(--warning-bg); }"}
+      ],
+      "suggested_fix": "Add tbody tr.flagged:hover td with a warning-tinted hover, or exclude flagged rows from the generic hover."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The Outside availability badge (badge-warning) now uses the same --warning-bg as the flagged row it sits in, so its tinted background disappears and only the text and dot remain. This weakens REQ-12's tinted-badge look in that row.",
+      "cites": [
+        {"ref": "sample-system:web/src/styles.css#L145", "quote": ".badge-inactive, .badge-warning { background: var(--warning-bg); color: var(--warning-strong); }"},
+        {"ref": "sample-system:web/src/components/AppointmentTable.tsx#L32", "quote": "<span className=\"badge badge-warning\">Outside availability</span>"}
+      ],
+      "suggested_fix": "Give the badge a slightly stronger warning tint token or a border-token outline so it stays visible on a flagged row."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#claim:C1", "quote": "All web styling lives in one plain CSS file, `web/src/styles.css`."}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L27", "quote": "--accent: #0b6e6e;"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L44", "quote": "--focus: #1a73e8;"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L126", "quote": "th { background: var(--surface); color: var(--muted);"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L141", "quote": ".badge-active { background: var(--neutral-tint); color: var(--neutral-strong); }"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L145", "quote": ".badge-inactive, .badge-warning { background: var(--warning-bg);"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L109", "quote": ".filters input, .filters select, .page-head select { height: var(--control-h);"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/NavBar.tsx#L18", "quote": "<NavLink to=\"/\" end><Icon d="}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/NavBar.tsx#L22", "quote": "Departments &amp; specializations</NavLink>"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/Layout.tsx#L6", "quote": "<div className=\"shell\">"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L84", "quote": "<td className=\"num\">{rupees(d.feePaise)}</td>"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorsPage.tsx#L86", "quote": "<td className=\"num\"><Link to={`/appointments${query({ doctorId: d.id, from: today, to: today })}`}>{d.today_count}</Link></td>"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L74", "quote": "<td className=\"num\">{p.age}</td>"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L83", "quote": ") : <span className=\"muted\">—</span>}"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L34", "quote": "expect(cell.textContent).toBe('—');"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/SettingsPage.tsx#L61", "quote": "<td className=\"num\">{e.doctorCount}</td>"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L119", "quote": "<td className=\"num\">{n.booked}</td>"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L109", "quote": ".filters input, .filters select, .page-head select { height: var(--control-h); padding: 0 var(--sp-3); }"}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DashboardPage.tsx#L23", "quote": "<div className=\"page-head\">"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/AppointmentTable.tsx#L37", "quote": "<Link to={`/doctors/${a.doctor.id}`}>{a.doctor.fullName}</Link>"}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/plan.md#item:REQ-14", "quote": "Filter rows use one control height of 40 px."}]}
+  ],
+  "questions": []
+}
