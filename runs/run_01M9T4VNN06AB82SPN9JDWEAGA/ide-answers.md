@@ -57,3 +57,25 @@ entries as the user's own answers.
 - question: REQ-4: AC1 says every screen uses the shared design tokens. I assumed this is checked as: styles.css has no raw colour values outside the :root token block, and no component file sets inline colours. Today, raw hex values like #eef1f4 appear in rules (styles.css lines 67, 76-80, 103). Is that the right check?
 - options: Yes, confirm | Colours and radii only | No mechanical check
 - answer: Yes, confirm
+
+## A-06
+- step: plan
+- attempt: 2
+- asked_at: 2026-12-14T11:43:11Z
+- answered_at: 2026-12-14T11:44:20Z
+- answered_by: eng-3c51
+- tool_use_id: toolu_0144zmTtSJpwUeamSKGwqnJL
+- question: Q-05: The ticket says the existing teal is the only accent. Today the keyboard focus ring has its own blue colour (--focus: #1a73e8, styles.css line 12). What colour should the focus ring be?
+- options: Keep blue focus ring (proposed default) | Make it teal
+- answer: Keep blue focus ring (proposed default)
+
+## A-07
+- step: plan
+- attempt: 2
+- asked_at: 2026-12-14T11:43:11Z
+- answered_at: 2026-12-14T11:44:20Z
+- answered_by: eng-3c51
+- tool_use_id: toolu_0144zmTtSJpwUeamSKGwqnJL
+- question: Q-06: Besides the teal accent, the app uses status colours: the red danger button (Delete), red error banners and amber warnings (styles.css lines 9-11, 43, 83-84). Does 'teal is the only accent' apply to these?
+- options: No, they stay (proposed default) | Danger button becomes teal
+- answer: No, they stay (proposed default)

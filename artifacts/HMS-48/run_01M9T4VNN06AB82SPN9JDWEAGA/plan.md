@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9T4VNN06AB82SPN9JDWEAGA
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.0.0
 inputs:
   - {path: artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md, sha256: 449fa7badabca9b71a5d842ca4a2255bf447ce6ed94bd9f8060de7e84edebf66}
@@ -12,6 +12,10 @@ inputs:
   - {path: context/generated/module-map.json, sha256: 4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b}
   - {path: context/generated/api-inventory.json, sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9}
 pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
+resolves:
+  - {id: F-1, how: "The blue focus ring is now the user's decision (A-06), cited in REQ-2 and AC-2."}
+  - {id: F-2, how: "AC-2 now limits the accent to links, primary buttons and the current nav item, and keeps the danger, error and warning colours (A-07)."}
+  - {id: F-3, how: "AC-15 now also checks the patients filter row (search input and status select)."}
 claims:
   - {id: C1, text: "All web styling lives in one plain CSS file, `web/src/styles.css`.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L17"]}
   - {id: C2, text: "The stylesheet already declares colour tokens in a `:root` block.", cites: ["sample-system:web/src/styles.css#L1"]}
@@ -40,13 +44,15 @@ claims:
   - {id: C25, text: "The web app is one workspace module, `web`.", cites: ["context/generated/module-map.json#module:sample-system:web"]}
   - {id: C26, text: "The web app talks to the API only through `web/src/api/client.ts`.", cites: ["context/architecture.md#components"]}
   - {id: C27, text: "The patients page shows the full search placeholder `Search name, P-000001 or phone`.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L41"]}
+  - {id: C28, text: "The Delete button uses the red danger colour via `button.danger`.", cites: ["sample-system:web/src/styles.css#L43"]}
+  - {id: C29, text: "The patients list has its own filter row with a search input and a status select (`role=\"search\"`).", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L40"]}
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, REQ-18]
 assumed: []
 unknown: []
 requirements:
   - {id: REQ-1, title: "Design tokens", type: constraint, status: known, statement: "`styles.css` defines shared tokens in `:root`: a system font stack, a type scale of 4 to 5 sizes, spacing on a 4/8 px scale and an 8 to 10 px corner radius.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L24-L26"]}
-  - {id: REQ-2, title: "Neutral colours, one accent", type: constraint, status: known, statement: "Page and surface colours are neutral and the existing teal is the only accent.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L25-L26"]}
+  - {id: REQ-2, title: "Neutral colours, one accent", type: constraint, status: known, statement: "Page and surface colours are neutral and the existing teal is the only accent for links, primary buttons and the current navigation item; the blue focus ring and the danger, error and warning colours stay as they are.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L25-L26", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-06", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-07"]}
   - {id: REQ-3, title: "Borders instead of shadows", type: constraint, status: known, statement: "Surfaces are separated by borders, not shadows.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26"]}
   - {id: REQ-4, title: "Every screen uses the tokens", type: constraint, status: known, statement: "Every screen uses the tokens: raw colour values appear only in the `:root` token block of styles.css, and no component sets inline colours.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L24", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-05"]}
   - {id: REQ-5, title: "Left sidebar navigation", type: functional, status: known, statement: "Navigation is a left sidebar with the same five links in the same order, each with an inline SVG icon.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L27-L28"]}
@@ -73,7 +79,7 @@ glossary:
   - {term: "Dashboard", found: true}
 acceptance_criteria:
   - {id: AC-1, reqs: [REQ-1], text: "Given web/src/styles.css, when its :root block is read, then it defines a font-family token holding a system font stack, 4 or 5 font-size tokens, spacing tokens that each sit on the 4/8 px scale and a radius token between 8 and 10 px, and the rules use these tokens for font, size, padding, gap and border-radius.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L24-L26"]}
-  - {id: AC-2, reqs: [REQ-2], text: "Given the colour tokens in :root, when links, buttons and the current navigation item are rendered, then each takes its colour from the single accent token, whose value stays the existing teal #0b6e6e, and the page and surface tokens are neutral (grey or white).", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L25-L26", "sample-system:web/src/styles.css#L7"]}
+  - {id: AC-2, reqs: [REQ-2], text: "Given the colour tokens in :root, when links, primary buttons, the danger (Delete) button, an error banner, a warning and a focused control are rendered, then links, primary buttons and the current navigation item take their colour from the single accent token, whose value stays the existing teal #0b6e6e; the danger button and error banner stay red, the warning stays amber, the focus ring stays blue (#1a73e8), and the page and surface tokens are neutral (grey or white).", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L25-L26", "sample-system:web/src/styles.css#L7", "sample-system:web/src/styles.css#L12", "sample-system:web/src/styles.css#L43", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-06", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-07"]}
   - {id: AC-3, reqs: [REQ-3], text: "Given styles.css after the change, when it is searched for box-shadow, then no rule sets a shadow other than none, and tables, tiles, panels and the sidebar are outlined with the border token.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26"]}
   - {id: AC-4, reqs: [REQ-4], text: "Given styles.css and the .tsx files under web/src, when every colour literal (hex, rgb or hsl) is located, then each one is inside the :root block of styles.css and no component sets an inline color or background; today the header rule with #eef1f4 outside :root fails this.", cites: ["runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-05", "sample-system:web/src/styles.css#L67"]}
   - {id: AC-5, reqs: [REQ-5], text: "Given any page in a viewport 768 px wide or wider, when it renders, then a sidebar on the left of the content holds exactly five links in this order: Dashboard, Appointments, Patients, Doctors, Departments & specializations, and each link starts with an inline svg element hidden from assistive technology, so its accessible name is unchanged.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L27-L28", "sample-system:web/src/components/NavBar.tsx#L8-L12"]}
@@ -86,7 +92,7 @@ acceptance_criteria:
   - {id: AC-12, reqs: [REQ-11, REQ-8], text: "Given a patient with a next appointment, when the patients list renders, then the Next appointment cell is still a link showing the start time and the doctor's name, not \"—\".", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L79-L82", "runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-01"]}
   - {id: AC-13, reqs: [REQ-12], text: "Given a badge for each of Scheduled, Completed, Cancelled, No-show, Active and Inactive, when it renders, then it shows a small dot before the label on a tinted background, the text is the same hue as the tint, and its contrast against the background is at least 4.5:1.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L34-L35"]}
   - {id: AC-14, reqs: [REQ-13], text: "Given a Scheduled appointment badge, an Active doctor badge and an Inactive doctor badge on screen, when they render, then the Active badge is neutral grey and differs from the teal Scheduled badge, and the Inactive badge uses the amber warning hue.", cites: ["runs/run_01M9T4VNN06AB82SPN9JDWEAGA/ide-answers.md#a-02", "sample-system:web/src/styles.css#L76"]}
-  - {id: AC-15, reqs: [REQ-14], text: "Given the doctors filter row (search input and three selects), the appointments filter row (status select, From and To date inputs) and the dashboard Period select, when they render, then every control is 40 px tall.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L37"]}
+  - {id: AC-15, reqs: [REQ-14], text: "Given the doctors filter row (search input and three selects), the patients filter row (search input and status select), the appointments filter row (status select, From and To date inputs) and the dashboard Period select, when they render, then every control is 40 px tall.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L40"]}
   - {id: AC-16, reqs: [REQ-15], text: "Given the doctors, patients and appointments filter rows, when they render, then selects and date inputs use the shared border, radius and a CSS-drawn chevron instead of the browser default look, and the full placeholders \"Search name or D-0001\" and \"Search name, P-000001 or phone\" are visible without being cut off.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L37-L38", "sample-system:web/src/pages/PatientsPage.tsx#L41"]}
   - {id: AC-17, reqs: [REQ-16], text: "Given the change's diff, when it is read, then no file under api/ or db/ changes, web/src/api/ and the routes in web/src/App.tsx are unchanged, and every link and filter keeps its target and URL parameters.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L39", "context/architecture.md#components"]}
   - {id: AC-18, reqs: [REQ-17], text: "Given the change's diff, when it is read, then web/package.json and package-lock.json are byte-identical to the base and no font, icon or image file is added.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L39-L40", "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L21"]}
@@ -110,6 +116,8 @@ answers:
   - {id: A-03, kind: question, about: Q-03, answer: "All numeric columns (proposed default)", decides: [REQ-10, AC-10]}
   - {id: A-04, kind: question, about: Q-04, answer: "Yes, include Settings (proposed default)", decides: [REQ-9, AC-9, CO-8], mismatch: {text: "The ticket lists the appointment, patient, doctor, dashboard and detail-page tables; the user decided the Settings table gets the same style.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L30"]}}
   - {id: A-05, kind: assumption, about: REQ-4, answer: "Yes, confirm", decides: [REQ-4, AC-4]}
+  - {id: A-06, kind: question, about: Q-05, answer: "Keep blue focus ring (proposed default)", decides: [REQ-2, AC-2], mismatch: {text: "The ticket says the existing teal is the only accent; the user decided the focus ring keeps its own blue colour.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26"]}}
+  - {id: A-07, kind: question, about: Q-06, answer: "No, they stay (proposed default)", decides: [REQ-2, AC-2], mismatch: {text: "The ticket says the existing teal is the only accent; the user decided the danger, error and warning colours stay.", cites: ["artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/ticket.md#L26"]}}
 ---
 # Change plan: HMS-48
 
@@ -118,7 +126,7 @@ HMS-48 restyles the existing web app so every screen looks calm and consistent: 
 
 ## Requirements
 - REQ-1 Design tokens (known): styles.css defines a system font stack, 4 to 5 type sizes, spacing on a 4/8 px scale and an 8 to 10 px radius as tokens.
-- REQ-2 Neutral colours, one accent (known): neutral page and surface colours; the existing teal is the only accent.
+- REQ-2 Neutral colours, one accent (known): neutral page and surface colours; the existing teal is the only accent for links, primary buttons and the current navigation item; the blue focus ring and the danger, error and warning colours stay (A-06, A-07).
 - REQ-3 Borders instead of shadows (known): surfaces use borders, not shadows.
 - REQ-4 Every screen uses the tokens (known): raw colour values only in the :root token block; no inline colours in components.
 - REQ-5 Left sidebar navigation (known): same five links, same order, each with an inline SVG icon.
@@ -137,7 +145,8 @@ HMS-48 restyles the existing web app so every screen looks calm and consistent: 
 - REQ-18 Existing tests pass (known): tests change only where visible text or classes changed.
 
 ## Known
-- REQ-1, REQ-2, REQ-3: ticket acceptance criterion 1 (lines 24 to 26).
+- REQ-1, REQ-3: ticket acceptance criterion 1 (lines 24 to 26).
+- REQ-2: ticket lines 25 to 26, with the focus ring and status colours decided by the user (A-06, A-07).
 - REQ-4: ticket line 24, with the check confirmed by the user (A-05).
 - REQ-5, REQ-6, REQ-7: ticket acceptance criterion 2 (lines 27 to 29).
 - REQ-8: ticket lines 30 to 31, as decided by the user (A-01).
@@ -164,6 +173,13 @@ Answered in the IDE:
 - A-03 (Q-03, answered by eng-3c51): which columns count as numbers → "All numeric columns (proposed default)". Decides REQ-10, AC-10.
 - A-04 (Q-04, answered by eng-3c51): whether the Settings table gets the table style → "Yes, include Settings (proposed default)". Decides REQ-9, AC-9, CO-8. Mismatch: the ticket lists the appointment, patient, doctor, dashboard and detail-page tables; the user decided the Settings table gets the same style.
 - A-05 (REQ-4 assumption, answered by eng-3c51): raw colour values only inside :root and no inline colours → "Yes, confirm". Decides REQ-4, AC-4.
+- A-06 (Q-05, answered by eng-3c51): what colour the focus ring is → "Keep blue focus ring (proposed default)". Decides REQ-2, AC-2. Mismatch: the ticket says the existing teal is the only accent; the user decided the focus ring keeps its own blue colour.
+- A-07 (Q-06, answered by eng-3c51): whether the teal-only rule covers danger, error and warning colours → "No, they stay (proposed default)". Decides REQ-2, AC-2. Mismatch: the ticket says the existing teal is the only accent; the user decided the danger, error and warning colours stay.
+
+Review findings resolved:
+- F-1: The blue focus ring is now the user's decision (A-06), cited in REQ-2 and AC-2.
+- F-2: AC-2 now limits the accent to links, primary buttons and the current nav item, and keeps the danger, error and warning colours (A-07).
+- F-3: AC-15 now also checks the patients filter row (search input and status select).
 
 Glossary follow-ups:
 - Design token: a named CSS custom property in the :root block of web/src/styles.css (colour, font, size, spacing or radius) that every rule uses instead of a raw value.
@@ -173,12 +189,12 @@ Glossary follow-ups:
 ## Out of scope
 - The design canvas linked in the ticket (lines 19 to 20) was not opened: this step can read only the repo, and the ticket marks the canvas as inspiration only. The plan rests on the written acceptance criteria.
 - Restyling or removing the secondary link cells (Today count, Next appointment, Doctor and Patient columns, No-shows, dates and slots): the user chose to keep them as is (A-01).
-- Changing the focus ring colour (`--focus`): it is an accessibility affordance, not an accent, so it stays.
+- Changing the focus ring colour (`--focus`) or the danger, error and warning colours: the user kept them (A-06, A-07).
 - Any API, route, data or dependency change (REQ-16, REQ-17).
 
 ## Acceptance criteria
 - AC-1 (REQ-1): Given web/src/styles.css, when its :root block is read, then it defines a font-family token holding a system font stack, 4 or 5 font-size tokens, spacing tokens that each sit on the 4/8 px scale and a radius token between 8 and 10 px, and the rules use these tokens for font, size, padding, gap and border-radius.
-- AC-2 (REQ-2): Given the colour tokens in :root, when links, buttons and the current navigation item are rendered, then each takes its colour from the single accent token, whose value stays the existing teal #0b6e6e, and the page and surface tokens are neutral (grey or white).
+- AC-2 (REQ-2): Given the colour tokens in :root, when links, primary buttons, the danger (Delete) button, an error banner, a warning and a focused control are rendered, then links, primary buttons and the current navigation item take their colour from the single accent token, whose value stays the existing teal #0b6e6e; the danger button and error banner stay red, the warning stays amber, the focus ring stays blue (#1a73e8), and the page and surface tokens are neutral (grey or white).
 - AC-3 (REQ-3): Given styles.css after the change, when it is searched for box-shadow, then no rule sets a shadow other than none, and tables, tiles, panels and the sidebar are outlined with the border token.
 - AC-4 (REQ-4): Given styles.css and the .tsx files under web/src, when every colour literal (hex, rgb or hsl) is located, then each one is inside the :root block of styles.css and no component sets an inline color or background; today the header rule with #eef1f4 outside :root fails this.
 - AC-5 (REQ-5): Given any page in a viewport 768 px wide or wider, when it renders, then a sidebar on the left of the content holds exactly five links in this order: Dashboard, Appointments, Patients, Doctors, Departments & specializations, and each link starts with an inline svg element hidden from assistive technology, so its accessible name is unchanged.
@@ -191,7 +207,7 @@ Glossary follow-ups:
 - AC-12 (REQ-11, REQ-8): Given a patient with a next appointment, when the patients list renders, then the Next appointment cell is still a link showing the start time and the doctor's name, not "—".
 - AC-13 (REQ-12): Given a badge for each of Scheduled, Completed, Cancelled, No-show, Active and Inactive, when it renders, then it shows a small dot before the label on a tinted background, the text is the same hue as the tint, and its contrast against the background is at least 4.5:1.
 - AC-14 (REQ-13): Given a Scheduled appointment badge, an Active doctor badge and an Inactive doctor badge on screen, when they render, then the Active badge is neutral grey and differs from the teal Scheduled badge, and the Inactive badge uses the amber warning hue.
-- AC-15 (REQ-14): Given the doctors filter row (search input and three selects), the appointments filter row (status select, From and To date inputs) and the dashboard Period select, when they render, then every control is 40 px tall.
+- AC-15 (REQ-14): Given the doctors filter row (search input and three selects), the patients filter row (search input and status select), the appointments filter row (status select, From and To date inputs) and the dashboard Period select, when they render, then every control is 40 px tall.
 - AC-16 (REQ-15): Given the doctors, patients and appointments filter rows, when they render, then selects and date inputs use the shared border, radius and a CSS-drawn chevron instead of the browser default look, and the full placeholders "Search name or D-0001" and "Search name, P-000001 or phone" are visible without being cut off.
 - AC-17 (REQ-16): Given the change's diff, when it is read, then no file under api/ or db/ changes, web/src/api/ and the routes in web/src/App.tsx are unchanged, and every link and filter keeps its target and URL parameters.
 - AC-18 (REQ-17): Given the change's diff, when it is read, then web/package.json and package-lock.json are byte-identical to the base and no font, icon or image file is added.
@@ -203,7 +219,8 @@ The change is almost all CSS. The `:root` block of `web/src/styles.css` (C1, C2)
 Trade-offs:
 - Secondary link cells (C15, C16, C23) stay exactly as they are (A-01). This keeps HMS-6 navigation and its tests, but tables keep more than one link per row, unlike the ticket's wording.
 - The badge dot is drawn in CSS, not markup, so `StatusBadge` (C14) is untouched. The cost is that the dot is decorative only.
-- The focus ring keeps its own colour (C9). Accessibility wins over the "one accent" rule for this one affordance.
+- The focus ring keeps its own blue (C9, A-06), and the danger button (C28) and error and warning colours stay (A-07). The teal-only rule covers links, primary buttons and the current nav item; meaning and accessibility colours win over strict single-accent purity.
+- The patients filter row (C29) gets the same 40 px controls as the others.
 - No API, route or data change (C25, C26), and no new dependency.
 
 ## Components
