@@ -1,0 +1,162 @@
+{
+  "artifact_sha256": "3540b840ccd994293f67a15146decf3d9ed80ffb7286e5ee18370d0a2cc3db83",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "All web styling lives in one plain CSS file, `web/src/styles.css`",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#claim:C1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "routes call `requirePermission`",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-hidden=\"true\" focusable=\"false\"",
+          "ref": "sample-system:web/src/components/NavBar.tsx#L7"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<path d={d} />",
+          "ref": "sample-system:web/src/components/NavBar.tsx#L8"
+        },
+        {
+          "quote": "<Icon d=\"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z\" />",
+          "ref": "sample-system:web/src/components/NavBar.tsx#L18"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<div className=\"shell\">",
+          "ref": "sample-system:web/src/components/Layout.tsx#L6"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<span className=\"muted\">—</span>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L83"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "No route, API client (C21), data, package or asset file changed.",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#L69"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "No dependency is added: web/package.json and `package-lock.json` stay unchanged.",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/secrev.md#claim:C9"
+        },
+        {
+          "quote": "No route, API client (C21), data, package or asset file changed.",
+          "ref": "artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md#L69"
+        }
+      ],
+      "claim_ref": "C9",
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add impl.md (the code files list or the line 69 summary) as a cite for C9, next to plan.md#item:REQ-17.",
+      "text": "C9 says the manifests stay unchanged but cites only the plan requirement that they must, not the change. The change's file list and summary are the evidence that no package file changed."
+    }
+  ],
+  "package_sha256": "db2083b66a2093c3fd54cc26bce23e0138860af82498b0ad169fe343ef884649",
+  "questions": [],
+  "recorded_at": "2026-12-15T06:09:17Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "Changed files checked: NavBar SVG path data is literal, Layout adds a wrapper, page edits are className only, styles.css has no url() or @import. No route, API, logging or dependency change. No missed weakness found.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Claims sit on exact product lines (NavBar L7/L8, Layout L6, PatientsPage L83). C9 cites the plan requirement rather than evidence that the change left the manifests untouched.",
+      "score": 4
+    },
+    {
+      "id": "SC-R3",
+      "reason": "No findings raised, which matches a look-only change. Classing the open hover question as visual, not security, is right.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No issues, so no fix is needed. The review says why each risk area does not apply.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "No false positives. The review reports nothing it cannot support.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.8,
+  "run_id": "run_01M9T4VNN06AB82SPN9JDWEAGA",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}
