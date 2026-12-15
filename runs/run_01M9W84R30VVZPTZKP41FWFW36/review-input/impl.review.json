@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
   "step": "impl",
-  "attempt": 1,
-  "artifact_sha256": "b6fcbef7c6ee2aaa23a8d0066a3019beea14d3c7ed4c55c8f26d5a2a5738218f",
-  "package_sha256": "43e30d77bc4841c2a7d8c84d57eabf3e8818138919a747494e65e8ef09b3f471",
+  "attempt": 2,
+  "artifact_sha256": "da21d7c13ef0d4903c422f6ed747b5d5bafb7d8dead5af4d55be8aa8094fb992",
+  "package_sha256": "2a48957cb0db99849b2a8607804661ebedb6cf7559deeca5b5056e6112dd76bf",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,61 +12,38 @@
     "version": "0.1.8",
     "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
   },
-  "rubric_score": 4.0,
+  "rubric_score": 4.5,
   "rubric_items": [
-    {"id": "IM-R1", "score": 4, "reason": "CO-1..CO-8 are all in the code. Small gaps: Loading has no block variant as CO-7 describes, and the availability error cannot be reached from the summary."},
-    {"id": "IM-R2", "score": 4, "reason": "Uses the API error shape with fields per conventions#errors, the existing en-IN locale and HMS-48 tokens. Minor deviation: some literal px values in new CSS."},
-    {"id": "IM-R3", "score": 5, "reason": "All 15 files are in web and each maps to a plan component; no route, API client, API, db or package file touched."},
-    {"id": "IM-R4", "score": 3, "reason": "API field vs non-field errors are split correctly, but the summary links to field-availability, which no element carries, and a Picker with a chosen value has no input to focus."},
-    {"id": "IM-R5", "score": 4, "reason": "Summary matches the diff file by file; the claim that every CSS value uses existing tokens is not exact."}
+    {"id": "IM-R1", "score": 5, "reason": "CO-1 to CO-8 are in the code. Prior F-1 is fixed (wrapper div with id field-availability). The availability editor's place follows the open question q-01 and is recorded under Assumed."},
+    {"id": "IM-R2", "score": 4, "reason": "Follows the API error shape from conventions#errors, the en-IN locale and the HMS-48 tokens. Minor deviation: some literal px values in the new CSS."},
+    {"id": "IM-R3", "score": 5, "reason": "All 15 files are in web and each maps to a plan component. No route, API client, API, db or package file is touched."},
+    {"id": "IM-R4", "score": 4, "reason": "Field and non-field API errors are split correctly and the availability link now has a target. A Picker that already has a value still has no element with the summary id."},
+    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff file by file. Its claim that every CSS value uses existing tokens is still not exact."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
+      "severity": "minor",
       "category": "correctness",
-      "text": "DoctorFormPage lists 'availability' in the summary labels and the API returns field errors under that key, but AvailabilityEditor has no id field-availability, so the summary link for it goes nowhere (REQ-9).",
+      "text": "Still open from attempt 1 (F-3): the summary says every CSS value uses the existing tokens, but the new rules use literal values such as a 3px border, a 220px max height and 24px targets.",
       "cites": [
-        {"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L16", "quote": "availability: 'Weekly availability'"},
-        {"ref": "sample-system:web/src/pages/DoctorFormPage.tsx#L157", "quote": "error={fields.availability} />"},
-        {"ref": "sample-system:web/src/components/AvailabilityEditor.tsx#L14", "quote": "<fieldset className=\"availability\">"},
-        {"ref": "sample-system:api/src/services/doctorService.ts#L213", "quote": "if (problem) throw fieldError('availability', problem);"}
+        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.md#summary", "quote": "Every value uses the existing tokens, so the HMS-48 stylesheet tests still hold."},
+        {"ref": "sample-system:web/src/styles.css#L183", "quote": "max-height: 220px"},
+        {"ref": "sample-system:web/src/styles.css#L193", "quote": "min-height: 24px; min-width: 24px; line-height: 24px;"}
       ],
-      "suggested_fix": "Give the availability fieldset (or a wrapper) id={fieldId('availability')} with tabIndex={-1}, as done for the startsAt fieldset in BookAppointmentPage."
+      "suggested_fix": "Reword it to say that colours and spacing use existing tokens, and name the literal sizes."
     },
     {
       "id": "F-2",
       "severity": "minor",
-      "category": "consistency",
-      "text": "CO-7 designs Loading with a rows or block variant; the code has one five-bar variant for lists, detail and form pages, with no block variant.",
-      "cites": [
-        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-7", "quote": "One component with a rows or block variant"},
-        {"ref": "sample-system:web/src/components/Loading.tsx#L10", "quote": "{[0, 1, 2, 3, 4].map((i) => ("}
-      ],
-      "suggested_fix": "Add a block variant for detail and form pages, or state in the artifact that one rows-style skeleton serves both."
-    },
-    {
-      "id": "F-3",
-      "severity": "minor",
       "category": "correctness",
-      "text": "The summary says every CSS value uses the existing tokens, but the new rules use literal values such as 3px borders, 24px targets and a 220px max height.",
-      "cites": [
-        {"ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/impl.md#summary", "quote": "Every value uses the existing tokens, so the HMS-48 stylesheet tests still hold."},
-        {"ref": "sample-system:web/src/styles.css#L178", "quote": "border-width: 3px; font-weight: 700;"},
-        {"ref": "sample-system:web/src/styles.css#L183", "quote": "max-height: 220px"}
-      ],
-      "suggested_fix": "Reword to say colours and spacing use existing tokens and name the literal sizes."
-    },
-    {
-      "id": "F-4",
-      "severity": "minor",
-      "category": "correctness",
-      "text": "Picker renders the input with the summary id only when no value is chosen, so an API field error on doctorId or patientId after a choice gives a summary link with no target.",
+      "text": "Still open from attempt 1 (F-4): Picker puts the summary id on the input only when no value is chosen. An API error on doctorId or patientId, such as an inactive doctor, comes back after a choice, so that summary link has no target.",
       "cites": [
         {"ref": "sample-system:web/src/components/Picker.tsx#L27", "quote": "{value !== undefined && selectedLabel ? ("},
-        {"ref": "sample-system:web/src/components/Picker.tsx#L36", "quote": "<input id={id} type=\"search\" className=\"picker-search\""}
+        {"ref": "sample-system:web/src/components/Picker.tsx#L36", "quote": "<input id={id} type=\"search\" className=\"picker-search\""},
+        {"ref": "sample-system:api/src/services/appointmentService.ts#L72", "quote": "throw fieldError('doctorId', 'this doctor is Inactive and cannot be booked');"}
       ],
-      "suggested_fix": "Put the id on the fieldset (tabIndex -1) or on the Change button when a value is chosen."
+      "suggested_fix": "Put the id on the picker fieldset with tabIndex -1, or on the Change button when a value is chosen."
     }
   ],
   "claims_checked": [

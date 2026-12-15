@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M9W84R30VVZPTZKP41FWFW36
 step: impl
-attempt: 1
+attempt: 2
 skill: implement@1.6.0
 inputs:
   - {path: artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md, sha256: 4985db95495f34cc935f3dd384ade1942903b392bfc0fbe3aef3cc840b76f297}
@@ -12,8 +12,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: cc7a2b7f50aeaecca17f2c9889365eda88bbcabf
-    head_sha: 8dd050027ddb8127be87f3f3e33495658c96e2c6
-    diff_sha256: ff353b6cc6f59fcc3c116048b8a4ad533f7b3e63055442e858a4a04bb35ee6ce
+    head_sha: a753c5c38c8463e1766c0e32490cc535f3ea95f1
+    diff_sha256: 07ff7491d19d3ccf814d3f13a0b5c3ac1054640cee2544165e2d0bfe5ee27464
     files:
       - web/src/__tests__/DashboardPage.test.tsx
       - web/src/components/ErrorSummary.tsx
@@ -30,6 +30,8 @@ code:
       - web/src/pages/PatientFormPage.tsx
       - web/src/pages/PatientsPage.tsx
       - web/src/styles.css
+resolves:
+  - {id: F-1, how: "The doctor form wraps the availability editor in a focusable element with id field-availability, so the summary link lands on it."}
 claims:
   - {id: C1, text: "The dashboard tiles are built in `DashboardPage`, which CO-1 changes.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DashboardPage.tsx:DashboardPage"]}
   - {id: C2, text: "The labelled form control `Field` gains an optional fixed id so the error summary can link to it.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/components/Field.tsx:Field"]}
@@ -69,6 +71,7 @@ summary: "Restyles the web app only: dashboard tiles in an All time group and a 
   - Book: Who, When, Details.
   - Patient: Personal details (with Status when editing), Contact, Emergency contact, Medical history.
   - Doctor: Profile, Contact, Practice.
+  - Resolves F-1: The doctor form wraps the availability editor in a focusable element with id field-availability, so the summary link lands on it.
   - In all three forms, an API error that has field errors goes to the fields and the summary. The `ErrorBanner` shows only errors with no fields (A-07).
 - **CO-5 Picker:** a search-type input (`picker-search`) and option buttons (`picker-option`) replace the underlined links. Its state, search, selection and "Change" logic are untouched.
 - **CO-6 SlotPicker:** a ✓ on the selected slot, and the words "Booked" and "Past". They are `aria-hidden`, so the accessible name stays the time, and disabled, aria-pressed and title still carry the state.
