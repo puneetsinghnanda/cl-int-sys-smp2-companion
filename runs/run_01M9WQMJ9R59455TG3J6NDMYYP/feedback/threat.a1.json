@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "The input files record no rate limit, so the extra server load of reads is accepted.",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-3"
+        },
+        {
+          "quote": "in the MVP every permission is granted (C4), so access control stays the same as for the Day schedule today",
+          "ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-7"
+        },
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "Accepted risks go unasked. Any request can read any doctor's week of patient names (MVP, all permissions granted), the extra load has no rate limit, and reads are unlogged. Open questions says None, so a human never signed off."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "schema": "feedback.v1",
+  "step": "threat"
+}

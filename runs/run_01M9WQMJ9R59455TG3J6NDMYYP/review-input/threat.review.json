@@ -1,0 +1,105 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
+  "step": "threat",
+  "attempt": 1,
+  "artifact_sha256": "5ece960779ec3d67fecd40f6a28dc4acb35c79df8232c23cffbdb53c819dee81",
+  "package_sha256": "e6b3e6d13754a2f033b8b6319f2132bcad705112b65a005c78ecc21b8a86469f",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "59993cb76e1a0c63189852973f866e1fa34bece3f5f760e7765f5110fc02f670"
+  },
+  "rubric_score": 3.9,
+  "rubric_items": [
+    {"id": "TM-R1", "score": 4, "reason": "All six design components (CO-1 to CO-6) have at least one threat. The endpoint EP-1 and the booking-page side of the Free links are not modelled as their own items."},
+    {"id": "TM-R2", "score": 4, "reason": "Threats are specific to the week grid, links, dates and slots route. T-7 and T-9 repeat one risk, and a few STRIDE labels do not fit (T-4, T-5, T-9)."},
+    {"id": "TM-R3", "score": 4, "reason": "Most mitigations cite existing code or name a new control for the implement step. T-7, T-9, T-10 and T-3 are accepted or unchanged rather than mitigated."},
+    {"id": "TM-R4", "score": 3, "reason": "Open questions, Assumed and Unknown are all empty, yet three risks are accepted (no auth in the MVP, no rate limit, reads not logged) and no human was asked."},
+    {"id": "TM-R5", "score": 4, "reason": "Short and readable, with the body consistent with the front matter. Threats are grouped by component, not ordered by risk."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "Accepted risks go unasked. Any request can read any doctor's week of patient names (MVP, all permissions granted), the extra load has no rate limit, and reads are unlogged. Open questions says None, so a human never signed off.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-3", "quote": "The input files record no rate limit, so the extra server load of reads is accepted."},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-7", "quote": "in the MVP every permission is granted (C4), so access control stays the same as for the Day schedule today"},
+        {"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}
+      ],
+      "suggested_fix": "List the accepted risks under Unknown or Open questions and ask the owner to accept them, or add a concrete control."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "T-7 and T-9 describe the same risk (any user reads any doctor's week) with the same unchanged control. T-9 is labelled elevation_of_privilege, but nothing is escalated when every permission is already granted. Merge them.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-7", "quote": "so a wrong or guessed id would show another doctor's week."},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-9", "quote": "so any user can read any doctor's week."}
+      ],
+      "suggested_fix": "Keep one threat for the slots read, with an honest 'accepted until sign-in' status."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "The T-3 control stops a stale week from being shown. It does not limit the seven requests per week view or the pile-up of requests that were already sent. The text says so only indirectly.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-3", "quote": "so rapid use of the week controls can pile up requests and show a stale week."},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-3", "quote": "which keeps only the newest result (C8)"}
+      ],
+      "suggested_fix": "State that the control fixes the stale display only. Consider a debounce or an abort of earlier loads, or ask the owner to accept the load."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "style",
+      "text": "STRIDE labels are loose. T-4 is untrusted input to a URL parameter, which is tampering, not spoofing. T-5 is a business rule about Inactive doctors, not a privilege escalation.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-4", "quote": "The ?date= address value is outside input and could carry text that is not a real day"},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-5", "quote": "would offer Free cells that lead to booking for a doctor who must not receive new bookings."}
+      ],
+      "suggested_fix": "Relabel T-4 as tampering. Relabel T-5 as tampering or a business-rule violation."
+    },
+    {
+      "id": "F-5",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "The design lists EP-1 as its own item and the Free cells link into the booking page with doctor, date and start. The threat model covers how the links are built (T-2) but not the booking page that receives those values.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/design.md#components", "quote": "EP-1 GET /api/doctors/:id/slots (existing): no new or changed fields, so there is no contract to specify."},
+        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#item:T-2", "quote": "a malformed value could send staff to a wrong date or booking."}
+      ],
+      "suggested_fix": "Add one line that the booking page validates its own query values (existing, not changed), or list it as out of scope."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C1", "quote": "The slots route of a doctor requires the permission `appointments:read`"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C2", "quote": "The slots route rejects a date that is not a day: `isDay`"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C3", "quote": "The doctor page accepts a ?date= value only through `validDay`"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C5", "quote": "The day schedule shows only the patient's name and the appointment code"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/data-model.md#patients", "quote": "Medical history leaves the database only for the"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C7", "quote": "The Free link encodes the start time: `encodeURIComponent(s.start)`"}]},
+    {"claim_id": "C8", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C8", "quote": "The hook `useAsync` ignores results that arrive after a newer request"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C9", "quote": "The Book appointment button is shown only when `d.status === 'ACTIVE'`"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/data-model.md#data-rules", "quote": "Seed data is invented:"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C12", "quote": "The existing doctor page tests use invented names such as `Test Doctor 001`"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md#claim:C13", "quote": "The web client builds the slots call from the doctor id and the date: `/slots`"}]}
+  ],
+  "questions": [
+    {
+      "id": "Q-1",
+      "text": "For HMS-47 the week calendar reads patient names for any doctor with no sign-in (MVP, every permission granted), with seven requests per view, no rate limit and no read log. Do you accept this until sign-in is added?",
+      "ask_role": "product_owner",
+      "blocking": false,
+      "finding_ref": "F-1"
+    }
+  ]
+}

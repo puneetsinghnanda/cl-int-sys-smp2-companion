@@ -9,17 +9,17 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 1,
     "driver": "skill",
     "session_id": "dac8bba9-24b1-4d0c-9f70-bd9c0a8476a3",
-    "started_at": "2026-12-15T11:53:40Z",
-    "step": "design"
+    "started_at": "2026-12-15T11:56:08Z",
+    "step": "threat"
   },
   "cursor": null,
   "driver": "skill",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-15T11:55:03Z",
+  "heartbeat_at": "2026-12-15T11:57:38Z",
   "owner": "key_01M9CYCGC0YP8B2H9MT8RX70G6",
   "owner_pseudonym": "eng-3878",
   "pack": {
@@ -60,7 +60,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 39,
+  "rev": 44,
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -393,16 +393,55 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.md",
+          "artifact_sha256": "5ece960779ec3d67fecd40f6a28dc4acb35c79df8232c23cffbdb53c819dee81",
+          "band": "Medium",
+          "cause": "first",
+          "decided_at": "2026-12-15T11:57:37Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "design",
+              "sha256": "02190f4d5f47984e6410c2f4edf3e42be1564ffada027752b5067c87c128b2c8",
+              "step": "design"
+            }
+          ],
+          "metrics": {
+            "active_ms": 151000,
+            "models": [
+              "claude-sonnet-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 1976218,
+              "cache_write": 64614,
+              "calls": 15,
+              "input": 32,
+              "output": 18171,
+              "subagent_calls": 9
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "RETRY",
+          "record": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/threat.verification.json",
+          "skill": "threat-model@1.5.0",
+          "skill_started_at": "2026-12-15T11:55:09Z",
+          "started_at": "2026-12-15T11:55:06Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
-        "review": 0,
+        "review": 1,
         "rework": 0,
         "verifier": 0
       },
       "id": "threat",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -461,7 +500,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-47",
-  "updated_at": "2026-12-15T11:55:03Z",
+  "updated_at": "2026-12-15T11:57:38Z",
   "workflow": "brownfield-change@1.4.0",
   "workflow_sha256": "ae385a6dbd3926e6ad22b805768f954537b6d28267adb3bac5a9723ca1cf5f11"
 }
