@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M9T4VNN06AB82SPN9JDWEAGA
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.6.0
 inputs:
   - {path: artifacts/HMS-48/run_01M9T4VNN06AB82SPN9JDWEAGA/impl.md, sha256: eed5d4d832874279a9201e94382f5bc2aab2ec14d9cf42b8e5fa1689bee3a2ba}
@@ -13,8 +13,8 @@ pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
 code:
   - repo: sample-system
     base_sha: 83aa2f8cba938315b398d5b395033a2430a9c929
-    head_sha: 377e5c6913b7c506695bb1f28a695d6787e06796
-    diff_sha256: 7422fc805328a393682342ee02ab5f4c3986e2fb27099c63988dea5b7d8e18c6
+    head_sha: 5831130a31148661dcb2292473584ccb7058566d
+    diff_sha256: 696550f1c6a23d133f808def23d014173fe7dab3099b75c511d7b3ea1156c097
     files:
       - web/src/__tests__/DoctorDetailPage.test.tsx
       - web/src/__tests__/DoctorsPage.test.tsx
@@ -22,6 +22,8 @@ code:
       - web/src/__tests__/PatientsPage.test.tsx
       - web/src/__tests__/SettingsPage.test.tsx
       - web/src/__tests__/styles.test.ts
+resolves:
+  - {id: H3, how: "styles.test.ts now reads styles.css from disk, because Vitest replaced the ?raw CSS import with an empty string and every stylesheet check failed."}
 claims:
   - {id: C1, text: "Web tests use `Vitest with jsdom` and Testing Library.", cites: ["context/test-strategy.md#layers"]}
   - {id: C2, text: "Every test name starts with its requirement ID, as the strategy asks (`starts with its ID`).", cites: ["context/test-strategy.md#requirement-ids"]}
@@ -56,8 +58,12 @@ These tests cover the HMS-48 restyle in the web workspace, using Vitest with jsd
 
 Test results and coverage are not in this artifact. tsl records them in checks.json when it runs the verifier (H3). Coverage stays empty because the project has no coverage script (C3).
 
+Verifier failure resolved:
+- H3: styles.test.ts now reads styles.css from disk, because Vitest replaced the ?raw CSS import with an empty string and every stylesheet check failed. That was a fault in the test, not the code. The other 8 web test files passed in that run.
+
 ## Tests
 `web/src/__tests__/styles.test.ts` (new):
+- REQ-4 edge (AC-4): the stylesheet was actually read (it holds `:root` and more than 1000 characters), so the checks below cannot pass on an empty stub.
 - REQ-1 (AC-1): `:root` holds a system font stack, 4 to 5 font sizes, spacing in multiples of 4 px and an 8 to 10 px radius.
 - REQ-1 edge (AC-1): no border-radius, padding or gap outside `:root` uses a raw rem value; every radius is a token or 50%.
 - REQ-2 (AC-2): the accent stays `#0b6e6e`, the focus ring `#1a73e8` (C13), danger and warning keep their values (C14), and links, the current nav item and the danger button use their tokens.
