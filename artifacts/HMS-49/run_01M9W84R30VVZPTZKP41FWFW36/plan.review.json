@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "5ecf0f9cb1efda7e64c55d6af2efed7aec81185e25f707cd7307c78659cfda59",
-  "attempt": 1,
+  "artifact_sha256": "4985db95495f34cc935f3dd384ade1942903b392bfc0fbe3aef3cc840b76f297",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -205,48 +205,6 @@
   ],
   "findings": [
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "<span className=\"tile-value\">{value}</span>",
-          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L72"
-        },
-        {
-          "quote": "serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, AC-1, AC-2, AC-3, AC-4, AC-5]",
-          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-1"
-        },
-        {
-          "quote": "Counts are written with thousands separators and correct plurals",
-          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L36"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add REQ-16 to CO-1 and a criterion such as: given patients 147700, the Patients tile reads 1,47,700.",
-      "text": "REQ-16 (thousands separators) is not applied to the dashboard tile values, which render the raw number; CO-1 does not serve REQ-16 and AC-1 uses values under 1,000, so an unformatted dashboard passes."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "Every interactive target is at least `24 px` in each direction.",
-          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:REQ-20"
-        },
-        {
-          "quote": "Given the picker's 'Change' button and a slot button, when measured",
-          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-24"
-        },
-        {
-          "quote": "Given the book page, when the user tabs through it",
-          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-23"
-        }
-      ],
-      "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "Add focus ring and target size checks for the dashboard tiles, list table links and sidebar nav, or state the selector-level CSS rule the criteria assert.",
-      "text": "REQ-19 and REQ-20 cover every focusable element and every target, but AC-23 checks only the book page and AC-24 only Change and a slot; fixing only those would pass while tiles, table links and sidebar links stay unchecked."
-    },
-    {
       "category": "consistency",
       "cites": [
         {
@@ -258,16 +216,16 @@
           "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-7"
         }
       ],
-      "id": "F-3",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "State where availability sits (for example under Practice or its own section) and include it in AC-7.",
-      "text": "The doctor form's AvailabilityEditor is not placed in any A-05 section, and AC-7 is silent on it, so implement must guess where it goes."
+      "suggested_fix": "State where availability sits (under Practice or its own section) and include it in AC-7.",
+      "text": "Still open from a1 F-3: the doctor form's AvailabilityEditor is placed in no A-05 section and AC-7 is silent on it, so implement must guess where it goes."
     },
     {
       "category": "traceability",
       "cites": [
         {
-          "quote": "serves: [REQ-15, REQ-16, REQ-17, AC-18, AC-19, AC-20, AC-21]",
+          "quote": "serves: [REQ-15, REQ-16, REQ-17, AC-18, AC-19, AC-20, AC-21, AC-27]",
           "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:CO-8"
         },
         {
@@ -275,9 +233,10 @@
           "ref": "sample-system:web/src/pages/PatientsPage.tsx#L89"
         }
       ],
-      "id": "F-4",
+      "id": "F-2",
       "severity": "minor",
-      "text": "REQ-15 (empty list message) and AC-18 are served by CO-8, the count formatting helper, which does not render empty messages; the list pages own them."
+      "suggested_fix": "Serve REQ-15 and AC-18 from the list pages (or CO-7, which also owns the 'no skeleton row remains' part).",
+      "text": "Still open from a1 F-4: REQ-15 (empty list message) and AC-18 are served only by CO-8, the count formatting helper, which does not render empty messages; the list pages own them."
     },
     {
       "category": "traceability",
@@ -291,9 +250,10 @@
           "ref": "sample-system:web/src/pages/PatientFormPage.tsx#L82"
         }
       ],
-      "id": "F-5",
+      "id": "F-3",
       "severity": "minor",
-      "text": "AC-10 is about the patient form but cites the book form line; the patient form's own setFields(err.fields) is at PatientFormPage.tsx#L82."
+      "suggested_fix": "Cite sample-system:web/src/pages/PatientFormPage.tsx#L82 in AC-10.",
+      "text": "Still open from a1 F-5: AC-10 is about the patient form but cites the book form line; the patient form's own setFields(err.fields) is at PatientFormPage.tsx#L82."
     },
     {
       "category": "style",
@@ -303,23 +263,36 @@
           "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#item:AC-25"
         }
       ],
-      "id": "F-6",
+      "id": "F-4",
       "severity": "minor",
       "suggested_fix": "Write: none of the routes in App.tsx, files under api/ or db/, or web/src/api/client.ts changed.",
-      "text": "AC-25 reads as if web/src/api/client.ts must change: 'no route ..., no file under api/ or db/, and web/src/api/client.ts changed'."
+      "text": "Still open from a1 F-6: the front-matter AC-25 still reads as if web/src/api/client.ts must change; only the body text was reworded."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "- CO-9 Routes, API client and manifests — existing — serves REQ-21, REQ-22 and AC-25, AC-26.",
+          "ref": "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/plan.md#components"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Move CO-9 above the resolved-findings note.",
+      "text": "The 'Resolved review findings' note is inserted between CO-8 and CO-9, splitting the components list so CO-9 appears under the resolved-findings heading."
     }
   ],
-  "package_sha256": "20d19ad844baa6fd7903f06742136fbf3c30cbc327830e89c046799ed5e0adbe",
+  "package_sha256": "7844df16fdeaa3eb03375bf2c05032c5a0561c96bb1c940bbb0b1763a3f585df",
   "questions": [
     {
       "ask_role": "engineer",
       "blocking": false,
-      "finding_ref": "F-3",
+      "finding_ref": "F-1",
       "id": "Q-1",
       "text": "A-05 sets the doctor form sections Profile, Contact and Practice but does not place the availability editor. Should it go under Practice, or in its own Availability section?"
     }
   ],
-  "recorded_at": "2026-12-15T07:21:51Z",
+  "recorded_at": "2026-12-15T07:26:33Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -330,47 +303,47 @@
   "rubric_items": [
     {
       "id": "CP-R1",
-      "reason": "Every ticket ask (groups, one row, muted zero, forms, summary, pickers, slots, skeletons, counts, a11y, no-change constraints) maps to a REQ; the canvas is out of scope with a reason.",
+      "reason": "Every ticket ask maps to a REQ; the design canvas and existing empty messages are out of scope with reasons.",
       "score": 5
     },
     {
       "id": "CP-R2",
-      "reason": "Mostly atomic; REQ-7 and REQ-12 bundle several forms or states but each part is checkable.",
+      "reason": "Mostly atomic; REQ-7 and REQ-12 bundle several forms or states, though each part is checkable.",
       "score": 4
     },
     {
       "id": "CP-R3",
-      "reason": "Every choice is cited to the ticket or an IDE answer A-01..A-07; the A-01 mismatch is recorded; pack drift is disclosed with implement must confirm.",
+      "reason": "Every choice cites the ticket or an IDE answer A-01..A-07; the A-01 mismatch is recorded; pack drift disclosed with implement must confirm.",
       "score": 5
     },
     {
       "id": "CP-R4",
-      "reason": "The Today heading vs Period selector clash was raised as Q-01 and answered; no baseline clash left silent.",
+      "reason": "The Today heading vs Period selector clash was asked as Q-01 and answered; no silent baseline clash found.",
       "score": 5
     },
     {
       "id": "CP-R5",
-      "reason": "Seven questions drafted with real options and defaults, routed to the engineer, all answered.",
+      "reason": "Seven questions with real options and defaults, routed to the engineer, all answered.",
       "score": 5
     },
     {
       "id": "CP-R6",
-      "reason": "Chain is mostly full, but REQ-16 is not linked to the dashboard component that renders counts, and REQ-15 is served by a format helper that does not render the message.",
+      "reason": "F-1 fixed: CO-1 now serves REQ-16 and AC-27. REQ-15 and AC-18 are still served only by the count helper CO-8, which does not render empty messages.",
       "score": 4
     },
     {
       "id": "CP-R7",
-      "reason": "Good discriminating criteria (en-IN lakh, 7d link), but dashboard counts, every-screen focus ring and 24 px target checks are narrower than their REQs and would pass partial fixes.",
-      "score": 3
+      "reason": "F-1 and F-2 fixed: AC-27 uses 1,477 and lakh values on tiles; AC-23 and AC-24 now name every screen and control type. Criteria discriminate.",
+      "score": 5
     },
     {
       "id": "CP-R8",
-      "reason": "All components sit on existing web module files; one new ErrorSummary component reuses the existing fields map.",
+      "reason": "All components sit on existing web module files; the one new ErrorSummary reuses the forms' fields map.",
       "score": 5
     },
     {
       "id": "CP-R9",
-      "reason": "No endpoints change; the new count helper and ErrorSummary props are described but without signatures.",
+      "reason": "No endpoints change; the new count helper and ErrorSummary props are described but not given signatures.",
       "score": 4
     },
     {
@@ -380,11 +353,11 @@
     },
     {
       "id": "CP-R11",
-      "reason": "Clear; AC-25 wording is ambiguous.",
+      "reason": "Clear, but AC-25 front-matter wording still reads as if client.ts must change, and the resolved-findings note splits the components list.",
       "score": 4
     }
   ],
-  "rubric_score": 4.4,
+  "rubric_score": 4.7,
   "run_id": "run_01M9W84R30VVZPTZKP41FWFW36",
   "schema": "review.v1",
   "status": "ok",

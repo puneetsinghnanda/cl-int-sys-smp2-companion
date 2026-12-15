@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9W84R30VVZPTZKP41FWFW36
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.0.0
 inputs:
   - {path: artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md, sha256: 77bd47bc276fe5c373a69a35b793eaeff8fd2ce118c1d9f21d1c20f8b6db8015}
@@ -12,6 +12,9 @@ inputs:
   - {path: context/generated/module-map.json, sha256: 4158c8fcd239c22cb8f1029dd11f61d8839867ff8088bd9ab76197e2db96db4b}
   - {path: context/generated/api-inventory.json, sha256: ba024ab1b4b4151d26ce1afa77bd2dab1cec645ea737ce37f98e0e8674f795e9}
 pack_sha: {sample-system: 7681f87749883d71abb4011d118366ca1242e1cc}
+resolves:
+  - {id: F-1, how: "Dashboard tile values now use the en-IN count format, checked by AC-27 with values of 1,477 and above."}
+  - {id: F-2, how: "AC-23 and AC-24 now cover every screen and name tiles, table links, sidebar links and pagination."}
 claims:
   - {id: C1, text: "The dashboard Period selector offers `Last 7 days` besides Today and Last 30 days.", cites: ["sample-system:web/src/pages/DashboardPage.tsx#L12"]}
   - {id: C2, text: "Dashboard tiles are labelled today as `Total patients` and similar long labels.", cites: ["sample-system:web/src/pages/DashboardPage.tsx#L41"]}
@@ -97,19 +100,20 @@ acceptance_criteria:
   - {id: AC-20, reqs: [REQ-16], text: "Given a patient list total of 147700, when the list renders, then the count reads '1,47,700 patients' (en-IN lakh grouping), not '147,700 patients'.", cites: ["runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-03"]}
   - {id: AC-21, reqs: [REQ-17], text: "Given a doctor with one appointment outside the current availability, when the doctor page renders, then the notice reads '1 appointment falls outside the current availability', with no '(s)'.", cites: ["sample-system:web/src/pages/DoctorDetailPage.tsx#L135"]}
   - {id: AC-22, reqs: [REQ-18], text: "Given every screen, including a past slot and muted text, when checked with a contrast checker, then every text and background pair meets WCAG 2.2 AA.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L38"]}
-  - {id: AC-23, reqs: [REQ-19], text: "Given the book page, when the user tabs through it, then every focused control (picker input and options, Change, slots, summary links, buttons) shows a visible focus ring.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L38"]}
-  - {id: AC-24, reqs: [REQ-20], text: "Given the picker's 'Change' button and a slot button, when measured, then each target is at least 24 px wide and 24 px tall.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L38-L39"]}
+  - {id: AC-23, reqs: [REQ-19], text: "Given every screen (dashboard, the appointments, doctors and patients lists, the detail pages, the three forms and settings), when the user tabs through it, then every focused control, including sidebar links, dashboard tiles, table links, pagination, picker input and options, Change, slots, summary links and buttons, shows a visible focus ring.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L38"]}
+  - {id: AC-24, reqs: [REQ-20], text: "Given every screen, when each interactive target is measured, including sidebar links, dashboard tiles, table links, pagination, picker options, the picker's 'Change' button, slots, summary links and buttons, then each target is at least 24 px wide and 24 px tall.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L38-L39"]}
   - {id: AC-25, reqs: [REQ-21], text: "Given the change's diff, when compared with the base, then no route in web/src/App.tsx, no file under api/ or db/, and web/src/api/client.ts changed.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L39", "context/architecture.md#components"]}
   - {id: AC-26, reqs: [REQ-22], text: "Given the change's diff, when compared with the base, then web/package.json and package-lock.json are byte-identical and no font, icon pack or UI kit import is added.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L39-L40"]}
+  - {id: AC-27, reqs: [REQ-16], text: "Given dashboard data with upcoming 1477 and patients 147700, when the dashboard renders, then the Upcoming tile reads '1,477' and the Patients tile reads '1,47,700' (en-IN lakh grouping), not the raw '1477' or '147700'.", cites: ["artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L36-L37", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-03", "sample-system:web/src/pages/DashboardPage.tsx#L72"]}
 components:
-  - {id: CO-1, name: "Dashboard groups and tiles (web/src/pages/DashboardPage.tsx)", module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, AC-1, AC-2, AC-3, AC-4, AC-5], trade_off: "Heading follows the period rather than a fixed 'Today' so the label never contradicts the selector; tile names lose context outside their group.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DashboardPage.tsx:DashboardPage", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-01", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-02"]}
+  - {id: CO-1, name: "Dashboard groups and tiles (web/src/pages/DashboardPage.tsx)", module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-16, AC-1, AC-2, AC-3, AC-4, AC-5, AC-27], trade_off: "Heading follows the period rather than a fixed 'Today' so the label never contradicts the selector; tile names lose context outside their group; tile values go through the shared count formatter.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/DashboardPage.tsx:DashboardPage", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-01", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-02", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-03"]}
   - {id: CO-2, name: "Styles (web/src/styles.css): tile row, muted zero, picker, slot states, skeleton, contrast, target size", module: "module:sample-system:web", change: changed, serves: [REQ-4, REQ-5, REQ-10, REQ-12, REQ-13, REQ-14, REQ-18, REQ-19, REQ-20, AC-4, AC-5, AC-12, AC-15, AC-16, AC-17, AC-22, AC-23, AC-24], trade_off: "Reuses the HMS-48 tokens instead of new ones, so fixing --faint contrast changes every faded text at once.", cites: ["context/generated/module-map.json#module:sample-system:web", "artifacts/HMS-49/run_01M9W84R30VVZPTZKP41FWFW36/ticket.md#L16-L19"]}
   - {id: CO-3, name: "ErrorSummary (new, web/src/components/ErrorSummary.tsx) and Field error ids", module: "module:sample-system:web", change: new, serves: [REQ-8, REQ-9, AC-9, AC-10, AC-11], trade_off: "One shared summary component fed by the same fields map the forms already keep; banner kept only for non-field errors to avoid showing an error twice.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/components/Field.tsx:Field", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-07"]}
   - {id: CO-4, name: "Form pages: BookAppointmentPage, PatientFormPage, DoctorFormPage sections and summary", module: "module:sample-system:web", change: changed, serves: [REQ-6, REQ-7, REQ-8, REQ-9, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11], trade_off: "Sections use fieldset and legend so groups are announced; slightly more markup than plain h2 headings.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/BookAppointmentPage.tsx:BookAppointmentPage", "context/generated/module-map.json#sym:sample-system:web/src/pages/PatientFormPage.tsx:PatientFormPage", "context/generated/module-map.json#sym:sample-system:web/src/pages/DoctorFormPage.tsx:DoctorFormPage", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-05"]}
   - {id: CO-5, name: "Picker restyle (web/src/components/Picker.tsx)", module: "module:sample-system:web", change: changed, serves: [REQ-10, REQ-11, REQ-20, AC-12, AC-13, AC-14], trade_off: "Markup and class changes only; state and handlers untouched so behaviour cannot drift.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/components/Picker.tsx:Picker"]}
   - {id: CO-6, name: "SlotPicker state markers (web/src/components/SlotPicker.tsx)", module: "module:sample-system:web", change: changed, serves: [REQ-12, AC-15], trade_off: "Visible words make slots wider; matches the doctor page's existing 'Past' text.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/components/SlotPicker.tsx:SlotPicker", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-04"]}
   - {id: CO-7, name: "Loading skeletons (web/src/components/Loading.tsx) used by list, detail and form pages", module: "module:sample-system:web", change: changed, serves: [REQ-13, REQ-14, AC-16, AC-17], trade_off: "One component with a rows or block variant; keeps a screen-reader-only 'Loading…' so existing tests and assistive tech still work.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/components/Loading.tsx:Loading", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-06"]}
-  - {id: CO-8, name: "Count formatting helper (web/src/lib/format.ts)", module: "module:sample-system:web", change: changed, serves: [REQ-15, REQ-16, REQ-17, AC-18, AC-19, AC-20, AC-21], trade_off: "A small singular/plural helper with en-IN grouping instead of Intl.PluralRules wiring per page; English only, which is all the app uses.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:rupees", "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentsPage.tsx:AppointmentsPage", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-03"]}
+  - {id: CO-8, name: "Count formatting helper (web/src/lib/format.ts)", module: "module:sample-system:web", change: changed, serves: [REQ-15, REQ-16, REQ-17, AC-18, AC-19, AC-20, AC-21, AC-27], trade_off: "A small singular/plural helper with en-IN grouping instead of Intl.PluralRules wiring per page; English only, which is all the app uses.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:rupees", "context/generated/module-map.json#sym:sample-system:web/src/pages/AppointmentsPage.tsx:AppointmentsPage", "runs/run_01M9W84R30VVZPTZKP41FWFW36/ide-answers.md#a-03"]}
   - {id: CO-9, name: "Routes, API client and package manifests (unchanged guard)", module: "module:sample-system:web", change: existing, serves: [REQ-21, REQ-22, AC-25, AC-26], trade_off: "Nothing changes here; listed so the constraint has an owner the checks can point at.", cites: ["context/architecture.md#components", "context/generated/module-map.json#module:sample-system:web"]}
 endpoints: []
 answers:
@@ -128,7 +132,7 @@ answers:
     kind: question
     about: Q-03
     answer: "Indian en-IN (default)"
-    decides: [REQ-16, AC-20, CO-8]
+    decides: [REQ-16, AC-20, AC-27, CO-1, CO-8]
   - id: A-04
     kind: question
     about: Q-04
@@ -201,7 +205,7 @@ None are open.
 Answered in the IDE (by eng-3c51):
 - A-01 (Q-01, dashboard second-group heading): "Follow the period (default)". Decides REQ-2, AC-2, AC-3 and CO-1. Mismatch: the ticket names the group "Today"; its heading now follows the selected Period.
 - A-02 (Q-02, tile labels): short labels, except that "Appointments today" keeps its full label; the tests are updated to match. Decides REQ-3, AC-1, AC-2 and CO-1.
-- A-03 (Q-03, number grouping): "Indian en-IN (default)". Decides REQ-16, AC-20 and CO-8.
+- A-03 (Q-03, number grouping): "Indian en-IN (default)". Decides REQ-16, AC-20, AC-27, CO-1 and CO-8.
 - A-04 (Q-04, slot state markers): "Text + shape (default)". Decides REQ-12, AC-15 and CO-6.
 - A-05 (Q-05, form sections): the proposed set, with fields listed for each section. Decides REQ-7, AC-6, AC-7, AC-8 and CO-4.
 - A-06 (Q-06, loading on detail and form pages): a skeleton block from one shared Loading component, which keeps a screen-reader-only polite "Loading…". Decides REQ-14, AC-17 and CO-7.
@@ -241,10 +245,11 @@ Glossary follow-ups, for the context owner:
 - AC-20 (REQ-16): Given a patient total of 147700, when the list renders, then it reads "1,47,700 patients" (en-IN), not "147,700 patients".
 - AC-21 (REQ-17): Given a doctor with one appointment outside their availability, when the doctor page renders, then the notice reads "1 appointment falls outside the current availability".
 - AC-22 (REQ-18): Given every screen, including past slots and muted text, when contrast is checked, then every pair meets WCAG 2.2 AA.
-- AC-23 (REQ-19): Given the book page, when the user tabs through it, then every focused control shows a visible focus ring.
-- AC-24 (REQ-20): Given the picker's "Change" button and a slot button, when they are measured, then each is at least 24 px by 24 px.
+- AC-23 (REQ-19): Given every screen, when the user tabs through it, then every focused control shows a visible focus ring, including sidebar links, tiles, table links, pagination, picker parts, slots, summary links and buttons.
+- AC-24 (REQ-20): Given every screen, when each interactive target is measured (sidebar links, tiles, table links, pagination, picker options, "Change", slots, summary links, buttons), then each is at least 24 px by 24 px.
 - AC-25 (REQ-21): Given the diff, when it is compared with the base, then App.tsx routes, api/, db/ and web/src/api/client.ts are unchanged.
 - AC-26 (REQ-22): Given the diff, when it is compared with the base, then web/package.json and package-lock.json are byte-identical and no font, icon or UI-kit import is added.
+- AC-27 (REQ-16): Given dashboard data with upcoming 1477 and patients 147700, when the dashboard renders, then the tiles read "1,477" and "1,47,700" (en-IN), not the raw numbers.
 
 ## Overview
 The work is all in the web module. The pages keep their state and handlers and change only their markup, classes and text. The dashboard renders two labelled groups in a seven-column row; the second group's heading follows the Period selector (A-01), so the selector and its links behave as before. A new ErrorSummary component reads the fields map the forms already keep, so client-side and API field errors show the same way (A-07). The picker and SlotPicker change their markup and add state text, and their logic is left alone. Loading gets row and block skeleton variants that keep a screen-reader-only live "Loading…" (A-06). A count helper in format.ts handles en-IN grouping and plurals (A-03). The styles reuse the HMS-48 tokens and fix the --faint contrast and the button.link target size.
@@ -256,14 +261,18 @@ Trade-offs:
 - The plural helper covers English only, which is all the app uses.
 
 ## Components
-- CO-1 Dashboard groups and tiles — changed — serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5 and AC-1 to AC-5.
+- CO-1 Dashboard groups and tiles — changed — serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-16 and AC-1 to AC-5, AC-27.
 - CO-2 Styles — changed — serves REQ-4, REQ-5, REQ-10, REQ-12, REQ-13, REQ-14, REQ-18, REQ-19, REQ-20 and AC-4, AC-5, AC-12, AC-15, AC-16, AC-17, AC-22, AC-23, AC-24.
 - CO-3 ErrorSummary and Field error ids — new (web/src/components/ErrorSummary.tsx) — serves REQ-8, REQ-9 and AC-9, AC-10, AC-11.
 - CO-4 Form pages (sections and summary) — changed — serves REQ-6, REQ-7, REQ-8, REQ-9 and AC-6 to AC-11.
 - CO-5 Picker restyle — changed — serves REQ-10, REQ-11, REQ-20 and AC-12, AC-13, AC-14.
 - CO-6 SlotPicker state markers — changed — serves REQ-12 and AC-15.
 - CO-7 Loading skeletons — changed — serves REQ-13, REQ-14 and AC-16, AC-17.
-- CO-8 Count formatting helper and its callers — changed — serves REQ-15, REQ-16, REQ-17 and AC-18 to AC-21.
+- CO-8 Count formatting helper and its callers — changed — serves REQ-15, REQ-16, REQ-17 and AC-18 to AC-21, AC-27.
+
+Resolved review findings:
+- F-1: Dashboard tile values now use the en-IN count format, checked by AC-27 with values of 1,477 and above.
+- F-2: AC-23 and AC-24 now cover every screen and name tiles, table links, sidebar links and pagination.
 - CO-9 Routes, API client and manifests — existing — serves REQ-21, REQ-22 and AC-25, AC-26.
 
 Endpoints:
