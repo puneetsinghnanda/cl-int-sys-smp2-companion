@@ -35,3 +35,14 @@ entries as the user's own answers.
 - question: REQ-15: I assumed the Week calendar section sits on the doctor page after the Next 7 days table and before Upcoming appointments, because it is the nearest related view (per sample-system:web/src/pages/DoctorDetailPage.tsx#L100-L132). Is that right?
 - options: Yes, confirm | Right after Day schedule | Above Weekly availability
 - answer: Yes, confirm
+
+## A-04
+- step: req
+- attempt: 2
+- asked_at: 2026-12-15T11:38:05Z
+- answered_at: 2026-12-15T11:41:07Z
+- answered_by: eng-3878
+- tool_use_id: toolu_016qrXnu2XCR4bPjTwxrcgtC
+- question: REQ-18: The ticket asks for one row per slot time but not which times. I assumed the rows are every distinct slot start time that the doctor has on any day of the shown week, in time order, and a day that has no slot at that time shows the empty unavailable cell. Is that right? (slots start at the start of each availability block and step by the slot length, per sample-system:api/src/lib/slots.ts#L10-L18)
+- options: Yes, confirm | Whole day grid | Only the busiest day
+- answer: Yes, confirm

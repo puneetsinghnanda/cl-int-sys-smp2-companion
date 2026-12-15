@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M9WQMJ9R59455TG3J6NDMYYP",
   "step": "req",
-  "attempt": 1,
-  "artifact_sha256": "19da7007c80bad0af771131761794f5954fd16916420cc27b997099e084d9ec8",
-  "package_sha256": "e2c98d1bb8efecdd3e2db6a932e00f926c52ba79b34b47e67c92f510fe4db38a",
+  "attempt": 2,
+  "artifact_sha256": "912c5c35a8e07ffdf690cae25256fa22da706bfa610dd430d668f667e4f16749",
+  "package_sha256": "6c625e4d06d85017e199cac0b1e6b6286f1419a4dddbf81e5f1a8ca30621de6c",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,73 +12,44 @@
     "version": "0.1.8",
     "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d"
   },
-  "rubric_score": 3.8,
+  "rubric_score": 4.6,
   "rubric_items": [
-    {"id": "RR-R1", "score": 4, "reason": "All nine acceptance criteria map to REQs, but how rows are built across blocks (part of AC1 and AC3) is parked under Out of scope instead of being a requirement or an unknown."},
-    {"id": "RR-R2", "score": 3, "reason": "Most REQs are checkable; REQ-14 joins two conditions (no new data store, endpoint reuses slot logic), and REQ-1, REQ-3 and REQ-8 each carry several conditions."},
-    {"id": "RR-R3", "score": 4, "reason": "Every REQ cites the ticket, product code or an IDE answer, and the code cites I checked are correct. REQ-7 and REQ-2 attribute details to A-02 that the answer does not state."},
-    {"id": "RR-R4", "score": 4, "reason": "The Past versus Booked clash inside the ticket was asked as Q-01, answered, and recorded in the answer's mismatch. No ticket-versus-baseline contradiction was resolved silently."},
-    {"id": "RR-R5", "score": 4, "reason": "Three precise questions with real options. All were marked blocking. A-03 is a confirmation of an assumption, which is fair, but it could have been non-blocking."},
-    {"id": "RR-R6", "score": 4, "reason": "Plain wording. Slot, Inactive and Front-desk staff are used consistently with the glossary."}
+    {"id": "RR-R1", "score": 5, "reason": "All nine ticket criteria map to REQs. The row-building gap from attempt 1 is now REQ-18, confirmed in A-04. Out of scope keeps only look and feel, with a reason."},
+    {"id": "RR-R2", "score": 4, "reason": "REQ-14 is split into REQ-14, REQ-16 and REQ-17, each checkable. REQ-1 and REQ-3 still carry several conditions, but each is testable."},
+    {"id": "RR-R3", "score": 4, "reason": "Every REQ cites the ticket, product code, context or an IDE answer. REQ-7 attributes 'This week sets it to today' to A-02, which does not say it, and no mismatch is recorded."},
+    {"id": "RR-R4", "score": 5, "reason": "The only clash (Past vs Booked for a passed slot holding an appointment) was asked, answered in A-01, and recorded in the mismatch with the ticket cite. No ticket-baseline contradiction was resolved silently."},
+    {"id": "RR-R5", "score": 5, "reason": "No questions left open. The four answered ones were precise, had real options and were routed to the right person. A-04 closes the attempt-1 question about rows."},
+    {"id": "RR-R6", "score": 5, "reason": "Plain wording. Slot, Inactive and Front-desk staff match the glossary."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "How rows are built when availability blocks start at different times is put under Out of scope as 'left to design'. The ticket asks for one row per slot time and for unavailable cells (AC1, AC3), so this is an open requirement, not an exclusion.",
-      "cites": [
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#out-of-scope", "quote": "how rows are built when blocks start at different times are left to design"},
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/ticket.md#L17", "quote": "one row per slot time"}
-      ],
-      "suggested_fix": "List it under Unknown (or Assumed with a stated basis) with a question, and keep only the colours and cell size under Out of scope."
-    },
-    {
-      "id": "F-2",
-      "severity": "major",
-      "category": "correctness",
-      "text": "REQ-14 is compound. It states two conditions: no new data store, and any new endpoint reuses the slot logic. A tester cannot give one pass or fail for it.",
-      "cites": [
-        {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-14", "quote": "The calendar needs no new data store; any new API endpoint reuses the slot logic"}
-      ],
-      "claim_ref": "C11",
-      "suggested_fix": "Split REQ-14 into a no-new-data-store constraint and an endpoint-reuses-slot-logic constraint."
-    },
-    {
-      "id": "F-3",
       "severity": "minor",
       "category": "traceability",
-      "text": "REQ-7 cites A-02 for 'This week sets it to today'. A-02 only chose 'Selected date moves with the week'. It does not say what This week sets, or that a ?date= link opens a week other than the current one (ticket says it opens on the current week).",
+      "text": "REQ-7 and the Known section credit A-02 with 'This week sets it to today'. A-02 only chose 'Selected date moves with the week'. A-02 has no mismatch entry, though a ?date= link opening a non-current week differs from the ticket's 'opens on the current week'.",
       "cites": [
         {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/req.md#item:REQ-7", "quote": "This week sets it to today"},
         {"ref": "runs/run_01M9WQMJ9R59455TG3J6NDMYYP/ide-answers.md#a-02", "quote": "Selected date moves with the week (proposed default)"},
         {"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/ticket.md#L17", "quote": "It opens on the current week."}
       ],
-      "suggested_fix": "Mark the This week to today rule and the ?date= opening week as assumed with a basis, or add them to A-02's mismatch."
+      "suggested_fix": "Add a mismatch to A-02 noting that a ?date= link opens that date's week, and say that 'This week sets it to today' is derived from the ticket's 'This week' control, not stated by the answer."
     }
   ],
   "claims_checked": [
     {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata"}]},
     {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01M9WQMJ9R59455TG3J6NDMYYP/ticket.md#L17", "quote": "7 day columns (Monday to Sunday, hospital time zone)"}]},
-    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L161", "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'"}]},
-    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L175", "quote": "/appointments/new?doctorId=${d.id}&date=${date}&start="}]},
-    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L171", "quote": "/appointments/${s.appointment.id}"}]},
-    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L30", "quote": "searchParams.get('date')"}]},
-    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L31", "quote": "urlDate ?? todayIn(timeZone)"}]},
-    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L115", "quote": "/doctors/${d.id}?date=${n.date}"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/doctorService.ts#L75", "quote": "doctor.status === 'INACTIVE'"}]},
-    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L102", "quote": "<h2>Next 7 days</h2>"}, {"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L132", "quote": "<h2>Upcoming appointments</h2>"}]},
-    {"claim_id": "C11", "verdict": "not-checked", "cites": []},
-    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "New requirements get new IDs and tests"}]},
-    {"claim_id": "C13", "verdict": "not-checked", "cites": []}
+    {"claim_id": "C3", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C4", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C5", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C6", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C7", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C8", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C9", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C10", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id/slots", "quote": "\"path\": \"api/src/routes/doctors.ts\""}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#requirement-ids", "quote": "New requirements get new IDs and tests."}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#ui:/appointments/:id", "quote": "\"id\": \"ui:/appointments/:id\""}]},
+    {"claim_id": "C14", "verdict": "not-checked", "cites": []}
   ],
-  "questions": [
-    {
-      "id": "Q-1",
-      "text": "When a doctor's availability blocks on different weekdays start at different times, should the Week calendar show one row per distinct slot time across the week, with empty unavailable cells where a day has no such slot?",
-      "ask_role": "product_owner",
-      "blocking": false,
-      "finding_ref": "F-1"
-    }
-  ]
+  "questions": []
 }
