@@ -1,0 +1,149 @@
+{
+  "artifact_sha256": "f8059b3f16fb91a9fa0b425e4ddae24d88a75f012dac00c9dca9df22edc27999",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "<Link className=\"cell-link\" to={`/patients/${p.id}`}>{p.fullName}</Link>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L103"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<span className=\"sr-only\">New patient</span>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L107"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (Number.isNaN(at.getTime())) return false;",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L34"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return todayIn('Asia/Kolkata', at);",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L27"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The web app talks to the API only through `web/src/api/client.ts`.",
+          "ref": "context/architecture.md#components"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "web/src/styles.css: CO-2, the `.badge-new` rule (REQ-7).",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#changes"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "change: existing",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:EP-1"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"report_sha256\": \"82eafa06bf5be794c5fe2e3177c89173acbf6a86f13e8914e0042a5137279d5f\",",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L121-L124"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"report_sha256\": \"44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131\",",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L128-L131"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [],
+  "package_sha256": "37fa5230b7d53d3be321794e93e000d0ceb6f63152e5a7c259067137e7974f27",
+  "questions": [],
+  "recorded_at": "2026-12-16T08:34:14Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "Web-only display change: name stays React-escaped, tag text is constant, bad date and bad zone are guarded, no route, request, log or dependency added. I found no weakness the review missed.",
+      "score": 5
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Each code claim points at the exact head line (L103 name Link, L107 sr-only text, L34 isNaN guard, L27 zone fallback); scan claims point at the sast and secrets entries in impl.checks.json.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "No findings are raised and none are warranted, so no severity is wrong. Overall risk is rated low, which fits the change.",
+      "score": 5
+    },
+    {
+      "id": "SC-R4",
+      "reason": "No weakness needs a fix. The review states the checks it made (encoding, input handling, attack surface, dependencies), so the no-findings result can be followed.",
+      "score": 5
+    },
+    {
+      "id": "SC-R5",
+      "reason": "The review reports no false positives. Every stated fact checked out against the head code, the context pack and the verifier output.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 5,
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}

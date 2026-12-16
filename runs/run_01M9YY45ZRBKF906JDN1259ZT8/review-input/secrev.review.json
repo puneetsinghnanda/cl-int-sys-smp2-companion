@@ -1,0 +1,37 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "step": "secrev",
+  "attempt": 1,
+  "artifact_sha256": "f8059b3f16fb91a9fa0b425e4ddae24d88a75f012dac00c9dca9df22edc27999",
+  "package_sha256": "37fa5230b7d53d3be321794e93e000d0ceb6f63152e5a7c259067137e7974f27",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321"
+  },
+  "rubric_score": 5,
+  "rubric_items": [
+    {"id": "SC-R1", "score": 5, "reason": "Web-only display change: name stays React-escaped, tag text is constant, bad date and bad zone are guarded, no route, request, log or dependency added. I found no weakness the review missed."},
+    {"id": "SC-R2", "score": 5, "reason": "Each code claim points at the exact head line (L103 name Link, L107 sr-only text, L34 isNaN guard, L27 zone fallback); scan claims point at the sast and secrets entries in impl.checks.json."},
+    {"id": "SC-R3", "score": 5, "reason": "No findings are raised and none are warranted, so no severity is wrong. Overall risk is rated low, which fits the change."},
+    {"id": "SC-R4", "score": 5, "reason": "No weakness needs a fix. The review states the checks it made (encoding, input handling, attack surface, dependencies), so the no-findings result can be followed."},
+    {"id": "SC-R5", "score": 5, "reason": "The review reports no false positives. Every stated fact checked out against the head code, the context pack and the verifier output."}
+  ],
+  "findings": [],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L103", "quote": "<Link className=\"cell-link\" to={`/patients/${p.id}`}>{p.fullName}</Link>"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L107", "quote": "<span className=\"sr-only\">New patient</span>"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L34", "quote": "if (Number.isNaN(at.getTime())) return false;"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L27", "quote": "return todayIn('Asia/Kolkata', at);"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#logging-and-data", "quote": "Logs carry method, route and error message only, never request bodies, contact details or medical"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#changes", "quote": "web/src/styles.css: CO-2, the `.badge-new` rule (REQ-7)."}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:EP-1", "quote": "change: existing"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L121-L124", "quote": "\"report_sha256\": \"82eafa06bf5be794c5fe2e3177c89173acbf6a86f13e8914e0042a5137279d5f\","}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L128-L131", "quote": "\"report_sha256\": \"44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131\","}]}
+  ],
+  "questions": []
+}
