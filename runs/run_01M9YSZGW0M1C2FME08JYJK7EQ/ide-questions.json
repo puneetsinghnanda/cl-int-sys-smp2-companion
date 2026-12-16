@@ -1,0 +1,55 @@
+{
+  "asks": [
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-16T06:52:59Z",
+      "answers": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "ask_id": "ASK-01",
+      "asked_at": "2026-12-16T06:52:55Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Ticket AC2 rule (proposed default)",
+            "Wait for UX-1 tile",
+            "Also add +N to tile"
+          ],
+          "text": "Q-01: The ticket (lines 17-18, 26) says the \"New\" window matches a redesigned Dashboard tile \"Active patients\" showing \"+N registered in the last 7 days\" (insights.newPatients7d). At the pinned code there is no such tile: DashboardPage.tsx line 41 shows \"Total patients\", and the API's Dashboard type has no insights field. Which window should the tag use?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "Filled blue (proposed default)",
+            "Outlined blue",
+            "Filled accent teal"
+          ],
+          "text": "Q-02: The tag has to use the existing `badge` style in a colour that differs from every status badge (styles.css lines 76-81). Which colour should the new `badge-new` class use?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-03",
+          "options": [
+            "Show the tag (proposed default)",
+            "No tag"
+          ],
+          "text": "Q-03: registeredAt comes from the server's clock (patientRepo.ts line 96), but 'today' comes from the browser's clock in the hospital zone (todayIn, format.ts line 32). If the browser clock runs behind near midnight, a patient registered just now can get a registration date one day after the browser's 'today'. Should that patient show the tag?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "plan",
+      "tool_use_id": "toolu_011qYQVKTLTND2rMWi2adiYo"
+    }
+  ],
+  "run_id": "run_01M9YSZGW0M1C2FME08JYJK7EQ",
+  "schema": "ide-questions.v1"
+}

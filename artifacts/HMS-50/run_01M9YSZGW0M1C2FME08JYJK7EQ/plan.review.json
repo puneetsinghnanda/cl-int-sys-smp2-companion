@@ -1,0 +1,113 @@
+{
+  "artifact_sha256": "ef0ffeb7576fc4a688e77260c8fc2c12a89360f4294e6fca79f39c0517b704a3",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "DashboardPage.tsx line 41 shows \"Total patients\"",
+          "ref": "runs/run_01M9YSZGW0M1C2FME08JYJK7EQ/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`registeredAt` (a UTC ISO instant) for every patient",
+          "ref": "artifacts/HMS-50/run_01M9YSZGW0M1C2FME08JYJK7EQ/ticket.md#L19-L20"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Given the existing HMS-2 and LIVE-1 tests in web/src/__tests__/PatientsPage.test.tsx",
+          "ref": "artifacts/HMS-50/run_01M9YSZGW0M1C2FME08JYJK7EQ/plan.md#L300"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Cite the line of each test's describe block, or say 'all existing tests in the file'.",
+      "text": "AC-20 names the existing tests 'HMS-2 and LIVE-1', but its only cite is the renderWith symbol, which does not show those test names."
+    }
+  ],
+  "package_sha256": "2e6830077111c234895d24c93c95a90596a627e2a92f7351bcfa3f30d7e74471",
+  "questions": [],
+  "recorded_at": "2026-12-16T06:55:31Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "6336be21ba0b418797328c79c7ffcebbd55e91e6cff5b324ff5578314e2b5fb3",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "Every ticket AC line 23-38 maps to a REQ; the dashboard +N line is out of scope, which A-01 decided.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Each REQ states one checkable behaviour; the unchanged aspects are split into REQ-11 to REQ-16.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Every choice is backed by a ticket line, a code cite or an IDE answer (A-01 to A-03), and A-03 records its mismatch.",
+      "score": 5
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The missing dashboard tile and the clock skew were both raised as questions citing both sides, and both were answered.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Three questions were drafted together, each with real options; the answers are recorded.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has an AC, and every AC and REQ is served by CO-1 to CO-4.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "The time-zone ACs discriminate (AC-3, AC-4, AC-21). AC-20 names test suites that are not cited.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Built on the existing todayIn, useSettings, .badge and .sr-only; no new modules.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "registeredAt has its type, nullability, format and an example.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Each component has a trade-off line.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain wording; glossary terms are used consistently.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.88,
+  "run_id": "run_01M9YSZGW0M1C2FME08JYJK7EQ",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}
