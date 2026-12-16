@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "const set =(key: string, value: string) => {",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L46"
+        },
+        {
+          "quote": "REQ-12: columns, search, filters, count and paging code is untouched",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#known"
+        },
+        {
+          "quote": "\"lines_deleted\": 4",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L73"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The diff edits the unrelated search/filter/paging handler line to `const set =(` (a whitespace-only change: 112 added and 4 deleted lines only add up if this line is counted). The artifact's REQ-12 line says that code is untouched."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "feedback.v1",
+  "step": "impl"
+}
