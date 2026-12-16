@@ -1,0 +1,216 @@
+{
+  "artifact_sha256": "7639e1a7a51bdce884e0655fdca1d9dca3bed0f43e3b6fb4a62965e7f27a83b2",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "it('HMS-50 REQ-1, REQ-3: a patient registered on the 6th day before today shows New after the name'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L144"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "PatientsPage next appointment column (HMS-2)",
+          "ref": "context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The verifier skips coverage (the project has no coverage script)",
+          "ref": "context/test-strategy.md#gaps"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Active and Inactive (proposed default)",
+          "ref": "runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Teal accent tint (proposed default)",
+          "ref": "runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-02"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "they are only web/src/pages/PatientsPage.tsx, web/src/styles.css and web/src/__tests__/PatientsPage.test.tsx",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-11"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "no file under api/ or db/ changes",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-12"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "web/src/pages/PatientsPage.tsx: CO-1, the `localDay` and `isNewPatient` helpers and the New tag after the name link",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#changes"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "if (Number.isNaN(at.getTime())) return false;",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L34"
+        },
+        {
+          "quote": "return todayIn('Asia/Kolkata', at);",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L27"
+        },
+        {
+          "quote": "and returns false for an unparsable instant",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add tests for a row whose registeredAt is 'not-a-date' (expect no tag and no crash), and for a SettingsProvider with an invalid zone (expect the Asia/Kolkata result). Optionally add a test with a different valid zone.",
+      "text": "Changed paths are untested. No test covers an unparsable registeredAt (isNewPatient returns false) or the localDay fallback when the settings zone is missing or invalid. All tests use the default context zone, so a hard-coded Asia/Kolkata would also pass."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "The tag has the classes badge and badge-new and no status class",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ut.md#tests"
+        },
+        {
+          "quote": "expect(tag.classList.contains('badge-active')).toBe(false);",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L191"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Assert that the tag's classList is exactly ['badge', 'badge-new'], or that no badge-<status> class is present.",
+      "text": "The artifact says the AC-8 test checks for 'no status class', but the test asserts only that badge-active is absent. Other status classes such as badge-inactive or badge-scheduled are not checked."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        },
+        {
+          "quote": "it('HMS-50 REQ-1, REQ-3: a patient registered on the 6th day before today shows New after the name'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L144"
+        },
+        {
+          "quote": "it('REQ-1, REQ-5: shows every match from total, not only the rows on this page'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L62"
+        }
+      ],
+      "claim_ref": "C2",
+      "id": "F-3",
+      "severity": "minor",
+      "text": "Test names start with 'HMS-50 ', not with the requirement ID as the strategy requires. They also reuse plan-local REQ-1..REQ-5, which the LIVE-1 tests in the same file already use for other requirements."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "expect(link.querySelector('.badge-new')).toBeNull();",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L177"
+        },
+        {
+          "quote": "and the tag is outside it (REQ-2): AC-6.",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ut.md#tests"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Also assert that cell.querySelector('.badge-new') is not null and that link.nextElementSibling has the class badge-new.",
+      "text": "The REQ-2 test asserts only that the link contains no .badge-new. That passes even when no tag renders, so this test alone does not show that the tag sits outside the link as a sibling."
+    }
+  ],
+  "package_sha256": "dd6defc460d7e851557e83f2fb730d412ff1c889ccdbe6f99655edd062f69a70",
+  "questions": [],
+  "recorded_at": "2026-12-16T08:29:41Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "UT-R1",
+      "reason": "Every testable AC (AC-1 to AC-10, AC-13 to AC-19) has a test. Not tested: the unparsable-registeredAt branch, the invalid-zone fallback in localDay and a non-default settings zone.",
+      "score": 4
+    },
+    {
+      "id": "UT-R2",
+      "reason": "Most assertions check rendered DOM and requested URLs. A few are weak: the status-class check looks only at badge-active, and the REQ-2 'outside the link' assertion would still pass if no tag rendered.",
+      "score": 4
+    },
+    {
+      "id": "UT-R3",
+      "reason": "Window ends (today, 6th day, 7th day) and both local-midnight sides are covered, with TZ=UTC in the vitest config. The error and fallback branches of the new helpers are not.",
+      "score": 4
+    },
+    {
+      "id": "UT-R4",
+      "reason": "Vitest with jsdom and Testing Library, in the existing PatientsPage.test.tsx. Minor deviation: names start with 'HMS-50 ' rather than the requirement ID, and they reuse REQ-1..5 IDs that the LIVE-1 block in the same file already uses.",
+      "score": 4
+    },
+    {
+      "id": "UT-R5",
+      "reason": "Reports no pass counts or coverage of its own. It defers to the verifier, which records the coverage step as skip (exit 78), and states that no coverage exists.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.1,
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "ut"
+}

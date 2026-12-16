@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "if (Number.isNaN(at.getTime())) return false;",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L34"
+        },
+        {
+          "quote": "return todayIn('Asia/Kolkata', at);",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L27"
+        },
+        {
+          "quote": "and returns false for an unparsable instant",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#summary"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "Changed paths are untested. No test covers an unparsable registeredAt (isNewPatient returns false) or the localDay fallback when the settings zone is missing or invalid. All tests use the default context zone, so a hard-coded Asia/Kolkata would also pass."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "feedback.v1",
+  "step": "ut"
+}
