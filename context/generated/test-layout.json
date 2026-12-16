@@ -292,6 +292,30 @@
     },
     {
       "framework": "unknown",
+      "id": "test:sample-system:api/test/ux-redesign.test.ts",
+      "kind": "test",
+      "module": "module:sample-system:api",
+      "source": {
+        "line": 1,
+        "path": "api/test/ux-redesign.test.ts",
+        "repo": "sample-system"
+      },
+      "titles": [
+        "UX-1: the dashboard carries the figures for the redesigned tiles",
+        "UX-1: the extra figures hold no contact details or medical history",
+        "UX-2: the day timeline lists doctors with their blocks, appointments and a visible window",
+        "UX-2: another day has no now-line; the window grows to hold early or late appointments",
+        "UX-3: needs attention lists past Scheduled appointments, Inactive doctors with bookings and bookings outside new hours",
+        "UX-4: changing availability records when; a doctor who never changed it has none",
+        "UX-5: the appointment list carries a count per status for the same filters, ignoring the status filter",
+        "UX-5: needsOutcome=true lists Scheduled appointments whose start has passed",
+        "UX-6: global search finds patients, doctors and appointments by name or code, and returns no contact details",
+        "UX-7: availability-days counts booked and free slots per day for the booking date strip",
+        "UX-8: an appointment carries its doctor’s specialization and fee for the side panel"
+      ]
+    },
+    {
+      "framework": "unknown",
       "id": "test:sample-system:db/test/seed.test.ts",
       "kind": "test",
       "module": "module:sample-system:db",
@@ -327,7 +351,15 @@
         "DSH-1..6 tiles show the counts and DSH-8 each links to the list it counts",
         "HMS-3 REQ-1/REQ-6/REQ-7: the No-shows tile shows its count and links to the No-show list for the period",
         "HMS-3 REQ-5/REQ-7: changing the period reloads the No-shows count and moves its link to that period",
-        "HMS-3 REQ-2 edge: a period with no No-shows shows 0"
+        "HMS-3 REQ-2 edge: a period with no No-shows shows 0",
+        "DSH-7: the period toggle defaults to Today",
+        "UX-10: the four cards carry the new figures from the data, not invented ones",
+        "UX-10: Outcomes shows each outcome with its share of closed appointments, and links to its list",
+        "UX-10: the schedule timeline shows each doctor with their appointments, an Inactive doctor to reschedule, and the now-line",
+        "UX-10: Up next lists time, patient with code, doctor with specialization and status",
+        "UX-10: Needs attention words each item from live counts and links to what to fix",
+        "UX-10: with nothing to attend to, says so",
+        "DSH-9: the dashboard shows no contact details or medical history"
       ]
     },
     {
@@ -369,7 +401,7 @@
       "titles": [
         "DoctorsPage Today column (HMS-6)",
         "HMS-6 REQ-1, REQ-11: adds a Today column after the existing columns",
-        "HMS-6 REQ-5: a doctor with no appointments today shows 0, still linked"
+        "HMS-6 REQ-5: a doctor with no appointments today shows 0 as plain text, not a link"
       ]
     },
     {
@@ -404,6 +436,7 @@
       "titles": [
         "SlotPicker (APT-1)",
         "APT-1: only free slots can be chosen",
+        "UX-15: slots are grouped into Morning, Afternoon and Evening, with a legend",
         "says so when the doctor has no availability that day"
       ]
     },
@@ -434,12 +467,50 @@
         "repo": "sample-system"
       },
       "titles": []
+    },
+    {
+      "framework": "unknown",
+      "id": "test:sample-system:web/src/__tests__/ux-redesign.test.tsx",
+      "kind": "test",
+      "module": "module:sample-system:web",
+      "source": {
+        "line": 1,
+        "path": "web/src/__tests__/ux-redesign.test.tsx",
+        "repo": "sample-system"
+      },
+      "titles": [
+        "App shell (UX-9)",
+        "UX-9: sidebar has the main and Admin links, the top bar has search, Register patient and Book appointment",
+        "UX-9: the shell is on every page, so Doctors, Patients and Settings routes render inside it",
+        "Global search (UX-14)",
+        "UX-14: typing searches patients, doctors and appointments, and choosing a result opens it",
+        "UX-14: a query with no match says so",
+        "Booking (UX-7, UX-11)",
+        "UX-11: overlaps() finds only Scheduled appointments that overlap the chosen slot",
+        "UX-7: shows the doctor’s availability, the date strip with free counts and Not available days, and slots by part of the day",
+        "UX-11: choosing a free slot turns the rule checks green and enables Confirm booking, which books it",
+        "UX-11: a slot that overlaps the patient’s own booking is shown as a failed check and cannot be confirmed",
+        "UX-11: a 409 on Confirm shows the banner, clears the slot, loads the slots again and disables Confirm",
+        "UX-11: a field error for the reason is shown under the reason box",
+        "UX-7: summarizeAvailability joins days with the same hours",
+        "Appointments (UX-5, UX-12)",
+        "UX-5: status chips show the counts from the API, and choosing one filters the list",
+        "UX-5: while Needs outcome is on, the status chips are disabled",
+        "UX-5: a Scheduled appointment whose start has passed is marked Needs outcome",
+        "UX-12: choosing a row opens the side panel with actions, details and history, newest first",
+        "UX-12: Cancel… asks for a reason before it can be confirmed (APT-6)",
+        "Patient record (UX-13)",
+        "UX-13: the header shows the record, and Edit details and Book appointment",
+        "UX-13 / PAT-8: medical history is on this page, marked as shown on this page only; contact is separate",
+        "UX-13: upcoming appointments are separate from past ones, with a visits and no-shows summary",
+        "UX-13 / PAT-3: a future Cancelled appointment is listed under Upcoming with its badge, not under Past"
+      ]
     }
   ],
   "schema": "context-facts.v1",
   "section": "test-layout",
   "sources": {
-    "sample-system": "7681f87749883d71abb4011d118366ca1242e1cc"
+    "sample-system": "032acadf92615bdfa995288be37bd8d21414babd"
   },
   "unresolved": []
 }
