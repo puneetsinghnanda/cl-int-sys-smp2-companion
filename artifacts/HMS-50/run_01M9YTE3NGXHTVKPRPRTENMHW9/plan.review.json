@@ -1,0 +1,331 @@
+{
+  "artifact_sha256": "221c3588381ec55cea27b7adf30d6f6ccda6ee4227dfff5e3e5b33e0bddb417c",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: string;",
+          "ref": "sample-system:web/src/api/types.ts#L86"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#L160"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage",
+          "ref": "context/generated/module-map.json#L2725"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link to={`/patients/${p.id}`}>{p.fullName}</Link>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L73"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "className={`badge badge-${status.toLowerCase()}`}",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L6"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-inactive { background: #eceff3; color: #4a525c; }",
+          "ref": "sample-system:web/src/styles.css#L80"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".sr-only { position: absolute; width: 1px;",
+          "ref": "sample-system:web/src/styles.css#L36"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "timeZone: 'Asia/Kolkata'",
+          "ref": "sample-system:web/src/hooks/useSettings.tsx#L4"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return dateTime(iso, timeZone || 'Asia/Kolkata');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L14"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function todayIn(timeZone: string, now: Date = new Date()): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L32"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Tile label=\"Total patients\"",
+          "ref": "sample-system:web/src/pages/DashboardPage.tsx#L41"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A run of whole hospital-local days ending today: Today, Last 7 days or Last 30 days.",
+          "ref": "context/glossary.md#period"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Next appointment</th>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L66"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: '2026-10-01T04:30:00Z'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L7"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "sym:sample-system:web/src/__tests__/PatientsPage.test.tsx:renderWith",
+          "ref": "context/generated/module-map.json#L1792"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "carries q=Test Patient 003 and no page parameter",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-14"
+        },
+        {
+          "quote": "page: params.get('page') ?? '1'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L24"
+        },
+        {
+          "quote": "if (v !== undefined && v !== '') q.set(k, String(v));",
+          "ref": "sample-system:web/src/api/client.ts#L42"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "State the existing behaviour from the code: the page URL loses its page param and the next /api/patients request carries q (URL-encoded) and page=1, citing PatientsPage.tsx#L24-L30 and client.ts#L42.",
+      "text": "AC-14 says the list request after a search carries no page parameter 'as before the change', but filters.page defaults to '1' and query() sends every non-empty value, so the unchanged code requests page=1 and a correct implementation fails AC-14."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "P-000003 (tagged) then P-000001 (untagged)",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-13"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "suggested_fix": "Order the response untagged first then tagged (e.g. P-000001 untagged, then P-000003 tagged) and expect the rows in that order.",
+      "text": "AC-13 puts the tagged patient first, so the likeliest wrong implementation (sorting new patients to the top) yields the same order and the sort-order criterion cannot fail."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "sort order, search, filters, count",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:REQ-11"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "suggested_fix": "Split REQ-11 into one REQ per unchanged behaviour (columns, sort order, search, status filter, count, paging) and map AC-12 to AC-17 to them.",
+      "text": "REQ-11 is a compound requirement: it bundles unchanged columns, sort order, search, filters, count and paging in one REQ, though each has its own criterion."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "the blue offered in Q-02",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:CO-2"
+        },
+        {
+          "quote": "options: New blue badge-new (proposed default) | Reuse badge-warning | badge-new on --focus",
+          "ref": "runs/run_01M9YTE3NGXHTVKPRPRTENMHW9/ide-answers.md#a-02"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Say the hex values are a design proposal within the 'blue' chosen in A-02, not values offered in Q-02.",
+      "text": "CO-2 and the Overview say the colours #e8f0fe/#1a4fa0 were offered in Q-02, but the recorded Q-02 text and options name only 'New blue badge-new'; the hex values have no recorded source."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Pagination receives page 1, page size 20 and total 21",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-17"
+        },
+        {
+          "quote": "Page {page} of {pages}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L16"
+        }
+      ],
+      "id": "F-5",
+      "severity": "minor",
+      "suggested_fix": "Then the pagination shows 'Page 1 of 2', Previous is disabled and Next is enabled.",
+      "text": "AC-17 asserts the props Pagination receives, which a render test cannot observe without mocking; Pagination shows 'Page {page} of {pages}' and Previous/Next states that could be asserted instead."
+    }
+  ],
+  "package_sha256": "928d5e8772ba6189ee8c141c74d5c4351c2c262cf5c372314f2d6417b1c8d2e7",
+  "questions": [],
+  "recorded_at": "2026-12-16T07:08:54Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "6336be21ba0b418797328c79c7ffcebbd55e91e6cff5b324ff5578314e2b5fb3",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "Every ticket ask (tag, link, window, midnight, statuses, style, a11y, pages/filters, file limit, unchanged list, tests) is a REQ; the Dashboard tile is Out of scope with a reason via A-01.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "Most REQs atomic; REQ-11 bundles five separate unchanged behaviours (columns, sort, search, filters, count, paging) in one requirement.",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Statuses are backed by ticket lines, code cites and A-01/A-02; the CO-2 hex colours are said to be offered in Q-02, but the recorded question and options hold no hex values.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The Dashboard tile clash between ticket and code was asked as Q-01 citing both sides and recorded with a mismatch.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Two questions asked together in one ask, each with real options and a proposed default; both genuinely needed a decision.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has at least one AC and every REQ and AC is served by CO-1, CO-2 or CO-3.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "Time-zone ACs discriminate well, but AC-14 misstates current behaviour (request carries page=1), AC-13 cannot catch a tagged-first sort, and AC-17 states props rather than observable output.",
+      "score": 3
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Reuses todayIn, the startsAt zone fallback, .badge and .sr-only in the existing web module; no new parts.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only read field, registeredAt, has type, nullability, format and example with a product-code cite.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Browser-clock window, sr-only vs aria-label, new class vs badge-warning and separate test block all have reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain, consistent wording; glossary terms used as defined and a follow-up given for the new term.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.5,
+  "run_id": "run_01M9YTE3NGXHTVKPRPRTENMHW9",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}

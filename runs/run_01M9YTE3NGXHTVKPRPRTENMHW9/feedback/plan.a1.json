@@ -1,0 +1,57 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "carries q=Test Patient 003 and no page parameter",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-14"
+        },
+        {
+          "quote": "page: params.get('page') ?? '1'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L24"
+        },
+        {
+          "quote": "if (v !== undefined && v !== '') q.set(k, String(v));",
+          "ref": "sample-system:web/src/api/client.ts#L42"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "AC-14 says the list request after a search carries no page parameter 'as before the change', but filters.page defaults to '1' and query() sends every non-empty value, so the unchanged code requests page=1 and a correct implementation fails AC-14."
+    },
+    {
+      "cites": [
+        {
+          "quote": "P-000003 (tagged) then P-000001 (untagged)",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-13"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "AC-13 puts the tagged patient first, so the likeliest wrong implementation (sorting new patients to the top) yields the same order and the sort-order criterion cannot fail."
+    },
+    {
+      "cites": [
+        {
+          "quote": "sort order, search, filters, count",
+          "ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:REQ-11"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "text": "REQ-11 is a compound requirement: it bundles unchanged columns, sort order, search, filters, count and paging in one REQ, though each has its own criterion."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "run_id": "run_01M9YTE3NGXHTVKPRPRTENMHW9",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
