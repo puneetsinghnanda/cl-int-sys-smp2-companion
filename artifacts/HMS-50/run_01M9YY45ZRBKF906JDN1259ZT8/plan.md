@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9YY45ZRBKF906JDN1259ZT8
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.1.0
 inputs:
   - path: artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ticket.md
@@ -157,8 +157,8 @@ requirements:
     title: Badge style in its own colour
     type: functional
     status: known
-    statement: "The tag uses the existing `badge` style with the teal accent tint (background #E7F1F2, text #0B4F56, dot #0B6B74), a colour no status badge uses."
-    cites: ["artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ticket.md#L32", "runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-02", "sample-system:web/src/styles.css#L216"]
+    statement: "The tag uses the existing `badge` style with the teal accent tint (background #E7F1F2, text #0B4F56, dot #0B6B74), a colour none of the effective status badges shows on screen."
+    cites: ["artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ticket.md#L32", "runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-02", "sample-system:web/src/styles.css#L216", "sample-system:web/src/styles.css#L518-L523"]
   - id: REQ-8
     title: Accessible text
     type: non-functional
@@ -240,7 +240,7 @@ acceptance_criteria:
     cites: ["artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/ticket.md#L30-L31", "runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-01", "sample-system:web/src/pages/PatientsPage.tsx#L88"]
   - id: AC-8
     reqs: [REQ-7]
-    text: "Given a tagged patient, when the list renders, then the tag element has the classes badge and badge-new and none of the status classes badge-active, badge-inactive, badge-scheduled, badge-completed, badge-cancelled or badge-no_show; and web/src/styles.css gives .badge-new background #E7F1F2, text #0B4F56 and dot #0B6B74, which no status badge rule uses."
+    text: "Given a tagged patient, when the list renders, then the tag has the classes badge and badge-new and no status class, and .badge-new uses #E7F1F2, #0B4F56 and dot #0B6B74, none of which the effective status rules at styles.css lines 518 to 523 use."
     cites: ["runs/run_01M9YY45ZRBKF906JDN1259ZT8/ide-answers.md#a-02", "sample-system:web/src/styles.css#L216", "sample-system:web/src/styles.css#L518-L523", "sample-system:web/src/components/StatusBadge.tsx#L6"]
   - id: AC-9
     reqs: [REQ-8]
@@ -345,6 +345,9 @@ answers:
     about: Q-02
     answer: "Teal accent tint (proposed default)"
     decides: [REQ-7, AC-8, CO-2]
+resolves:
+  - id: F-1
+    how: "AC-8 and REQ-7 now compare the badge-new colours only with the effective status badge rules at styles.css lines 518 to 523."
 ---
 # Change plan: HMS-50
 
@@ -358,7 +361,7 @@ HMS-50 asks for a small New tag after the name on the patient list for patients 
 - REQ-4 Hospital day near midnight (known): the Asia/Kolkata day counts, not the browser's or the UTC day, for both today and the registration date.
 - REQ-5 No tag before the window (known): patients registered before the window show no tag.
 - REQ-6 Active and Inactive alike (known): Inactive patients in the window are tagged too.
-- REQ-7 Badge style in its own colour (known): the tag uses the existing badge style with the teal accent tint (#E7F1F2 / #0B4F56 / dot #0B6B74).
+- REQ-7 Badge style in its own colour (known): the tag uses the existing badge style with the teal accent tint (#E7F1F2 / #0B4F56 / dot #0B6B74), a colour none of the effective status badges shows on screen.
 - REQ-8 Accessible text (known): the tag's accessible text is New patient.
 - REQ-9 Every page, any search or filter (known): the tag shows on every page and with any search or status filter.
 - REQ-10 Only the page, the styles and the list test change (known).
@@ -407,7 +410,7 @@ Glossary follow-ups:
 - AC-5 (REQ-1, REQ-3): Given now 2026-12-16T06:30:00Z (12:00 local on 16 Dec) and a patient whose registeredAt is 2026-12-16T03:00:00Z (08:30 local on 16 Dec, today), when the list renders, then the patient shows the New tag.
 - AC-6 (REQ-2): Given a tagged patient with id 1 and full name Test Patient 001, when the list renders, then the Name cell's only link points to /patients/1, its text is exactly Test Patient 001, and the New tag is a sibling after the link, not inside it.
 - AC-7 (REQ-6): Given now 2026-12-16T06:30:00Z and an Inactive patient whose registeredAt is 2026-12-10T06:30:00Z (10 Dec local), when the list renders, then the Name cell shows the New tag and the Status cell still shows the Inactive status badge.
-- AC-8 (REQ-7): Given a tagged patient, when the list renders, then the tag element has the classes badge and badge-new and none of the status classes badge-active, badge-inactive, badge-scheduled, badge-completed, badge-cancelled or badge-no_show; and web/src/styles.css gives .badge-new background #E7F1F2, text #0B4F56 and dot #0B6B74, which no status badge rule uses.
+- AC-8 (REQ-7): Given a tagged patient, when the list renders, then the tag has the classes badge and badge-new and no status class, and .badge-new uses #E7F1F2, #0B4F56 and dot #0B6B74, none of which the effective status rules at styles.css lines 518 to 523 use.
 - AC-9 (REQ-8): Given a tagged patient, when the row is read by assistive technology, then the tag's accessible text is New patient (findable by that exact text), and the visible New text is hidden from assistive technology so it is not read on its own.
 - AC-10 (REQ-9): Given the URL ?q=Test&status=INACTIVE&page=2 and a response for page 2 holding an Inactive patient whose registeredAt is 10 Dec local while now is 16 Dec local, when the list renders, then that patient shows the New tag.
 - AC-11 (REQ-10): Given the implementation diff, when its changed files are listed, then they are only web/src/pages/PatientsPage.tsx, web/src/styles.css and web/src/__tests__/PatientsPage.test.tsx.
@@ -425,7 +428,9 @@ The Name cell of `PatientsPage` (C26) gains a tag after the existing `cell-link`
 
 The tag markup is `<span class="badge badge-new"><span aria-hidden="true">New</span><span class="sr-only">New patient</span></span>`, placed after the Link inside the same cell. The existing `.sr-only` class (C11) gives screen readers New patient, and the visible New is hidden from them. Default name choices (`badge-new`, the helper name) follow the `badge-<kind>` pattern of the status badges (C12). Trade-off: a visually hidden span works across screen readers more reliably than an aria-label on a non-interactive span, at the cost of one extra element.
 
-`web/src/styles.css` adds `.badge-new` next to the status pills, using the teal accent tint (C13) chosen in A-02. It inherits the `.badge` base (C10). Trade-off: the tint is close to the Active green (C14), so the darker teal text and dot carry most of the contrast.
+`web/src/styles.css` adds `.badge-new` next to the status pills, using the teal accent tint (C13) chosen in A-02. It inherits the `.badge` base (C10). Trade-off: the tint is close to the Active green (C14), so the darker teal text and dot carry most of the contrast. The same tint appears in the older line 216 `.badge-active` rule, but line 518 overrides it, so no status badge shows it on screen.
+
+Resolved finding F-1: AC-8 and REQ-7 now compare the badge-new colours only with the effective status badge rules at styles.css lines 518 to 523.
 
 Regression partitions for REQ-12, each with and without a tagged row: columns (AC-13), sort order (AC-14), search (AC-15), status filter (AC-16), count (AC-17), paging (AC-18). The existing tests' rows use a 1 Oct 2026 registeredAt (C22). New cases freeze the clock and bring their own rows (CO-3), so the existing cases stay as they are (AC-19).
 

@@ -1,0 +1,423 @@
+{
+  "artifact_sha256": "feaac9ba5c75baf9616e498e76d36d2ce287b2b87ec1882cbce2768e0c55ff07",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: string;",
+          "ref": "sample-system:web/src/api/types.ts#L88"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const weekStart = dayBounds(addDays(today, -6), tz).start;",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L111"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "FROM patient WHERE status = 'ACTIVE' AND created_at >= $5",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L121"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ORDER BY created_at DESC, id DESC",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L120"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link className=\"cell-link\" to=",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L84"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function todayIn(timeZone: string, now: Date = new Date()): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L32"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function addDaysTo(day: string, n: number): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L94"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return dateTime(iso, 'Asia/Kolkata');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge { gap: 6px; padding: 3px 9px; border-radius: 12px;",
+          "ref": "sample-system:web/src/styles.css#L517"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".sr-only { position: absolute; width: 1px; height: 1px;",
+          "ref": "sample-system:web/src/styles.css#L98"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "className={`badge badge-${status.toLowerCase()}`}",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L6"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".picker-option.active { background: #E7F1F2; color: #0B4F56; }",
+          "ref": "sample-system:web/src/styles.css#L314"
+        },
+        {
+          "quote": "--accent: #0B6B74;",
+          "ref": "sample-system:web/src/styles.css#L10"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }",
+          "ref": "sample-system:web/src/styles.css#L518"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Next appointment</th>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L77"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total.toLocaleString('en-IN')} patients",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L44"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.items.map((p) => (",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L81"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "aria-label=\"Search by name, code or phone\"",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L53"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "options={STATUS_FILTER}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L58"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "pageSize={list.data.page_size} total={list.data.total}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L103"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{first.toLocaleString('en-IN')}–{last.toLocaleString('en-IN')} of {total.toLocaleString('en-IN')}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L15"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: '2026-10-01T04:30:00Z'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L7"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A run of whole hospital-local days ending today",
+          "ref": "context/glossary.md#period"
+        }
+      ],
+      "claim_id": "C24",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "20 per page",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C25",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage\"",
+          "ref": "context/generated/module-map.json#L3680"
+        }
+      ],
+      "claim_id": "C26",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"test:sample-system:web/src/__tests__/PatientsPage.test.tsx\"",
+          "ref": "context/generated/test-layout.json#L409"
+        }
+      ],
+      "claim_id": "C27",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#L184"
+        }
+      ],
+      "claim_id": "C28",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:web\"",
+          "ref": "context/generated/module-map.json#L62"
+        }
+      ],
+      "claim_id": "C29",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "timeZone: 'Asia/Kolkata', currency: 'INR', pageSize: 20",
+          "ref": "sample-system:web/src/hooks/useSettings.tsx#L4"
+        }
+      ],
+      "claim_id": "C30",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "which no status badge rule uses",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-8"
+        },
+        {
+          "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }",
+          "ref": "sample-system:web/src/styles.css#L216"
+        },
+        {
+          "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }",
+          "ref": "sample-system:web/src/styles.css#L518"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Reword AC-8 to 'which no effective status badge rule (styles.css L518-L523) uses', or state that the stale L216 .badge-active rule is overridden; keep the class assertions.",
+      "text": "AC-8 asserts styles.css gives .badge-new colours 'which no status badge rule uses', but styles.css L216 is a .badge-active rule with exactly #E7F1F2/#0B4F56/#0B6B74 (overridden by L518). A literal check of the criterion fails against a correct implementation."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "The teal accent tint is `#E7F1F2` with text #0B4F56 and dot #0B6B74.",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#claim:C13"
+        },
+        {
+          "quote": ".picker-option.active { background: #E7F1F2; color: #0B4F56; }",
+          "ref": "sample-system:web/src/styles.css#L314"
+        }
+      ],
+      "claim_ref": "C13",
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Cite styles.css#L314 (or L627) for the tint and #L10 (--accent: #0B6B74) for the dot instead of the old .badge-active line.",
+      "text": "C13 and REQ-7 cite the 'teal accent tint' to styles.css L216, which is an overridden status badge rule, not an accent-tint use; the same values are the accent tint at L314 and L10."
+    }
+  ],
+  "package_sha256": "aefa92e975130f1bb23ad39480e90689b476cb0d32775df239a48124e8039bfa",
+  "questions": [],
+  "recorded_at": "2026-12-16T08:15:46Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "All six ticket acceptance criteria map to REQ-1..REQ-13; side asks (tile parity, other screens, server today) listed under Out of scope with reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "REQs are atomic and checkable; REQ-12 bundles six unchanged behaviours, mirroring the ticket, but each partition has its own criterion (AC-13..AC-18).",
+      "score": 4
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Statuses are cited or decided by A-01/A-02; the accent-tint values are cited to an overridden .badge-active rule (styles.css L216) rather than an accent-tint use.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The Active-only tile count vs Active-and-Inactive tag clash was asked (A-01) with the dashboardService line, and the mismatch is recorded with a cite.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Two questions, asked together once, with real options and proposed defaults; both answered.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Every REQ has a criterion and every REQ and AC is served by CO-1..CO-4; chain is complete.",
+      "score": 5
+    },
+    {
+      "id": "CP-R7",
+      "reason": "Boundary ACs discriminate (6th vs 7th day, UTC vs local on both now and registration side, response order). AC-8's clause that no status badge rule uses the tint is false against styles.css L216.",
+      "score": 4
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Reuses todayIn, addDaysTo, .badge, .sr-only, the settings zone fallback; no new modules.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "The only field involved, registeredAt, has type, nullability, format and example; endpoint marked existing.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Each component and the browser-clock choice carry a one-line trade-off.",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain wording; glossary terms Period, Tile, Inactive used consistently; New tag proposed for the glossary.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.63,
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}

@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "feaac9ba5c75baf9616e498e76d36d2ce287b2b87ec1882cbce2768e0c55ff07",
-  "attempt": 1,
+  "artifact_sha256": "7fc2e052830d97274ac55ed9e0985f43e12aeea4424f3413a1257def27bbd333",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -309,27 +309,6 @@
   ],
   "findings": [
     {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "which no status badge rule uses",
-          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-8"
-        },
-        {
-          "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }",
-          "ref": "sample-system:web/src/styles.css#L216"
-        },
-        {
-          "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }",
-          "ref": "sample-system:web/src/styles.css#L518"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Reword AC-8 to 'which no effective status badge rule (styles.css L518-L523) uses', or state that the stale L216 .badge-active rule is overridden; keep the class assertions.",
-      "text": "AC-8 asserts styles.css gives .badge-new colours 'which no status badge rule uses', but styles.css L216 is a .badge-active rule with exactly #E7F1F2/#0B4F56/#0B6B74 (overridden by L518). A literal check of the criterion fails against a correct implementation."
-    },
-    {
       "category": "traceability",
       "cites": [
         {
@@ -337,20 +316,32 @@
           "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#claim:C13"
         },
         {
+          "quote": "The same tint appears in the older line 216 `.badge-active` rule, but line 518 overrides it",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#overview"
+        },
+        {
+          "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }",
+          "ref": "sample-system:web/src/styles.css#L216"
+        },
+        {
           "quote": ".picker-option.active { background: #E7F1F2; color: #0B4F56; }",
           "ref": "sample-system:web/src/styles.css#L314"
+        },
+        {
+          "quote": "--accent: #0B6B74;",
+          "ref": "sample-system:web/src/styles.css#L10"
         }
       ],
       "claim_ref": "C13",
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Cite styles.css#L314 (or L627) for the tint and #L10 (--accent: #0B6B74) for the dot instead of the old .badge-active line.",
-      "text": "C13 and REQ-7 cite the 'teal accent tint' to styles.css L216, which is an overridden status badge rule, not an accent-tint use; the same values are the accent tint at L314 and L10."
+      "suggested_fix": "Cite styles.css#L314 (or L627) for the tint and #L10 for the dot in C13, REQ-7, AC-8 and CO-2; keep L216 only where the overridden rule is discussed.",
+      "text": "Previous F-2 still open: C13 (and REQ-7, CO-2) cite the 'teal accent tint' to styles.css L216, which the plan itself calls an overridden .badge-active rule; the accent-tint uses are L314 (#E7F1F2/#0B4F56) and L10 (--accent #0B6B74)."
     }
   ],
-  "package_sha256": "aefa92e975130f1bb23ad39480e90689b476cb0d32775df239a48124e8039bfa",
+  "package_sha256": "6a5a144dd6711efb5a422166904383a93506f11a5e998646e830c9a07b281600",
   "questions": [],
-  "recorded_at": "2026-12-16T08:15:46Z",
+  "recorded_at": "2026-12-16T08:18:32Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -361,61 +352,61 @@
   "rubric_items": [
     {
       "id": "CP-R1",
-      "reason": "All six ticket acceptance criteria map to REQ-1..REQ-13; side asks (tile parity, other screens, server today) listed under Out of scope with reasons.",
+      "reason": "All six ticket acceptance criteria map to REQ-1..REQ-13; tile parity, other screens and a server-supplied today are listed under Out of scope with reasons.",
       "score": 5
     },
     {
       "id": "CP-R2",
-      "reason": "REQs are atomic and checkable; REQ-12 bundles six unchanged behaviours, mirroring the ticket, but each partition has its own criterion (AC-13..AC-18).",
+      "reason": "REQs are atomic and checkable; REQ-12 bundles six unchanged behaviours as the ticket does, but each partition has its own criterion (AC-13..AC-18).",
       "score": 4
     },
     {
       "id": "CP-R3",
-      "reason": "Statuses are cited or decided by A-01/A-02; the accent-tint values are cited to an overridden .badge-active rule (styles.css L216) rather than an accent-tint use.",
+      "reason": "Statuses are cited or decided by A-01/A-02; the 'teal accent tint' is still cited to the overridden .badge-active rule at styles.css L216 rather than an accent-tint use (L314, L10).",
       "score": 4
     },
     {
       "id": "CP-R4",
-      "reason": "The Active-only tile count vs Active-and-Inactive tag clash was asked (A-01) with the dashboardService line, and the mismatch is recorded with a cite.",
+      "reason": "The Active-only tile vs Active-and-Inactive tag clash was asked (A-01) and the mismatch is recorded with the dashboardService line 121 cite.",
       "score": 5
     },
     {
       "id": "CP-R5",
-      "reason": "Two questions, asked together once, with real options and proposed defaults; both answered.",
+      "reason": "Two questions asked together once, with real options and proposed defaults; both answered; none left open.",
       "score": 5
     },
     {
       "id": "CP-R6",
-      "reason": "Every REQ has a criterion and every REQ and AC is served by CO-1..CO-4; chain is complete.",
+      "reason": "Every REQ has a criterion and every REQ and AC is served by CO-1..CO-4; the chain is complete.",
       "score": 5
     },
     {
       "id": "CP-R7",
-      "reason": "Boundary ACs discriminate (6th vs 7th day, UTC vs local on both now and registration side, response order). AC-8's clause that no status badge rule uses the tint is false against styles.css L216.",
-      "score": 4
+      "reason": "Boundaries discriminate: 6th vs 7th day, UTC vs local on both the now and registration side (AC-4 also fails a rolling 7x24h check); AC-8 now compares only with effective rules L518-L523, which is true.",
+      "score": 5
     },
     {
       "id": "CP-R8",
-      "reason": "Reuses todayIn, addDaysTo, .badge, .sr-only, the settings zone fallback; no new modules.",
+      "reason": "Reuses todayIn, addDaysTo, .badge, .sr-only and the settings zone fallback inside the existing web module; no new modules.",
       "score": 5
     },
     {
       "id": "CP-R9",
-      "reason": "The only field involved, registeredAt, has type, nullability, format and example; endpoint marked existing.",
+      "reason": "The only field involved, registeredAt, has type, nullability, format and example; the endpoint is marked existing.",
       "score": 5
     },
     {
       "id": "CP-R10",
-      "reason": "Each component and the browser-clock choice carry a one-line trade-off.",
+      "reason": "Each component, the sr-only markup and the browser-clock choice carry a one-line trade-off.",
       "score": 5
     },
     {
       "id": "CP-R11",
-      "reason": "Plain wording; glossary terms Period, Tile, Inactive used consistently; New tag proposed for the glossary.",
+      "reason": "Plain wording; glossary terms Period, Tile, Inactive, Front-desk staff used consistently; New tag proposed for the glossary.",
       "score": 5
     }
   ],
-  "rubric_score": 4.63,
+  "rubric_score": 4.75,
   "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
   "schema": "review.v1",
   "status": "ok",
