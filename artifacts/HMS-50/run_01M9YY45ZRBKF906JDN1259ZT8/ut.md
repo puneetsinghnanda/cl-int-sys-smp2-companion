@@ -2,7 +2,7 @@
 schema: ut-result.v1
 run_id: run_01M9YY45ZRBKF906JDN1259ZT8
 step: ut
-attempt: 1
+attempt: 2
 skill: unit-test@1.6.0
 inputs:
   - path: artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md
@@ -18,8 +18,8 @@ pack_sha:
 code:
   - repo: sample-system
     base_sha: 526b59406cc6e6a718a59a23e3f318ea8667eebb
-    head_sha: 49ec88b23df9bf95467c46a133e15fe6586f4527
-    diff_sha256: 8ad6a95f4edebd30e76ab1d4bcfcfde5cd81f21ff52bb3bdf79842452421db1e
+    head_sha: 723f22d0f00034cae167d894f1a1f604dcec38b4
+    diff_sha256: 2f82c44077bae19ba3a9413cc78fbea855b188cb8440e52341e95fc914c95f22
     files:
       - web/src/__tests__/PatientsPage.test.tsx
 claims:
@@ -59,11 +59,16 @@ unknown:
   - id: U-2
     blocking: false
 questions: []
+resolves:
+  - id: F-1
+    how: "Three tests now cover a UTC settings zone, an invalid settings zone falling back to Asia/Kolkata, and an unparsable registeredAt."
 ---
 # Unit tests: HMS-50
 
 ## Summary
-The HMS-50 block in `web/src/__tests__/PatientsPage.test.tsx` (C3) now has 15 tests. It renders the page with Testing Library (C1) and fakes only `Date`: 12:00 on 16 Dec 2026 local, or 00:30 on 16 Dec local for the midnight case. Fetch returns fake rows (Test Patient 001 and so on). The 8 tests from the implement step cover the window ends, local midnight, the link, Inactive rows and the tag markup. This step adds 7 tests for the reviewer's open minor finding: the tag on page 2 with a search and the Inactive filter (AC-10), and each regression partition (columns, order, search, status filter, count, paging) checked with a tagged row present (AC-13 to AC-18). The shared render helper now takes a start URL, a page and a total, and returns the last requested URL. Every test name starts with its requirement ID (C2). The local type-check and lint passed. No production code changed. Test counts are not reported here: tsl records them in checks.json when it runs the verifier (H3). No coverage figure exists because the verifier skips coverage (C4).
+The HMS-50 block in `web/src/__tests__/PatientsPage.test.tsx` (C3) now has 18 tests. It renders the page with Testing Library (C1) and fakes only `Date`: 12:00 on 16 Dec 2026 local, or 00:30 on 16 Dec local for the midnight case. Fetch returns fake rows (Test Patient 001 and so on). The 8 tests from the implement step cover the window ends, local midnight, the link, Inactive rows and the tag markup. This step adds 7 tests for the reviewer's open minor finding: the tag on page 2 with a search and the Inactive filter (AC-10), and each regression partition (columns, order, search, status filter, count, paging) checked with a tagged row present (AC-13 to AC-18). The shared render helper now takes a start URL, a page, a total and an optional settings zone (through SettingsProvider), and returns the last requested URL.
+
+Resolved finding F-1: Three tests now cover a UTC settings zone, an invalid settings zone falling back to Asia/Kolkata, and an unparsable registeredAt. Every test name starts with its requirement ID (C2). The local type-check and lint passed. No production code changed. Test counts are not reported here: tsl records them in checks.json when it runs the verifier (H3). No coverage figure exists because the verifier skips coverage (C4).
 
 ## Tests
 web/src/__tests__/PatientsPage.test.tsx, new HMS-50 tests:
@@ -72,6 +77,9 @@ web/src/__tests__/PatientsPage.test.tsx, new HMS-50 tests:
 - A patient registered on the 7th day before today shows no tag (REQ-5): AC-2.
 - 18:45 UTC on 9 Dec is 00:15 on 10 Dec local and is tagged; a UTC-date implementation would miss it (REQ-4): AC-3.
 - At 19:00 UTC on 15 Dec it is already 16 Dec local, so a 9 Dec registration is not tagged; a UTC "today" would tag it (REQ-4): AC-4.
+- With the settings zone set to UTC, 18:45 UTC on 9 Dec stays 9 Dec and is not tagged, so the zone really comes from settings and a hard-coded Asia/Kolkata would fail (REQ-4): AC-3.
+- With an invalid settings zone, the page falls back to Asia/Kolkata and 18:45 UTC on 9 Dec is tagged (REQ-4 edge): AC-3.
+- An unparsable registeredAt shows no tag, and the row and the next tagged row still render (REQ-5 error): AC-2.
 - The name stays the only link, pointing to /patients/1 with only the name, and the tag is outside it (REQ-2): AC-6.
 - An Inactive patient in the window is tagged and keeps the Inactive badge (REQ-6, C5): AC-7.
 - The tag has the classes badge and badge-new and no status class; its accessible text New patient is sr-only and the visible New is aria-hidden (REQ-7, REQ-8, C6): AC-8, AC-9.
@@ -89,8 +97,8 @@ web/src/__tests__/PatientsPage.test.tsx, existing tests kept unchanged:
 ## Known
 - REQ-1, REQ-3: tests for the 6th day before today and for today.
 - REQ-2: link target, link text and tag placement test.
-- REQ-4: two local-midnight tests, one on the registration side and one on the today side.
-- REQ-5: 7th-day test.
+- REQ-4: two local-midnight tests, one on the registration side and one on the today side, plus the UTC-zone and invalid-zone fallback tests.
+- REQ-5: 7th-day test and the unparsable-registeredAt test.
 - REQ-6: Inactive row test, which follows A-01 (C5).
 - REQ-7, REQ-8: class and accessible-text test (C6).
 - REQ-9: page 2 with search and filter test.
