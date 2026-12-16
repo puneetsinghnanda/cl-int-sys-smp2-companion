@@ -1,0 +1,63 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01M9Z100F00T6DGR61H4B03PGB",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "2aaf91e1ec4f44375b321983f82cb971f7fcc697fed79afeb296270acba63fb9",
+  "package_sha256": "da3d4cb8f468af1526d44418830f0a0dc54e1101f749f14c0541a666c88f6c4c",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d"
+  },
+  "rubric_score": 4.8,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "All five ticket criteria map to REQ-1..REQ-9; criterion 3 and 5 are split into their parts; global top-bar search and API/DB work are out of scope with reasons."},
+    {"id": "CP-R2", "score": 4, "reason": "REQs are checkable; REQ-4 bundles the first-page reset with keeping the Status filter, two separately testable behaviours."},
+    {"id": "CP-R3", "score": 5, "reason": "Every REQ cites a ticket line; the Status filter choice is decided by cited A-01 with a recorded mismatch; no invented values or infrastructure."},
+    {"id": "CP-R4", "score": 5, "reason": "The only ambiguity (full list vs Status filter) was asked in the IDE and answered (A-01); no baseline clash found."},
+    {"id": "CP-R5", "score": 5, "reason": "One focused question with real options and a proposed default; nothing asked that the context answers."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has at least one AC; CO-1 serves all REQs and ACs; EP-1 serves the list-reload ACs."},
+    {"id": "CP-R7", "score": 4, "reason": "ACs are Given/When/Then and discriminating (page-2 reset, stale total, Inactive filter kept, uncontrolled input emptied); the focus AC covers only keyboard activation."},
+    {"id": "CP-R8", "score": 5, "reason": "Change stays in PatientsPage in the existing web module, reusing GET /api/patients and the shared Pagination."},
+    {"id": "CP-R9", "score": 5, "reason": "No new or changed fields; the existing endpoint is reused and marked existing with fields: []."},
+    {"id": "CP-R10", "score": 5, "reason": "Button-styled-as-link and reuse of the existing list call each have a one-line reason."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain wording; the missing glossary term patient count is defined as a follow-up and used consistently."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "REQ-6 applies however Clear search is selected, but AC-8 only checks keyboard activation; a pointer click that leaves focus on the body (the link unmounts once q is empty) would not be caught.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M9Z100F00T6DGR61H4B03PGB/ticket.md#L24", "quote": "After the search is cleared, keyboard focus moves to the search box."},
+        {"ref": "artifacts/HMS-43/run_01M9Z100F00T6DGR61H4B03PGB/plan.md#item:AC-8", "quote": "when staff activate it with the keyboard"}
+      ],
+      "suggested_fix": "Add an AC (or widen AC-8) so selecting Clear search with a pointer also leaves focus in the search box."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "style",
+      "text": "REQ-4 states two behaviours in one REQ: reload from the first page, and keep the Status filter (from A-01). They already have separate ACs (AC-5, AC-6), so splitting the REQ would make tracing exact.",
+      "cites": [
+        {"ref": "artifacts/HMS-43/run_01M9Z100F00T6DGR61H4B03PGB/plan.md#item:REQ-4", "quote": "the Status filter stays as chosen, so the full list is every patient for that status"}
+      ],
+      "suggested_fix": "Split REQ-4 into a first-page reload REQ and a Status-filter-kept REQ citing A-01."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage", "quote": "\"name\": \"PatientsPage\","}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#module:sample-system:web", "quote": "\"name\": \"web\","}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/patients", "quote": "\"path\": \"api/src/routes/patients.ts\","}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#components", "quote": "The web app talks to the API only through `web/src/api/client.ts`."}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/components/Pagination.tsx:Pagination", "quote": "\"path\": \"web/src/components/Pagination.tsx\","}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/conventions.md#lists", "quote": "Lists answer `{ items, page, page_size, total }`"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/__tests__/PatientsPage.test.tsx:renderWith", "quote": "\"path\": \"web/src/__tests__/PatientsPage.test.tsx\","}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "runs/run_01M9Z100F00T6DGR61H4B03PGB/ide-answers.md#a-01", "quote": "answer: Keep Status filter (proposed default)"}]}
+  ],
+  "questions": []
+}
