@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M9YTE3NGXHTVKPRPRTENMHW9",
   "step": "plan",
-  "attempt": 1,
-  "artifact_sha256": "221c3588381ec55cea27b7adf30d6f6ccda6ee4227dfff5e3e5b33e0bddb417c",
-  "package_sha256": "928d5e8772ba6189ee8c141c74d5c4351c2c262cf5c372314f2d6417b1c8d2e7",
+  "attempt": 2,
+  "artifact_sha256": "e57c30d6e785f9d9b54fba56f6317388790d1fe99ea31eed6a0e164a0f3326d5",
+  "package_sha256": "e5ab8749a214c9988e8b4fd4a1cb7cf5502f32b00292d082ad7381809072f9d2",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,69 +12,37 @@
     "version": "0.1.8",
     "rubric_sha256": "6336be21ba0b418797328c79c7ffcebbd55e91e6cff5b324ff5578314e2b5fb3"
   },
-  "rubric_score": 4.5,
+  "rubric_score": 4.73,
   "rubric_items": [
-    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask (tag, link, window, midnight, statuses, style, a11y, pages/filters, file limit, unchanged list, tests) is a REQ; the Dashboard tile is Out of scope with a reason via A-01."},
-    {"id": "CP-R2", "score": 4, "reason": "Most REQs atomic; REQ-11 bundles five separate unchanged behaviours (columns, sort, search, filters, count, paging) in one requirement."},
-    {"id": "CP-R3", "score": 4, "reason": "Statuses are backed by ticket lines, code cites and A-01/A-02; the CO-2 hex colours are said to be offered in Q-02, but the recorded question and options hold no hex values."},
-    {"id": "CP-R4", "score": 5, "reason": "The Dashboard tile clash between ticket and code was asked as Q-01 citing both sides and recorded with a mismatch."},
-    {"id": "CP-R5", "score": 5, "reason": "Two questions asked together in one ask, each with real options and a proposed default; both genuinely needed a decision."},
-    {"id": "CP-R6", "score": 5, "reason": "Every REQ has at least one AC and every REQ and AC is served by CO-1, CO-2 or CO-3."},
-    {"id": "CP-R7", "score": 3, "reason": "Time-zone ACs discriminate well, but AC-14 misstates current behaviour (request carries page=1), AC-13 cannot catch a tagged-first sort, and AC-17 states props rather than observable output."},
+    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask is a REQ (tag, link, window, midnight, statuses, style, a11y, pages/filters, file limit, six unchanged partitions, tests); the Dashboard tile is Out of scope with a reason via A-01."},
+    {"id": "CP-R2", "score": 5, "reason": "REQ-11 is now columns only and sort, search, status filter, count and paging are REQ-13 to REQ-17; each REQ states one checkable behaviour."},
+    {"id": "CP-R3", "score": 4, "reason": "Statuses backed by ticket lines, code cites and A-01/A-02; CO-2 and the Overview still say the hex colours were offered in Q-02, but the recorded Q-02 holds no hex values."},
+    {"id": "CP-R4", "score": 5, "reason": "The Dashboard tile clash between ticket and code was asked as Q-01 citing both sides and recorded with a mismatch in A-01."},
+    {"id": "CP-R5", "score": 5, "reason": "Two needed questions asked once together with real options and proposed defaults; none open or repeated."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has an AC and every REQ and AC is served by CO-1, CO-2 or CO-3; EP-1 links the read field."},
+    {"id": "CP-R7", "score": 4, "reason": "Midnight ACs discriminate UTC and mixed-zone bugs; AC-13 and AC-14 now fixed; AC-17 still asserts Pagination props, which a render test cannot observe without mocking."},
     {"id": "CP-R8", "score": 5, "reason": "Reuses todayIn, the startsAt zone fallback, .badge and .sr-only in the existing web module; no new parts."},
     {"id": "CP-R9", "score": 5, "reason": "The only read field, registeredAt, has type, nullability, format and example with a product-code cite."},
-    {"id": "CP-R10", "score": 5, "reason": "Browser-clock window, sr-only vs aria-label, new class vs badge-warning and separate test block all have reasons."},
-    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; glossary terms used as defined and a follow-up given for the new term."}
+    {"id": "CP-R10", "score": 5, "reason": "Browser-clock window, sr-only vs aria-label, new class vs badge-warning and separate test block each have a reason."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; glossary terms used as defined, with a follow-up for the new term."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "AC-14 says the list request after a search carries no page parameter 'as before the change', but filters.page defaults to '1' and query() sends every non-empty value, so the unchanged code requests page=1 and a correct implementation fails AC-14.",
-      "cites": [
-        {"ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-14", "quote": "carries q=Test Patient 003 and no page parameter"},
-        {"ref": "sample-system:web/src/pages/PatientsPage.tsx#L24", "quote": "page: params.get('page') ?? '1'"},
-        {"ref": "sample-system:web/src/api/client.ts#L42", "quote": "if (v !== undefined && v !== '') q.set(k, String(v));"}
-      ],
-      "suggested_fix": "State the existing behaviour from the code: the page URL loses its page param and the next /api/patients request carries q (URL-encoded) and page=1, citing PatientsPage.tsx#L24-L30 and client.ts#L42."
-    },
-    {
-      "id": "F-2",
-      "severity": "major",
-      "category": "correctness",
-      "text": "AC-13 puts the tagged patient first, so the likeliest wrong implementation (sorting new patients to the top) yields the same order and the sort-order criterion cannot fail.",
-      "cites": [
-        {"ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-13", "quote": "P-000003 (tagged) then P-000001 (untagged)"}
-      ],
-      "suggested_fix": "Order the response untagged first then tagged (e.g. P-000001 untagged, then P-000003 tagged) and expect the rows in that order."
-    },
-    {
-      "id": "F-3",
-      "severity": "major",
-      "category": "completeness",
-      "text": "REQ-11 is a compound requirement: it bundles unchanged columns, sort order, search, filters, count and paging in one REQ, though each has its own criterion.",
-      "cites": [
-        {"ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:REQ-11", "quote": "sort order, search, filters, count"}
-      ],
-      "suggested_fix": "Split REQ-11 into one REQ per unchanged behaviour (columns, sort order, search, status filter, count, paging) and map AC-12 to AC-17 to them."
-    },
-    {
-      "id": "F-4",
       "severity": "minor",
       "category": "traceability",
-      "text": "CO-2 and the Overview say the colours #e8f0fe/#1a4fa0 were offered in Q-02, but the recorded Q-02 text and options name only 'New blue badge-new'; the hex values have no recorded source.",
+      "text": "Prior F-4 still open and not in resolves: CO-2 and the Overview say #e8f0fe/#1a4fa0 is the blue offered in Q-02, but the recorded Q-02 options name only 'New blue badge-new'; the hex values have no recorded source.",
       "cites": [
         {"ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:CO-2", "quote": "the blue offered in Q-02"},
         {"ref": "runs/run_01M9YTE3NGXHTVKPRPRTENMHW9/ide-answers.md#a-02", "quote": "options: New blue badge-new (proposed default) | Reuse badge-warning | badge-new on --focus"}
       ],
-      "suggested_fix": "Say the hex values are a design proposal within the 'blue' chosen in A-02, not values offered in Q-02."
+      "suggested_fix": "Say the hex values are a design proposal within the blue chosen in A-02, not values offered in Q-02."
     },
     {
-      "id": "F-5",
+      "id": "F-2",
       "severity": "minor",
       "category": "correctness",
-      "text": "AC-17 asserts the props Pagination receives, which a render test cannot observe without mocking; Pagination shows 'Page {page} of {pages}' and Previous/Next states that could be asserted instead.",
+      "text": "Prior F-5 still open and not in resolves: AC-17 asserts the props Pagination receives, which a render test cannot observe without mocking; Pagination renders 'Page {page} of {pages}' and Previous/Next states that could be asserted.",
       "cites": [
         {"ref": "artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/plan.md#item:AC-17", "quote": "Pagination receives page 1, page size 20 and total 21"},
         {"ref": "sample-system:web/src/components/Pagination.tsx#L16", "quote": "Page {page} of {pages}"}

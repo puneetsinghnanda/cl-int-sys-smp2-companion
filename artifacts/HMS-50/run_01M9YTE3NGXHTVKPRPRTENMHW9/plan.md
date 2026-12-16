@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01M9YTE3NGXHTVKPRPRTENMHW9
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.2.0
 inputs:
   - path: artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md
@@ -73,8 +73,15 @@ claims:
   - id: C17
     text: "The patient list tests live in `web/src/__tests__/PatientsPage.test.tsx`."
     cites: ["context/generated/module-map.json#sym:sample-system:web/src/__tests__/PatientsPage.test.tsx:renderWith"]
-trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
-known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
+resolves:
+  - id: F-1
+    how: "AC-14 now expects the search request to carry page=1, as the unchanged code sends."
+  - id: F-2
+    how: "AC-13 now lists the untagged patient before the tagged one, so moving new patients to the top fails it."
+  - id: F-3
+    how: "REQ-11 now covers columns only; sort order, search, status filter, count and paging are REQ-13 to REQ-17."
+trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17]
+known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17]
 assumed: []
 unknown: []
 requirements:
@@ -139,17 +146,47 @@ requirements:
     statement: "Only `web/src/pages/PatientsPage.tsx` and web/src/styles.css change, plus the patient list test; no API or database change is made."
     cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L36-L37"]
   - id: REQ-11
-    title: List behaviour unchanged
+    title: Columns unchanged
     type: constraint
     status: known
-    statement: "The `columns, sort order, search, filters, count` and paging of the patient list are unchanged."
-    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37-L38", "sample-system:web/src/pages/PatientsPage.tsx#L60-L66"]
+    statement: "The `columns` of the patient list are unchanged: no column is added, removed or reordered."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L60-L66"]
   - id: REQ-12
     title: Existing tests pass unchanged
     type: constraint
     status: known
     statement: "The `existing patient list tests pass unchanged`."
     cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L38"]
+  - id: REQ-13
+    title: Sort order unchanged
+    type: constraint
+    status: known
+    statement: "The `sort order` of the patient list is unchanged: rows keep the order of the list response."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L70"]
+  - id: REQ-14
+    title: Search unchanged
+    type: constraint
+    status: known
+    statement: "The `search` of the patient list is unchanged."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L41-L42"]
+  - id: REQ-15
+    title: Status filter unchanged
+    type: constraint
+    status: known
+    statement: "The status `filters` of the patient list are unchanged."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L43-L46"]
+  - id: REQ-16
+    title: Count unchanged
+    type: constraint
+    status: known
+    statement: "The `count` line of the patient list is unchanged."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L37", "sample-system:web/src/pages/PatientsPage.tsx#L54-L56"]
+  - id: REQ-17
+    title: Paging unchanged
+    type: constraint
+    status: known
+    statement: "The `paging` of the patient list is unchanged."
+    cites: ["artifacts/HMS-50/run_01M9YTE3NGXHTVKPRPRTENMHW9/ticket.md#L38", "sample-system:web/src/pages/PatientsPage.tsx#L90"]
 unknowns: []
 questions: []
 glossary:
@@ -211,23 +248,23 @@ acceptance_criteria:
     text: "Given a response with a tagged patient, when the patient list renders, then the header row still has the columns Code, Name, Age, Gender, Phone, Status and Next appointment in that order, and no new column."
     cites: ["sample-system:web/src/pages/PatientsPage.tsx#L60-L66"]
   - id: AC-13
-    reqs: [REQ-11]
-    text: "Given a response whose items come in the order P-000003 (tagged) then P-000001 (untagged), when the patient list renders, then the rows appear in that same order, as the page renders the response items in order."
-    cites: ["sample-system:web/src/pages/PatientsPage.tsx#L20", "sample-system:web/src/pages/PatientsPage.tsx#L70"]
+    reqs: [REQ-13]
+    text: "Given the clock at 2026-12-15T20:30:00Z and a response whose items come in the order P-000001 (registered 2026-10-01T04:30:00Z, untagged) then P-000003 (registered 2026-12-09T18:40:00Z, tagged), when the patient list renders, then the rows appear in that same order, P-000001 first, as the page renders the response items in order (moving new patients to the top would fail this)."
+    cites: ["sample-system:web/src/pages/PatientsPage.tsx#L70", "sample-system:web/src/__tests__/PatientsPage.test.tsx#L7"]
   - id: AC-14
-    reqs: [REQ-11]
-    text: "Given the patient list on page 2, when the user types Test Patient 003 into the Search by name, code or phone box, then the next list request carries q=Test Patient 003 and no page parameter, as before the change."
-    cites: ["sample-system:web/src/pages/PatientsPage.tsx#L26-L31", "sample-system:web/src/pages/PatientsPage.tsx#L41-L42"]
+    reqs: [REQ-14]
+    text: "Given the patient list at /patients?page=2, when the user types Test Patient 003 into the Search by name, code or phone box, then the URL drops its page parameter and the next list request carries q=Test Patient 003 and page=1 (the page value defaults to 1 and query() sends every non-empty value), as before the change."
+    cites: ["sample-system:web/src/pages/PatientsPage.tsx#L24", "sample-system:web/src/pages/PatientsPage.tsx#L30", "sample-system:web/src/pages/PatientsPage.tsx#L41-L42", "sample-system:web/src/api/client.ts#L42"]
   - id: AC-15
-    reqs: [REQ-11]
+    reqs: [REQ-15]
     text: "Given the patient list, when the user picks Inactive in the Status filter, then the next list request carries status=INACTIVE, as before the change."
     cites: ["sample-system:web/src/pages/PatientsPage.tsx#L43-L46"]
   - id: AC-16
-    reqs: [REQ-11]
+    reqs: [REQ-16]
     text: "Given a response with total 12 and two rows, one of them tagged, when the patient list renders, then the count line reads 12 patients."
     cites: ["sample-system:web/src/pages/PatientsPage.tsx#L54-L56", "sample-system:web/src/__tests__/PatientsPage.test.tsx#L62-L66"]
   - id: AC-17
-    reqs: [REQ-11]
+    reqs: [REQ-17]
     text: "Given a response with page 1, page_size 20 and total 21 (one past a full page, per the lists convention) that holds a tagged patient, when the patient list renders, then Pagination receives page 1, page size 20 and total 21 from the response, as before the change."
     cites: ["sample-system:web/src/pages/PatientsPage.tsx#L90", "context/conventions.md#lists"]
   - id: AC-18
@@ -239,7 +276,7 @@ components:
     name: PatientsPage New tag
     module: module:sample-system:web
     change: changed
-    serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17]
+    serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17]
     trade_off: "The day is worked out in the browser from registeredAt, the settings zone and the browser clock (no API change allowed); a wrong browser clock shifts the window, a cost the ticket's file limit accepts."
     cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage", "sample-system:web/src/lib/format.ts#L32", "runs/run_01M9YTE3NGXHTVKPRPRTENMHW9/ide-answers.md#a-01"]
   - id: CO-2
@@ -310,8 +347,13 @@ user decided to use the ticket's own window rule (A-01).
 - REQ-8 Accessible text (known): the tag's accessible text is "New patient".
 - REQ-9 Every page and any filter (known): the tag shows on every page and with any search or status filter.
 - REQ-10 Files that change (known): only PatientsPage.tsx and styles.css, plus the patient list test; no API or database change.
-- REQ-11 List behaviour unchanged (known): columns, sort order, search, filters, count and paging stay as they are.
+- REQ-11 Columns unchanged (known): no column is added, removed or reordered.
 - REQ-12 Existing tests pass unchanged (known): the existing patient list tests pass without edits.
+- REQ-13 Sort order unchanged (known): rows keep the order of the list response.
+- REQ-14 Search unchanged (known): the search box behaves as before.
+- REQ-15 Status filter unchanged (known): the Status filter behaves as before.
+- REQ-16 Count unchanged (known): the count line still comes from the response total.
+- REQ-17 Paging unchanged (known): Pagination still gets page, page size and total from the response.
 
 ## Known
 - REQ-1, REQ-2: ticket acceptance criterion 1 (L23-L25).
@@ -321,7 +363,7 @@ user decided to use the ticket's own window rule (A-01).
 - REQ-7: ticket criterion 4 (L32); colour decided by A-02.
 - REQ-8: ticket criterion 4 (L32-L33).
 - REQ-9: ticket criterion 5 (L34-L35).
-- REQ-10, REQ-11, REQ-12: ticket criterion 6 (L36-L38).
+- REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17: ticket criterion 6 (L36-L38), each checked against the PatientsPage line that shows today's behaviour.
 
 ## Assumed
 None.
@@ -355,11 +397,11 @@ Glossary follow-ups:
 - AC-10 (REQ-9): Given the clock at 2026-12-15T20:30:00Z, the URL /patients?q=Test&status=INACTIVE and a response that holds an Inactive patient registered at 2026-12-09T18:40:00Z, when the patient list renders, then that patient's Name cell shows the New tag.
 - AC-11 (REQ-10): Given the HMS-50 change, when its diff is listed, then it touches only web/src/pages/PatientsPage.tsx, web/src/styles.css and web/src/__tests__/PatientsPage.test.tsx, and no file under api/ or db/.
 - AC-12 (REQ-11): Given a response with a tagged patient, when the patient list renders, then the header row still has the columns Code, Name, Age, Gender, Phone, Status and Next appointment in that order, and no new column.
-- AC-13 (REQ-11): Given a response whose items come in the order P-000003 (tagged) then P-000001 (untagged), when the patient list renders, then the rows appear in that same order, as the page renders the response items in order.
-- AC-14 (REQ-11): Given the patient list on page 2, when the user types Test Patient 003 into the Search by name, code or phone box, then the next list request carries q=Test Patient 003 and no page parameter, as before the change.
-- AC-15 (REQ-11): Given the patient list, when the user picks Inactive in the Status filter, then the next list request carries status=INACTIVE, as before the change.
-- AC-16 (REQ-11): Given a response with total 12 and two rows, one of them tagged, when the patient list renders, then the count line reads 12 patients.
-- AC-17 (REQ-11): Given a response with page 1, page_size 20 and total 21 (one past a full page, per the lists convention) that holds a tagged patient, when the patient list renders, then Pagination receives page 1, page size 20 and total 21 from the response, as before the change.
+- AC-13 (REQ-13): Given the clock at 2026-12-15T20:30:00Z and a response whose items come in the order P-000001 (registered 2026-10-01T04:30:00Z, untagged) then P-000003 (registered 2026-12-09T18:40:00Z, tagged), when the patient list renders, then the rows appear in that same order, P-000001 first, as the page renders the response items in order (moving new patients to the top would fail this).
+- AC-14 (REQ-14): Given the patient list at /patients?page=2, when the user types Test Patient 003 into the Search by name, code or phone box, then the URL drops its page parameter and the next list request carries q=Test Patient 003 and page=1 (the page value defaults to 1 and query() sends every non-empty value), as before the change.
+- AC-15 (REQ-15): Given the patient list, when the user picks Inactive in the Status filter, then the next list request carries status=INACTIVE, as before the change.
+- AC-16 (REQ-16): Given a response with total 12 and two rows, one of them tagged, when the patient list renders, then the count line reads 12 patients.
+- AC-17 (REQ-17): Given a response with page 1, page_size 20 and total 21 (one past a full page, per the lists convention) that holds a tagged patient, when the patient list renders, then Pagination receives page 1, page size 20 and total 21 from the response, as before the change.
 - AC-18 (REQ-12): Given the existing tests in web/src/__tests__/PatientsPage.test.tsx, when the web test suite runs after the change, then each of them passes without any edit to its code or fixtures.
 
 ## Overview
@@ -385,15 +427,22 @@ tag from the name.
 The tests (CO-3) add a describe block in the existing test file with a fixed system clock (for example
 2026-12-15T20:30:00Z) and fixtures registered around local midnight, covering AC-1 to AC-10 and
 AC-12 to AC-17. Existing tests and their fixtures (registered 2026-10-01, C16) are not edited, so
-AC-18 holds. Columns, order, search, filters, count and paging come from code this change does not
-touch (C15).
+AC-18 holds. The unchanged list behaviour splits into six partitions, one REQ and one AC each:
+columns (REQ-11, AC-12), sort order (REQ-13, AC-13), search (REQ-14, AC-14), status filter
+(REQ-15, AC-15), count (REQ-16, AC-16) and paging (REQ-17, AC-17). All six come from code this
+change does not touch (C15).
+
+Review fixes in this attempt:
+- F-1: AC-14 now expects the search request to carry page=1, as the unchanged code sends.
+- F-2: AC-13 now lists the untagged patient before the tagged one, so moving new patients to the top fails it.
+- F-3: REQ-11 now covers columns only; sort order, search, status filter, count and paging are REQ-13 to REQ-17.
 
 Trade-off: "today" comes from the browser clock in the hospital zone, while the API uses the server
 clock. A browser clock that is wrong by a day shifts the window; accepted because the ticket allows
 no API change.
 
 ## Components
-- CO-1 PatientsPage New tag (changed, module web, `web/src/pages/PatientsPage.tsx`): serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17.
+- CO-1 PatientsPage New tag (changed, module web, `web/src/pages/PatientsPage.tsx`): serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-13, REQ-14, REQ-15, REQ-16, REQ-17, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17.
 - CO-2 badge-new style (changed, module web, `web/src/styles.css`): serves REQ-7, REQ-10, AC-8, AC-11.
 - CO-3 Patient list tests for the New tag (changed, module web, `web/src/__tests__/PatientsPage.test.tsx`): serves REQ-10, REQ-12, AC-11, AC-18.
 
