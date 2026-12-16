@@ -4,7 +4,7 @@ section: glossary
 owner: eng-db6b
 origin: human
 status: reviewed
-verified_at: {sample-system: c2709e164850ab7e177e4bccfc42a5dd9b961fdc}
+verified_at: {sample-system: 032acadf92615bdfa995288be37bd8d21414babd}
 ---
 
 # Glossary {#glossary}
@@ -29,7 +29,15 @@ An appointment called off before it took place, with a reason; its slot becomes 
 
 ## Dashboard {#dashboard}
 The start page: tiles that count patients, doctors and appointments, each linking to the list it
-counts, plus the next upcoming appointments.
+counts, the "Needs attention" list, the day's doctor timeline and the next upcoming appointments.
+
+## Needs outcome {#needs-outcome}
+A Scheduled appointment whose start time has passed: staff still have to mark it Completed or No-show
+(or cancel it). The appointment list can filter to these.
+
+## Needs attention {#needs-attention}
+The dashboard list of things staff should act on: appointments that need an outcome, Inactive doctors
+still holding bookings, and bookings outside a doctor's current availability.
 
 ## Period {#period}
 A run of whole hospital-local days ending today: Today, Last 7 days or Last 30 days. The dashboard

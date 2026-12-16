@@ -454,6 +454,20 @@
       "type": "text"
     },
     {
+      "default_kind": null,
+      "id": "column:doctor.availability_changed_at",
+      "kind": "column",
+      "name": "availability_changed_at",
+      "nullable": true,
+      "source": {
+        "line": 3,
+        "path": "db/migrations/20261215T201500__doctor_availability_changed_at.sql",
+        "repo": "sample-system"
+      },
+      "table": "table:doctor",
+      "type": "timestamptz"
+    },
+    {
       "default_kind": "function",
       "id": "column:doctor.created_at",
       "kind": "column",
@@ -1212,6 +1226,16 @@
       }
     },
     {
+      "id": "migration:20261215T201500__doctor_availability_changed_at",
+      "kind": "migration",
+      "name": "20261215T201500__doctor_availability_changed_at",
+      "source": {
+        "line": 1,
+        "path": "db/migrations/20261215T201500__doctor_availability_changed_at.sql",
+        "repo": "sample-system"
+      }
+    },
+    {
       "columns": [
         "column:appointment.id",
         "column:appointment.doctor_id",
@@ -1348,7 +1372,8 @@
         "column:doctor.created_at",
         "column:doctor.created_by",
         "column:doctor.updated_at",
-        "column:doctor.updated_by"
+        "column:doctor.updated_by",
+        "column:doctor.availability_changed_at"
       ],
       "foreign_keys": [
         {
@@ -1438,7 +1463,7 @@
   "schema": "context-facts.v1",
   "section": "db-schema",
   "sources": {
-    "sample-system": "7681f87749883d71abb4011d118366ca1242e1cc"
+    "sample-system": "032acadf92615bdfa995288be37bd8d21414babd"
   },
   "unresolved": []
 }

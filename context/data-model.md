@@ -4,7 +4,7 @@ section: data-model
 owner: eng-db6b
 origin: human
 status: reviewed
-verified_at: {sample-system: 415369398bdad3122ac084a00766a01a3034f900}
+verified_at: {sample-system: 032acadf92615bdfa995288be37bd8d21414babd}
 ---
 
 # Data model {#data-model}
@@ -17,13 +17,15 @@ Sources: context/generated/db-schema.json#table:department, context/generated/db
 ## Doctors {#doctors}
 A doctor has one specialization, one department, a fee in integer paise, a slot length and weekly
 `availability_block` rows (weekday 1 = Monday, local wall-clock times, no overlaps per weekday).
-Sources: context/generated/db-schema.json#table:doctor, context/generated/db-schema.json#table:availability_block
+`doctor.availability_changed_at` records when the weekly availability last changed (null until the
+first change); the dashboard shows it next to bookings that no longer fit.
+Sources: context/generated/db-schema.json#table:doctor, context/generated/db-schema.json#table:availability_block, sample-system:db/migrations/20261215T201500__doctor_availability_changed_at.sql#L3, sample-system:api/src/services/doctorService.ts#L123
 
 ## Patients {#patients}
 A patient row holds identity, contact details and the basic medical history (blood group, allergies,
 chronic conditions, current medications, notes). Medical history leaves the database only for the
 patient's own page.
-Sources: context/generated/db-schema.json#table:patient, sample-system:api/src/repositories/patientRepo.ts#L29
+Sources: context/generated/db-schema.json#table:patient, sample-system:api/src/repositories/patientRepo.ts#L34-L35
 
 ## Appointments {#appointments}
 An appointment links one doctor and one patient for [starts_at, ends_at) in UTC. Status is SCHEDULED,
@@ -37,5 +39,6 @@ Sources: sample-system:api/src/lib/codes.ts#L7-L9
 
 ## Data rules {#data-rules}
 Every table carries created_by and updated_by from the request actor. Seed data is invented:
-example.com emails and phone numbers in an unassigned +91 00000 range.
-Sources: sample-system:docs/PRD.md#L253
+example.com emails and phone numbers in an unassigned +91 00000 range. Seeded patients' registration
+times are spread over the two years before the seed, so "new this week" counts are realistic.
+Sources: sample-system:docs/PRD.md#L253, sample-system:db/seed/generate.ts#L22-L23
