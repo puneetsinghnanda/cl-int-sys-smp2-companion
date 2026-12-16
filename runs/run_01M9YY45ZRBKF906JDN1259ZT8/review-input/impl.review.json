@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
   "step": "impl",
-  "attempt": 1,
-  "artifact_sha256": "776a0187bcc6308a3d18c87e9f83435b5e4d685bd3b85ecb63d45f8c4a89c8dc",
-  "package_sha256": "3267254d152463d78d7a99f39687a43c38e886e987de83474897eb18d56d91eb",
+  "attempt": 2,
+  "artifact_sha256": "b0f09bc4282aa281dfebd0373665e6ce15afb91c38d2b0f9f7c21afd35d1c8bb",
+  "package_sha256": "c96fbfccf196b03db15ddeed0818c2295f6d5469137712000344318718489501",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,39 +12,26 @@
     "version": "0.1.8",
     "rubric_sha256": "eddc05c3a373b78661766d9a5b2b4b723dc596defc1778e9f97a64d04acc97be"
   },
-  "rubric_score": 4.2,
+  "rubric_score": 4.7,
   "rubric_items": [
-    {"id": "IM-R1", "score": 4, "reason": "CO-1, CO-2 and CO-3 are implemented as planned (localDay/isNewPatient via todayIn and addDaysTo, tag after the link, sr-only text, teal badge-new). The new tests do not cover AC-10 or the REQ-12 regression ACs."},
-    {"id": "IM-R2", "score": 4, "reason": "Follows the page's HMS-n doc comments, zone fallback and badge-<kind> naming. One deviation: an unformatted `const set =(` was introduced in the edited page."},
-    {"id": "IM-R3", "score": 4, "reason": "Only the three planned files changed (112+/4-), but one stray whitespace edit to the unrelated `set` handler line adds noise."},
-    {"id": "IM-R4", "score": 5, "reason": "Unparsable registeredAt returns false; a missing or invalid zone falls back to Asia/Kolkata as startsAt does; the window is compared by hospital-local day; tests run with TZ=UTC and cover both midnight cases."},
-    {"id": "IM-R5", "score": 4, "reason": "The summary matches the diff closely, but it says the search/filter/paging code is untouched while the `set` handler line was edited."}
+    {"id": "IM-R1", "score": 4, "reason": "CO-1, CO-2 and CO-3 are implemented as planned (localDay/isNewPatient via todayIn and addDaysTo, tag after the link, sr-only text, teal badge-new). The new tests still do not exercise AC-10 or the REQ-12 regression partitions with a tagged row."},
+    {"id": "IM-R2", "score": 5, "reason": "Follows the page's HMS-n doc comments, the startsAt zone fallback, badge-<kind> naming and the existing .sr-only class; the stray `const set =(` formatting from attempt 1 is reverted."},
+    {"id": "IM-R3", "score": 5, "reason": "Only the three planned files changed (111+/3-): the import line, the Name cell and the vitest import are the only modified lines; the unrelated set handler is byte-identical to base again."},
+    {"id": "IM-R4", "score": 5, "reason": "Unparsable registeredAt returns false; a missing or invalid zone falls back to Asia/Kolkata; the window compares hospital-local days; vitest runs with TZ=UTC and both midnight cases are tested."},
+    {"id": "IM-R5", "score": 5, "reason": "The summary matches the diff: helpers, tag markup, badge-new rule, test block, afterEach import, and the F-1 revert are all as described."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "consistency",
-      "text": "The diff edits the unrelated search/filter/paging handler line to `const set =(` (a whitespace-only change: 112 added and 4 deleted lines only add up if this line is counted). The artifact's REQ-12 line says that code is untouched.",
-      "cites": [
-        {"ref": "sample-system:web/src/pages/PatientsPage.tsx#L46", "quote": "const set =(key: string, value: string) => {"},
-        {"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#known", "quote": "REQ-12: columns, search, filters, count and paging code is untouched"},
-        {"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.checks.json#L73", "quote": "\"lines_deleted\": 4"}
-      ],
-      "claim_ref": "C13",
-      "suggested_fix": "Restore the original `const set = (key: string, value: string) => {` line so the handler is byte-identical to base, keeping REQ-12's 'untouched' statement true."
-    },
-    {
-      "id": "F-2",
       "severity": "minor",
       "category": "completeness",
-      "text": "The new HMS-50 tests cover REQ-1 to REQ-8 only. No case covers AC-10 (tag on page 2 with q and status filter) or the REQ-12 regression partitions with a tagged row (AC-13 to AC-18), which the plan's overview lists.",
+      "text": "Carried over from attempt 1 F-2 and not addressed: the HMS-50 tests cover REQ-1 to REQ-8 only. No case covers AC-10 (tag on page 2 with q and status filter) or the REQ-12 partitions with a tagged row (AC-13 to AC-18) the plan's overview lists.",
       "cites": [
         {"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#overview", "quote": "Regression partitions for REQ-12, each with and without a tagged row"},
         {"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-10", "quote": "Given the URL ?q=Test&status=INACTIVE&page=2"},
         {"ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/impl.md#changes", "quote": "REQ-4 (two cases); REQ-2; REQ-6; REQ-7, REQ-8 (REQ-10, REQ-13)"}
       ],
-      "suggested_fix": "Add HMS-50 cases for AC-10 and for row order (AC-14) and count/paging (AC-17, AC-18) with a tagged row, or state in the artifact that those ACs are verified by reading the code only."
+      "suggested_fix": "Add HMS-50 cases for AC-10 and for row order, count and paging with a tagged row (AC-14, AC-17, AC-18), or state in the artifact that those ACs are verified by reading the code only."
     }
   ],
   "claims_checked": [

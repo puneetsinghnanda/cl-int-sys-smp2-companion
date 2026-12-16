@@ -2,7 +2,7 @@
 schema: change.v1
 run_id: run_01M9YY45ZRBKF906JDN1259ZT8
 step: impl
-attempt: 1
+attempt: 2
 skill: implement@1.6.0
 inputs:
   - path: artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md
@@ -16,8 +16,8 @@ pack_sha:
 code:
   - repo: sample-system
     base_sha: 032acadf92615bdfa995288be37bd8d21414babd
-    head_sha: da5ca9884465970bf123555bfa15a3b991069fb9
-    diff_sha256: f01c0ba0c1c1fd232873da2210854daca1016734317a5f880dbc49c9cebfee03
+    head_sha: 63c519a51c38b0c3268c27a839ffb647c6b87e8a
+    diff_sha256: 10002232283ec019395d624670f7857c00488e43a4f7331998e3b6c4adcd7a62
     files:
       - web/src/__tests__/PatientsPage.test.tsx
       - web/src/pages/PatientsPage.tsx
@@ -67,6 +67,9 @@ known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, R
 assumed: []
 unknown: []
 questions: []
+resolves:
+  - id: F-1
+    how: "The stray whitespace edit to the const set handler line is reverted, so that line matches the base commit again."
 summary: "Adds a New tag after the name on the patient list for patients whose hospital-local registration date is today or one of the 6 days before, for Active and Inactive patients alike, styled as a teal badge-new pill with the screen-reader text New patient. Web-only: PatientsPage.tsx, styles.css and the patient list test."
 ---
 # Change: HMS-50
@@ -79,6 +82,8 @@ CO-2 (C2): `web/src/styles.css` adds `.badge-new` after the redesign's status pi
 CO-3 (C3): `web/src/__tests__/PatientsPage.test.tsx` gets a new `PatientsPage New tag (HMS-50)` block, named by REQ id. It fakes only `Date` (at 12:00 on 16 Dec 2026 local, or 00:30 on 16 Dec local for the midnight case) so the existing tests' async rendering is not affected. Its cases cover the window ends, the local-midnight cases, the link, an Inactive patient, and the class and accessible text. The existing cases and their data are unchanged; only the vitest import gains `afterEach`.
 
 No API, database, CI or lock file changed. The local type-check and lint passed.
+
+Resolved finding F-1: The stray whitespace edit to the const set handler line is reverted, so that line matches the base commit again.
 
 ## Changes
 - web/src/pages/PatientsPage.tsx: CO-1, the `localDay` and `isNewPatient` helpers and the New tag after the name link (REQ-1 to REQ-6, REQ-8, REQ-9, REQ-12).
