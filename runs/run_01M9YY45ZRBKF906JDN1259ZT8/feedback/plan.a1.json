@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "which no status badge rule uses",
+          "ref": "artifacts/HMS-50/run_01M9YY45ZRBKF906JDN1259ZT8/plan.md#item:AC-8"
+        },
+        {
+          "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }",
+          "ref": "sample-system:web/src/styles.css#L216"
+        },
+        {
+          "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }",
+          "ref": "sample-system:web/src/styles.css#L518"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "AC-8 asserts styles.css gives .badge-new colours 'which no status badge rule uses', but styles.css L216 is a .badge-active rule with exactly #E7F1F2/#0B4F56/#0B6B74 (overridden by L518). A literal check of the criterion fails against a correct implementation."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01M9YY45ZRBKF906JDN1259ZT8",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
