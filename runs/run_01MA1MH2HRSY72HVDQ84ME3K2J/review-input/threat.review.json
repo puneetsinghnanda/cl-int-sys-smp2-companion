@@ -1,0 +1,61 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "step": "threat",
+  "attempt": 1,
+  "artifact_sha256": "1f3772823875ac2a249ffa4f9bdd9c3e4ed136be1e821330849688ecf0216971",
+  "package_sha256": "0613aeaa3f9ed5f8712dabbcc143eca7d71ab83f4586c6b8935039e1443f9fa1",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "59993cb76e1a0c63189852973f866e1fa34bece3f5f760e7765f5110fc02f670"
+  },
+  "rubric_score": 4.3,
+  "rubric_items": [
+    {"id": "TM-R1", "score": 5, "reason": "All six design components (CO-1 to CO-6) have at least one threat; the existing server rule is covered by T-8 to T-10."},
+    {"id": "TM-R2", "score": 4, "reason": "Threats are specific to the week calendar, but T-4 is labelled spoofing for untrusted input and T-3 mixes DoS with stale display."},
+    {"id": "TM-R3", "score": 4, "reason": "Mitigations are cited as existing controls or marked as new controls for implement; T-1 is presentation-level only."},
+    {"id": "TM-R4", "score": 4, "reason": "Residual risks are asked in Q-01 with a default; the stale context pack noted in A-05 is not recorded as a gap."},
+    {"id": "TM-R5", "score": 4, "reason": "Clear, with components, threats, known and unknown sections; threats are ordered by component, not by risk."}
+  ],
+  "findings": [
+    {"id": "F-1", "severity": "minor", "category": "correctness",
+     "text": "T-4 is labelled spoofing, but the threat is untrusted input in ?date=. No identity is spoofed. Tampering is the better STRIDE class.",
+     "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-4", "quote": "component: DoctorDetailPage, stride: spoofing"}],
+     "suggested_fix": "Relabel T-4 as tampering."},
+    {"id": "F-2", "severity": "minor", "category": "correctness",
+     "text": "T-3 is filed as denial of service but half of it is a stale-week display bug, which is a correctness issue. Only the request pile-up is a DoS concern.",
+     "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-3", "quote": "can pile up requests and show a stale week"}],
+     "suggested_fix": "Split T-3 into a load threat and a stale-result note."},
+    {"id": "F-3", "severity": "minor", "category": "completeness",
+     "text": "T-1 only limits what the UI renders. T-7 says the endpoint returns appointments with patient details, and the model does not check whether the response carries more than the name.",
+     "cites": [
+       {"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-7", "quote": "Seven calls per week return appointments with patient details"},
+       {"ref": "context/architecture.md#read-models", "quote": "return counts and names, never contact details or"}],
+     "suggested_fix": "State whether the slots response is limited to name and code; if not, list the extra fields as a residual risk."},
+    {"id": "F-4", "severity": "minor", "category": "completeness",
+     "text": "The user accepted going on with a stale context pack (A-05). The threat model does not list that as a gap or unknown, although its facts rest on that pack.",
+     "cites": [
+       {"ref": "runs/run_01MA1MH2HRSY72HVDQ84ME3K2J/ide-answers.md#a-05", "quote": "the context pack is stale (drift, critical change)"},
+       {"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#unknown", "quote": "U-1 (non-blocking): whether the tech lead accepts the residual risks"}],
+     "suggested_fix": "Add a line under Unknown noting the pack drift and the product code line cited."}
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C1", "quote": "requires the permission `appointments:read`"}]},
+    {"claim_id": "C2", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C2", "quote": "rejects a date that is not a day"}]},
+    {"claim_id": "C3", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C3", "quote": "only through `validDay`"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "context/architecture.md#identity", "quote": "In the MVP every request is the actor `staff` and every permission is granted."}]},
+    {"claim_id": "C5", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C5", "quote": "shows only the patient's name and the appointment code"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/data-model.md#patients", "quote": "Medical history leaves the database only for the"}]},
+    {"claim_id": "C7", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C7", "quote": "The Free link encodes the start time"}]},
+    {"claim_id": "C8", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C8", "quote": "ignores results that arrive after a newer request"}]},
+    {"claim_id": "C9", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C9", "quote": "shown only when `d.status === 'ACTIVE'`"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/data-model.md#data-rules", "quote": "Seed data is invented"}]},
+    {"claim_id": "C12", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C12", "quote": "use invented names such as `Test Doctor 001`"}]},
+    {"claim_id": "C13", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C13", "quote": "builds the slots call from the doctor id and the date"}]}
+  ],
+  "questions": []
+}

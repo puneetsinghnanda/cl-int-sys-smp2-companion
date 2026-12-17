@@ -1,0 +1,240 @@
+{
+  "artifact_sha256": "1f3772823875ac2a249ffa4f9bdd9c3e4ed136be1e821330849688ecf0216971",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "requires the permission `appointments:read`",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "rejects a date that is not a day",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C2"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "only through `validDay`",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C3"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "shows only the patient's name and the appointment code",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C5"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Medical history leaves the database only for the",
+          "ref": "context/data-model.md#patients"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The Free link encodes the start time",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C7"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ignores results that arrive after a newer request",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C8"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "shown only when `d.status === 'ACTIVE'`",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C9"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`appointment_event` records every change with time and actor.",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Seed data is invented",
+          "ref": "context/data-model.md#data-rules"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "use invented names such as `Test Doctor 001`",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C12"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "builds the slots call from the doctor id and the date",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#claim:C13"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "not-checked"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "component: DoctorDetailPage, stride: spoofing",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-4"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Relabel T-4 as tampering.",
+      "text": "T-4 is labelled spoofing, but the threat is untrusted input in ?date=. No identity is spoofed. Tampering is the better STRIDE class."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "can pile up requests and show a stale week",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-3"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Split T-3 into a load threat and a stale-result note.",
+      "text": "T-3 is filed as denial of service but half of it is a stale-week display bug, which is a correctness issue. Only the request pile-up is a DoS concern."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Seven calls per week return appointments with patient details",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#item:T-7"
+        },
+        {
+          "quote": "return counts and names, never contact details or",
+          "ref": "context/architecture.md#read-models"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "State whether the slots response is limited to name and code; if not, list the extra fields as a residual risk.",
+      "text": "T-1 only limits what the UI renders. T-7 says the endpoint returns appointments with patient details, and the model does not check whether the response carries more than the name."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "the context pack is stale (drift, critical change)",
+          "ref": "runs/run_01MA1MH2HRSY72HVDQ84ME3K2J/ide-answers.md#a-05"
+        },
+        {
+          "quote": "U-1 (non-blocking): whether the tech lead accepts the residual risks",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/threat.md#unknown"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "Add a line under Unknown noting the pack drift and the product code line cited.",
+      "text": "The user accepted going on with a stale context pack (A-05). The threat model does not list that as a gap or unknown, although its facts rest on that pack."
+    }
+  ],
+  "package_sha256": "0613aeaa3f9ed5f8712dabbcc143eca7d71ab83f4586c6b8935039e1443f9fa1",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:23:55Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "59993cb76e1a0c63189852973f866e1fa34bece3f5f760e7765f5110fc02f670",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "TM-R1",
+      "reason": "All six design components (CO-1 to CO-6) have at least one threat; the existing server rule is covered by T-8 to T-10.",
+      "score": 5
+    },
+    {
+      "id": "TM-R2",
+      "reason": "Threats are specific to the week calendar, but T-4 is labelled spoofing for untrusted input and T-3 mixes DoS with stale display.",
+      "score": 4
+    },
+    {
+      "id": "TM-R3",
+      "reason": "Mitigations are cited as existing controls or marked as new controls for implement; T-1 is presentation-level only.",
+      "score": 4
+    },
+    {
+      "id": "TM-R4",
+      "reason": "Residual risks are asked in Q-01 with a default; the stale context pack noted in A-05 is not recorded as a gap.",
+      "score": 4
+    },
+    {
+      "id": "TM-R5",
+      "reason": "Clear, with components, threats, known and unknown sections; threats are ordered by component, not by risk.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.3,
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "threat"
+}
