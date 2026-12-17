@@ -1,0 +1,79 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "step": "tplan",
+  "attempt": 1,
+  "artifact_sha256": "5e205a3b701466346ea82b14fca751db98f1b35a05a01dafbd61de3ec1c5555f",
+  "package_sha256": "a787fb6e192962f0348929bfec86c41756732058cac887b24e448dac3caed516",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "421bd9860aeef52302c4efd47d9902e7b382db9a20ea3ac0da47c5d3f5199559"
+  },
+  "rubric_score": 3.65,
+  "rubric_items": [
+    {"id": "TP-R1", "score": 4, "reason": "Every AC of S-1 to S-8 maps to a test; S-7 AC2/AC3 handled by a manual check since no endpoint is added (A-05). TP-18 is mis-traced to S-1/AC1, which has no error state."},
+    {"id": "TP-R2", "score": 4, "reason": "Rendering at unit level, the two server slot rules at integration, manual only for absence checks. Levels are mostly the cheapest that prove each AC."},
+    {"id": "TP-R3", "score": 3, "reason": "Only TP-18 is negative and it bundles two unrelated cases; no invalid ?date= case for the calendar and no Sunday week-start boundary for the new helpers."},
+    {"id": "TP-R4", "score": 3, "reason": "Tools match the strategy (Vitest/jsdom/Testing Library, Supertest), but titles do not start with requirement IDs and no test files or folders are named."},
+    {"id": "TP-R5", "score": 4, "reason": "Titles are concrete and mostly runnable; TP-18 combines two tests and TP-7 does not say how the clock and zone are fixed."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "correctness",
+      "text": "Claim C5 says the week-date helpers reject a non-date, citing design CO-3, but CO-3 specifies no validation or rejection behaviour; TP-18 tests an invented contract.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#claim:C5", "quote": "The new `week-date helpers` reject an input that is not a real date"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3", "quote": "calculated on the calendar date alone with no time zone"}
+      ],
+      "claim_ref": "C5",
+      "suggested_fix": "Drop C5 and the helper part of TP-18, or base the negative test on existing behaviour such as the ignored invalid ?date= (validDay)."
+    },
+    {
+      "id": "F-2",
+      "severity": "major",
+      "category": "traceability",
+      "text": "TP-18 claims to cover S-1/AC1 as 'the section's error state', but S-1/AC1 is about seven Monday-to-Sunday columns and their placement; no criterion defines an error state.",
+      "cites": [
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests", "quote": "Covers S-1/AC1 (the section's error state)."},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-1", "quote": "placed after the Next 7 days section and before Upcoming appointments."}
+      ],
+      "suggested_fix": "Mark TP-18 as a negative test with no AC in covers, or trace it to the requirement it supports, and split the two cases into separate tests."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "No negative or boundary test for the calendar's date input: an invalid ?date= (existing page ignores it) and a Sunday selected date (week start is the previous Monday) are untested.",
+      "cites": [
+        {"ref": "context/generated/test-layout.json#L387", "quote": "HMS-9 REQ-8 error: an invalid ?date= is ignored"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3", "quote": "`weekStart` returns the Monday on or before the date"}
+      ],
+      "suggested_fix": "Add a unit test that an invalid ?date= leaves the calendar on the current week, and a weekStart test for a Sunday and a Monday input."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "Test titles do not start with a requirement ID (e.g. HMS-47 REQ-n), as the strategy and design CO-6 require, and the plan names no test files or folders.",
+      "cites": [
+        {"ref": "context/test-strategy.md#requirement-ids", "quote": "Every PRD requirement has at least one test whose name starts with its ID"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-6", "quote": "new tests named with HMS-47 and the requirement ID"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests", "quote": "Grid shows seven Monday-to-Sunday columns after Next 7 days and before Upcoming appointments"}
+      ],
+      "suggested_fix": "Prefix each title with HMS-47 and its REQ IDs and name the target files (web/src/__tests__/..., api/test/...)."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "Vitest with jsdom and Testing Library"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "context/test-strategy.md#layers", "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:EP-1", "quote": "path: /api/doctors/:id/slots"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-1", "quote": "name: WeekCalendar"}]},
+    {"claim_id": "C5", "verdict": "unsupported", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3", "quote": "calculated on the calendar date alone with no time zone"}]}
+  ],
+  "questions": []
+}
