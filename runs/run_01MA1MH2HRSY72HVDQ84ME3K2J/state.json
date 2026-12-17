@@ -18,14 +18,14 @@
     "attempt": 1,
     "driver": "skill",
     "session_id": "5e88e82f-f97d-48cf-9fea-7889b6663901",
-    "started_at": "2026-12-17T09:26:00Z",
-    "step": "impl"
+    "started_at": "2026-12-17T09:28:14Z",
+    "step": "ut"
   },
   "cursor": null,
   "driver": "skill",
-  "end_reason": null,
+  "end_reason": "cancelled",
   "gates": [],
-  "heartbeat_at": "2026-12-17T09:26:35Z",
+  "heartbeat_at": "2026-12-17T09:28:51Z",
   "owner": "key_01M9CYCGC0YP8B2H9MT8RX70G6",
   "owner_pseudonym": "eng-3878",
   "pack": {
@@ -69,11 +69,11 @@
     "open_non_blocking": 1,
     "round": 1
   },
-  "rev": 31,
+  "rev": 38,
   "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "COMPLETED",
   "steps": [
     {
       "attempts": [
@@ -392,7 +392,36 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/ut.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "first",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "07b6d83b9698f5e4bdbd38f0135fda08dfd7967c58b34ee19b65ec6f2b213089",
+              "step": "impl"
+            },
+            {
+              "name": "stories",
+              "sha256": "bd54d074ed883df402ae4e11d1692080ccfd1c073216c5fda58dadfe741e9d29",
+              "step": "split"
+            }
+          ],
+          "n": 1,
+          "outcome": null,
+          "record": null,
+          "skill": "unit-test@1.5.0",
+          "skill_started_at": "2026-12-17T09:26:44Z",
+          "started_at": "2026-12-17T09:26:40Z",
+          "write_rejects": 1
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -401,7 +430,7 @@
       },
       "id": "ut",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -436,7 +465,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-47",
-  "updated_at": "2026-12-17T09:26:35Z",
+  "updated_at": "2026-12-17T09:28:51Z",
   "workflow": "brownfield-change@1.4.0",
   "workflow_sha256": "ae385a6dbd3926e6ad22b805768f954537b6d28267adb3bac5a9723ca1cf5f11"
 }
