@@ -1,0 +1,141 @@
+{
+  "artifact_sha256": "8757c53a4b2c6069e009a0f801f692a68128bab88318b5aee773193a9c558ecf",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "7 day columns (Monday to Sunday, hospital time zone)",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/ticket.md#L17"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "http:GET:/api/doctors/:id/slots",
+          "ref": "context/generated/api-inventory.json#L154"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "New requirements get new IDs and tests.",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ui:/appointments/:id",
+          "ref": "context/generated/api-inventory.json#L483"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The day schedule shows a past slot that holds an appointment as Booked",
+          "ref": "runs/run_01MA1MH2HRSY72HVDQ84ME3K2J/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "not-checked"
+    }
+  ],
+  "findings": [
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "for the week that contains the selected date. It opens on the current week.",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/ticket.md#L17"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Split REQ-2 into two requirements.",
+      "text": "REQ-2 combines two behaviours: week follows the selected date, and the default is the current week. Splitting would give each a separate test."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "A day or time outside the doctor's availability for that weekday shows as an empty, unavailable cell.",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/ticket.md#L19"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State the empty-week behaviour or note it as covered by REQ-5 and REQ-18.",
+      "text": "The only Out of scope entry (look of the calendar) is not an ask in the ticket. Nothing records edge cases such as a doctor with no availability at all in the shown week."
+    }
+  ],
+  "package_sha256": "6d3386ce4f298182e5759f643f9d0b13610346bdf1b40e3a779f877acb5f13ec",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:18:13Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "7fd1b89b0395bdfaf64aa34b504522dd6caa3d814e3a2ba1ed7ee734385aa73d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "RR-R1",
+      "reason": "All nine acceptance criteria map to REQ-1..REQ-17; the unstated row set is covered by REQ-18 and placement by REQ-15.",
+      "score": 5
+    },
+    {
+      "id": "RR-R2",
+      "reason": "Mostly atomic and checkable; REQ-2 joins selected-date week and default week, REQ-13 is broad.",
+      "score": 4
+    },
+    {
+      "id": "RR-R3",
+      "reason": "Every decided item cites a user answer or a code/ticket line; the user's answers were treated as decisive, with the A-01 mismatch recorded.",
+      "score": 5
+    },
+    {
+      "id": "RR-R4",
+      "reason": "The only ticket/behaviour clash (Past vs Booked for passed slots) was asked as Q-01, answered, and the mismatch recorded with a ticket cite.",
+      "score": 5
+    },
+    {
+      "id": "RR-R5",
+      "reason": "Four questions asked in the IDE, all with real options and routed to the user; none left open.",
+      "score": 4
+    },
+    {
+      "id": "RR-R6",
+      "reason": "Plain and consistent with the glossary; small wording variance (Inactive vs inactive, section title casing).",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.6,
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "req"
+}
