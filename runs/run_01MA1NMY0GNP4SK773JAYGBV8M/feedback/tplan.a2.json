@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Two extra negative unit checks, outside the acceptance criteria, guard the new component and helpers (C4, C5)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#scope"
+        },
+        {
+          "quote": "New control the implement step must build: the helpers reject any input",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "The two negative checks (failed slots request, helpers rejecting a non-date per T-6) were moved to Scope prose with no TP id, level or title, so they are not in tests: and downstream steps cannot trace or run them."
+    }
+  ],
+  "from_attempt": 2,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "tplan"
+}
