@@ -1,12 +1,12 @@
 {
-  "artifact_sha256": "14b9016bc0f6b18518688cbbe6ab7192ae006be8f7c71dde40685c9a066ebcca",
-  "attempt": 1,
+  "artifact_sha256": "f12d02a57a998a5c0d9a04b9de8d7443b6cc0822db658939e3004f1421acae76",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
         {
           "quote": "export function DoctorDetailPage() {",
-          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L25"
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L26"
         }
       ],
       "claim_id": "C1",
@@ -16,7 +16,7 @@
       "cites": [
         {
           "quote": "const day = useAsync(() => api.schedule(id, date)",
-          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L38"
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L39"
         }
       ],
       "claim_id": "C2",
@@ -26,7 +26,7 @@
       "cites": [
         {
           "quote": "the one slot-state rule shared by the day schedule and the next 7 days",
-          "ref": "sample-system:api/src/services/doctorService.ts#L157"
+          "ref": "sample-system:api/src/services/doctorService.ts#L158"
         }
       ],
       "claim_id": "C3",
@@ -45,8 +45,8 @@
     {
       "cites": [
         {
-          "quote": "Appointments of one doctor that overlap [from, to), except cancelled ones.",
-          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L113"
+          "quote": "async occupyingBetween(doctorId: number, from: Date, to: Date)",
+          "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L114"
         }
       ],
       "claim_id": "C5",
@@ -65,7 +65,7 @@
     {
       "cites": [
         {
-          "quote": "Status is SCHEDULED,",
+          "quote": "COMPLETED, CANCELLED or NO_SHOW",
           "ref": "context/data-model.md#appointments"
         }
       ],
@@ -74,6 +74,10 @@
     },
     {
       "cites": [
+        {
+          "quote": "\"path\": \"/api/doctors/:id\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id"
+        },
         {
           "quote": "...doctor, availability, upcoming, outsideAvailability",
           "ref": "sample-system:api/src/services/doctorService.ts#L77"
@@ -111,51 +115,19 @@
       ],
       "claim_id": "C11",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "completeness",
       "cites": [
         {
           "quote": "JOIN patient p ON p.id = a.patient_id",
           "ref": "sample-system:api/src/repositories/appointmentRepo.ts#L26"
-        },
-        {
-          "quote": "the three tables it reads (appointment, availability_block, doctor)",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#summary"
-        },
-        {
-          "quote": "Booked, with the patient's name",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-3"
         }
       ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add table:patient as existing (read via appointment summary join), cited to db-schema.json#table:patient and appointmentRepo.ts#L26, traced to REQ-3.",
-      "text": "table:patient is read by the slots endpoint (SUMMARY_SELECT joins patient for the Booked cell's patient name, REQ-3) but the artifact lists only appointment, availability_block and doctor as tables read."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "\"id\": \"ui:/doctors/:id\"",
-          "ref": "context/generated/api-inventory.json#ui:/doctors/:id"
-        },
-        {
-          "quote": "\"id\": \"ui:/appointments/new\"",
-          "ref": "context/generated/api-inventory.json#ui:/appointments/new"
-        },
-        {
-          "quote": "{id: \"http:GET:/api/doctors/:id/slots\", change: existing",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#L36"
-        }
-      ],
-      "id": "F-2",
-      "severity": "major",
-      "suggested_fix": "Add ui:/doctors/:id as changed and ui:/appointments/new, ui:/appointments/:id as existing, each cited to api-inventory.json and traced to REQ-1, REQ-9, REQ-10.",
-      "text": "The doctor page UI route ui:/doctors/:id is the changed screen but is absent from apis; the link targets ui:/appointments/new (REQ-9) and ui:/appointments/:id (REQ-10) are also not listed as existing."
-    },
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
     {
       "category": "traceability",
       "cites": [
@@ -164,7 +136,7 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#impacted-modules"
         },
         {
-          "quote": "Any new API endpoint is covered by a test",
+          "quote": "Any new API endpoint is covered by a test that names its requirement",
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-16"
         },
         {
@@ -172,32 +144,45 @@
           "ref": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/ide-answers.md#a-05"
         }
       ],
-      "id": "F-3",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "State that REQ-16 and REQ-17 have no new endpoint to apply to under A-05.",
-      "text": "Web tests are traced to REQ-16, but REQ-16 only covers a new API endpoint; with A-05 choosing reuse, no new endpoint exists, so REQ-16 should be marked not triggered rather than mapped to web tests."
+      "suggested_fix": "State that REQ-16 and REQ-17 have no new endpoint to apply to under A-05, and trace web tests to the functional REQs instead.",
+      "text": "Still open from attempt 1 (F-3): web tests are traced to REQ-16, but REQ-16 applies only to a new API endpoint, and A-05 chose to reuse the existing endpoint, so REQ-16 is not triggered."
     },
     {
       "category": "traceability",
       "cites": [
         {
-          "quote": "{id: \"table:doctor\", change: existing, cites: [\"context/data-model.md#doctors\"]}",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#L41"
+          "quote": "- id: table:doctor",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#tables"
         },
         {
           "quote": "\"id\": \"table:doctor\"",
           "ref": "context/generated/db-schema.json#table:doctor"
         }
       ],
-      "id": "F-4",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Add context/generated/db-schema.json#table:<name> to each table's cites.",
-      "text": "Table ids are cited only to the hand-written data-model section, not to the generated db-schema.json facts that define those ids."
+      "text": "Still open from attempt 1 (F-4): table ids are cited only to data-model.md and product code, not to the generated db-schema.json entries that define them."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "- table:appointment: existing. Read through the slots endpoint",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impact.md#impacted-modules"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Group modules, routes and tables, changed items first.",
+      "text": "The impacted list mixes kinds out of order: table:appointment sits between the API routes and the UI routes, and table:patient follows them; not ordered by risk or kind."
     }
   ],
-  "package_sha256": "efb84500790a9808b8352a6d1aaa6d1e80daa1a428365f41c9621f2df9f75f1e",
+  "package_sha256": "a2d402305a2ac1d4668520decd56bddee0daf020dbbf3397869e1048702893fb",
   "questions": [],
-  "recorded_at": "2026-12-17T09:45:22Z",
+  "recorded_at": "2026-12-17T09:46:53Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -208,31 +193,31 @@
   "rubric_items": [
     {
       "id": "IA-R1",
-      "reason": "Modules, both doctor routes and three tables listed, but table:patient (read for the Booked patient name) and the changed UI route ui:/doctors/:id plus link targets ui:/appointments/new and ui:/appointments/:id are missing.",
-      "score": 3
+      "reason": "Both modules, both doctor routes, the changed UI route, the two link-target UI routes and all four read tables (now including patient) are listed; previous F-1 and F-2 are resolved.",
+      "score": 5
     },
     {
       "id": "IA-R2",
-      "reason": "Module and API ids come from the generated facts and are cited; table ids are cited only to context/data-model.md, not to db-schema.json entries.",
+      "reason": "Module and API ids come from the generated facts and are cited; table ids are still cited only to context/data-model.md and product code, not to the db-schema.json entries that define them.",
       "score": 4
     },
     {
       "id": "IA-R3",
-      "reason": "Callers (web client schedule call), the shared slotStates rule and appointment/availability readers covered; the patient join behind the slots response is missed. No jobs exist, consistent with architecture.",
-      "score": 3
+      "reason": "Web caller of the slots endpoint, the shared slotStates rule, the occupyingBetween reader and the patient join are covered; no api or table changes, so no other readers are affected.",
+      "score": 5
     },
     {
       "id": "IA-R4",
-      "reason": "No assumed or unknown items; the endpoint choice is decided by A-05, which the ide-answers record supports; other statuses rest on code and facts that check out.",
+      "reason": "No assumed or unknown items; the endpoint choice cites A-05, which records exactly that answer; other statuses rest on facts and code that check out.",
       "score": 5
     },
     {
       "id": "IA-R5",
-      "reason": "Short and readable with a clear summary and risk statement; items are not explicitly ordered by risk.",
+      "reason": "Readable with a clear summary and risk note; the impacted list interleaves tables and UI routes (table:appointment sits among routes) rather than ordering by risk or kind.",
       "score": 4
     }
   ],
-  "rubric_score": 3.65,
+  "rubric_score": 4.65,
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "schema": "review.v1",
   "status": "ok",
