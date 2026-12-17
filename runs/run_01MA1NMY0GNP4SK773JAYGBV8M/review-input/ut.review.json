@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "step": "ut",
-  "attempt": 1,
-  "artifact_sha256": "337c427e5bcc155755528e32fe766de1155b4cb6577b033ced180c54e132bd69",
-  "package_sha256": "c9dda8eb574b9584fb14f74252033f62e3717ce5bb8d7304ef0d48ea3204b8e5",
+  "attempt": 2,
+  "artifact_sha256": "cbf3d97a05688816ee66da7d7c1e76ce3db5b20d159e2a21b27cd584443d029c",
+  "package_sha256": "34e06e6823d5db6e007e514ae990e16d0085c0f5114f4f6f84c3e1fd89e9ae47",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,79 +12,59 @@
     "version": "0.1.8",
     "rubric_sha256": "246ced29d2995e13a7cbe52d6e036ed073c56dd3ed51874bf6da3e14b918a11f"
   },
-  "rubric_score": 3.5,
+  "rubric_score": 4.25,
   "rubric_items": [
-    {"id": "UT-R1", "score": 3, "reason": "Most S-1..S-6 criteria have a test, but S-8 AC2/AC3 (Cancelled appointment) are claimed via a test with no Cancelled appointment, and the WeekCalendar error branch has no test."},
-    {"id": "UT-R2", "score": 3, "reason": "Assertions check rendered headers, hrefs and classes, but S-4 AC4, S-2 AC3 and S-8 AC1 tests only re-read the state the stub supplied, so they cannot fail on the rule the AC states."},
-    {"id": "UT-R3", "score": 3, "reason": "Year-end, UTC-midnight and RangeError helper edges are covered; a failed slots request (ErrorBanner) and an invalid ?date= on the calendar are not tested."},
-    {"id": "UT-R4", "score": 5, "reason": "Vitest with jsdom and Testing Library, in the existing web __tests__ file, every test named with HMS-47 and its REQ ID as the strategy asks."},
-    {"id": "UT-R5", "score": 5, "reason": "States no counts or coverage; defers to the verifier, and checks.json shows coverage skipped, consistent with the strategy gap."}
+    {"id": "UT-R1", "score": 4, "reason": "Every changed web path including the WeekCalendar error branch now has a test; server-decided ACs are honestly moved to Unknown. S-3 AC2's Day schedule half is claimed but not asserted."},
+    {"id": "UT-R2", "score": 4, "reason": "Assertions check headers, hrefs, cell classes, section order and the error text; state tests are now described as rendering checks with a Past fixture dated before the clock."},
+    {"id": "UT-R3", "score": 4, "reason": "Year end, UTC midnight, RangeError helpers and a failed slots request are covered; an invalid ?date= is still not checked against the calendar."},
+    {"id": "UT-R4", "score": 5, "reason": "Vitest with jsdom and Testing Library in the existing web __tests__ file, every test named HMS-47 with its REQ ID as the strategy asks."},
+    {"id": "UT-R5", "score": 5, "reason": "States no counts or coverage and defers to the verifier; checks.json shows coverage skipped, matching the strategy gap."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "S-8 AC2 and AC3 are about a slot whose only appointment is Cancelled, but the artifact counts them covered by a test using slots with no appointment at all; no test stubs a Cancelled appointment.",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "S-3 AC2 is claimed covered, but the ?date= test asserts only the week headers; the AC also requires the Day schedule to show 2026-12-30, which is not asserted.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#tests", "quote": "S-8 AC2 (an empty slot shows Free), S-8 AC3 (an empty passed slot shows Past)"},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-8", "quote": "Given a future slot whose only appointment is Cancelled, when the week is"},
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L275", "quote": "slot('2026-12-16', '09:30', 'PAST'), slot('2026-12-16', '10:00', 'BOOKED', 'Test Patient 001'), free"}
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#tests", "quote": "?date= selects the week that contains it, across a year end. Covers S-3 AC2."},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-3", "quote": "calendar shows Monday 2026-12-28 to Sunday 2027-01-03 and the Day schedule shows"},
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L268", "quote": "expect(headers(section)[6]).toBe('Sunday 2027-01-03');"}
       ],
-      "suggested_fix": "Add tests stubbing a FREE future slot and a PAST passed slot each carrying a CANCELLED appointment, asserting Free / Past and no Booked link; or move S-8 AC2/AC3 to Unknown with U-1's reasoning."
+      "suggested_fix": "In the ?date=2026-12-30 test, also assert the Date input value is 2026-12-30."
     },
     {
       "id": "F-2",
-      "severity": "major",
-      "category": "consistency",
-      "text": "U-1 says Past is decided by the server and web tests only see the stubbed state, yet S-4 AC4, S-2 AC3 and S-8 AC1 are claimed covered by tests that feed PAST/BOOKED via the stub; the REQ-3/4 fixture even marks a future slot (Wed vs Tue clock) PAST.",
+      "severity": "minor",
+      "category": "completeness",
+      "text": "Previous F-4 still open: no calendar test for an invalid ?date= (e.g. 2026-02-30); the HMS-9 test checks only the Day schedule input, not that the calendar falls back to a valid week instead of throwing the helper RangeError.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#unknown", "quote": "the web tests only see the state the server returns"},
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L335", "quote": "'2026-12-08': [slot('2026-12-08', '09:00', 'PAST'), slot('2026-12-08', '09:30', 'PAST')],"},
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L216", "quote": "const TUESDAY = '2026-12-15T05:00:00Z';"}
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L157", "quote": "it('HMS-9 REQ-8 error: an invalid ?date= is ignored', async () => {"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impl.md#changes", "quote": "an input that is not a real date throws a RangeError"}
       ],
-      "suggested_fix": "State that these tests check rendering of server state only and name the api test (e.g. APT-10 / slot state) that covers the rule, or list those ACs under Unknown like S-2 AC4; use realistic fixtures for PAST."
+      "suggested_fix": "Add an HMS-47 REQ-2 error test rendering /doctors/1?date=2026-02-30 and asserting the Week calendar shows the current week."
     },
     {
       "id": "F-3",
-      "severity": "major",
-      "category": "completeness",
-      "text": "WeekCalendar has an error branch that shows ErrorBanner when slot loading fails, but no test covers a failed slots request; the only error-path test is the week helper RangeError.",
+      "severity": "minor",
+      "category": "style",
+      "text": "Previous F-5 not fixed and now worse: the new error test repeats the MemoryRouter/Routes render block a third time instead of sharing a helper with renderPage and renderWeek.",
       "cites": [
-        {"ref": "sample-system:web/src/components/WeekCalendar.tsx#L43", "quote": "{week.error && <ErrorBanner message={week.error} />}"},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#tests", "quote": "a non-date is rejected with a RangeError (error path)"}
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L400", "quote": "<MemoryRouter initialEntries={['/doctors/1']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"},
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L197", "quote": "<MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"}
       ],
-      "suggested_fix": "Add an HMS-47 error test where the stubbed /slots fetch returns a non-200 response and assert the banner is shown and no cells claim Free/Booked."
+      "suggested_fix": "Extract one render helper taking a path and a fetch stub; let renderWeek and the error test reuse it."
     },
     {
       "id": "F-4",
       "severity": "minor",
-      "category": "completeness",
-      "text": "No calendar test for an invalid ?date= (e.g. 2026-02-30); the existing HMS-9 error test checks only the Day schedule input, not that the calendar falls back to a valid week.",
-      "cites": [
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L157", "quote": "it('HMS-9 REQ-8 error: an invalid ?date= is ignored', async () => {"}
-      ],
-      "suggested_fix": "Add an HMS-47 REQ-2 error test rendering /doctors/1?date=2026-02-30 and asserting the calendar shows the current week."
-    },
-    {
-      "id": "F-5",
-      "severity": "minor",
       "category": "style",
-      "text": "Duplicate setup code: renderWeek repeats renderPage's MemoryRouter/Routes render block verbatim instead of sharing a helper.",
+      "text": "Previous F-6 not fixed: the Date input is still cast to HTMLButtonElement while reading .value; the HMS-9 tests cast it to HTMLInputElement.",
       "cites": [
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L197", "quote": "<MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>"}
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L291", "quote": "const date = screen.getByLabelText(/Date/) as HTMLButtonElement;"},
+        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L159", "quote": "const input = (await screen.findByLabelText(/Date/)) as HTMLInputElement;"}
       ],
-      "suggested_fix": "Extract one render helper that takes a fetch stub and reuse it in renderPage and renderWeek."
-    },
-    {
-      "id": "F-6",
-      "severity": "minor",
-      "category": "style",
-      "text": "The Date input is cast to HTMLButtonElement while reading .value; other tests in the file cast it to HTMLInputElement.",
-      "cites": [
-        {"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L289", "quote": "const date = screen.getByLabelText(/Date/) as HTMLButtonElement;"}
-      ],
-      "suggested_fix": "Cast to HTMLInputElement as in the HMS-9 tests."
+      "suggested_fix": "Cast to HTMLInputElement at L291 and L312."
     }
   ],
   "claims_checked": [
