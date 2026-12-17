@@ -1,0 +1,107 @@
+{
+  "artifact_sha256": "8abffd9e0dccd1642f67b6667a295aa568269e0e300b73774feed3a488bbf11f",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"/api/doctors/:id/slots\"",
+          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id/slots"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "`availability_block` rows (weekday 1 = Monday, local wall-clock times",
+          "ref": "context/data-model.md#doctors"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Status is SCHEDULED,",
+          "ref": "context/data-model.md#appointments"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Go on with the pack (proposed default)",
+          "ref": "runs/run_01MA1MH2HRSY72HVDQ84ME3K2J/ide-answers.md#a-05"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Each cell shows the slot as Booked, with the patient's name",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/req.md#REQ-3"
+        },
+        {
+          "quote": "A patient row holds identity, contact details and the basic medical history",
+          "ref": "context/data-model.md#patients"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Add table:patient as existing (read) with a cite to the generated db-schema fact, or state where the name comes from.",
+      "text": "table:patient is not listed, although Booked cells show the patient's name (REQ-3). The patient row is read through the slots/appointment path, so it is a reader of the calendar data."
+    }
+  ],
+  "package_sha256": "a1864f17959bfd5f86bd3532d341d60561c05afebbd79817c2fdeb53bc994394",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:21:01Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "1c16cd27e7c3beacc436eae3ab37bc18685db04f8917a3a01a10df97fedb5457",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "IA-R1",
+      "reason": "Web, api, both routes and three tables listed with REQ traces; table:patient is missing though Booked cells show the patient's name.",
+      "score": 4
+    },
+    {
+      "id": "IA-R2",
+      "reason": "All module, api and table ids exist in the generated facts and are cited.",
+      "score": 5
+    },
+    {
+      "id": "IA-R3",
+      "reason": "Slot-state sharing and the Inactive check are covered. The patient reader and the web tests are only mentioned in passing.",
+      "score": 4
+    },
+    {
+      "id": "IA-R4",
+      "reason": "A-05 and A-06 are cited for the decided items, and the empty assumed and unknown lists are consistent with the req step.",
+      "score": 4
+    },
+    {
+      "id": "IA-R5",
+      "reason": "Clear and short. Items are not ordered by risk, but the list is small.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.2,
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "impact"
+}

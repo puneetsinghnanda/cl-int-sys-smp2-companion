@@ -58,6 +58,43 @@
       "status": "answered",
       "step": "req",
       "tool_use_id": "toolu_01KsaWmxmavWXxqu7HCZgFE7"
+    },
+    {
+      "agent_id": null,
+      "answered_at": "2026-12-17T09:19:56Z",
+      "answers": [
+        "A-05",
+        "A-06"
+      ],
+      "ask_id": "ASK-02",
+      "asked_at": "2026-12-17T09:19:47Z",
+      "attempt": 1,
+      "close_reason": null,
+      "closed_at": null,
+      "questions": [
+        {
+          "blocking": true,
+          "id": "Q-01",
+          "options": [
+            "Go on with the pack (proposed default)",
+            "Stop to refresh the pack"
+          ],
+          "text": "Q-01: tsl warns E-CTX-02: the context pack is stale (drift, critical change), so impact facts may cite code from before later changes. Should the impact analysis go on with the pack as it is, and rely on the product code I read (doctor page, slot logic) for the doctor page and slot facts?"
+        },
+        {
+          "blocking": true,
+          "id": "Q-02",
+          "options": [
+            "Reuse the existing slots endpoint (proposed default)",
+            "Add a new week endpoint"
+          ],
+          "text": "Q-02: REQ-17 allows a new API endpoint but does not require one. To get a week of slot data, the web page can call the existing GET /api/doctors/:id/slots once per day (web/src/api/client.ts has `schedule(id, date)`), or a new week endpoint can reuse the same slot logic. Which should the impact assume?"
+        }
+      ],
+      "source": "hook",
+      "status": "answered",
+      "step": "impact",
+      "tool_use_id": "toolu_011xBStzCYTdHpVFZsYXyNnG"
     }
   ],
   "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
