@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "bfcd8b48d5caa7bbc82c5ce2656b662c183ab87446b53fd810b11498ce8870a5",
-  "attempt": 1,
+  "artifact_sha256": "23fc2d4f18f452cd7c6cc485d2215cea025d15f1d4bf62c6f2e61d142aa366ac",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -75,31 +75,10 @@
   ],
   "findings": [
     {
-      "category": "traceability",
-      "cites": [
-        {
-          "quote": "authorisation (no new route; existing permission on the slots route)",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#findings"
-        },
-        {
-          "quote": "Do you accept these three residual risks for the MVP",
-          "ref": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/open-questions.md#q-01"
-        },
-        {
-          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
-          "ref": "context/architecture.md#identity"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "List the open-access and unlogged-read residual risk under Unknown, cite open-questions.md#q-01 (do not re-ask), and tie SF-1's 'if the read load is not accepted' to Q-01.",
-      "text": "Authorisation and read load are listed as checked with no finding, and Unknown/Open questions are None, yet the run's Q-01 (accept open access, no rate limit, unlogged reads) is still unanswered. The review should carry it as unknown and cite q-01."
-    },
-    {
       "category": "correctness",
       "cites": [
         {
-          "quote": "add a debounce on the week controls if the read load is not accepted",
+          "quote": "Seven slots reads per week view with no client-side limit",
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#item:SF-1"
         },
         {
@@ -107,10 +86,10 @@
           "ref": "sample-system:web/src/components/WeekCalendar.tsx#L24"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Name the control that cuts the per-view load (a week endpoint or server-side rate limit), or state the debounce only limits rapid navigation.",
-      "text": "SF-1's fix (debounce on week controls) does not address the stated issue: each week view still fires seven parallel schedule reads; stale results are already dropped by the keyed useAsync."
+      "suggested_fix": "Name the control that cuts per-view load (a week endpoint or server-side rate limit, tied to Q-01 option B), or state the debounce only limits rapid navigation.",
+      "text": "Prior F-2 not addressed: SF-1's fix (debounce on week controls) does not reduce the seven parallel schedule reads each week view issues; stale results are already dropped by the keyed useAsync."
     },
     {
       "category": "other",
@@ -124,15 +103,15 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#findings"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Move SF-2 to the checked-with-no-finding list or mark it informational.",
-      "text": "SF-2 is a hypothetical robustness note, not a current weakness: the page passes only validated dates (validDay on ?date=, today, or ±7 days) to WeekCalendar."
+      "text": "Prior F-3 not addressed: SF-2 is a hypothetical robustness note, not a current weakness; the page passes only validated dates (validDay on ?date=) to WeekCalendar."
     }
   ],
-  "package_sha256": "1e8724642a7128e027ca4f0d507e3fba99e5030ccf6ac03a288b806b723d535d",
+  "package_sha256": "29a9e35313f6a9504a6d8466384bf64c728cad5e3dd1a9c1d262d18e186a1622",
   "questions": [],
-  "recorded_at": "2026-12-17T10:10:47Z",
+  "recorded_at": "2026-12-17T10:11:56Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -143,31 +122,31 @@
   "rubric_items": [
     {
       "id": "SC-R1",
-      "reason": "Code-level review is sound (encoding, rendered fields, validated dates, no new route), but authorisation and read load are marked clean while the residual-risk sign-off in open Q-01 is still unanswered and not carried.",
-      "score": 4
+      "reason": "Prior F-1 resolved: open access, read load and unlogged reads now carried as U-1 citing open Q-01; code review of encoding, rendered fields, validated dates and no new route is sound.",
+      "score": 5
     },
     {
       "id": "SC-R2",
-      "reason": "Every claim and finding points at the exact product line (WeekCalendar.tsx L23/L24/L43/L70/L72, week.ts L10); all checked and correct.",
+      "reason": "Every claim and finding points at the exact product line (WeekCalendar.tsx L23/L24/L43/L70/L72, week.ts L10); all verified at head.",
       "score": 5
     },
     {
       "id": "SC-R3",
-      "reason": "Both findings minor, matching impact; residual open-access risk is not surfaced at any severity though it awaits a human decision.",
+      "reason": "Both findings minor, matching impact; SF-2 is arguably informational rather than a finding (prior F-3 unchanged).",
       "score": 4
     },
     {
       "id": "SC-R4",
-      "reason": "SF-2 fix is clear; SF-1 suggests a debounce on week controls, which does not reduce the seven requests issued per week view.",
+      "reason": "SF-1 still proposes a debounce on the week controls, which does not cut the seven reads each week view issues (prior F-2 unchanged).",
       "score": 3
     },
     {
       "id": "SC-R5",
-      "reason": "SF-2 is a robustness note the artifact itself calls safe for today's callers; the page validates ?date= before it reaches the helper.",
+      "reason": "SF-2 remains a hypothetical robustness note the artifact itself calls safe for today's callers.",
       "score": 4
     }
   ],
-  "rubric_score": 4.05,
+  "rubric_score": 4.4,
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "schema": "review.v1",
   "status": "ok",
