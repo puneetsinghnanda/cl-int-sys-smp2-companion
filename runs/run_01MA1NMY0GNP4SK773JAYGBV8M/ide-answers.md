@@ -46,3 +46,14 @@ entries as the user's own answers.
 - question: REQ-18: The ticket asks for one row per slot time but not which times. I assumed the rows are every distinct slot start time that the doctor has on any day of the shown week, in time order, and a day that has no slot at that time shows the empty unavailable cell. Is that right? (slots start at the start of each availability block and step by the slot length, per sample-system:api/src/lib/slots.ts#L10-L18)
 - options: Yes, confirm | Whole day grid | Only the busiest day
 - answer: Yes, confirm
+
+## A-05
+- step: impact
+- attempt: 1
+- asked_at: 2026-12-17T09:42:27Z
+- answered_at: 2026-12-17T09:43:35Z
+- answered_by: eng-3878
+- tool_use_id: toolu_01FoYz7R5LWtRFfeFDs3TPHL
+- question: Q-01: REQ-17 allows a new API endpoint but does not require one. To get a week of slot data, the web page can call the existing GET /api/doctors/:id/slots once per day (web/src/api/client.ts has `schedule(id, date)`), or a new week endpoint can reuse the same slot logic. Which should the impact assume?
+- options: Reuse the existing slots endpoint (proposed default) | Add a new week endpoint
+- answer: Reuse the existing slots endpoint (proposed default)
