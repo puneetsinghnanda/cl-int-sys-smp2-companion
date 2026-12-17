@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "0a48e4cc5ee4c05da4a1858687f2c5e008fd5c49942bab449ab8a033136921ab",
-  "attempt": 2,
+  "artifact_sha256": "a1464034326daf1fe307461e1004632e9b151812094c3384ea758a3236426ce3",
+  "attempt": 3,
   "claims_checked": [
     {
       "cites": [
@@ -55,40 +55,6 @@
   ],
   "findings": [
     {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "Two extra negative unit checks, outside the acceptance criteria, guard the new component and helpers (C4, C5)",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#scope"
-        },
-        {
-          "quote": "New control the implement step must build: the helpers reject any input",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Add TP-18 and TP-19 (unit) to tests: with empty covers or a trace to REQ/T-6, one for the error state and one for the helpers rejecting a non-date.",
-      "text": "The two negative checks (failed slots request, helpers rejecting a non-date per T-6) were moved to Scope prose with no TP id, level or title, so they are not in tests: and downstream steps cannot trace or run them."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "HMS-9 REQ-8 error: an invalid ?date= is ignored",
-          "ref": "context/generated/test-layout.json#L387"
-        },
-        {
-          "quote": "`weekStart` returns the Monday on or before the date",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3"
-        }
-      ],
-      "id": "F-2",
-      "severity": "minor",
-      "suggested_fix": "Add a unit test that an invalid ?date= leaves the calendar on the current week, and a weekStart test for a Sunday and a Monday input.",
-      "text": "Previous F-3 not addressed: still no test for an invalid ?date= (the existing page ignores it) or for a Sunday selected date whose week starts the previous Monday."
-    },
-    {
       "category": "consistency",
       "cites": [
         {
@@ -104,15 +70,49 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests"
         }
       ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Prefix each title with HMS-47 and its REQ IDs and name the target files (web/src/__tests__/DoctorDetailPage.test.tsx, api/test/...).",
+      "text": "Previous F-3 still open: test titles do not start with HMS-47 and a requirement ID as the strategy and design CO-6 require, and no target test file or folder is named."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "`weekStart` returns the Monday on or before the date",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3"
+        },
+        {
+          "quote": "TP-19 (unit, negative): the week helpers reject a non-date and give correct weeks for real dates across a year end.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Extend TP-19 to include a Sunday and a Monday input to weekStart.",
+      "text": "Remainder of previous F-2: the invalid ?date= case is now TP-18, but there is still no weekStart boundary test for a Sunday input whose week starts the previous Monday."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "TP-20 (unit, negative): a failed slots request leaves the Week calendar section and controls in place with the error instead of the grid. Covers S-1/AC1 (the section is still shown).",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests"
+        },
+        {
+          "quote": "Given an Active doctor with availability, when staff open the doctor page,",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-1"
+        }
+      ],
       "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Prefix each title with HMS-47 and its REQ IDs and name the target files (web/src/__tests__/..., api/test/...).",
-      "text": "Previous F-4 not addressed: test titles still do not start with HMS-47 and a requirement ID as the strategy and design CO-6 require, and no test file or folder is named."
+      "suggested_fix": "Leave covers empty for TP-20 or trace it to the design/threat item it guards instead of S-1/AC1.",
+      "text": "TP-20 (failed slots request) is mapped to S-1/AC1, which describes the success case for an Active doctor with availability; the negative test traces to a criterion it does not test."
     }
   ],
-  "package_sha256": "6a2069d562ac063dfa2bb1ad8843a679b07b12437ce47e095ceea1b7531bfde3",
+  "package_sha256": "e96ab292b2ed07e469ac94ac9ecb498b9edf572ebb00bd325089e3d08d956240",
   "questions": [],
-  "recorded_at": "2026-12-17T17:11:04Z",
+  "recorded_at": "2026-12-17T17:12:51Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -123,31 +123,31 @@
   "rubric_items": [
     {
       "id": "TP-R1",
-      "reason": "Every AC of S-1 to S-8 maps to a TP item; S-7 AC2/AC3 get a manual check because no endpoint is added (A-05). No test now claims a criterion it does not test.",
+      "reason": "Every AC of S-1 to S-8 maps to at least one TP item; S-7 AC2/AC3 get a manual route check since no endpoint is added. No test claims a criterion that does not exist.",
       "score": 5
     },
     {
       "id": "TP-R2",
-      "reason": "Rendering at unit level, the two server slot rules at integration, manual only for absence checks. Levels are mostly the cheapest that prove each AC.",
+      "reason": "Rendering and helpers at unit level, the two server slot rules at integration with a fixed clock, manual only for absence checks. Levels are the cheapest that prove each AC.",
       "score": 4
     },
     {
       "id": "TP-R3",
-      "reason": "Negative checks exist only as prose in Scope with no TP id or level; no invalid ?date= test and no Sunday week-start boundary for the new helpers.",
-      "score": 3
+      "reason": "Previous F-1 resolved: TP-18 (invalid ?date=), TP-19 (helpers reject non-date, T-6) and TP-20 (failed slots request) are now plan items. No Sunday-input boundary for weekStart yet.",
+      "score": 4
     },
     {
       "id": "TP-R4",
-      "reason": "Tools match the strategy (Vitest/jsdom/Testing Library, Supertest), but titles still do not start with HMS-47 REQ IDs and no test files or folders are named.",
+      "reason": "Tools match the strategy (Vitest, jsdom, Testing Library, Supertest), but titles still do not start with HMS-47 and REQ IDs and no test file or folder is named.",
       "score": 3
     },
     {
       "id": "TP-R5",
-      "reason": "Titles are concrete and runnable; the two negative checks are only in Scope prose and cannot be picked up by ID.",
+      "reason": "Titles are concrete and runnable; a few negative tests are mapped to criteria they do not literally test, which may confuse a tester reading covers.",
       "score": 4
     }
   ],
-  "rubric_score": 4.0,
+  "rubric_score": 4.2,
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "schema": "review.v1",
   "status": "ok",

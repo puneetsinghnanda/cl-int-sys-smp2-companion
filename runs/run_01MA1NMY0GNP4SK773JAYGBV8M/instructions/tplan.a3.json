@@ -1,0 +1,78 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md",
+  "attempt": 3,
+  "budget": {
+    "checks": "0/2",
+    "review": "2/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "test-strategy",
+      "test-layout"
+    ],
+    "inputs": [
+      {
+        "name": "stories",
+        "path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md",
+        "schema": "stories.v1",
+        "sha256": "a39ec5d9c6b9f9777e5a278a7b07830611c45aa2090ec64087875b9d3df43955"
+      },
+      {
+        "name": "design",
+        "path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md",
+        "schema": "design.v1",
+        "sha256": "809c3caa93a80e5465cc2c86b65e1e87daf6e40f4af9bf922f9b62bc8486ab59"
+      },
+      {
+        "name": "test_strategy",
+        "path": "context/test-strategy.md",
+        "schema": null,
+        "sha256": "5e2aaa484c80db824e24ead30ca1d3d6e0b6d7e9a5fb80e690e6a1b8463982b5"
+      },
+      {
+        "name": "test_layout",
+        "path": "context/generated/test-layout.json",
+        "schema": null,
+        "sha256": "325663739821a413251951aea918a7212b3f9ca4cbc85eab4add31f1d509b095"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/open-questions.md#q-01",
+        "id": "Q-01",
+        "question": "Q-01: The Week calendar shows a week of patient names for any doctor to any request, adds seven slots requests per week view, and reads are not recorded. Do you accept these three residual risks for the MVP (open access, no rate limit in the inputs, unlogged reads)?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/instructions/tplan.a3.json",
+  "progress": {
+    "index": 9,
+    "total": 10
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/feedback/tplan.a2.json",
+    "seeded_from": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/history/tplan/a2/tplan.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.review-package.json",
+    "write_to": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/review-input/tplan.review.json"
+  },
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "say": "tplan: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "test-plan@1.5.0",
+  "step": "tplan"
+}

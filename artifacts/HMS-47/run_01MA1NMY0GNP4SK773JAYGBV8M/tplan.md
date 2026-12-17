@@ -2,7 +2,7 @@
 schema: test-plan.v1
 run_id: run_01MA1NMY0GNP4SK773JAYGBV8M
 step: tplan
-attempt: 2
+attempt: 3
 skill: test-plan@1.5.0
 inputs:
 - path: artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md
@@ -76,6 +76,9 @@ known:
 - TP-15
 - TP-16
 - TP-17
+- TP-18
+- TP-19
+- TP-20
 assumed: []
 unknown: []
 questions: []
@@ -185,18 +188,29 @@ tests:
   - S-8/AC2
   - S-8/AC3
   level: integration
+- id: TP-18
+  title: 'Negative: an invalid ?date= value is ignored and the calendar opens on the current week'
+  covers:
+  - S-3/AC1
+  level: unit
+- id: TP-19
+  title: 'Negative: the week helpers reject a non-date (threat model T-6) and give Monday-to-Sunday weeks for real dates, including across a year end'
+  covers:
+  - S-3/AC2
+  level: unit
+- id: TP-20
+  title: 'Negative: when the slots request fails, the Week calendar section and its week controls still show, with the error in place of the grid'
+  covers:
+  - S-1/AC1
+  level: unit
 resolves:
 - id: F-1
-  how: C5 now cites the threat model's T-6 control, which is where the helpers' rejection
-    of a non-date is required.
-- id: F-2
-  how: The negative tests are no longer a plan item claiming an acceptance criterion;
-    they are listed in Scope as extra negative checks.
+  how: The negative checks are plan items TP-18, TP-19 and TP-20, each with a level and the criterion whose negative partition it covers.
 ---
 # Test plan: HMS-47
 
 ## Scope
-In scope: the new Week calendar component, its week helpers and its place on the doctor page (web unit tests with Vitest, jsdom and Testing Library, C1), plus the two slot-state rules that live on the server and decide what the calendar shows (API integration tests with Supertest against a throwaway PostgreSQL and a fixed clock, C2). Out of scope: a new API contract, because the design reuses the existing slots endpoint with no new or changed fields (C3); there is therefore no new endpoint or input field that needs a negative API test. Two extra negative unit checks, outside the acceptance criteria, guard the new component and helpers (C4, C5): a failed slots request shows the error instead of a grid, and the week helpers reject a non-date as the threat model's T-6 control requires.
+In scope: the new Week calendar component, its week helpers and its place on the doctor page (web unit tests with Vitest, jsdom and Testing Library, C1), plus the two slot-state rules that live on the server and decide what the calendar shows (API integration tests with Supertest against a throwaway PostgreSQL and a fixed clock, C2). Out of scope: a new API contract, because the design reuses the existing slots endpoint with no new or changed fields (C3); there is therefore no new endpoint or input field that needs a negative API test. The negative tests target the new component and helpers instead (C4, C5): TP-18 (invalid address date), TP-19 (helpers reject a non-date, as the threat model's T-6 control requires) and TP-20 (failed slots request).
 
 ## Tests
 - TP-1 (unit): seven Monday-to-Sunday columns placed between Next 7 days and Upcoming appointments. Covers S-1/AC1.
@@ -216,13 +230,15 @@ In scope: the new Week calendar component, its week helpers and its place on the
 - TP-15 (manual): confirm no new endpoint exists; S-7 AC2 and AC3 only apply to a new endpoint, so a check of the route list is all that can be done. Covers S-7/AC2, S-7/AC3.
 - TP-16 (unit): a passed Completed appointment renders Booked. Covers S-8/AC1.
 - TP-17 (integration): Cancelled appointments leave the slot FREE in the future and PAST after the clock. Covers S-8/AC2, S-8/AC3.
+- TP-18 (unit, negative): an invalid ?date= is ignored and the calendar opens on the current week. Covers S-3/AC1 (the no-valid-date partition).
+- TP-19 (unit, negative): the week helpers reject a non-date and give correct weeks for real dates across a year end. Covers S-3/AC2 (the week arithmetic behind it).
+- TP-20 (unit, negative): a failed slots request leaves the Week calendar section and controls in place with the error instead of the grid. Covers S-1/AC1 (the section is still shown).
 
 ## Resolved review findings
-- F-1: C5 now cites the threat model's T-6 control, which is where the helpers' rejection of a non-date is required.
-- F-2: The negative tests are no longer a plan item claiming an acceptance criterion; they are listed in Scope as extra negative checks.
+- F-1: The negative checks are plan items TP-18, TP-19 and TP-20, each with a level and the criterion whose negative partition it covers.
 
 ## Known
-- TP-1 to TP-17: each covers criteria from the stories at the lowest level that proves them; unit for what the component renders, integration for the two server-side slot rules, manual only where a file or route review is the only proof.
+- TP-1 to TP-20: each covers criteria from the stories at the lowest level that proves them; unit for what the component renders, integration for the two server-side slot rules, manual only where a file or route review is the only proof.
 
 ## Assumed
 None

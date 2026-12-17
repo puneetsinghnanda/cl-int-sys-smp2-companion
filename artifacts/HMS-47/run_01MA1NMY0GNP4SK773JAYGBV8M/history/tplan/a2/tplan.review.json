@@ -1,0 +1,155 @@
+{
+  "artifact_sha256": "0a48e4cc5ee4c05da4a1858687f2c5e008fd5c49942bab449ab8a033136921ab",
+  "attempt": 2,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Vitest with jsdom and Testing Library",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "API tests use Vitest and Supertest against a throwaway PostgreSQL 16 with a fixed clock",
+          "ref": "context/test-strategy.md#layers"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "path: /api/doctors/:id/slots",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:EP-1"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "name: WeekCalendar",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-1"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "New control the implement step must build: the helpers reject any input",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "Two extra negative unit checks, outside the acceptance criteria, guard the new component and helpers (C4, C5)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#scope"
+        },
+        {
+          "quote": "New control the implement step must build: the helpers reject any input",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add TP-18 and TP-19 (unit) to tests: with empty covers or a trace to REQ/T-6, one for the error state and one for the helpers rejecting a non-date.",
+      "text": "The two negative checks (failed slots request, helpers rejecting a non-date per T-6) were moved to Scope prose with no TP id, level or title, so they are not in tests: and downstream steps cannot trace or run them."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "HMS-9 REQ-8 error: an invalid ?date= is ignored",
+          "ref": "context/generated/test-layout.json#L387"
+        },
+        {
+          "quote": "`weekStart` returns the Monday on or before the date",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-3"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add a unit test that an invalid ?date= leaves the calendar on the current week, and a weekStart test for a Sunday and a Monday input.",
+      "text": "Previous F-3 not addressed: still no test for an invalid ?date= (the existing page ignores it) or for a Sunday selected date whose week starts the previous Monday."
+    },
+    {
+      "category": "consistency",
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        },
+        {
+          "quote": "new tests named with HMS-47 and the requirement ID",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#item:CO-6"
+        },
+        {
+          "quote": "TP-1 (unit): seven Monday-to-Sunday columns placed between Next 7 days and Upcoming appointments.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/tplan.md#tests"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Prefix each title with HMS-47 and its REQ IDs and name the target files (web/src/__tests__/..., api/test/...).",
+      "text": "Previous F-4 not addressed: test titles still do not start with HMS-47 and a requirement ID as the strategy and design CO-6 require, and no test file or folder is named."
+    }
+  ],
+  "package_sha256": "6a2069d562ac063dfa2bb1ad8843a679b07b12437ce47e095ceea1b7531bfde3",
+  "questions": [],
+  "recorded_at": "2026-12-17T17:11:04Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "421bd9860aeef52302c4efd47d9902e7b382db9a20ea3ac0da47c5d3f5199559",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "TP-R1",
+      "reason": "Every AC of S-1 to S-8 maps to a TP item; S-7 AC2/AC3 get a manual check because no endpoint is added (A-05). No test now claims a criterion it does not test.",
+      "score": 5
+    },
+    {
+      "id": "TP-R2",
+      "reason": "Rendering at unit level, the two server slot rules at integration, manual only for absence checks. Levels are mostly the cheapest that prove each AC.",
+      "score": 4
+    },
+    {
+      "id": "TP-R3",
+      "reason": "Negative checks exist only as prose in Scope with no TP id or level; no invalid ?date= test and no Sunday week-start boundary for the new helpers.",
+      "score": 3
+    },
+    {
+      "id": "TP-R4",
+      "reason": "Tools match the strategy (Vitest/jsdom/Testing Library, Supertest), but titles still do not start with HMS-47 REQ IDs and no test files or folders are named.",
+      "score": 3
+    },
+    {
+      "id": "TP-R5",
+      "reason": "Titles are concrete and runnable; the two negative checks are only in Scope prose and cannot be picked up by ID.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.0,
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "tplan"
+}
