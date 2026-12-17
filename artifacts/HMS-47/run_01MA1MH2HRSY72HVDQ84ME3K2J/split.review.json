@@ -1,0 +1,113 @@
+{
+  "artifact_sha256": "bd54d074ed883df402ae4e11d1692080ccfd1c073216c5fda58dadfe741e9d29",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "seven day columns, Monday to Sunday in the hospital time zone",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/req.md#item:REQ-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "its slot becomes free again",
+          "ref": "context/glossary.md#cancelled"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A slot with no appointment whose start has passed shows as Past",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/req.md#item:REQ-4"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "not-checked"
+    },
+    {
+      "cites": [
+        {
+          "quote": "by the same rule the day schedule uses for that day",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/req.md#item:REQ-3"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "not-checked"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "Given the change is reviewed, when its files are listed, then it adds no new table, migration or other data store.",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/split.md#item:S-7"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "Mark S-7 as a constraint story, or word AC1 and AC3 as checks that a test or CI can run.",
+      "text": "S-7 AC1 and AC3 are review and process checks, and the title is not user-facing. They are not observable behaviour for a user, though they follow constraint REQs."
+    }
+  ],
+  "package_sha256": "7cd300ae7789e76c334e0c413de618a2ee94f53d506ada417635d7571975a4c1",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:19:33Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 18 REQs appear in the trace and in at least one story; the known A-01 to A-04 decisions are reflected (Booked for a passed slot with an appointment, date moves with week).",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "Stories are mostly single-outcome; S-7 bundles three constraints and S-5 bundles three click targets.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "Time zone (UTC date differs), year-end, at-start boundary, past week and Cancelled/Completed cases discriminate well; S-7 AC1 and AC3 are review or process checks, not observable behaviour.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "Dates are derived inline (weekday checks, UTC offset arithmetic); no invented limits.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Terms are consistent and the body matches the front matter.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.55,
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}
