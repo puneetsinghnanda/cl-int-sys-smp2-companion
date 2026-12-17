@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "`addDays(date: string, days: number): string`",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
+        },
+        {
+          "quote": "\"name\": \"addDaysTo\"",
+          "ref": "context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:addDaysTo"
+        },
+        {
+          "quote": "Date arithmetic on YYYY-MM-DD strings in new helpers (CO-3)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#overview"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "CO-3 adds a new addDays(date, days) in web/src/lib/week.ts. The web format helpers already export addDaysTo(day, n), which does the same YYYY-MM-DD arithmetic. This is a needless duplicate that ignores the existing module."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "design"
+}
