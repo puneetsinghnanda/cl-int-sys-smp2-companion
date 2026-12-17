@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "authorisation (no new route; existing permission on the slots route)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#findings"
+        },
+        {
+          "quote": "Do you accept these three residual risks for the MVP",
+          "ref": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/open-questions.md#q-01"
+        },
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "Authorisation and read load are listed as checked with no finding, and Unknown/Open questions are None, yet the run's Q-01 (accept open access, no rate limit, unlogged reads) is still unanswered. The review should carry it as unknown and cite q-01."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "secrev"
+}

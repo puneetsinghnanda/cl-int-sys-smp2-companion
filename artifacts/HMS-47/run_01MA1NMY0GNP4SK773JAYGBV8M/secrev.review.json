@@ -1,0 +1,175 @@
+{
+  "artifact_sha256": "bfcd8b48d5caa7bbc82c5ce2656b662c183ab87446b53fd810b11498ce8870a5",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "start=${encodeURIComponent(slot.start)}",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L72"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Booked: {slot.appointment.patient.fullName}",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L70"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const week = useAsync(",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L23"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "throw new RangeError(`not a YYYY-MM-DD date: ${date}`)",
+          "ref": "sample-system:web/src/lib/week.ts#L10"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "The calendar reuses the existing slots endpoint and adds no API change",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impl.md#claim:C5"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Logs carry method, route and error message only, never request bodies",
+          "ref": "context/conventions.md#logging-and-data"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{week.error && <ErrorBanner message={week.error} />}",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L43"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "authorisation (no new route; existing permission on the slots route)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#findings"
+        },
+        {
+          "quote": "Do you accept these three residual risks for the MVP",
+          "ref": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/open-questions.md#q-01"
+        },
+        {
+          "quote": "In the MVP every request is the actor `staff` and every permission is granted.",
+          "ref": "context/architecture.md#identity"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "List the open-access and unlogged-read residual risk under Unknown, cite open-questions.md#q-01 (do not re-ask), and tie SF-1's 'if the read load is not accepted' to Q-01.",
+      "text": "Authorisation and read load are listed as checked with no finding, and Unknown/Open questions are None, yet the run's Q-01 (accept open access, no rate limit, unlogged reads) is still unanswered. The review should carry it as unknown and cite q-01."
+    },
+    {
+      "category": "correctness",
+      "cites": [
+        {
+          "quote": "add a debounce on the week controls if the read load is not accepted",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#item:SF-1"
+        },
+        {
+          "quote": "await Promise.all(days.map((d) => api.schedule(doctorId, d)))",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L24"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Name the control that cuts the per-view load (a week endpoint or server-side rate limit), or state the debounce only limits rapid navigation.",
+      "text": "SF-1's fix (debounce on week controls) does not address the stated issue: each week view still fires seven parallel schedule reads; stale results are already dropped by the keyed useAsync."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "const urlDate = validDay(searchParams.get('date'));",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L32"
+        },
+        {
+          "quote": "safe for today's callers, a robustness risk for a future one",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md#findings"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Move SF-2 to the checked-with-no-finding list or mark it informational.",
+      "text": "SF-2 is a hypothetical robustness note, not a current weakness: the page passes only validated dates (validDay on ?date=, today, or ±7 days) to WeekCalendar."
+    }
+  ],
+  "package_sha256": "1e8724642a7128e027ca4f0d507e3fba99e5030ccf6ac03a288b806b723d535d",
+  "questions": [],
+  "recorded_at": "2026-12-17T10:10:47Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "f95e8217099a7d6f2f66bf2779f1ef4685986ae93447fb0988ac13d85d39c321",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SC-R1",
+      "reason": "Code-level review is sound (encoding, rendered fields, validated dates, no new route), but authorisation and read load are marked clean while the residual-risk sign-off in open Q-01 is still unanswered and not carried.",
+      "score": 4
+    },
+    {
+      "id": "SC-R2",
+      "reason": "Every claim and finding points at the exact product line (WeekCalendar.tsx L23/L24/L43/L70/L72, week.ts L10); all checked and correct.",
+      "score": 5
+    },
+    {
+      "id": "SC-R3",
+      "reason": "Both findings minor, matching impact; residual open-access risk is not surfaced at any severity though it awaits a human decision.",
+      "score": 4
+    },
+    {
+      "id": "SC-R4",
+      "reason": "SF-2 fix is clear; SF-1 suggests a debounce on week controls, which does not reduce the seven requests issued per week view.",
+      "score": 3
+    },
+    {
+      "id": "SC-R5",
+      "reason": "SF-2 is a robustness note the artifact itself calls safe for today's callers; the page validates ?date= before it reaches the helper.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.05,
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "secrev"
+}

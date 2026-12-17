@@ -1,0 +1,69 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "conventions",
+      "dependency-graph"
+    ],
+    "inputs": [
+      {
+        "name": "change",
+        "path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/impl.md",
+        "schema": "change.v1",
+        "sha256": "c858104895a3da9e3a080d76b3deb68e4d67e1dba0ebb11b151d76789ece8415"
+      },
+      {
+        "name": "conventions",
+        "path": "context/conventions.md",
+        "schema": null,
+        "sha256": "c67e329fec1e2a8306ea2fadd2047f451ca544ba2f2f7dac4eef2d2bfc9a4df8"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "0a50deb741698618b8d5d1bb9fbc39231f8dac069e5d7cd4e5f145d16d325e4d"
+      }
+    ],
+    "open_questions": [
+      {
+        "ask": "tech lead",
+        "blocking": false,
+        "cite": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/open-questions.md#q-01",
+        "id": "Q-01",
+        "question": "Q-01: The Week calendar shows a week of patient names for any doctor to any request, adds seven slots requests per week view, and reads are not recorded. Do you accept these three residual risks for the MVP (open access, no rate limit in the inputs, unlogged reads)?"
+      }
+    ]
+  },
+  "instruction_path": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/instructions/secrev.a1.json",
+  "progress": {
+    "index": 8,
+    "total": 10
+  },
+  "retry": null,
+  "review": {
+    "package_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/secrev.review-package.json",
+    "write_to": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/review-input/secrev.review.json"
+  },
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "say": "secrev: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "secure-code-review@1.4.0",
+  "step": "secrev"
+}
