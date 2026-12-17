@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "a4bb66da2f5530f9340e51c286fa2cfb6df95e724c9c0a50932bab194205e319",
-  "attempt": 1,
+  "artifact_sha256": "71b90eeb51eaecc61c19ad41e1f777b866126e17315e52688d4d6fc3d6d3c562",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -25,12 +25,12 @@
     {
       "cites": [
         {
-          "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'",
-          "ref": "sample-system:api/src/services/doctorService.ts#L161"
+          "quote": "The day schedule marks a slot with an appointment BOOKED",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C3"
         }
       ],
       "claim_id": "C3",
-      "verdict": "supported"
+      "verdict": "not-checked"
     },
     {
       "cites": [
@@ -85,17 +85,17 @@
     {
       "cites": [
         {
-          "quote": "doctor.status === 'INACTIVE' ? null",
-          "ref": "sample-system:api/src/services/doctorService.ts#L75"
+          "quote": "An Inactive doctor gets no Next 7 days summary",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C9"
         }
       ],
       "claim_id": "C9",
-      "verdict": "supported"
+      "verdict": "not-checked"
     },
     {
       "cites": [
         {
-          "quote": "followed by an Upcoming appointments section",
+          "quote": "followed by an Upcoming appointments",
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C10"
         }
       ],
@@ -105,62 +105,45 @@
     {
       "cites": [
         {
-          "quote": "\"path\": \"/api/doctors/:id/slots\"",
-          "ref": "context/generated/api-inventory.json#http:GET:/api/doctors/:id/slots"
+          "quote": "The slots endpoint of a doctor is a generated fact",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C11"
         }
       ],
       "claim_id": "C11",
-      "verdict": "supported"
+      "verdict": "not-checked"
     },
     {
       "cites": [
         {
-          "quote": "New requirements get new IDs and tests",
-          "ref": "context/test-strategy.md#requirement-ids"
+          "quote": "New requirements get new",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C12"
         }
       ],
       "claim_id": "C12",
-      "verdict": "supported"
+      "verdict": "not-checked"
     },
     {
       "cites": [
         {
-          "quote": "\"path\": \"/appointments/:id\"",
-          "ref": "context/generated/api-inventory.json#ui:/appointments/:id"
+          "quote": "Appointment pages are served at the UI route",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C13"
         }
       ],
       "claim_id": "C13",
-      "verdict": "supported"
+      "verdict": "not-checked"
     },
     {
       "cites": [
         {
-          "quote": "for (let m = from; m + slotMinutes <= to; m += slotMinutes) starts.push(m);",
-          "ref": "sample-system:api/src/lib/slots.ts#L10-L18"
+          "quote": "Slot start times of a weekday come from",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#claim:C14"
         }
       ],
       "claim_id": "C14",
-      "verdict": "supported"
+      "verdict": "not-checked"
     }
   ],
   "findings": [
-    {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "Weeks in the past can be viewed and have no Free cells.",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-8"
-        },
-        {
-          "quote": "Weeks in the past can be viewed but have no Free cells.",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ticket.md#L20"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Split REQ-8 into one REQ for navigating to past weeks and one for past weeks showing no Free cells (or fold the latter into REQ-4).",
-      "text": "REQ-8 is compound: it states that past weeks can be viewed and, separately, that they show no Free cells. These are two checks a tester would run independently."
-    },
     {
       "category": "traceability",
       "cites": [
@@ -169,18 +152,14 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ticket.md#L17"
         },
         {
-          "quote": "{id: A-02, kind: question, about: Q-02",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#L54"
-        },
-        {
-          "quote": "The calendar shows the week that contains the selected date of the doctor page",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-2"
+          "quote": "answer: Selected date moves with the week (proposed default)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#L311"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Add a mismatch to A-02 noting that a ?date= link opens the calendar on that date's week rather than the current week.",
-      "text": "A-02 has no mismatch, yet REQ-2 lets the calendar open on a non-current week when the page has a ?date= value, whereas ticket AC1 says it opens on the current week."
+      "suggested_fix": "Add a mismatch to A-02 noting that a ?date= value opens the calendar on that date's week rather than the current week.",
+      "text": "Still open from attempt 1 (F-2): A-02 has no mismatch, yet REQ-2 opens the calendar on the ?date= week when one is selected, while ticket AC1 says it opens on the current week."
     },
     {
       "category": "completeness",
@@ -194,15 +173,15 @@
           "ref": "context/intent-baseline.md#constraints"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "State that today and the current week are computed in the hospital time zone.",
-      "text": "REQ-2 'current week' and REQ-7 'today' do not say they are taken in the hospital time zone, though REQ-1 sets Monday-Sunday in that zone."
+      "text": "Still open from attempt 1 (F-3): REQ-7 'today' and REQ-2 'current week' do not say they are taken in the hospital time zone, though REQ-1 fixes Monday-Sunday in that zone."
     }
   ],
-  "package_sha256": "20d2d0757927ad70f43d5400def391f1c5a80f76e02361ac85e7fc4ca68b5489",
+  "package_sha256": "108b918249c94c8ccbd2d57dbee7d715ca26b5982e8352a4383540f40c94c46b",
   "questions": [],
-  "recorded_at": "2026-12-17T09:37:34Z",
+  "recorded_at": "2026-12-17T09:38:43Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -213,36 +192,36 @@
   "rubric_items": [
     {
       "id": "RR-R1",
-      "reason": "All nine acceptance criteria map to REQ-1..REQ-18; AC9 is split into REQ-14/16/17; the one Out-of-scope item has a reason.",
+      "reason": "All nine acceptance criteria map to REQ-1..REQ-19; AC4 now split into REQ-6, REQ-19 and REQ-8; AC9 split into REQ-14/16/17; Out of scope item has a reason.",
       "score": 5
     },
     {
       "id": "RR-R2",
-      "reason": "Most REQs are atomic and testable; REQ-8 joins two behaviours (past weeks viewable, no Free cells).",
-      "score": 4
+      "reason": "Previous compound REQ-8 is split into REQ-19 (past weeks viewable) and REQ-8 (no Free cells); each REQ now carries one checkable behaviour.",
+      "score": 5
     },
     {
       "id": "RR-R3",
-      "reason": "Every known status cites the ticket, product code, the context pack or an IDE answer; REQ-15 and REQ-18 assumptions were confirmed in A-03/A-04.",
+      "reason": "Every known status cites the ticket, product code, context pack or an IDE answer (A-01..A-04); assumed list is empty because A-03/A-04 confirmed the former assumptions.",
       "score": 5
     },
     {
       "id": "RR-R4",
-      "reason": "The Past-vs-Booked clash and the selected-date vs current-week tension were both asked (Q-01, Q-02) and answered; A-01 records a mismatch.",
+      "reason": "Past-vs-Booked clash and selected-date vs current-week tension were asked (Q-01, Q-02) and answered; A-01 records a mismatch citing the ticket.",
       "score": 5
     },
     {
       "id": "RR-R5",
-      "reason": "Two real questions with concrete options and defaults plus two confirmations; none left open, none answerable from the pack.",
+      "reason": "Questions were precise with real options and defaults, routed to the user and all answered; none answerable from the pack.",
       "score": 5
     },
     {
       "id": "RR-R6",
-      "reason": "Plain and readable; glossary terms Slot and Inactive used consistently. Time zone of 'today'/'current week' left implicit.",
+      "reason": "Plain and readable; Slot and Inactive used consistently. The time zone of 'today' and 'current week' is still left implicit.",
       "score": 4
     }
   ],
-  "rubric_score": 4.75,
+  "rubric_score": 4.95,
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "schema": "review.v1",
   "status": "ok",
