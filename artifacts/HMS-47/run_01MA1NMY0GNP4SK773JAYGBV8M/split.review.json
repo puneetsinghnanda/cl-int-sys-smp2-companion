@@ -1,0 +1,227 @@
+{
+  "artifact_sha256": "31964ffe0b3ad19c533228343f67a45f5e61605fb9a66a4cc5c0ba09c6c8811f",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "Monday to Sunday in the hospital time zone",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-1"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "page; with no selected date it opens on the current week.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-2"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "statement: A slot with no appointment whose start has passed shows as Past",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-4"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "taken ? 'BOOKED' : s.start.getTime() <= now ? 'PAST' : 'FREE'",
+          "ref": "sample-system:api/src/services/doctorService.ts#L161"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "week sets it to today, so the Day schedule shows the same date as the week.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-7"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "statement: The rows are every distinct slot start time the doctor has on any day",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-18"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "statement: Clicking a Free cell opens the existing booking page with that doctor,",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-9"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "statement: An Inactive doctor shows no Week calendar section.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-12"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every PRD requirement has at least one test whose name starts with its ID",
+          "ref": "context/test-strategy.md#requirement-ids"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "An appointment called off before it took place, with a reason; its slot becomes free again.",
+          "ref": "context/glossary.md#cancelled"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Every non-cancelled appointment of the day",
+          "ref": "sample-system:api/src/services/doctorService.ts#L21"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "statement: Weeks in the past can be viewed with the week controls.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-19"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "statement: The rest of the doctor page is unchanged.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-13"
+        },
+        {
+          "quote": "Given an Active doctor with an upcoming appointment, when staff open the doctor page",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-6"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Add to S-6 an AC: Given an Inactive doctor with an upcoming appointment, when staff open the doctor page, then the doctor details, Weekly availability, Upcoming appointments and Day schedule show what they showed before this change.",
+      "text": "REQ-13 (rest of the page unchanged) is checked only for Active doctors; the Inactive-doctor partition, where the new section must be absent without disturbing the rest of the page, has no AC."
+    },
+    {
+      "category": "style",
+      "cites": [
+        {
+          "quote": "Given the current time is 09:10 and the 09:00 slot has no appointment",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-2"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State the times as Asia/Kolkata local on a named date, e.g. 09:10 local on Tuesday 2026-12-15.",
+      "text": "S-2 and S-8 Past ACs give times (09:10, 09:00) without a date or stating they are hospital-local times, leaving the time zone of the comparison implicit."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "trace: [REQ-6, REQ-7, REQ-8, REQ-19]",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-4"
+        },
+        {
+          "quote": "trace: [REQ-14, REQ-16, REQ-17]",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-7"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Consider moving REQ-8 (no Free cells in past weeks) next to the cell-state stories, and splitting the endpoint constraints from the no-data-store constraint.",
+      "text": "S-4 bundles week navigation with past-week display rules (4 REQs) and S-7 bundles three unrelated constraints, so these stories carry more than one outcome."
+    }
+  ],
+  "package_sha256": "c53210642308d2d3f8148c1aa549622dc9f3731d4179d2e5abeeda6939ed9c51",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:40:48Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "SS-R1",
+      "reason": "All 19 known REQs (REQ-1 to REQ-19) are traced by at least one story; no assumed REQs exist.",
+      "score": 5
+    },
+    {
+      "id": "SS-R2",
+      "reason": "Most stories carry one outcome; S-4 (navigation plus past-week display, 4 REQs) and S-7 (three separate constraints) bundle several outcomes.",
+      "score": 4
+    },
+    {
+      "id": "SS-R3",
+      "reason": "ACs are Given/When/Then and discriminating (UTC vs Asia/Kolkata week start, exact-start Past, Cancelled vs Completed, year-end week); REQ-13 lacks the Inactive-doctor partition.",
+      "score": 4
+    },
+    {
+      "id": "SS-R4",
+      "reason": "Dates are worked with weekdays stated inline; UTC+05:30 offset derived from Asia/Kolkata; Past-at-start matches the day schedule rule at doctorService.ts L161.",
+      "score": 5
+    },
+    {
+      "id": "SS-R5",
+      "reason": "Readable with consistent Booked/Free/Past terms; S-2 times are not tied to the hospital time zone or a date.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.45,
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "split"
+}

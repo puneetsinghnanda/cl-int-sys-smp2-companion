@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "statement: The rest of the doctor page is unchanged.",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-13"
+        },
+        {
+          "quote": "Given an Active doctor with an upcoming appointment, when staff open the doctor page",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-6"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-13 (rest of the page unchanged) is checked only for Active doctors; the Inactive-doctor partition, where the new section must be absent without disturbing the rest of the page, has no AC."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "split"
+}
