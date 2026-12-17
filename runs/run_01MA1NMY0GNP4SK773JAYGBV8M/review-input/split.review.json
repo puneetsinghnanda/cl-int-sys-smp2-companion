@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "step": "split",
-  "attempt": 1,
-  "artifact_sha256": "31964ffe0b3ad19c533228343f67a45f5e61605fb9a66a4cc5c0ba09c6c8811f",
-  "package_sha256": "c53210642308d2d3f8148c1aa549622dc9f3731d4179d2e5abeeda6939ed9c51",
+  "attempt": 2,
+  "artifact_sha256": "a39ec5d9c6b9f9777e5a278a7b07830611c45aa2090ec64087875b9d3df43955",
+  "package_sha256": "4c1450ce849379afaa4b256307a086f81d54d97365f7acb7ee258e022cedc52b",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,46 +12,36 @@
     "version": "0.1.8",
     "rubric_sha256": "4d1477ea636432ef19235c60b7d01cb3277d342317bd9be101238990b4bacc01"
   },
-  "rubric_score": 4.45,
+  "rubric_score": 4.7,
   "rubric_items": [
-    {"id": "SS-R1", "score": 5, "reason": "All 19 known REQs (REQ-1 to REQ-19) are traced by at least one story; no assumed REQs exist."},
-    {"id": "SS-R2", "score": 4, "reason": "Most stories carry one outcome; S-4 (navigation plus past-week display, 4 REQs) and S-7 (three separate constraints) bundle several outcomes."},
-    {"id": "SS-R3", "score": 4, "reason": "ACs are Given/When/Then and discriminating (UTC vs Asia/Kolkata week start, exact-start Past, Cancelled vs Completed, year-end week); REQ-13 lacks the Inactive-doctor partition."},
-    {"id": "SS-R4", "score": 5, "reason": "Dates are worked with weekdays stated inline; UTC+05:30 offset derived from Asia/Kolkata; Past-at-start matches the day schedule rule at doctorService.ts L161."},
-    {"id": "SS-R5", "score": 4, "reason": "Readable with consistent Booked/Free/Past terms; S-2 times are not tied to the hospital time zone or a date."}
+    {"id": "SS-R1", "score": 5, "reason": "All 19 known REQs (REQ-1 to REQ-19) are traced by at least one story; there are no assumed REQs."},
+    {"id": "SS-R2", "score": 4, "reason": "Most stories carry one outcome; S-4 (navigation plus past-week display) and S-7 (three separate constraints) still bundle several outcomes."},
+    {"id": "SS-R3", "score": 5, "reason": "ACs are Given/When/Then and discriminating (UTC vs Asia/Kolkata week start, Past exactly at start, Completed/Cancelled, year-end week); previous F-1 resolved by S-6 AC4 covering the Inactive partition of REQ-13."},
+    {"id": "SS-R4", "score": 5, "reason": "Dates carry their weekday inline, the UTC+05:30 offset is derived from Asia/Kolkata, and Past-at-start follows doctorService.ts L161."},
+    {"id": "SS-R5", "score": 4, "reason": "Readable with consistent Booked/Free/Past terms; the S-2 and S-8 times are still not tied to a date or the hospital time zone."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "completeness",
-      "text": "REQ-13 (rest of the page unchanged) is checked only for Active doctors; the Inactive-doctor partition, where the new section must be absent without disturbing the rest of the page, has no AC.",
+      "severity": "minor",
+      "category": "style",
+      "text": "Still open from attempt 1 (F-2): S-2 and S-8 Past ACs give times (09:10, 09:00) with no date and no statement that they are hospital-local times, so the time zone of the comparison stays implicit.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/req.md#item:REQ-13", "quote": "statement: The rest of the doctor page is unchanged."},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-6", "quote": "Given an Active doctor with an upcoming appointment, when staff open the doctor page"}
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-2", "quote": "Given the current time is 09:10 and the 09:00 slot has no appointment"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-8", "quote": "Given the current time is 09:10 and the 09:00 slot holds a Completed appointment"}
       ],
-      "suggested_fix": "Add to S-6 an AC: Given an Inactive doctor with an upcoming appointment, when staff open the doctor page, then the doctor details, Weekly availability, Upcoming appointments and Day schedule show what they showed before this change."
+      "suggested_fix": "State the times as Asia/Kolkata local on a named date, for example 09:10 local on Tuesday 2026-12-15."
     },
     {
       "id": "F-2",
       "severity": "minor",
-      "category": "style",
-      "text": "S-2 and S-8 Past ACs give times (09:10, 09:00) without a date or stating they are hospital-local times, leaving the time zone of the comparison implicit.",
-      "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-2", "quote": "Given the current time is 09:10 and the 09:00 slot has no appointment"}
-      ],
-      "suggested_fix": "State the times as Asia/Kolkata local on a named date, e.g. 09:10 local on Tuesday 2026-12-15."
-    },
-    {
-      "id": "F-3",
-      "severity": "minor",
       "category": "other",
-      "text": "S-4 bundles week navigation with past-week display rules (4 REQs) and S-7 bundles three unrelated constraints, so these stories carry more than one outcome.",
+      "text": "Still open from attempt 1 (F-3): S-4 bundles week navigation with the past-week display rule (4 REQs) and S-7 bundles three separate constraints, so each carries more than one outcome.",
       "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-4", "quote": "trace: [REQ-6, REQ-7, REQ-8, REQ-19]"},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-7", "quote": "trace: [REQ-14, REQ-16, REQ-17]"}
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-4", "quote": "title: Move between weeks, including past weeks"},
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-7", "quote": "title: The calendar reuses the slot logic and adds no data store"}
       ],
-      "suggested_fix": "Consider moving REQ-8 (no Free cells in past weeks) next to the cell-state stories, and splitting the endpoint constraints from the no-data-store constraint."
+      "suggested_fix": "Move REQ-8 (no Free cells in past weeks) next to the cell-state stories, and split the endpoint constraints from the no-data-store constraint."
     }
   ],
   "claims_checked": [
