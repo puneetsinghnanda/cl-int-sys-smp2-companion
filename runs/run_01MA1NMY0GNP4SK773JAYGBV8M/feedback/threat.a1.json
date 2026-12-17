@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "Callers pass dates from `validDay` or `todayIn` only",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
+        },
+        {
+          "quote": "onDateChange={setDate}",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
+        },
+        {
+          "quote": "Previous week calls `onDateChange(addDaysTo(date, -7))`",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "T-6 says the week-date helpers only see dates from validDay or todayIn, but the page passes setDate straight to the week calendar as onDateChange and the week controls pass addDaysTo results; the mitigation misstates the inputs."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "threat"
+}
