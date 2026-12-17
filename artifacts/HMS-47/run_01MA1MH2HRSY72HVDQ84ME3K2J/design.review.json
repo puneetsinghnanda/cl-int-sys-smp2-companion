@@ -1,0 +1,101 @@
+{
+  "artifact_sha256": "552f5cbf5ea13d6805638b3d29957c82b1e6aadb2ea10dc7c3cf1b629d0821f8",
+  "attempt": 1,
+  "claims_checked": [],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "Answered in the IDE: none in this step",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/design.md#open-questions"
+        },
+        {
+          "quote": "Reuse the existing slots endpoint (proposed default)",
+          "ref": "runs/run_01MA1MH2HRSY72HVDQ84ME3K2J/ide-answers.md#a-06"
+        }
+      ],
+      "id": "F-1",
+      "severity": "minor",
+      "suggested_fix": "List A-02, A-03, A-04 and A-06 under answers with what each decides.",
+      "text": "Front matter has answers: [] and the body says no IDE answers in this step, yet the design relies on A-02, A-03, A-04 and A-06. The decided choices are not recorded as answers."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "no new or changed fields, so there is no contract to specify",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/design.md#components"
+        },
+        {
+          "quote": "Booked with the patient's name",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/split.md#stories"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "State the slot response fields the cell reads, with type and format, and what each of FREE, BOOKED and PAST renders.",
+      "text": "Cell content is not specified. S-2 needs Booked with the patient's name, but the design lists no slot fields (label, state, appointment id, patient name) and calls EP-1 contract-free."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": "one call per day of the shown week",
+          "ref": "artifacts/HMS-47/run_01MA1MH2HRSY72HVDQ84ME3K2J/design.md#overview"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Add one line on loading and error display for the grid when a day call fails.",
+      "text": "Seven parallel calls per week are chosen, but loading and partial-failure behaviour (one day failing) and the reuse of the useAsync key per day are not stated."
+    }
+  ],
+  "package_sha256": "5a8c235f8913622546993190000d155b5a250f9cee4c1074379616fd70155162",
+  "questions": [],
+  "recorded_at": "2026-12-17T09:22:30Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "DS-R1",
+      "reason": "Web-only change on existing DoctorDetailPage, existing client and slots endpoint (A-06); only two small new files. No new infrastructure.",
+      "score": 5
+    },
+    {
+      "id": "DS-R2",
+      "reason": "All eight stories mapped to components. S-2 patient name and S-8 states rely on the server slot payload but the cell content is not spelled out.",
+      "score": 4
+    },
+    {
+      "id": "DS-R3",
+      "reason": "Props and helper signatures are typed with formats. The slot fields the cells read (label, state, appointment id, patient name) are not listed, so cell ACs are not testable exactly.",
+      "score": 4
+    },
+    {
+      "id": "DS-R4",
+      "reason": "Choices cite code lines and IDE answers in prose. The front matter answers list is empty although A-02, A-03, A-04 and A-06 decide choices.",
+      "score": 4
+    },
+    {
+      "id": "DS-R5",
+      "reason": "Each non-obvious choice (seven calls, derived week, string dates, label key) has a stated trade-off.",
+      "score": 5
+    },
+    {
+      "id": "DS-R6",
+      "reason": "Clear and consistent. The Open questions line is slightly contradictory about answers.",
+      "score": 4
+    }
+  ],
+  "rubric_score": 4.35,
+  "run_id": "run_01MA1MH2HRSY72HVDQ84ME3K2J",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "design"
+}
