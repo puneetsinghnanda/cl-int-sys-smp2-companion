@@ -1,0 +1,71 @@
+{
+  "action": "run_reviewer",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit"
+  ],
+  "artifact_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md",
+  "attempt": 2,
+  "budget": {
+    "checks": "0/2",
+    "review": "1/2",
+    "verifier": "0/3"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "architecture",
+      "data-model",
+      "api-inventory"
+    ],
+    "inputs": [
+      {
+        "name": "design",
+        "path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md",
+        "schema": "design.v1",
+        "sha256": "809c3caa93a80e5465cc2c86b65e1e87daf6e40f4af9bf922f9b62bc8486ab59"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "0a50deb741698618b8d5d1bb9fbc39231f8dac069e5d7cd4e5f145d16d325e4d"
+      },
+      {
+        "name": "data_model",
+        "path": "context/data-model.md",
+        "schema": null,
+        "sha256": "2ac4372b8bfdf8e2d27d33cc2d073aa7c60f0c45e762764746cab38a5a8017b3"
+      },
+      {
+        "name": "api_inventory",
+        "path": "context/generated/api-inventory.json",
+        "schema": null,
+        "sha256": "0a3635e6f8ac48b970653af93229d711a2d0a5f0988348880c231d64c9224960"
+      }
+    ],
+    "open_questions": []
+  },
+  "instruction_path": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/instructions/threat.a2.json",
+  "progress": {
+    "index": 5,
+    "total": 10
+  },
+  "retry": {
+    "cause": "retry_review",
+    "feedback": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/feedback/threat.a1.json",
+    "seeded_from": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/history/threat/a1/threat.md"
+  },
+  "review": {
+    "package_path": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.review-package.json",
+    "write_to": "runs/run_01MA1NMY0GNP4SK773JAYGBV8M/review-input/threat.review.json"
+  },
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "say": "threat: checks passed, review",
+  "schema": "next-action.v2",
+  "skill": "threat-model@1.5.0",
+  "step": "threat"
+}

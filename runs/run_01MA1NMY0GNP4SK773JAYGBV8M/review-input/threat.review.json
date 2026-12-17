@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "step": "threat",
-  "attempt": 1,
-  "artifact_sha256": "2a19d22daaba89a0cef44b7d56221521cc99666d1c72d41f3bf65f09248d9421",
-  "package_sha256": "0e6a3e583f3847c3232c48d269a2e68204c27c6bae5ba519978eb203a573c7ce",
+  "attempt": 2,
+  "artifact_sha256": "c332cb1ae2eae7cb6b931d11c1ace383f8e482fc3e5e9894ceccd223e409e478",
+  "package_sha256": "ddbd82a02ab67505757bb848ebd71bc4f8fe4c01136f31133b8cbfb43bc54914",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -14,81 +14,31 @@
   },
   "rubric_score": 4.2,
   "rubric_items": [
-    {
-      "id": "TM-R1",
-      "score": 5,
-      "reason": "All six design components CO-1..CO-6 have at least one threat; EP-1 is covered through T-7/T-8/T-9 on the api client and slot rule."
-    },
-    {
-      "id": "TM-R2",
-      "score": 4,
-      "reason": "Threats are tied to this change (week of patient names, seven requests per week, ?date= input, Inactive doctor). T-5 labelled elevation_of_privilege is a stretch for a UI booking link."
-    },
-    {
-      "id": "TM-R3",
-      "score": 4,
-      "reason": "Mitigations cite existing controls (requirePermission, isDay, validDay, encodeURIComponent) or name new ones; T-6 misstates where dates come from."
-    },
-    {
-      "id": "TM-R4",
-      "score": 4,
-      "reason": "Residual risks (open access, no rate limit, unlogged reads) are stated as U-1 and asked in Q-01 with a default and options."
-    },
-    {
-      "id": "TM-R5",
-      "score": 3,
-      "reason": "Readable and consistent between front matter and body, but threats are listed by component, not ordered by risk, and no risk rating is given."
-    }
+    {"id": "TM-R1", "score": 5, "reason": "All six design components CO-1..CO-6 have at least one threat; EP-1 is covered through T-7, T-8 and T-9."},
+    {"id": "TM-R2", "score": 4, "reason": "Threats are specific to this change (week of patient names, seven requests per week, ?date= input, Inactive doctor); T-5 as elevation_of_privilege is a stretch."},
+    {"id": "TM-R3", "score": 4, "reason": "Mitigations cite existing controls or name new ones; T-6 now lists every date source and adds input rejection. T-1 still misstates what the day schedule shows."},
+    {"id": "TM-R4", "score": 4, "reason": "Residual risks (open access, no rate limit, unlogged reads) are stated in U-1 and asked in Q-01 with options and a default."},
+    {"id": "TM-R5", "score": 3, "reason": "Readable and front matter matches body, but threats are still listed by component with no risk rating or risk ordering."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "correctness",
-      "text": "T-6 says the week-date helpers only see dates from validDay or todayIn, but the page passes setDate straight to the week calendar as onDateChange and the week controls pass addDaysTo results; the mitigation misstates the inputs.",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "Carried from a1 F-2, not fixed: T-1 says a Booked cell shows only the patient's name 'as the day schedule does (C5)', but the day schedule shows the name and the appointment code.",
       "cites": [
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6",
-          "quote": "Callers pass dates from `validDay` or `todayIn` only"
-        },
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components",
-          "quote": "onDateChange={setDate}"
-        },
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components",
-          "quote": "Previous week calls `onDateChange(addDaysTo(date, -7))`"
-        }
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-1", "quote": "as the day schedule does (C5)"},
+        {"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L189", "quote": "{s.appointment.patient.fullName} ({s.appointment.code})"}
       ],
-      "suggested_fix": "List all date sources (validDay, todayIn, the date input, addDaysTo) and either rely on the browser date input format or require weekStart/weekDays to reject non-YYYY-MM-DD input."
+      "suggested_fix": "Reword T-1: a Booked cell shows no more than the day schedule (name only, per design), never medical history or contact details; drop 'as the day schedule does'."
     },
     {
       "id": "F-2",
       "severity": "minor",
-      "category": "consistency",
-      "text": "T-1 says a Booked cell shows only the patient's name 'as the day schedule does (C5)', but C5 itself says the day schedule shows the name and the appointment code.",
-      "cites": [
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-1",
-          "quote": "a Booked cell shows only the patient's name, as the day schedule does (C5)"
-        },
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#claim:C5",
-          "quote": "shows only the patient's name and the appointment code"
-        }
-      ],
-      "suggested_fix": "Reword T-1 to say the cell shows no more than the day schedule (name and code), never medical history or contact details."
-    },
-    {
-      "id": "F-3",
-      "severity": "minor",
       "category": "style",
-      "text": "Threats are ordered by component (T-1..T-11) with no risk rating, so the highest-risk items (open read access T-7/T-9) are not shown first.",
+      "text": "Carried from a1 F-3, not fixed: threats are ordered by component with no risk rating, so the highest-risk items (open read access T-7, T-9) are not shown first.",
       "cites": [
-        {
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#threats",
-          "quote": "- T-1 WeekCalendar, information_disclosure: more patient data shown than the day schedule shows."
-        }
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#threats", "quote": "- T-1 WeekCalendar, information_disclosure: more patient data shown than the day schedule shows."}
       ],
       "suggested_fix": "Add a likelihood/impact rating per threat and order the Threats section by it."
     }
@@ -102,10 +52,10 @@
     {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "context/data-model.md#patients", "quote": "Medical history leaves the database only for the"}]},
     {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L192", "quote": "&start=${encodeURIComponent(s.start)}"}]},
     {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useAsync.ts#L9", "quote": "ignores results that arrive after a newer request"}]},
-    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L62", "quote": "{d.status === 'ACTIVE' && <Link className=\"button\" to={`/appointments/new?doctorId=${d.id}`}>Book appointment</Link>}"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L62", "quote": "{d.status === 'ACTIVE' && <Link className=\"button\""}]},
     {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "context/data-model.md#appointments", "quote": "`appointment_event` records every change with time and actor."}]},
     {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "context/data-model.md#data-rules", "quote": "Seed data is invented"}]},
-    {"claim_id": "C12", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L10", "quote": "fullName: 'Test Doctor 001'"}]},
     {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L39", "quote": "useAsync(() => api.schedule(id, date)"}]}
   ],
   "questions": []

@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "2a19d22daaba89a0cef44b7d56221521cc99666d1c72d41f3bf65f09248d9421",
-  "attempt": 1,
+  "artifact_sha256": "c332cb1ae2eae7cb6b931d11c1ace383f8e482fc3e5e9894ceccd223e409e478",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -85,7 +85,7 @@
     {
       "cites": [
         {
-          "quote": "{d.status === 'ACTIVE' && <Link className=\"button\" to={`/appointments/new?doctorId=${d.id}`}>Book appointment</Link>}",
+          "quote": "{d.status === 'ACTIVE' && <Link className=\"button\"",
           "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L62"
         }
       ],
@@ -113,9 +113,14 @@
       "verdict": "supported"
     },
     {
-      "cites": [],
+      "cites": [
+        {
+          "quote": "fullName: 'Test Doctor 001'",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L10"
+        }
+      ],
       "claim_id": "C12",
-      "verdict": "not-checked"
+      "verdict": "supported"
     },
     {
       "cites": [
@@ -130,42 +135,21 @@
   ],
   "findings": [
     {
-      "category": "correctness",
-      "cites": [
-        {
-          "quote": "Callers pass dates from `validDay` or `todayIn` only",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-6"
-        },
-        {
-          "quote": "onDateChange={setDate}",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
-        },
-        {
-          "quote": "Previous week calls `onDateChange(addDaysTo(date, -7))`",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
-        }
-      ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "List all date sources (validDay, todayIn, the date input, addDaysTo) and either rely on the browser date input format or require weekStart/weekDays to reject non-YYYY-MM-DD input.",
-      "text": "T-6 says the week-date helpers only see dates from validDay or todayIn, but the page passes setDate straight to the week calendar as onDateChange and the week controls pass addDaysTo results; the mitigation misstates the inputs."
-    },
-    {
       "category": "consistency",
       "cites": [
         {
-          "quote": "a Booked cell shows only the patient's name, as the day schedule does (C5)",
+          "quote": "as the day schedule does (C5)",
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#item:T-1"
         },
         {
-          "quote": "shows only the patient's name and the appointment code",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#claim:C5"
+          "quote": "{s.appointment.patient.fullName} ({s.appointment.code})",
+          "ref": "sample-system:web/src/pages/DoctorDetailPage.tsx#L189"
         }
       ],
-      "id": "F-2",
+      "id": "F-1",
       "severity": "minor",
-      "suggested_fix": "Reword T-1 to say the cell shows no more than the day schedule (name and code), never medical history or contact details.",
-      "text": "T-1 says a Booked cell shows only the patient's name 'as the day schedule does (C5)', but C5 itself says the day schedule shows the name and the appointment code."
+      "suggested_fix": "Reword T-1: a Booked cell shows no more than the day schedule (name only, per design), never medical history or contact details; drop 'as the day schedule does'.",
+      "text": "Carried from a1 F-2, not fixed: T-1 says a Booked cell shows only the patient's name 'as the day schedule does (C5)', but the day schedule shows the name and the appointment code."
     },
     {
       "category": "style",
@@ -175,15 +159,15 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/threat.md#threats"
         }
       ],
-      "id": "F-3",
+      "id": "F-2",
       "severity": "minor",
       "suggested_fix": "Add a likelihood/impact rating per threat and order the Threats section by it.",
-      "text": "Threats are ordered by component (T-1..T-11) with no risk rating, so the highest-risk items (open read access T-7/T-9) are not shown first."
+      "text": "Carried from a1 F-3, not fixed: threats are ordered by component with no risk rating, so the highest-risk items (open read access T-7, T-9) are not shown first."
     }
   ],
-  "package_sha256": "0e6a3e583f3847c3232c48d269a2e68204c27c6bae5ba519978eb203a573c7ce",
+  "package_sha256": "ddbd82a02ab67505757bb848ebd71bc4f8fe4c01136f31133b8cbfb43bc54914",
   "questions": [],
-  "recorded_at": "2026-12-17T09:58:10Z",
+  "recorded_at": "2026-12-17T09:59:27Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -194,27 +178,27 @@
   "rubric_items": [
     {
       "id": "TM-R1",
-      "reason": "All six design components CO-1..CO-6 have at least one threat; EP-1 is covered through T-7/T-8/T-9 on the api client and slot rule.",
+      "reason": "All six design components CO-1..CO-6 have at least one threat; EP-1 is covered through T-7, T-8 and T-9.",
       "score": 5
     },
     {
       "id": "TM-R2",
-      "reason": "Threats are tied to this change (week of patient names, seven requests per week, ?date= input, Inactive doctor). T-5 labelled elevation_of_privilege is a stretch for a UI booking link.",
+      "reason": "Threats are specific to this change (week of patient names, seven requests per week, ?date= input, Inactive doctor); T-5 as elevation_of_privilege is a stretch.",
       "score": 4
     },
     {
       "id": "TM-R3",
-      "reason": "Mitigations cite existing controls (requirePermission, isDay, validDay, encodeURIComponent) or name new ones; T-6 misstates where dates come from.",
+      "reason": "Mitigations cite existing controls or name new ones; T-6 now lists every date source and adds input rejection. T-1 still misstates what the day schedule shows.",
       "score": 4
     },
     {
       "id": "TM-R4",
-      "reason": "Residual risks (open access, no rate limit, unlogged reads) are stated as U-1 and asked in Q-01 with a default and options.",
+      "reason": "Residual risks (open access, no rate limit, unlogged reads) are stated in U-1 and asked in Q-01 with options and a default.",
       "score": 4
     },
     {
       "id": "TM-R5",
-      "reason": "Readable and consistent between front matter and body, but threats are listed by component, not ordered by risk, and no risk rating is given.",
+      "reason": "Readable and front matter matches body, but threats are still listed by component with no risk rating or risk ordering.",
       "score": 3
     }
   ],
