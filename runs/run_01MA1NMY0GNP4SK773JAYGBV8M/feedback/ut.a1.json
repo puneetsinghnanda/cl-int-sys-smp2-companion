@@ -1,0 +1,69 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "S-8 AC2 (an empty slot shows Free), S-8 AC3 (an empty passed slot shows Past)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#tests"
+        },
+        {
+          "quote": "Given a future slot whose only appointment is Cancelled, when the week is",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-8"
+        },
+        {
+          "quote": "slot('2026-12-16', '09:30', 'PAST'), slot('2026-12-16', '10:00', 'BOOKED', 'Test Patient 001'), free",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L275"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "S-8 AC2 and AC3 are about a slot whose only appointment is Cancelled, but the artifact counts them covered by a test using slots with no appointment at all; no test stubs a Cancelled appointment."
+    },
+    {
+      "cites": [
+        {
+          "quote": "the web tests only see the state the server returns",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#unknown"
+        },
+        {
+          "quote": "'2026-12-08': [slot('2026-12-08', '09:00', 'PAST'), slot('2026-12-08', '09:30', 'PAST')],",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L335"
+        },
+        {
+          "quote": "const TUESDAY = '2026-12-15T05:00:00Z';",
+          "ref": "sample-system:web/src/__tests__/DoctorDetailPage.test.tsx#L216"
+        }
+      ],
+      "id": "F-2",
+      "severity": "major",
+      "text": "U-1 says Past is decided by the server and web tests only see the stubbed state, yet S-4 AC4, S-2 AC3 and S-8 AC1 are claimed covered by tests that feed PAST/BOOKED via the stub; the REQ-3/4 fixture even marks a future slot (Wed vs Tue clock) PAST."
+    },
+    {
+      "cites": [
+        {
+          "quote": "{week.error && <ErrorBanner message={week.error} />}",
+          "ref": "sample-system:web/src/components/WeekCalendar.tsx#L43"
+        },
+        {
+          "quote": "a non-date is rejected with a RangeError (error path)",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/ut.md#tests"
+        }
+      ],
+      "id": "F-3",
+      "severity": "major",
+      "text": "WeekCalendar has an error branch that shows ErrorBanner when slot loading fails, but no test covers a failed slots request; the only error-path test is the week helper RangeError."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1",
+    "F-2",
+    "F-3"
+  ],
+  "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
+  "schema": "feedback.v1",
+  "step": "ut"
+}
