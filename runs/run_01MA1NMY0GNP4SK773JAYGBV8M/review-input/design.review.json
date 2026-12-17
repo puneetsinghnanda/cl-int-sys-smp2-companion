@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "step": "design",
-  "attempt": 1,
-  "artifact_sha256": "43284b062addad4fc10632a531fc4eb4398131ad0100f20913631f6c85db0493",
-  "package_sha256": "25195dd7e1da52dd48d64e07b30301e1f6e14f9e95f6e22092f4c1473e6d2393",
+  "attempt": 2,
+  "artifact_sha256": "809c3caa93a80e5465cc2c86b65e1e87daf6e40f4af9bf922f9b62bc8486ab59",
+  "package_sha256": "127320036fbe3457e0c7f601bf9f4319ad2fb67c17910b520e56ae6cf922e71f",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -12,78 +12,55 @@
     "version": "0.1.8",
     "rubric_sha256": "c902addbcf5c4e053d885cbbddda0c5f089d5a42a5d5bb3d77c09e77de6e0388"
   },
-  "rubric_score": 4.3,
+  "rubric_score": 4.8,
   "rubric_items": [
-    {"id": "DS-R1", "score": 4, "reason": "Web-only change on the existing page, client and slots endpoint, as A-05 decided. One needless new part: week.ts adds addDays although format.ts already has addDaysTo."},
-    {"id": "DS-R2", "score": 5, "reason": "S-1 to S-8 are each served: the week grid, server slot states, week controls that move the page date, links, the Active-only section, no new store or endpoint."},
-    {"id": "DS-R3", "score": 4, "reason": "WeekCalendar props and helper signatures are typed with formats. Not stated: which date the Free cell link carries, the fetch key for the seven calls, and what happens when one call fails."},
-    {"id": "DS-R4", "score": 4, "reason": "Choices are cited or tied to A-02 to A-05, and new files are marked new. But a new date helper is presented as needed without checking the existing format.ts helpers."},
-    {"id": "DS-R5", "score": 4, "reason": "Trade-offs are given for seven calls, the shared date state, string date arithmetic and row keys. The new-helper choice does not weigh reusing addDaysTo."},
-    {"id": "DS-R6", "score": 5, "reason": "Clear, consistent and short. Overview, trade-offs and components agree."}
+    {"id": "DS-R1", "score": 5, "reason": "Web-only change on the existing page, client and slots endpoint (A-05). The week helpers now reuse addDaysTo from format.ts, so the previous duplicate is gone (F-1 resolved)."},
+    {"id": "DS-R2", "score": 5, "reason": "S-1 to S-8 are each served: grid rows by label, server slot states, week controls moving the page date, links, Active-only section, no new store or endpoint (S-7 AC2/AC3 apply only to a new endpoint)."},
+    {"id": "DS-R3", "score": 4, "reason": "Props and helper signatures are typed with formats and EP-1 is unchanged. Still not stated: the Free link's date is the cell's day, the load key for the seven calls, and the display when one day fails."},
+    {"id": "DS-R4", "score": 5, "reason": "Choices are cited or tied to A-02 to A-05; new files are marked new and the reused addDaysTo is cited by its module-map symbol."},
+    {"id": "DS-R5", "score": 5, "reason": "Trade-offs given for seven calls, the shared date state, string date arithmetic, row keys by label and header clicks via onDateChange."},
+    {"id": "DS-R6", "score": 5, "reason": "Clear, short and consistent between overview, front matter and components."}
   ],
   "findings": [
-    {
-      "id": "F-1",
-      "severity": "major",
-      "category": "consistency",
-      "text": "CO-3 adds a new addDays(date, days) in web/src/lib/week.ts. The web format helpers already export addDaysTo(day, n), which does the same YYYY-MM-DD arithmetic. This is a needless duplicate that ignores the existing module.",
-      "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components", "quote": "`addDays(date: string, days: number): string`"},
-        {"ref": "context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:addDaysTo", "quote": "\"name\": \"addDaysTo\""},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#overview", "quote": "Date arithmetic on YYYY-MM-DD strings in new helpers (CO-3)"}
-      ],
-      "suggested_fix": "Reuse addDaysTo from web/src/lib/format.ts for the plus or minus 7 day moves. Add only weekStart and weekDays, built on addDaysTo, next to it or in week.ts, and cite the existing symbol."
-    },
     {
       "id": "F-2",
       "severity": "minor",
       "category": "completeness",
-      "text": "The design says Free cells use the Day schedule's address shape, but it does not say the date must be the cell's own day, not the page's selected date. S-5 AC1 needs the cell's date.",
+      "text": "Still open from a1: Free cells reuse the Day schedule's address shape, which carries the page's selected date. The design does not say the Free link must carry the cell's own day, which S-5 AC1 needs.",
       "cites": [
         {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#overview", "quote": "Header, Free and Booked cells are links using the same address shapes the Day schedule already uses (S-5)."},
         {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/split.md#item:S-5", "quote": "then the booking page opens with that doctor, the date 2026-12-16 and that slot's"}
       ],
-      "suggested_fix": "State that the Free link is /appointments/new?doctorId=<doctorId>&date=<cell day>&start=<encoded slot start>, and that the Booked link is /appointments/<cell appointment id>."
+      "suggested_fix": "State the Free link as /appointments/new?doctorId=<doctorId>&date=<cell day>&start=<encoded slot start> and the Booked link as /appointments/<cell appointment id>."
     },
     {
       "id": "F-3",
       "severity": "minor",
       "category": "completeness",
-      "text": "The fetch key for the seven useAsync calls and the error state are not given. A header click inside the week changes the date; if the key is the date rather than the week start, all seven days reload. A failed call has no defined display.",
+      "text": "Still open from a1: the load key for the seven per-day calls and the error display are not given. A header click changes date inside the same week; keyed on date, all seven days would reload. A failed day has no defined display.",
       "cites": [
         {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components", "quote": "called once per day of the shown week."},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C7", "quote": "The hook `useAsync` reloads whenever its key changes and ignores late results"}
+        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components", "quote": "whose click also calls `onDateChange(<day>)`"}
       ],
-      "suggested_fix": "Key the week load on doctorId plus weekStart(date). State that any failed day shows the existing ErrorBanner for the section."
+      "suggested_fix": "Key the week load on doctorId plus weekStart(date), and state that a failed day shows the existing ErrorBanner in the section."
     },
     {
       "id": "F-4",
       "severity": "minor",
       "category": "style",
-      "text": "The loading placeholder is only 'the table skeleton' from the Loading file. The file exports several skeletons, including SkeletonTable and SkeletonRows. Name the one to use.",
+      "text": "Still open from a1: the loading placeholder is only 'the table skeleton' of the Loading file, which exports both SkeletonTable and SkeletonRows. Name the one to use.",
       "cites": [
         {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#overview", "quote": "the calendar shows the table skeleton the page's loading file already provides (C19)"},
         {"ref": "context/generated/module-map.json#sym:sample-system:web/src/components/Loading.tsx:SkeletonTable", "quote": "\"name\": \"SkeletonTable\""}
       ],
-      "suggested_fix": "Name SkeletonTable (or the chosen skeleton) and cite its symbol."
-    },
-    {
-      "id": "F-5",
-      "severity": "minor",
-      "category": "completeness",
-      "text": "CO-3 defines RangeError and Monday-start behaviour for the new week helpers, but CO-6 lists only DoctorDetailPage tests. Nothing tests the helpers directly, including the year-end case in S-3 AC2.",
-      "cites": [
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components", "quote": "an input that is not a real YYYY-MM-DD date throws a RangeError"},
-        {"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components", "quote": "new tests named with HMS-47 and the requirement ID, beside the existing HMS-7 and HMS-9 tests"}
-      ],
-      "suggested_fix": "Add helper unit tests named with HMS-47 and the REQ ID, or drop the RangeError contract if the page never passes invalid dates."
+      "suggested_fix": "Name SkeletonTable and cite its module-map symbol."
     }
   ],
   "claims_checked": [
     {"claim_id": "C1", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C1", "quote": "The doctor page is the component `DoctorDetailPage`"}]},
     {"claim_id": "C2", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C2", "quote": "`urlDate ?? todayIn(timeZone)`"}]},
     {"claim_id": "C3", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C3", "quote": "`api.schedule(id, date)`"}]},
-    {"claim_id": "C4", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C4", "quote": "`state: 'FREE' | 'BOOKED' | 'PAST'`"}]},
+    {"claim_id": "C4", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C4", "quote": "The slots endpoint already returns the slot state"}]},
     {"claim_id": "C5", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C5", "quote": "A Free slot links to booking with doctor, date and start time"}]},
     {"claim_id": "C6", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C6", "quote": "`/appointments/${s.appointment.id}`"}]},
     {"claim_id": "C7", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C7", "quote": "reloads whenever its key changes"}]},
@@ -97,7 +74,8 @@
     {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#module:sample-system:web", "quote": "\"path\": \"web/package.json\""}]},
     {"claim_id": "C17", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C17", "quote": "`setDate(urlDate)`"}]},
     {"claim_id": "C18", "verdict": "not-checked", "cites": [{"ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C18", "quote": "Each slot carries a local time text in `label`"}]},
-    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/components/Loading.tsx:SkeletonTable", "quote": "\"name\": \"SkeletonTable\""}]}
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/components/Loading.tsx:SkeletonTable", "quote": "\"name\": \"SkeletonTable\""}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:addDaysTo", "quote": "\"name\": \"addDaysTo\""}]}
   ],
   "questions": []
 }

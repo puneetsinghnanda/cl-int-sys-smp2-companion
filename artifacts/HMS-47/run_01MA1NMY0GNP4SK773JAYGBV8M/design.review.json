@@ -1,6 +1,6 @@
 {
-  "artifact_sha256": "43284b062addad4fc10632a531fc4eb4398131ad0100f20913631f6c85db0493",
-  "attempt": 1,
+  "artifact_sha256": "809c3caa93a80e5465cc2c86b65e1e87daf6e40f4af9bf922f9b62bc8486ab59",
+  "attempt": 2,
   "claims_checked": [
     {
       "cites": [
@@ -35,7 +35,7 @@
     {
       "cites": [
         {
-          "quote": "`state: 'FREE' | 'BOOKED' | 'PAST'`",
+          "quote": "The slots endpoint already returns the slot state",
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C4"
         }
       ],
@@ -185,30 +185,19 @@
       ],
       "claim_id": "C19",
       "verdict": "supported"
-    }
-  ],
-  "findings": [
+    },
     {
-      "category": "consistency",
       "cites": [
-        {
-          "quote": "`addDays(date: string, days: number): string`",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
-        },
         {
           "quote": "\"name\": \"addDaysTo\"",
           "ref": "context/generated/module-map.json#sym:sample-system:web/src/lib/format.ts:addDaysTo"
-        },
-        {
-          "quote": "Date arithmetic on YYYY-MM-DD strings in new helpers (CO-3)",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#overview"
         }
       ],
-      "id": "F-1",
-      "severity": "major",
-      "suggested_fix": "Reuse addDaysTo from web/src/lib/format.ts for the plus or minus 7 day moves. Add only weekStart and weekDays, built on addDaysTo, next to it or in week.ts, and cite the existing symbol.",
-      "text": "CO-3 adds a new addDays(date, days) in web/src/lib/week.ts. The web format helpers already export addDaysTo(day, n), which does the same YYYY-MM-DD arithmetic. This is a needless duplicate that ignores the existing module."
-    },
+      "claim_id": "C20",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
     {
       "category": "completeness",
       "cites": [
@@ -223,8 +212,8 @@
       ],
       "id": "F-2",
       "severity": "minor",
-      "suggested_fix": "State that the Free link is /appointments/new?doctorId=<doctorId>&date=<cell day>&start=<encoded slot start>, and that the Booked link is /appointments/<cell appointment id>.",
-      "text": "The design says Free cells use the Day schedule's address shape, but it does not say the date must be the cell's own day, not the page's selected date. S-5 AC1 needs the cell's date."
+      "suggested_fix": "State the Free link as /appointments/new?doctorId=<doctorId>&date=<cell day>&start=<encoded slot start> and the Booked link as /appointments/<cell appointment id>.",
+      "text": "Still open from a1: Free cells reuse the Day schedule's address shape, which carries the page's selected date. The design does not say the Free link must carry the cell's own day, which S-5 AC1 needs."
     },
     {
       "category": "completeness",
@@ -234,14 +223,14 @@
           "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
         },
         {
-          "quote": "The hook `useAsync` reloads whenever its key changes and ignores late results",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#claim:C7"
+          "quote": "whose click also calls `onDateChange(<day>)`",
+          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
         }
       ],
       "id": "F-3",
       "severity": "minor",
-      "suggested_fix": "Key the week load on doctorId plus weekStart(date). State that any failed day shows the existing ErrorBanner for the section.",
-      "text": "The fetch key for the seven useAsync calls and the error state are not given. A header click inside the week changes the date; if the key is the date rather than the week start, all seven days reload. A failed call has no defined display."
+      "suggested_fix": "Key the week load on doctorId plus weekStart(date), and state that a failed day shows the existing ErrorBanner in the section.",
+      "text": "Still open from a1: the load key for the seven per-day calls and the error display are not given. A header click changes date inside the same week; keyed on date, all seven days would reload. A failed day has no defined display."
     },
     {
       "category": "style",
@@ -257,30 +246,13 @@
       ],
       "id": "F-4",
       "severity": "minor",
-      "suggested_fix": "Name SkeletonTable (or the chosen skeleton) and cite its symbol.",
-      "text": "The loading placeholder is only 'the table skeleton' from the Loading file. The file exports several skeletons, including SkeletonTable and SkeletonRows. Name the one to use."
-    },
-    {
-      "category": "completeness",
-      "cites": [
-        {
-          "quote": "an input that is not a real YYYY-MM-DD date throws a RangeError",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
-        },
-        {
-          "quote": "new tests named with HMS-47 and the requirement ID, beside the existing HMS-7 and HMS-9 tests",
-          "ref": "artifacts/HMS-47/run_01MA1NMY0GNP4SK773JAYGBV8M/design.md#components"
-        }
-      ],
-      "id": "F-5",
-      "severity": "minor",
-      "suggested_fix": "Add helper unit tests named with HMS-47 and the REQ ID, or drop the RangeError contract if the page never passes invalid dates.",
-      "text": "CO-3 defines RangeError and Monday-start behaviour for the new week helpers, but CO-6 lists only DoctorDetailPage tests. Nothing tests the helpers directly, including the year-end case in S-3 AC2."
+      "suggested_fix": "Name SkeletonTable and cite its module-map symbol.",
+      "text": "Still open from a1: the loading placeholder is only 'the table skeleton' of the Loading file, which exports both SkeletonTable and SkeletonRows. Name the one to use."
     }
   ],
-  "package_sha256": "25195dd7e1da52dd48d64e07b30301e1f6e14f9e95f6e22092f4c1473e6d2393",
+  "package_sha256": "127320036fbe3457e0c7f601bf9f4319ad2fb67c17910b520e56ae6cf922e71f",
   "questions": [],
-  "recorded_at": "2026-12-17T09:53:24Z",
+  "recorded_at": "2026-12-17T09:54:54Z",
   "recorded_by": "tsl@0.1.8",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -291,36 +263,36 @@
   "rubric_items": [
     {
       "id": "DS-R1",
-      "reason": "Web-only change on the existing page, client and slots endpoint, as A-05 decided. One needless new part: week.ts adds addDays although format.ts already has addDaysTo.",
-      "score": 4
+      "reason": "Web-only change on the existing page, client and slots endpoint (A-05). The week helpers now reuse addDaysTo from format.ts, so the previous duplicate is gone (F-1 resolved).",
+      "score": 5
     },
     {
       "id": "DS-R2",
-      "reason": "S-1 to S-8 are each served: the week grid, server slot states, week controls that move the page date, links, the Active-only section, no new store or endpoint.",
+      "reason": "S-1 to S-8 are each served: grid rows by label, server slot states, week controls moving the page date, links, Active-only section, no new store or endpoint (S-7 AC2/AC3 apply only to a new endpoint).",
       "score": 5
     },
     {
       "id": "DS-R3",
-      "reason": "WeekCalendar props and helper signatures are typed with formats. Not stated: which date the Free cell link carries, the fetch key for the seven calls, and what happens when one call fails.",
+      "reason": "Props and helper signatures are typed with formats and EP-1 is unchanged. Still not stated: the Free link's date is the cell's day, the load key for the seven calls, and the display when one day fails.",
       "score": 4
     },
     {
       "id": "DS-R4",
-      "reason": "Choices are cited or tied to A-02 to A-05, and new files are marked new. But a new date helper is presented as needed without checking the existing format.ts helpers.",
-      "score": 4
+      "reason": "Choices are cited or tied to A-02 to A-05; new files are marked new and the reused addDaysTo is cited by its module-map symbol.",
+      "score": 5
     },
     {
       "id": "DS-R5",
-      "reason": "Trade-offs are given for seven calls, the shared date state, string date arithmetic and row keys. The new-helper choice does not weigh reusing addDaysTo.",
-      "score": 4
+      "reason": "Trade-offs given for seven calls, the shared date state, string date arithmetic, row keys by label and header clicks via onDateChange.",
+      "score": 5
     },
     {
       "id": "DS-R6",
-      "reason": "Clear, consistent and short. Overview, trade-offs and components agree.",
+      "reason": "Clear, short and consistent between overview, front matter and components.",
       "score": 5
     }
   ],
-  "rubric_score": 4.3,
+  "rubric_score": 4.8,
   "run_id": "run_01MA1NMY0GNP4SK773JAYGBV8M",
   "schema": "review.v1",
   "status": "ok",
