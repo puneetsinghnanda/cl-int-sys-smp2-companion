@@ -1,0 +1,94 @@
+{
+  "action": "fix",
+  "allowed_tools": [
+    "Read",
+    "Grep",
+    "Glob",
+    "Write",
+    "Edit",
+    "AskUserQuestion"
+  ],
+  "artifact_path": "artifacts/HMS-50/run_01MA4DDYP0JWA1B7PPKCYMPXX6/plan.md",
+  "attempt": 1,
+  "budget": {
+    "checks": "0/2",
+    "review": "0/2",
+    "verifier": "0/3",
+    "write": "0/4"
+  },
+  "context": {
+    "answers": null,
+    "context_sections": [
+      "intent-baseline#goals",
+      "intent-baseline#constraints",
+      "glossary",
+      "architecture",
+      "conventions",
+      "module-map",
+      "api-inventory"
+    ],
+    "inputs": [
+      {
+        "name": "ticket",
+        "path": "artifacts/HMS-50/run_01MA4DDYP0JWA1B7PPKCYMPXX6/ticket.md",
+        "schema": "ticket-snapshot.v1",
+        "sha256": "efc38a820da37220b80f59fe8c86b258d7ab36b8b4dccb4fa4c3a67c11e80515"
+      },
+      {
+        "name": "intent_baseline",
+        "path": "context/intent-baseline.md",
+        "schema": null,
+        "sha256": "9bfd821aeb2fb9524863e346707e049e4fcfb949a6e55b90223a79194946a215"
+      },
+      {
+        "name": "glossary",
+        "path": "context/glossary.md",
+        "schema": null,
+        "sha256": "d37506fa79f3bbd7b3c58bc8fb65d64e13316e9b8b94b42a899f679176c8eb09"
+      },
+      {
+        "name": "architecture",
+        "path": "context/architecture.md",
+        "schema": null,
+        "sha256": "0a50deb741698618b8d5d1bb9fbc39231f8dac069e5d7cd4e5f145d16d325e4d"
+      },
+      {
+        "name": "conventions",
+        "path": "context/conventions.md",
+        "schema": null,
+        "sha256": "c67e329fec1e2a8306ea2fadd2047f451ca544ba2f2f7dac4eef2d2bfc9a4df8"
+      },
+      {
+        "name": "module_map",
+        "path": "context/generated/module-map.json",
+        "schema": null,
+        "sha256": "e77d6e746d457f6fd21fbc33a3145ed88e3233693095aa17e28357f40d32e78d"
+      },
+      {
+        "name": "api_inventory",
+        "path": "context/generated/api-inventory.json",
+        "schema": null,
+        "sha256": "0a3635e6f8ac48b970653af93229d711a2d0a5f0988348880c231d64c9224960"
+      }
+    ],
+    "open_questions": []
+  },
+  "fix": [
+    {
+      "detail": "tool mcp__ccd_turn__wrap_up not permitted for skill change-plan",
+      "id": "H7",
+      "kind": "gate"
+    }
+  ],
+  "instruction_path": "runs/run_01MA4DDYP0JWA1B7PPKCYMPXX6/instructions/plan.a1.json",
+  "progress": {
+    "index": 1,
+    "total": 5
+  },
+  "retry": null,
+  "run_id": "run_01MA4DDYP0JWA1B7PPKCYMPXX6",
+  "say": "plan: self-check found 1 item(s) to fix",
+  "schema": "next-action.v2",
+  "skill": "change-plan@1.1.0",
+  "step": "plan"
+}
