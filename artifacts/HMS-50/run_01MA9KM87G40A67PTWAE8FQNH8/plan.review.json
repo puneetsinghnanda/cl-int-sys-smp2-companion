@@ -1,0 +1,453 @@
+{
+  "artifact_sha256": "301c626108606e89524c0fe267cae9cea91e03cb39c80d2c632b75f54f03e880",
+  "attempt": 1,
+  "claims_checked": [
+    {
+      "cites": [
+        {
+          "quote": "export function PatientsPage() {",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L23"
+        }
+      ],
+      "claim_id": "C1",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<Link className=\"cell-link\" to={`/patients/${p.id}`}>{p.fullName}</Link>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L84"
+        }
+      ],
+      "claim_id": "C2",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: string;",
+          "ref": "sample-system:web/src/api/types.ts#L88"
+        }
+      ],
+      "claim_id": "C3",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        }
+      ],
+      "claim_id": "C4",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "status = 'ACTIVE' AND created_at >= $5 AND created_at < $2) AS new_patients",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L121"
+        }
+      ],
+      "claim_id": "C5",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const weekStart = dayBounds(addDays(today, -6), tz).start;",
+          "ref": "sample-system:api/src/services/dashboardService.ts#L111"
+        }
+      ],
+      "claim_id": "C6",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Hospital time zone Asia/Kolkata, currency INR.",
+          "ref": "context/intent-baseline.md#constraints"
+        }
+      ],
+      "claim_id": "C7",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function todayIn(timeZone: string, now: Date = new Date()): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L32"
+        }
+      ],
+      "claim_id": "C8",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "export function addDaysTo(day: string, n: number): string {",
+          "ref": "sample-system:web/src/lib/format.ts#L94"
+        }
+      ],
+      "claim_id": "C9",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "const { timeZone } = useSettings();",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L24"
+        }
+      ],
+      "claim_id": "C10",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return dateTime(iso, timeZone || 'Asia/Kolkata');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L16"
+        }
+      ],
+      "claim_id": "C11",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "className={`badge badge-${status.toLowerCase()}`}",
+          "ref": "sample-system:web/src/components/StatusBadge.tsx#L6"
+        }
+      ],
+      "claim_id": "C12",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }",
+          "ref": "sample-system:web/src/styles.css#L518"
+        }
+      ],
+      "claim_id": "C13",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "background: #E7F1F2; color: var(--accent)",
+          "ref": "sample-system:web/src/styles.css#L627"
+        }
+      ],
+      "claim_id": "C14",
+      "verdict": "unsupported"
+    },
+    {
+      "cites": [
+        {
+          "quote": ".sr-only { position: absolute; width: 1px; height: 1px;",
+          "ref": "sample-system:web/src/styles.css#L98"
+        }
+      ],
+      "claim_id": "C15",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "<th scope=\"col\">Next appointment</th>",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L77"
+        }
+      ],
+      "claim_id": "C16",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "ORDER BY created_at DESC, id DESC",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L120"
+        }
+      ],
+      "claim_id": "C17",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "{list.data.items.map((p) => (",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L81"
+        }
+      ],
+      "claim_id": "C18",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "if (key !== 'page') next.delete('page');",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L32"
+        }
+      ],
+      "claim_id": "C19",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "list.data.total === 1 ? '1 patient'",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L44"
+        }
+      ],
+      "claim_id": "C20",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "onClick={() => onPage(page + 1)}",
+          "ref": "sample-system:web/src/components/Pagination.tsx#L19"
+        }
+      ],
+      "claim_id": "C21",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "describe('PatientsPage next appointment column (HMS-2)', () => {",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L25"
+        }
+      ],
+      "claim_id": "C22",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/src/routes/patients.ts\"",
+          "ref": "context/generated/api-inventory.json#L184"
+        }
+      ],
+      "claim_id": "C23",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"id\": \"module:sample-system:web\"",
+          "ref": "context/generated/module-map.json#L62"
+        }
+      ],
+      "claim_id": "C24",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "A run of whole hospital-local days ending today",
+          "ref": "context/glossary.md#period"
+        }
+      ],
+      "claim_id": "C25",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "Lists answer `{ items, page, page_size, total }`",
+          "ref": "context/conventions.md#lists"
+        }
+      ],
+      "claim_id": "C26",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "registeredAt: '2026-10-01T04:30:00Z'",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L7"
+        }
+      ],
+      "claim_id": "C27",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "return dayShort(todayIn(timeZone, new Date(iso)));",
+          "ref": "sample-system:web/src/lib/format.ts#L84"
+        }
+      ],
+      "claim_id": "C28",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "\"path\": \"api/package.json\"",
+          "ref": "context/generated/module-map.json#L39"
+        }
+      ],
+      "claim_id": "C29",
+      "verdict": "supported"
+    },
+    {
+      "cites": [
+        {
+          "quote": "answer: Accent teal tint (proposed default)",
+          "ref": "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01"
+        }
+      ],
+      "claim_id": "C30",
+      "verdict": "supported"
+    }
+  ],
+  "findings": [
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "(text #0B4F56) is already used by .avatar-lg",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#claim:C14"
+        },
+        {
+          "quote": "background: #E7F1F2; color: var(--accent)",
+          "ref": "sample-system:web/src/styles.css#L627"
+        },
+        {
+          "quote": "sets background #E7F1F2 and colour #0B4F56",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L269"
+        }
+      ],
+      "claim_ref": "C14",
+      "id": "F-1",
+      "severity": "major",
+      "suggested_fix": "Cite a line that pairs #E7F1F2 with #0B4F56, e.g. styles.css L314 (.picker-option.active) or L300, and fix C14's wording.",
+      "text": "C14 and REQ-7/AC-8 cite styles.css L627 for text colour #0B4F56, but .avatar-lg there uses color var(--accent) (#0B6B74). #0B4F56 is not in the ticket or A-01 and the cited lines do not hold it."
+    },
+    {
+      "category": "completeness",
+      "cites": [
+        {
+          "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }",
+          "ref": "sample-system:web/src/styles.css#L216"
+        },
+        {
+          "quote": "it sits fairly close to the Active green",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L335"
+        }
+      ],
+      "id": "F-2",
+      "severity": "minor",
+      "suggested_fix": "Add one line to the CO-3 trade-off noting the L216 rule and that .badge-new must come after the L518-L523 block.",
+      "text": "The chosen tint is exactly the earlier .badge-active rule (L216), overridden by L518. The plan does not note it, so 'different from status badges' rests on the later override block staying."
+    },
+    {
+      "category": "traceability",
+      "cites": [
+        {
+          "quote": "then the tag has the classes badge and badge-new",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L269"
+        },
+        {
+          "quote": "serves: [REQ-1, REQ-2, REQ-6, REQ-8, REQ-9",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L320"
+        }
+      ],
+      "id": "F-3",
+      "severity": "minor",
+      "suggested_fix": "Add REQ-7 and AC-8 to CO-1 serves.",
+      "text": "AC-8 checks that the tag element has classes badge and badge-new, markup that CO-1 renders, yet CO-1 serves neither REQ-7 nor AC-8; only CO-3 (the CSS rule) is linked."
+    },
+    {
+      "category": "other",
+      "cites": [
+        {
+          "quote": "The new tests fix the clock with a fake Date.",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L485"
+        },
+        {
+          "quote": "const row = (await screen.findByText(name)).closest('tr')!;",
+          "ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L20"
+        }
+      ],
+      "id": "F-4",
+      "severity": "minor",
+      "suggested_fix": "State that tests fake only Date (e.g. vi.useFakeTimers({ toFake: ['Date'] }) plus vi.setSystemTime).",
+      "text": "New tests 'fix the clock with a fake Date', but the page tests rely on async findBy queries; full fake timers can stall them. The plan does not say only Date is faked."
+    }
+  ],
+  "package_sha256": "0c31b56bd335709974de760ab5e6339368693290b916b78973344c5d7af7e5a1",
+  "questions": [],
+  "recorded_at": "2026-12-20T11:44:00Z",
+  "recorded_by": "tsl@0.1.8",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d",
+    "skill": "review",
+    "version": "0.1.8"
+  },
+  "rubric_items": [
+    {
+      "id": "CP-R1",
+      "reason": "Every ticket ask (AC 1-6 incl. each unchanged aspect: columns, sort, search, filters, count, paging, tests) is a REQ; out-of-scope items carry reasons.",
+      "score": 5
+    },
+    {
+      "id": "CP-R2",
+      "reason": "REQs are split one behaviour each (search and status filter separate, count and paging separate) with checkable conditions.",
+      "score": 5
+    },
+    {
+      "id": "CP-R3",
+      "reason": "Choices are cited or decided by A-01..A-03, but the text colour #0B4F56 marked known is cited to styles.css L627, where .avatar-lg uses var(--accent), not #0B4F56.",
+      "score": 4
+    },
+    {
+      "id": "CP-R4",
+      "reason": "The tile's Active-only count vs ticket AC 3 was asked (Q-02) and recorded as a mismatch citing dashboardService.ts L121.",
+      "score": 5
+    },
+    {
+      "id": "CP-R5",
+      "reason": "Three questions asked once together, each with a default and a real alternative; none repeats context facts.",
+      "score": 5
+    },
+    {
+      "id": "CP-R6",
+      "reason": "Full REQ-AC-component chain, except AC-8 requires the tag markup to carry badge badge-new, which CO-1 produces but does not list as served.",
+      "score": 4
+    },
+    {
+      "id": "CP-R7",
+      "reason": "Boundaries at oldest day (AC-1/AC-2), today (AC-3) and both midnight bands (AC-4/AC-5) fail UTC, browser-local and rolling 7x24h implementations; vitest runs with TZ=UTC.",
+      "score": 5
+    },
+    {
+      "id": "CP-R8",
+      "reason": "Reuses todayIn/addDaysTo, the existing badge and sr-only classes and the startsAt fallback; no API or new module.",
+      "score": 5
+    },
+    {
+      "id": "CP-R9",
+      "reason": "Only field used, registeredAt, is stated with type, nullability, ISO format and example; no new fields.",
+      "score": 5
+    },
+    {
+      "id": "CP-R10",
+      "reason": "Each component and the overview give one-line trade-offs (browser clock, status ignored, file placement, reused colour).",
+      "score": 5
+    },
+    {
+      "id": "CP-R11",
+      "reason": "Plain, consistent wording; New tag glossary gap flagged as a follow-up.",
+      "score": 5
+    }
+  ],
+  "rubric_score": 4.7,
+  "run_id": "run_01MA9KM87G40A67PTWAE8FQNH8",
+  "schema": "review.v1",
+  "status": "ok",
+  "step": "plan"
+}

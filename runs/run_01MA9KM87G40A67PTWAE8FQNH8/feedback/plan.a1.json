@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "(text #0B4F56) is already used by .avatar-lg",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#claim:C14"
+        },
+        {
+          "quote": "background: #E7F1F2; color: var(--accent)",
+          "ref": "sample-system:web/src/styles.css#L627"
+        },
+        {
+          "quote": "sets background #E7F1F2 and colour #0B4F56",
+          "ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L269"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "C14 and REQ-7/AC-8 cite styles.css L627 for text colour #0B4F56, but .avatar-lg there uses color var(--accent) (#0B6B74). #0B4F56 is not in the ticket or A-01 and the cited lines do not hold it."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA9KM87G40A67PTWAE8FQNH8",
+  "schema": "feedback.v1",
+  "step": "plan"
+}
