@@ -18,14 +18,17 @@
     "attempt": 1,
     "driver": "mod",
     "session_id": "a3974601-b0c9-4f26-b2be-930b84a4bed7",
-    "started_at": "2026-12-20T11:03:23Z",
-    "step": "impl"
+    "started_at": "2026-12-20T11:07:21Z",
+    "step": "secrev"
   },
-  "cursor": null,
+  "cursor": {
+    "attempt": 1,
+    "step": "secrev"
+  },
   "driver": "mod",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-20T11:05:18Z",
+  "heartbeat_at": "2026-12-20T11:09:50Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -61,7 +64,7 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 19,
+  "rev": 31,
   "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -215,19 +218,94 @@
       "status": "DONE"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ut.md",
+          "artifact_sha256": "d9d062eaa685f8698aea51526250ae8a5b06a34119e167961e996680470b72e0",
+          "band": null,
+          "cause": "first",
+          "decided_at": "2026-12-20T11:09:49Z",
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45",
+              "step": "impl"
+            },
+            {
+              "name": "plan",
+              "sha256": "deba3df54d223b13d70a1223c96000f88a925d1f2c4d16f886846c8f1f305042",
+              "step": "plan"
+            }
+          ],
+          "metrics": {
+            "active_ms": 268000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 3030060,
+              "cache_write": 205356,
+              "calls": 47,
+              "input": 98,
+              "output": 41974,
+              "subagent_calls": 42
+            },
+            "wait_s": 0
+          },
+          "n": 1,
+          "outcome": "RETRY",
+          "record": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ut.verification.json",
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "unit-test@1.6.0",
+          "skill_started_at": "2026-12-20T11:05:23Z",
+          "started_at": "2026-12-20T11:05:21Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
         "rework": 0,
-        "verifier": 0
+        "verifier": 1
       },
       "id": "ut",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
-      "attempts": [],
+      "attempts": [
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "first",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45",
+              "step": "impl"
+            }
+          ],
+          "n": 1,
+          "outcome": null,
+          "record": null,
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "secure-code-review@1.4.0",
+          "skill_started_at": "2026-12-20T11:05:23Z",
+          "started_at": "2026-12-20T11:05:21Z"
+        }
+      ],
       "budget_used": {
         "checks": 0,
         "review": 0,
@@ -236,7 +314,7 @@
       },
       "id": "secrev",
       "kind": "skill",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -247,7 +325,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-50",
-  "updated_at": "2026-12-20T11:05:18Z",
+  "updated_at": "2026-12-20T11:09:50Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "d9107aced3be351292528c1d30522a0ccb1f8d1ced498b5bb553658dc65e54a9"
 }
