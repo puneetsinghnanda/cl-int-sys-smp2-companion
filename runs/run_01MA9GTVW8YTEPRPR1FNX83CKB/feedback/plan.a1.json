@@ -1,0 +1,29 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "The columns, sort order, search, filters, count and paging of the patient list are unchanged",
+          "ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#item:REQ-12"
+        },
+        {
+          "quote": "<Pagination page={list.data.page} pageSize={list.data.page_size} total={list.data.total}",
+          "ref": "sample-system:web/src/pages/PatientsPage.tsx#L103"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "REQ-12 is a compound requirement covering six unchanged behaviours. Its paging partition has no criterion of its own: AC-13 checks only the page=2 request, not that the Pagination control keeps its page, page size and total."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
+  "schema": "feedback.v1",
+  "step": "plan"
+}

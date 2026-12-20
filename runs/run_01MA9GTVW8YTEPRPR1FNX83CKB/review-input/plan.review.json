@@ -1,0 +1,119 @@
+{
+  "schema": "review.v1",
+  "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
+  "step": "plan",
+  "attempt": 1,
+  "artifact_sha256": "e667d7fe077b04f5c2a0884629592c550fc3b74f1f6dccd8d97d6e9f88b6f442",
+  "package_sha256": "5f3f00c715f4f1537d3cb6497255fa985dcb4aa831a14d9b3d9b04b13a1e6009",
+  "status": "ok",
+  "reviewer": {
+    "agent": "truminds:reviewer",
+    "skill": "review",
+    "version": "0.1.8",
+    "rubric_sha256": "91c9801775f9ada0072a3d3dd2acef5dfdbc77f3f000d0e23e07ad0e1bcadf7d"
+  },
+  "rubric_score": 4.6,
+  "rubric_items": [
+    {"id": "CP-R1", "score": 5, "reason": "All six ticket criteria map to REQ-1..REQ-13; out-of-scope items carry reasons."},
+    {"id": "CP-R2", "score": 4, "reason": "Most REQs are atomic, but REQ-12 bundles six unchanged behaviours (columns, sort, search, filters, count, paging) and REQ-7 bundles style, colour and dot."},
+    {"id": "CP-R3", "score": 4, "reason": "Choices are backed by cites or A-01..A-03. C15 cites a .picker-option.active rule that a later rule overrides, so that cite is weak."},
+    {"id": "CP-R4", "score": 5, "reason": "No baseline clash found. The tile counting Active patients only, while the list tags both, is stated explicitly under Out of scope."},
+    {"id": "CP-R5", "score": 5, "reason": "Three questions asked once with real options, routed to the engineer, all answered and recorded with their mismatch notes."},
+    {"id": "CP-R6", "score": 5, "reason": "Every REQ has at least one AC and every AC and REQ is served by CO-1, CO-2 or CO-3."},
+    {"id": "CP-R7", "score": 4, "reason": "Criteria are strong (AC-4 catches rolling-168h and full-UTC, AC-6 catches Active-only). Givens leave the clock instant unstated, and the settings-zone fallback has no criterion."},
+    {"id": "CP-R8", "score": 5, "reason": "Reuses todayIn, addDaysTo, useSettings, .badge, .sr-only and the existing badge-warning dot pattern. No new module."},
+    {"id": "CP-R9", "score": 5, "reason": "registeredAt is stated with type, nullability, format and an example that matches toISOString output."},
+    {"id": "CP-R10", "score": 5, "reason": "Each component and the endpoint has a one-line trade-off, as do the sr-only and browser-clock choices."},
+    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording. The New tag is proposed as a glossary follow-up."}
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "major",
+      "category": "completeness",
+      "text": "REQ-12 is a compound requirement covering six unchanged behaviours. Its paging partition has no criterion of its own: AC-13 checks only the page=2 request, not that the Pagination control keeps its page, page size and total.",
+      "cites": [
+        {"ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#item:REQ-12", "quote": "The columns, sort order, search, filters, count and paging of the patient list are unchanged"},
+        {"ref": "sample-system:web/src/pages/PatientsPage.tsx#L103", "quote": "<Pagination page={list.data.page} pageSize={list.data.page_size} total={list.data.total}"}
+      ],
+      "suggested_fix": "Split REQ-12 into one REQ per behaviour (columns, order, search/filter request, count, paging). Add an AC that the Pagination control gets the response's page, page_size and total when tagged rows are present."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "traceability",
+      "text": "C15 and REQ-7 cite styles.css L314 for the accent tint, but a later rule overrides .picker-option.active to #F2F8F8. The tint is still used by .select-option.selected.active (L401), which would be the sounder cite.",
+      "cites": [
+        {"ref": "sample-system:web/src/styles.css#L775", "quote": ".picker-option.active { background: #F2F8F8; color: #0B4F56; }"},
+        {"ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#claim:C15", "quote": "The accent tint for a selected option is background `#E7F1F2` with text #0B4F56."}
+      ],
+      "claim_ref": "C15",
+      "suggested_fix": "Cite sample-system:web/src/styles.css#L400-L401 (or L300) for #E7F1F2 / #0B4F56 instead of the overridden L314."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "Most Givens say only 'today is 16 Dec 2026 in Asia/Kolkata' with no clock instant or browser zone. AC-3 alone would pass a full-UTC-day implementation if the test clock is before 05:30 local. AC-4 still catches that case.",
+      "cites": [
+        {"ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#item:AC-3", "quote": "Given today is 16 Dec 2026 in Asia/Kolkata and a patient registered at 2026-12-09T19:00:00Z"}
+      ],
+      "suggested_fix": "State the browser clock instant in each Given (for example 2026-12-16T06:30:00Z) and, for the midnight cases, a browser zone that is neither Asia/Kolkata nor UTC."
+    },
+    {
+      "id": "F-4",
+      "severity": "minor",
+      "category": "consistency",
+      "text": "The design reads the zone from useSettings and falls back to Asia/Kolkata when that zone is invalid, but REQ-4 fixes Asia/Kolkata and no criterion covers a configured zone or the fallback, although HOSPITAL_TZ is configurable.",
+      "cites": [
+        {"ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#overview", "quote": "It takes the hospital zone from `useSettings` (C7, default Asia/Kolkata, C8), falls back to Asia/Kolkata"},
+        {"ref": "context/architecture.md#time-and-slots", "quote": "(`HOSPITAL_TZ`, default Asia/Kolkata)"}
+      ],
+      "suggested_fix": "Word REQ-4 as the settings hospital zone (default Asia/Kolkata) and add an AC where an invalid settings zone falls back to Asia/Kolkata without throwing."
+    },
+    {
+      "id": "F-5",
+      "severity": "minor",
+      "category": "style",
+      "text": "The .badge-new rule states no spacing between the name link and the tag. The existing inline badge (.badge-warning) adds margin-left: 8px, so without it the tag would sit flush against the name.",
+      "cites": [
+        {"ref": "sample-system:web/src/styles.css#L222", "quote": ".badge-warning { background: #fff4e5; color: #8a4b00; margin-left: 8px; }"},
+        {"ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/plan.md#overview", "quote": "web/src/styles.css gains one rule, `.badge-new`, on top of `.badge` (C12)"}
+      ],
+      "suggested_fix": "State the left margin of .badge-new (for example 8px, as .badge-warning has)."
+    }
+  ],
+  "claims_checked": [
+    {"claim_id": "C1", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/api/types.ts#L88", "quote": "registeredAt: string;"}]},
+    {"claim_id": "C2", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/patientRepo.ts#L96", "quote": "registeredAt: r.created_at.toISOString(),"}]},
+    {"claim_id": "C3", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/dashboardService.ts#L121", "quote": "created_at >= $5 AND created_at < $2) AS new_patients"}]},
+    {"claim_id": "C4", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/services/dashboardService.ts#L111", "quote": "const weekStart = dayBounds(addDays(today, -6), tz).start;"}]},
+    {"claim_id": "C5", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L32", "quote": "export function todayIn(timeZone: string, now: Date = new Date()): string {"}]},
+    {"claim_id": "C6", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/lib/format.ts#L94", "quote": "export function addDaysTo(day: string, n: number): string {"}]},
+    {"claim_id": "C7", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L24", "quote": "const { timeZone } = useSettings();"}]},
+    {"claim_id": "C8", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/hooks/useSettings.tsx#L4", "quote": "const DEFAULTS: Settings = { timeZone: 'Asia/Kolkata', currency: 'INR', pageSize: 20 };"}]},
+    {"claim_id": "C9", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L16", "quote": "return dateTime(iso, timeZone || 'Asia/Kolkata');"}]},
+    {"claim_id": "C10", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L84", "quote": "<Link className=\"cell-link\" to={`/patients/${p.id}`}>{p.fullName}</Link>"}]},
+    {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/StatusBadge.tsx#L6", "quote": "className={`badge badge-${status.toLowerCase()}`}"}]},
+    {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L213", "quote": ".badge { display: inline-flex; align-items: center;"}]},
+    {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L518", "quote": ".badge-active { background: #E1F3E7; color: #14532D;"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L523", "quote": ".badge-inactive { background: #F1F2F4; color: #475467;"}]},
+    {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L401", "quote": ".select-option.selected.active { background: #E7F1F2; }"}]},
+    {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L223", "quote": ".badge-warning::before { display: none; }"}]},
+    {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L98", "quote": ".sr-only { position: absolute; width: 1px; height: 1px;"}]},
+    {"claim_id": "C18", "verdict": "supported", "cites": [{"ref": "context/intent-baseline.md#constraints", "quote": "Hospital time zone Asia/Kolkata, currency INR."}]},
+    {"claim_id": "C19", "verdict": "supported", "cites": [{"ref": "context/architecture.md#time-and-slots", "quote": "Availability, slots and \"today\" use the hospital time zone"}]},
+    {"claim_id": "C20", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L77", "quote": "<th scope=\"col\">Next appointment</th>"}]},
+    {"claim_id": "C21", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L44", "quote": "`${list.data.total.toLocaleString('en-IN')} patients`"}]},
+    {"claim_id": "C22", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L26", "quote": "page: params.get('page') ?? '1' };"}]},
+    {"claim_id": "C23", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L81", "quote": "{list.data.items.map((p) => ("}]},
+    {"claim_id": "C24", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C25", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L7", "quote": "registeredAt: '2026-10-01T04:30:00Z' };"}]},
+    {"claim_id": "C26", "verdict": "supported", "cites": [{"ref": "context/generated/api-inventory.json#http:GET:/api/patients", "quote": "\"path\": \"api/src/routes/patients.ts\","}]},
+    {"claim_id": "C27", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C28", "verdict": "not-checked", "cites": []},
+    {"claim_id": "C29", "verdict": "supported", "cites": [{"ref": "context/glossary.md#period", "quote": "A run of whole hospital-local days ending today"}]},
+    {"claim_id": "C30", "verdict": "supported", "cites": [{"ref": "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-03", "quote": "answer: Browser clock, hospital zone (proposed default)"}]}
+  ],
+  "questions": []
+}
