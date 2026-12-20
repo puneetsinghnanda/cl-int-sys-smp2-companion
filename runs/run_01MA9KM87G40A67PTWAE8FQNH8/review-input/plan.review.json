@@ -2,9 +2,9 @@
   "schema": "review.v1",
   "run_id": "run_01MA9KM87G40A67PTWAE8FQNH8",
   "step": "plan",
-  "attempt": 1,
-  "artifact_sha256": "301c626108606e89524c0fe267cae9cea91e03cb39c80d2c632b75f54f03e880",
-  "package_sha256": "0c31b56bd335709974de760ab5e6339368693290b916b78973344c5d7af7e5a1",
+  "attempt": 2,
+  "artifact_sha256": "17d54ddef6bd21dbca84a39d982a9813d1bcde162812d6eb99d20dd686a70223",
+  "package_sha256": "19b8127f3bbc44731eb627c3d451dbf9a7ef67fde007fbc6ba7a6924fa4b5279",
   "status": "ok",
   "reviewer": {
     "agent": "truminds:reviewer",
@@ -14,64 +14,65 @@
   },
   "rubric_score": 4.7,
   "rubric_items": [
-    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask (AC 1-6 incl. each unchanged aspect: columns, sort, search, filters, count, paging, tests) is a REQ; out-of-scope items carry reasons."},
-    {"id": "CP-R2", "score": 5, "reason": "REQs are split one behaviour each (search and status filter separate, count and paging separate) with checkable conditions."},
-    {"id": "CP-R3", "score": 4, "reason": "Choices are cited or decided by A-01..A-03, but the text colour #0B4F56 marked known is cited to styles.css L627, where .avatar-lg uses var(--accent), not #0B4F56."},
-    {"id": "CP-R4", "score": 5, "reason": "The tile's Active-only count vs ticket AC 3 was asked (Q-02) and recorded as a mismatch citing dashboardService.ts L121."},
-    {"id": "CP-R5", "score": 5, "reason": "Three questions asked once together, each with a default and a real alternative; none repeats context facts."},
-    {"id": "CP-R6", "score": 4, "reason": "Full REQ-AC-component chain, except AC-8 requires the tag markup to carry badge badge-new, which CO-1 produces but does not list as served."},
-    {"id": "CP-R7", "score": 5, "reason": "Boundaries at oldest day (AC-1/AC-2), today (AC-3) and both midnight bands (AC-4/AC-5) fail UTC, browser-local and rolling 7x24h implementations; vitest runs with TZ=UTC."},
-    {"id": "CP-R8", "score": 5, "reason": "Reuses todayIn/addDaysTo, the existing badge and sr-only classes and the startsAt fallback; no API or new module."},
-    {"id": "CP-R9", "score": 5, "reason": "Only field used, registeredAt, is stated with type, nullability, ISO format and example; no new fields."},
+    {"id": "CP-R1", "score": 5, "reason": "Every ticket ask (AC 1-6, including each unchanged aspect: columns, sort, search, filters, count, paging, tests) is a REQ; out-of-scope items carry reasons."},
+    {"id": "CP-R2", "score": 5, "reason": "One behaviour per REQ (search and status filter split, count and paging split), each with a checkable condition."},
+    {"id": "CP-R3", "score": 5, "reason": "F-1 fixed: #E7F1F2/#0B4F56 now cited to styles.css L314, which holds both. Choices decided by cited A-01..A-03; A-02 mismatch recorded with the dashboardService cite."},
+    {"id": "CP-R4", "score": 5, "reason": "The Active-only tile vs ticket AC 3 clash was asked (Q-02) and recorded as a mismatch citing dashboardService.ts L121."},
+    {"id": "CP-R5", "score": 5, "reason": "Three questions asked once together, each with a default and a real alternative, all answered; none repeated."},
+    {"id": "CP-R6", "score": 4, "reason": "Full chain except AC-8 requires the tag markup to carry badge badge-new, which CO-1 renders but does not list as served (F-3 from attempt 1 still open)."},
+    {"id": "CP-R7", "score": 4, "reason": "Oldest-day, today and both midnight bands fail UTC, off-by-one and rolling-7x24h implementations; regression ACs with a 'tagged' row (AC-13, AC-17, AC-18) give no clock or instant."},
+    {"id": "CP-R8", "score": 5, "reason": "Reuses todayIn/addDaysTo, the existing badge and sr-only classes and the startsAt fallback pattern; no API or new module."},
+    {"id": "CP-R9", "score": 5, "reason": "The only field used, registeredAt, is given type, nullability, ISO format and example; no new fields."},
     {"id": "CP-R10", "score": 5, "reason": "Each component and the overview give one-line trade-offs (browser clock, status ignored, file placement, reused colour)."},
-    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; New tag glossary gap flagged as a follow-up."}
+    {"id": "CP-R11", "score": 5, "reason": "Plain, consistent wording; New tag glossary gap raised as a follow-up."}
   ],
   "findings": [
     {
       "id": "F-1",
-      "severity": "major",
-      "category": "traceability",
-      "text": "C14 and REQ-7/AC-8 cite styles.css L627 for text colour #0B4F56, but .avatar-lg there uses color var(--accent) (#0B6B74). #0B4F56 is not in the ticket or A-01 and the cited lines do not hold it.",
-      "cites": [
-        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#claim:C14", "quote": "(text #0B4F56) is already used by .avatar-lg"},
-        {"ref": "sample-system:web/src/styles.css#L627", "quote": "background: #E7F1F2; color: var(--accent)"},
-        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L269", "quote": "sets background #E7F1F2 and colour #0B4F56"}
-      ],
-      "claim_ref": "C14",
-      "suggested_fix": "Cite a line that pairs #E7F1F2 with #0B4F56, e.g. styles.css L314 (.picker-option.active) or L300, and fix C14's wording."
-    },
-    {
-      "id": "F-2",
-      "severity": "minor",
-      "category": "completeness",
-      "text": "The chosen tint is exactly the earlier .badge-active rule (L216), overridden by L518. The plan does not note it, so 'different from status badges' rests on the later override block staying.",
-      "cites": [
-        {"ref": "sample-system:web/src/styles.css#L216", "quote": ".badge-active { background: #E7F1F2; color: #0B4F56; --dot: #0B6B74; }"},
-        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L335", "quote": "it sits fairly close to the Active green"}
-      ],
-      "suggested_fix": "Add one line to the CO-3 trade-off noting the L216 rule and that .badge-new must come after the L518-L523 block."
-    },
-    {
-      "id": "F-3",
       "severity": "minor",
       "category": "traceability",
-      "text": "AC-8 checks that the tag element has classes badge and badge-new, markup that CO-1 renders, yet CO-1 serves neither REQ-7 nor AC-8; only CO-3 (the CSS rule) is linked.",
+      "text": "Still open from attempt 1 (F-3): AC-8 checks that the tag element has classes badge and badge-new, markup CO-1 renders, but CO-1 serves neither REQ-7 nor AC-8; only the CSS rule CO-3 is linked.",
       "cites": [
         {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L269", "quote": "then the tag has the classes badge and badge-new"},
         {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L320", "quote": "serves: [REQ-1, REQ-2, REQ-6, REQ-8, REQ-9"}
       ],
-      "suggested_fix": "Add REQ-7 and AC-8 to CO-1 serves."
+      "suggested_fix": "Add REQ-7 and AC-8 to CO-1 serves (front matter and Components list)."
+    },
+    {
+      "id": "F-2",
+      "severity": "minor",
+      "category": "other",
+      "text": "Still open from attempt 1 (F-4): new tests 'fix the clock with a fake Date', but the page tests rely on async findBy queries; full fake timers can stall them. The plan does not say that only Date is faked.",
+      "cites": [
+        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L488", "quote": "The new tests fix the clock with a fake Date."},
+        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L20", "quote": "const row = (await screen.findByText(name)).closest('tr')!;"}
+      ],
+      "suggested_fix": "State that the tests fake only Date, e.g. vi.useFakeTimers({ toFake: ['Date'] }) with vi.setSystemTime."
+    },
+    {
+      "id": "F-3",
+      "severity": "minor",
+      "category": "correctness",
+      "text": "C14 says .picker-option.active uses the #E7F1F2/#0B4F56 pair, but a later rule at L775 overrides its background to #F2F8F8, so that rule no longer shows the pair. The pair is still in effect in .slot:hover (L300).",
+      "claim_ref": "C14",
+      "cites": [
+        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#claim:C14", "quote": "is already used together by .picker-option.active"},
+        {"ref": "sample-system:web/src/styles.css#L775", "quote": ".picker-option.active { background: #F2F8F8; color: #0B4F56; }"},
+        {"ref": "sample-system:web/src/styles.css#L300", "quote": ".slot:hover:not(:disabled) { background: #E7F1F2; color: #0B4F56;"}
+      ],
+      "suggested_fix": "Cite styles.css L300 (.slot:hover) or L431 (calendar-day hover), whose effective rules still hold both values."
     },
     {
       "id": "F-4",
       "severity": "minor",
-      "category": "other",
-      "text": "New tests 'fix the clock with a fake Date', but the page tests rely on async findBy queries; full fake timers can stall them. The plan does not say only Date is faked.",
+      "category": "completeness",
+      "text": "The regression ACs that need a tagged row (AC-13, AC-17, AC-18) give no browser clock or registeredAt for it, unlike AC-14. Whether the row is really tagged is left to the test author.",
       "cites": [
-        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L485", "quote": "The new tests fix the clock with a fake Date."},
-        {"ref": "sample-system:web/src/__tests__/PatientsPage.test.tsx#L20", "quote": "const row = (await screen.findByText(name)).closest('tr')!;"}
+        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L289", "quote": "Given a page whose response holds one patient inside the window and one registered 2026-10-01T04:30:00Z"},
+        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L305", "quote": "Given a response with total 12 and two items, one of them tagged"},
+        {"ref": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/plan.md#L309", "quote": "Given a page 1 response with page_size 20, total 25 and one tagged patient"}
       ],
-      "suggested_fix": "State that tests fake only Date (e.g. vi.useFakeTimers({ toFake: ['Date'] }) plus vi.setSystemTime)."
+      "suggested_fix": "Add the AC-1 setup (clock 2026-12-16T06:30:00Z, registeredAt 2026-12-10T06:30:00Z) to AC-13, AC-15 to AC-18, and assert the tag is present."
     }
   ],
   "claims_checked": [
@@ -88,7 +89,7 @@
     {"claim_id": "C11", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L16", "quote": "return dateTime(iso, timeZone || 'Asia/Kolkata');"}]},
     {"claim_id": "C12", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/components/StatusBadge.tsx#L6", "quote": "className={`badge badge-${status.toLowerCase()}`}"}]},
     {"claim_id": "C13", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L518", "quote": ".badge-active { background: #E1F3E7; color: #14532D; --dot: #2E9E5B; }"}]},
-    {"claim_id": "C14", "verdict": "unsupported", "cites": [{"ref": "sample-system:web/src/styles.css#L627", "quote": "background: #E7F1F2; color: var(--accent)"}]},
+    {"claim_id": "C14", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L314", "quote": ".picker-option.active { background: #E7F1F2; color: #0B4F56; }"}]},
     {"claim_id": "C15", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/styles.css#L98", "quote": ".sr-only { position: absolute; width: 1px; height: 1px;"}]},
     {"claim_id": "C16", "verdict": "supported", "cites": [{"ref": "sample-system:web/src/pages/PatientsPage.tsx#L77", "quote": "<th scope=\"col\">Next appointment</th>"}]},
     {"claim_id": "C17", "verdict": "supported", "cites": [{"ref": "sample-system:api/src/repositories/patientRepo.ts#L120", "quote": "ORDER BY created_at DESC, id DESC"}]},

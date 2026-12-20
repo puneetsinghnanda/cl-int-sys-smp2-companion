@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01MA9KM87G40A67PTWAE8FQNH8
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.1.0
 inputs:
   - path: artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/ticket.md
@@ -62,8 +62,8 @@ claims:
     text: "The effective status badge colours are set in the later rule block starting at `.badge-active`."
     cites: ["sample-system:web/src/styles.css#L518-L523"]
   - id: C14
-    text: "The accent teal tint `#E7F1F2` (text #0B4F56) is already used by .avatar-lg."
-    cites: ["sample-system:web/src/styles.css#L627"]
+    text: "The accent teal tint pair, background #E7F1F2 with text `#0B4F56`, is already used together by .picker-option.active."
+    cites: ["sample-system:web/src/styles.css#L314"]
   - id: C15
     text: "styles.css already has a visually hidden utility class `.sr-only`."
     cites: ["sample-system:web/src/styles.css#L98"]
@@ -158,7 +158,7 @@ requirements:
     type: functional
     status: known
     statement: "The tag uses the existing `badge` style in the accent teal tint (background #E7F1F2, text #0B4F56), a colour different from the status badges."
-    cites: ["artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/ticket.md#L32", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01", "sample-system:web/src/styles.css#L627"]
+    cites: ["artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/ticket.md#L32", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01", "sample-system:web/src/styles.css#L314"]
   - id: REQ-8
     title: Accessible text New patient
     type: functional
@@ -267,7 +267,7 @@ acceptance_criteria:
   - id: AC-8
     reqs: [REQ-7]
     text: "Given a tagged patient as in AC-1, when the tag element and web/src/styles.css are inspected, then the tag has the classes badge and badge-new, and the .badge-new rule (placed after the status badge block) sets background #E7F1F2 and colour #0B4F56, which differ from the effective colours of every status badge in that block (Active #E1F3E7, Inactive #F1F2F4, Scheduled #E6EEFF and the others)."
-    cites: ["artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/ticket.md#L32", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01", "sample-system:web/src/styles.css#L518-L524", "sample-system:web/src/styles.css#L627"]
+    cites: ["artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/ticket.md#L32", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01", "sample-system:web/src/styles.css#L518-L524", "sample-system:web/src/styles.css#L314"]
   - id: AC-9
     reqs: [REQ-8]
     text: "Given a tagged patient as in AC-1, when the tag is inspected, then its visible text \"New\" is inside an element with aria-hidden=\"true\", and the tag also contains an element with class sr-only whose text is exactly \"New patient\", so assistive technology reads \"New patient\" and not just \"New\"."
@@ -333,7 +333,7 @@ components:
     change: changed
     serves: [REQ-7, REQ-10, AC-8, AC-12]
     trade_off: "Reuses the accent teal tint (A-01) instead of new colours; it sits fairly close to the Active green, so the rule goes after the status badge block and keeps the badge dot for a consistent look."
-    cites: ["sample-system:web/src/styles.css#L517", "sample-system:web/src/styles.css#L627", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01"]
+    cites: ["sample-system:web/src/styles.css#L517", "sample-system:web/src/styles.css#L314", "runs/run_01MA9KM87G40A67PTWAE8FQNH8/ide-answers.md#a-01"]
   - id: CO-4
     name: Date helpers todayIn and addDaysTo in web/src/lib/format.ts
     module: module:sample-system:web
@@ -390,6 +390,9 @@ answers:
     about: Q-03
     answer: "aria-hidden \"New\" + sr-only text (proposed default)"
     decides: [REQ-8, AC-9, CO-1]
+resolves:
+  - id: F-1
+    how: "C14, REQ-7, AC-8 and CO-3 now cite styles.css L314, where .picker-option.active holds both #E7F1F2 and #0B4F56."
 ---
 # Change plan: HMS-50
 
@@ -489,6 +492,9 @@ Trade-offs:
 - The tag ignores status (A-02), so the number of tagged rows can exceed the tile's Active-only count (C5).
 - The function lives in PatientsPage.tsx rather than format.ts, to keep to the two files the ticket allows.
 - The teal tint reuses an existing colour rather than adding a new one, at the cost of sitting fairly close to the Active green.
+
+Resolved review findings:
+- F-1: C14, REQ-7, AC-8 and CO-3 now cite styles.css L314, where .picker-option.active holds both #E7F1F2 and #0B4F56.
 
 ## Components
 - CO-1 Patient list page (PatientsPage) renders the New tag in the Name cell: changed; serves REQ-1, REQ-2, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-15, REQ-16, AC-1, AC-2, AC-3, AC-6, AC-7, AC-9, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18.
