@@ -21,14 +21,11 @@
     "started_at": "2026-12-20T11:51:21Z",
     "step": "impl"
   },
-  "cursor": {
-    "attempt": 1,
-    "step": "impl"
-  },
-  "driver": "mod",
-  "end_reason": null,
+  "cursor": null,
+  "driver": "skill",
+  "end_reason": "aborted",
   "gates": [],
-  "heartbeat_at": "2026-12-20T11:52:03Z",
+  "heartbeat_at": "2026-12-20T11:52:51Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -64,11 +61,11 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 19,
+  "rev": 21,
   "run_id": "run_01MA9KM87G40A67PTWAE8FQNH8",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "COMPLETED",
   "step_runners": {
     "impl": {
       "context": "artifacts",
@@ -166,10 +163,10 @@
         {
           "answers_sha256": null,
           "artifact": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/impl.md",
-          "artifact_sha256": null,
+          "artifact_sha256": "7c4000bf18a3bb698d3376214dd94d9ae1246e11556972a00f837545a756b695",
           "band": null,
           "cause": "first",
-          "decided_at": null,
+          "decided_at": "2026-12-20T11:52:51Z",
           "feedback": null,
           "inputs": [
             {
@@ -178,9 +175,25 @@
               "step": "plan"
             }
           ],
+          "metrics": {
+            "active_ms": 301000,
+            "models": [
+              "claude-opus-5-5"
+            ],
+            "source": "transcript",
+            "tokens": {
+              "cache_read": 2245091,
+              "cache_write": 102969,
+              "calls": 25,
+              "input": 56,
+              "output": 20832,
+              "subagent_calls": 20
+            },
+            "wait_s": 0
+          },
           "n": 1,
-          "outcome": null,
-          "record": null,
+          "outcome": "ABORT",
+          "record": "artifacts/HMS-50/run_01MA9KM87G40A67PTWAE8FQNH8/impl.verification.json",
           "runner": {
             "context": "artifacts",
             "mode": "fork"
@@ -198,7 +211,7 @@
       },
       "id": "impl",
       "kind": "skill",
-      "status": "IN_PROGRESS"
+      "status": "FAILED"
     },
     {
       "attempts": [],
@@ -233,7 +246,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-50",
-  "updated_at": "2026-12-20T11:52:03Z",
+  "updated_at": "2026-12-20T11:52:51Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "d9107aced3be351292528c1d30522a0ccb1f8d1ced498b5bb553658dc65e54a9"
 }

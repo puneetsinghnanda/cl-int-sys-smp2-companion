@@ -1,7 +1,7 @@
 {
   "artifact_sha256": "7c4000bf18a3bb698d3376214dd94d9ae1246e11556972a00f837545a756b695",
   "attempt": 1,
-  "finished_at": "2026-12-20T11:51:43Z",
+  "finished_at": "2026-12-20T11:52:50Z",
   "gates": [
     {
       "codes": [],
@@ -19,10 +19,10 @@
     },
     {
       "codes": [],
-      "detail": "verifier not run yet",
+      "detail": "",
       "id": "H3",
-      "pass": false,
-      "status": "pending"
+      "pass": true,
+      "status": "pass"
     },
     {
       "codes": [],
@@ -50,9 +50,10 @@
         "GEN-TOOLS-01"
       ],
       "codes": [
-        "E-POL-03"
+        "E-POL-03",
+        "E-POL-04"
       ],
-      "detail": "denied mcp__memory__memory_list recorded in the tool log",
+      "detail": "denied mcp__memory__memory_list recorded in the tool log; tool mcp__ccd_turn__update_plan not permitted for skill implement",
       "id": "H7",
       "pass": false,
       "status": "fail"
@@ -92,9 +93,49 @@
       "pass": true
     }
   ],
-  "started_at": "2026-12-20T11:51:42Z",
+  "started_at": "2026-12-20T11:51:51Z",
   "step": "impl",
-  "tool_log_sha256": "42679b4b1b805667253fa575e7eb85223458101462b86b86816c0e3e736f6d89",
+  "tool_log_sha256": "a8b47dc28429f2d3c980d98a3f8ebc7ad75d39de4e893e4b7fa99b09174bd8d8",
   "tsl_version": "0.1.8",
-  "verifier": null
+  "verifier": {
+    "image_digest": "sha256:46441d67858fb008007234db95ed5bf410910ddc386f33a9356957ea9220ab9f",
+    "profile": "node-22@1",
+    "steps": [
+      {
+        "duration_ms": 15743,
+        "exit_code": 0,
+        "name": "build",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 26738,
+        "exit_code": 0,
+        "name": "test",
+        "report_sha256": null,
+        "status": "pass"
+      },
+      {
+        "duration_ms": 9784,
+        "exit_code": 0,
+        "name": "lint",
+        "report_sha256": "cb0947b397ec5ad5190e77ad63fa860bd0f62253bd11e35dd7402c7317d1671e",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 57850,
+        "exit_code": 0,
+        "name": "sast",
+        "report_sha256": "82eafa06bf5be794c5fe2e3177c89173acbf6a86f13e8914e0042a5137279d5f",
+        "status": "pass"
+      },
+      {
+        "duration_ms": 218,
+        "exit_code": 0,
+        "name": "secrets",
+        "report_sha256": "44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131",
+        "status": "pass"
+      }
+    ]
+  }
 }
