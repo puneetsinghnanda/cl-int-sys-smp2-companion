@@ -13,19 +13,19 @@
   },
   "created_at": "2026-12-20T10:44:21Z",
   "current_action": {
-    "action": "run_reviewer",
+    "action": "run_step",
     "agent_id": null,
-    "attempt": 2,
+    "attempt": 3,
     "driver": "mod",
     "session_id": "a3974601-b0c9-4f26-b2be-930b84a4bed7",
-    "started_at": "2026-12-20T11:10:38Z",
+    "started_at": "2026-12-20T11:29:31Z",
     "step": "secrev"
   },
   "cursor": null,
   "driver": "mod",
-  "end_reason": null,
+  "end_reason": "cancelled",
   "gates": [],
-  "heartbeat_at": "2026-12-20T11:29:00Z",
+  "heartbeat_at": "2026-12-20T11:30:25Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -79,11 +79,11 @@
       "step": "secrev"
     }
   ],
-  "rev": 47,
+  "rev": 56,
   "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
   "run_loop": "code",
   "schema": "run-state.v1",
-  "status": "RUNNING",
+  "status": "COMPLETED",
   "step_runners": {
     "impl": {
       "context": "artifacts",
@@ -283,7 +283,7 @@
         },
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ut.md",
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/history/ut/a2/ut.md",
           "artifact_sha256": null,
           "band": null,
           "cause": "retry_verifier",
@@ -311,6 +311,37 @@
           "skill": "unit-test@1.6.0",
           "skill_started_at": "2026-12-20T11:09:57Z",
           "started_at": "2026-12-20T11:09:53Z"
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ut.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "manual_retry",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45",
+              "step": "impl"
+            },
+            {
+              "name": "plan",
+              "sha256": "deba3df54d223b13d70a1223c96000f88a925d1f2c4d16f886846c8f1f305042",
+              "step": "plan"
+            }
+          ],
+          "n": 3,
+          "outcome": null,
+          "record": null,
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "unit-test@1.6.0",
+          "skill_started_at": "2026-12-20T11:29:34Z",
+          "started_at": "2026-12-20T11:29:09Z"
         }
       ],
       "budget_used": {
@@ -321,7 +352,7 @@
       },
       "id": "ut",
       "kind": "skill",
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [
@@ -369,7 +400,7 @@
         },
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md",
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/history/secrev/a2/secrev.md",
           "artifact_sha256": null,
           "band": null,
           "cause": "retry_review",
@@ -392,6 +423,32 @@
           "skill": "secure-code-review@1.4.0",
           "skill_started_at": "2026-12-20T11:09:57Z",
           "started_at": "2026-12-20T11:09:56Z"
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "manual_retry",
+          "decided_at": null,
+          "feedback": null,
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45",
+              "step": "impl"
+            }
+          ],
+          "n": 3,
+          "outcome": null,
+          "record": null,
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "secure-code-review@1.4.0",
+          "skill_started_at": "2026-12-20T11:29:34Z",
+          "started_at": "2026-12-20T11:29:31Z"
         }
       ],
       "budget_used": {
@@ -402,7 +459,7 @@
       },
       "id": "secrev",
       "kind": "skill",
-      "status": "READY"
+      "status": "IN_PROGRESS"
     },
     {
       "attempts": [],
@@ -413,7 +470,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-50",
-  "updated_at": "2026-12-20T11:29:00Z",
+  "updated_at": "2026-12-20T11:30:25Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "d9107aced3be351292528c1d30522a0ccb1f8d1ced498b5bb553658dc65e54a9"
 }
