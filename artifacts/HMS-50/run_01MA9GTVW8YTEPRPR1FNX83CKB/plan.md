@@ -2,7 +2,7 @@
 schema: change-plan.v1
 run_id: run_01MA9GTVW8YTEPRPR1FNX83CKB
 step: plan
-attempt: 1
+attempt: 2
 skill: change-plan@1.1.0
 inputs:
   - {path: artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md, sha256: 3eb111466dfce141a45679a2db1a29e2762621b78e31e5fe1bb2eba1efba8677}
@@ -44,6 +44,10 @@ claims:
   - {id: C28, text: "The page component `PatientsPage` is declared in web/src/pages/PatientsPage.tsx.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage"]}
   - {id: C29, text: "A period is a run of whole `hospital-local days` ending today.", cites: ["context/glossary.md#period"]}
   - {id: C30, text: "The page reads today from the `Browser clock, hospital zone` choice: todayIn on the browser clock with the settings zone.", cites: ["runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-03"]}
+  - {id: C31, text: "The list passes the response page, page_size and total to the `Pagination` control.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L103"]}
+  - {id: C32, text: "The Pagination control shows the visible range of the total, like `1–20 of 50`, with Previous and Next.", cites: ["sample-system:web/src/components/Pagination.tsx#L8"]}
+resolves:
+  - {id: F-1, how: "AC-17 now checks the paging partition of REQ-12 on its own: the Pagination control keeps its page, page size and total with a tagged row on the page."}
 trace: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13]
 known: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, REQ-13]
 assumed: []
@@ -60,7 +64,7 @@ requirements:
   - {id: REQ-9, title: Every page and filter, type: functional, status: known, statement: "The tag shows on every page of the list and with any search or status filter.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L34-L35"]}
   - {id: REQ-10, title: Files that change, type: constraint, status: known, statement: "Only `web/src/pages/PatientsPage.tsx` and web/src/styles.css change, plus the patient list test.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L36-L37"]}
   - {id: REQ-11, title: No API or database change, type: constraint, status: known, statement: "No API or database change is made; the tag uses the `registeredAt` the list response already sends.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L19-L20", "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L37"]}
-  - {id: REQ-12, title: List behaviour unchanged, type: constraint, status: known, statement: "The columns, sort order, search, filters, count and paging of the patient list are unchanged, for rows with and without the tag.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L37-L38", "sample-system:web/src/pages/PatientsPage.tsx#L71-L77", "sample-system:web/src/pages/PatientsPage.tsx#L44", "sample-system:web/src/pages/PatientsPage.tsx#L26", "sample-system:web/src/pages/PatientsPage.tsx#L81"]}
+  - {id: REQ-12, title: List behaviour unchanged, type: constraint, status: known, statement: "The columns, sort order, search, filters, count and paging of the patient list are unchanged, for rows with and without the tag.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L37-L38", "sample-system:web/src/pages/PatientsPage.tsx#L71-L77", "sample-system:web/src/pages/PatientsPage.tsx#L44", "sample-system:web/src/pages/PatientsPage.tsx#L26", "sample-system:web/src/pages/PatientsPage.tsx#L81", "sample-system:web/src/pages/PatientsPage.tsx#L103"]}
   - {id: REQ-13, title: Existing tests pass unchanged, type: constraint, status: known, statement: "The existing patient list tests pass unchanged.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L38", "context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx"]}
 unknowns: []
 questions: []
@@ -88,8 +92,9 @@ acceptance_criteria:
   - {id: AC-14, reqs: [REQ-12], text: "Given today is 16 Dec 2026 in Asia/Kolkata and a response that lists a patient registered at 2026-10-01T04:30:00Z before a patient registered at 2026-12-12T06:30:00Z, when the patient list loads, then the rows keep the response order, so the untagged patient stays first.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L81"]}
   - {id: AC-15, reqs: [REQ-10, REQ-11], text: "Given the implemented change, when its diff is listed, then it touches only web/src/pages/PatientsPage.tsx, web/src/styles.css and web/src/__tests__/PatientsPage.test.tsx, with no file under api/ or db/.", cites: ["artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/ticket.md#L36-L37"]}
   - {id: AC-16, reqs: [REQ-13], text: "Given the existing cases in web/src/__tests__/PatientsPage.test.tsx (patients registered at 2026-10-01T04:30:00Z), when the web tests run after the change, then every existing case passes with its code unedited.", cites: ["sample-system:web/src/__tests__/PatientsPage.test.tsx#L7", "context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx"]}
+  - {id: AC-17, reqs: [REQ-12], text: "Given a response with page 2, page_size 20 and total 50 whose rows include a patient who shows the New tag, when the patient list loads, then the Pagination control still shows the range 21–40 of 50 (page 2 at 20 per page: first row (2 − 1) × 20 + 1 = 21, last row 2 × 20 = 40) with Previous and Next both enabled, and choosing Next sets page=3 in the URL as before.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L103", "sample-system:web/src/pages/PatientsPage.tsx#L28-L33", "sample-system:web/src/components/Pagination.tsx#L8-L20", "context/conventions.md#lists"]}
 components:
-  - {id: CO-1, name: "PatientsPage Name cell and isNewPatient helper", module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15], trade_off: "The window is computed in the page from the browser clock (no extra request), so a wrong browser clock shifts the window; the user chose this over reading the server's dashboard today.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage", "sample-system:web/src/lib/format.ts#L32", "sample-system:web/src/lib/format.ts#L94", "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-03"]}
+  - {id: CO-1, name: "PatientsPage Name cell and isNewPatient helper", module: "module:sample-system:web", change: changed, serves: [REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-17], trade_off: "The window is computed in the page from the browser clock (no extra request), so a wrong browser clock shifts the window; the user chose this over reading the server's dashboard today.", cites: ["context/generated/module-map.json#sym:sample-system:web/src/pages/PatientsPage.tsx:PatientsPage", "sample-system:web/src/lib/format.ts#L32", "sample-system:web/src/lib/format.ts#L94", "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-03"]}
   - {id: CO-2, name: "badge-new style", module: "module:sample-system:web", change: changed, serves: [REQ-7, REQ-10, AC-9, AC-15], trade_off: "Reuses the accent tint already in the palette instead of a new colour; the old, overridden .badge-active rule used the same tint, which a reader of the stylesheet may notice.", cites: ["sample-system:web/src/styles.css#L213", "sample-system:web/src/styles.css#L314", "sample-system:web/src/styles.css#L223", "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-01", "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/ide-answers.md#a-02"]}
   - {id: CO-3, name: "Patient list tests for the New tag", module: "module:sample-system:web", change: changed, serves: [REQ-10, REQ-13, AC-15, AC-16], trade_off: "New cases are appended with a fixed clock; existing cases are left untouched, so they keep running on the real clock with patients registered long before any current window.", cites: ["context/generated/test-layout.json#test:sample-system:web/src/__tests__/PatientsPage.test.tsx"]}
 endpoints:
@@ -171,6 +176,7 @@ Glossary follow-ups:
 - AC-14 (REQ-12): Given today is 16 Dec 2026 in Asia/Kolkata and a response that lists a patient registered at 2026-10-01T04:30:00Z before a patient registered at 2026-12-12T06:30:00Z, when the patient list loads, then the rows keep the response order, so the untagged patient stays first.
 - AC-15 (REQ-10, REQ-11): Given the implemented change, when its diff is listed, then it touches only web/src/pages/PatientsPage.tsx, web/src/styles.css and web/src/__tests__/PatientsPage.test.tsx, with no file under api/ or db/.
 - AC-16 (REQ-13): Given the existing cases in web/src/__tests__/PatientsPage.test.tsx (patients registered at 2026-10-01T04:30:00Z), when the web tests run after the change, then every existing case passes with its code unedited.
+- AC-17 (REQ-12): Given a response with page 2, page_size 20 and total 50 whose rows include a patient who shows the New tag, when the patient list loads, then the Pagination control still shows the range 21–40 of 50 (page 2 at 20 per page: first row (2 − 1) × 20 + 1 = 21, last row 2 × 20 = 40) with Previous and Next both enabled, and choosing Next sets page=3 in the URL as before.
 
 ## Overview
 The page gains a small helper, `isNewPatient(registeredAt, timeZone, now)`, in web/src/pages/PatientsPage.tsx.
@@ -191,12 +197,13 @@ web/src/styles.css gains one rule, `.badge-new`, on top of `.badge` (C12): the t
 the way `.badge-warning` already hides it (A-02, C16).
 
 Partitions of REQ-12 (unchanged behaviour): rows with the tag and rows without it. The columns (C20),
-the count line (C21), the request parameters (C22) and the row order (C23) stay the same in both.
-AC-11 to AC-14 each mix tagged and untagged rows. Existing tests register patients long before any
+the count line (C21), the request parameters (C22), the row order (C23) and the paging control (C31, C32)
+stay the same in both. AC-11 to AC-14 and AC-17 each check one of these with a tagged row present.
+AC-17 now checks the paging partition of REQ-12 on its own: the Pagination control keeps its page, page size and total with a tagged row on the page. Existing tests register patients long before any
 current window (C25), so they never see the tag and pass unedited (REQ-13).
 
 ## Components
-- CO-1 PatientsPage Name cell and isNewPatient helper (changed, module:sample-system:web, web/src/pages/PatientsPage.tsx): serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15. Trade-off: browser clock in the hospital zone, no extra request (A-03).
+- CO-1 PatientsPage Name cell and isNewPatient helper (changed, module:sample-system:web, web/src/pages/PatientsPage.tsx): serves REQ-1, REQ-2, REQ-3, REQ-4, REQ-5, REQ-6, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12, AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-10, AC-11, AC-12, AC-13, AC-14, AC-15, AC-17. Trade-off: browser clock in the hospital zone, no extra request (A-03).
 - CO-2 badge-new style (changed, module:sample-system:web, web/src/styles.css): serves REQ-7, REQ-10, AC-9, AC-15. Trade-off: reuses the palette's accent tint rather than a new colour (A-01, A-02).
 - CO-3 Patient list tests for the New tag (changed, module:sample-system:web, web/src/__tests__/PatientsPage.test.tsx): serves REQ-10, REQ-13, AC-15, AC-16. Trade-off: new cases use a fixed clock and existing cases are left untouched.
 
