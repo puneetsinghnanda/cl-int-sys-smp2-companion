@@ -2,7 +2,7 @@
   "active_session": {
     "host_hash": "h_2203e682",
     "session_id": "a3974601-b0c9-4f26-b2be-930b84a4bed7",
-    "since": "2026-12-20T10:44:21Z"
+    "since": "2026-12-20T11:28:49Z"
   },
   "branch": {
     "sample-system": {
@@ -15,20 +15,20 @@
   "current_action": {
     "action": "run_reviewer",
     "agent_id": null,
-    "attempt": 1,
+    "attempt": 2,
     "driver": "mod",
     "session_id": "a3974601-b0c9-4f26-b2be-930b84a4bed7",
-    "started_at": "2026-12-20T11:07:21Z",
+    "started_at": "2026-12-20T11:10:38Z",
     "step": "secrev"
   },
   "cursor": {
     "attempt": 2,
-    "step": "ut"
+    "step": "secrev"
   },
   "driver": "mod",
   "end_reason": null,
   "gates": [],
-  "heartbeat_at": "2026-12-20T11:09:53Z",
+  "heartbeat_at": "2026-12-20T11:28:49Z",
   "owner": "key_01M4Z6BWJRTAMKZ8SPDF5JED04",
   "owner_pseudonym": "eng-3fd6",
   "pack": {
@@ -64,7 +64,17 @@
     "open_non_blocking": 0,
     "round": 0
   },
-  "rev": 33,
+  "recoveries": [
+    {
+      "at": "2026-12-20T11:28:49Z",
+      "attempt": 2,
+      "by": "eng-3fd6",
+      "kind": "retry",
+      "reason": "Restarted at the user's request",
+      "step": "ut"
+    }
+  ],
+  "rev": 46,
   "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
   "run_loop": "code",
   "schema": "run-state.v1",
@@ -289,25 +299,30 @@
           "n": 2,
           "outcome": null,
           "record": null,
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
           "skill": "unit-test@1.6.0",
+          "skill_started_at": "2026-12-20T11:09:57Z",
           "started_at": "2026-12-20T11:09:53Z"
         }
       ],
       "budget_used": {
         "checks": 0,
         "review": 0,
-        "rework": 0,
+        "rework": 1,
         "verifier": 1
       },
       "id": "ut",
       "kind": "skill",
-      "status": "IN_PROGRESS"
+      "status": "READY"
     },
     {
       "attempts": [
         {
           "answers_sha256": null,
-          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md",
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/history/secrev/a1/secrev.md",
           "artifact_sha256": "399c2381cd6fde05e8db1a8dfe8c9e4a2defc654e5b940cb2d35d22f201a1da5",
           "band": "High",
           "cause": "first",
@@ -338,7 +353,7 @@
           },
           "n": 1,
           "outcome": "RETRY",
-          "record": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.verification.json",
+          "record": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/history/secrev/a1/secrev.verification.json",
           "runner": {
             "context": "artifacts",
             "mode": "fork"
@@ -346,6 +361,32 @@
           "skill": "secure-code-review@1.4.0",
           "skill_started_at": "2026-12-20T11:05:23Z",
           "started_at": "2026-12-20T11:05:21Z"
+        },
+        {
+          "answers_sha256": null,
+          "artifact": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md",
+          "artifact_sha256": null,
+          "band": null,
+          "cause": "retry_review",
+          "decided_at": null,
+          "feedback": "runs/run_01MA9GTVW8YTEPRPR1FNX83CKB/feedback/secrev.a1.json",
+          "inputs": [
+            {
+              "name": "change",
+              "sha256": "f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45",
+              "step": "impl"
+            }
+          ],
+          "n": 2,
+          "outcome": null,
+          "record": null,
+          "runner": {
+            "context": "artifacts",
+            "mode": "fork"
+          },
+          "skill": "secure-code-review@1.4.0",
+          "skill_started_at": "2026-12-20T11:09:57Z",
+          "started_at": "2026-12-20T11:09:56Z"
         }
       ],
       "budget_used": {
@@ -367,7 +408,7 @@
   ],
   "system": "SYS-SMP2",
   "ticket": "HMS-50",
-  "updated_at": "2026-12-20T11:09:53Z",
+  "updated_at": "2026-12-20T11:28:49Z",
   "workflow": "brownfield-small@1.1.0",
   "workflow_sha256": "d9107aced3be351292528c1d30522a0ccb1f8d1ced498b5bb553658dc65e54a9"
 }

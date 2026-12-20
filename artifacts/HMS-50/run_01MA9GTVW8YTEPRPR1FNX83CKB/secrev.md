@@ -2,7 +2,7 @@
 schema: secure-review.v1
 run_id: run_01MA9GTVW8YTEPRPR1FNX83CKB
 step: secrev
-attempt: 1
+attempt: 2
 skill: secure-code-review@1.4.0
 inputs:
   - {path: artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/impl.md, sha256: f32bb8b2b3a0d24e818abef41c417418efd79c0f1b723b13b9c814d9649f6d45}
@@ -27,9 +27,11 @@ claims:
   - {id: C15, text: "The web app talks to the API only through `web/src/api/client.ts`.", cites: ["context/architecture.md#components"]}
   - {id: C16, text: "A new test checks the list request is made once and unchanged with `toHaveBeenCalledTimes(1)`.", cites: ["sample-system:web/src/__tests__/PatientsPage.test.tsx#L206"]}
   - {id: C17, text: "`isNewPatient` parses the row value with `new Date(registeredAt)` and has no guard for an unparseable value.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L34"]}
+  - {id: C18, text: "The API fills each row's registration time with `registeredAt: r.created_at.toISOString()`.", cites: ["sample-system:api/src/repositories/patientRepo.ts#L96"]}
+  - {id: C19, text: "The patient table's `created_at` column is `timestamptz NOT NULL` with a default of now().", cites: ["sample-system:db/migrations/20261016T090200__create_patients.sql#L18"]}
 trace: [REQ-10, REQ-11]
-known: [REQ-10, REQ-11, S-1, S-2, S-3, S-4, S-5, S-6, S-7, S-8]
-assumed: [AS-1]
+known: [REQ-10, REQ-11, S-1, S-2, S-3, S-4, S-5, S-6, S-7, S-8, AS-1]
+assumed: []
 unknown: []
 questions: []
 scans:
@@ -37,6 +39,8 @@ scans:
   - {kind: secrets, report_sha256: 44db21a7136e1c4b99facc372571da85962dce6bfd05d6bdf4ade5a119c96131}
 findings:
   - {id: SF-1, severity: minor, text: "`isNewPatient` does not guard an unparseable `new Date(registeredAt)`: the zone fallback calls todayIn again with the same invalid Date, so one bad row would throw during render and blank the whole patient list; return false when the parsed time is NaN.", cites: ["sample-system:web/src/pages/PatientsPage.tsx#L34"]}
+resolves:
+  - {id: F-1, how: "AS-1 moved to Known, citing the repository mapping and the created_at column definition."}
 ---
 # Secure code review: HMS-50
 
@@ -46,7 +50,7 @@ Overall risk is low. The change is display-only. It adds a "New" tag to the pati
 dependency or logging (C1, C8, C9, C10, C16). The tag text is fixed and rendered as React text, so
 there is no output-encoding risk (C2). The only finding is SF-1, a minor robustness gap: an unparseable
 registration time would throw during render instead of just hiding the tag (C17, C7). The value comes
-from a database timestamp (AS-1), so this does not happen in practice. The SAST and secrets scans
+from a non-null database timestamp (AS-1, C18, C19), so this does not happen in practice. The SAST and secrets scans
 are attached unchanged by their report hashes. This review does not restate their results.
 
 ## Findings
@@ -63,9 +67,10 @@ are attached unchanged by their report hashes. This review does not restate thei
 - S-6 (dependencies): no package manifest changed, and react stays at the locked version (C10).
 - S-7 (secrets and test data): the new tests reuse the existing fixture, whose phone is in the unassigned seed range, so it is not personal data. No credential appears in the diff (C11).
 - S-8 (client clock): "today" comes from the browser clock in the hospital zone, as the answer chose (C12, C13). A wrong or changed client clock only moves a cosmetic tag. No access or data decision depends on it.
+- AS-1 (source of `registeredAt`): the API sets `registeredAt` to `created_at.toISOString()` (C18), and `created_at` is a `timestamptz NOT NULL` column (C19). The value is therefore always a valid ISO instant, which is why SF-1 is minor. Resolves F-1: AS-1 moved to Known, citing the repository mapping and the created_at column definition.
 
 ## Assumed
-- AS-1: the API fills `registeredAt` from the patient row's `created_at`, a non-null timestamp, so in practice it is always a valid ISO instant. That is why SF-1 is minor. Basis: the list query selects `created_at` (C4).
+None
 
 ## Unknown
 None
