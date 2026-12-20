@@ -1,0 +1,33 @@
+{
+  "dropped": [],
+  "findings": [
+    {
+      "cites": [
+        {
+          "quote": "AS-1: the API fills `registeredAt` from the patient row's `created_at`, a non-null timestamp",
+          "ref": "artifacts/HMS-50/run_01MA9GTVW8YTEPRPR1FNX83CKB/secrev.md#assumed"
+        },
+        {
+          "quote": "registeredAt: r.created_at.toISOString(),",
+          "ref": "sample-system:api/src/repositories/patientRepo.ts#L96"
+        },
+        {
+          "quote": "timestamptz NOT NULL DEFAULT now()",
+          "ref": "sample-system:db/migrations/20261016T090200__create_patients.sql#L18"
+        }
+      ],
+      "id": "F-1",
+      "severity": "major",
+      "text": "AS-1 is listed as an assumption, but the product code proves it. registeredAt is created_at.toISOString() and created_at is timestamptz NOT NULL, so AS-1 belongs under Known with these citations."
+    }
+  ],
+  "from_attempt": 1,
+  "gate_failures": [],
+  "kind": "review",
+  "must_resolve": [
+    "F-1"
+  ],
+  "run_id": "run_01MA9GTVW8YTEPRPR1FNX83CKB",
+  "schema": "feedback.v1",
+  "step": "secrev"
+}
